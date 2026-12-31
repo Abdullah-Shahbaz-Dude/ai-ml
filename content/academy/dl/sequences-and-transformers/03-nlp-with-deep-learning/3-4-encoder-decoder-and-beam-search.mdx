@@ -4,9 +4,11 @@ description: "Sequence-to-sequence models for translation: how an encoder summar
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("An Encoder–Decoder Network for Neural Machine Translation", "Beam Search"). Written in our own words.
-
 ## Introduction
+
+A translator reads one sentence and then writes another, one token at a time. During training the correct preceding word is known; during actual generation the model must use its own earlier predictions.
+
+![Read then generate](/images/ai-ml/dl-sequences-transformers/3-4-encoder-decoder-and-beam-search.svg)
 
 Some tasks turn one sequence into **another sequence** of a different length: translating "I love deep learning" into French ("J'adore l'apprentissage profond"), summarizing an article into a few sentences, converting speech into text, or turning a question into an answer. The output length isn't known in advance, and the word order can be completely different.
 
@@ -47,19 +49,20 @@ class Seq2Seq(nn.Module):
         dec_out, _ = self.decoder(self.tgt_emb(tgt_in), h)  # teacher forcing: feed the true previous tokens
         return self.out(dec_out)                            # (batch, tgt_len, tgt_vocab)
 
-model = Seq2Seq(src_vocab=8_000, tgt_vocab=9_000)
-src = torch.randint(3, 8_000, (4, 12))                      # 4 English sentences of 12 tokens
-tgt = torch.randint(3, 9_000, (4, 15))                      # their French translations (starting with <sos>)
+model = Seq2Seq(src_vocab=80, tgt_vocab=90)
+src = torch.randint(3, 80, (4, 12))                      # 4 English sentences of 12 tokens
+tgt = torch.randint(3, 90, (4, 15))                      # synthetic targets; set boundary token IDs below
+tgt[:, 0] = 1  # start token
+tgt[:, -1] = 2 # end token
 logits = model(src, tgt[:, :-1])                            # inputs: all but the last token
-loss = nn.functional.cross_entropy(logits.reshape(-1, 9_000), tgt[:, 1:].reshape(-1))   # targets: shifted by one
+loss = nn.functional.cross_entropy(logits.reshape(-1, 90), tgt[:, 1:].reshape(-1))   # targets: shifted by one
+assert logits.shape == (4, 14, 90) and torch.isfinite(loss)
 print(logits.shape, round(loss.item(), 2))
 ```
 
 A useful trick from the original paper: **reversing the source sentence** helped, because the beginning of the source then ends up close to the beginning of the target.
 
 The big limitation: the whole input must be squeezed into **one fixed-size vector**. For long sentences, that **bottleneck** loses information, and translation quality drops sharply with sentence length. The solution, **attention**, is the subject of Chapter 04 (topic 4.1).
-
-> 🎬 **Animation idea:** English words enter an encoder chain one by one; its final state turns into a single glowing "context" ball. The ball passes to a decoder chain, which emits French words one by one, each output word looping back as the next input.
 
 ### 3.4.2 Teacher Forcing
 
@@ -77,9 +80,11 @@ Remedies:
 - **scheduled sampling**: during training, sometimes feed the model's own prediction instead of the true token, increasing that probability over time;
 - in practice, teacher forcing with large data and good decoding (next) works well, and it's how transformers are trained too.
 
-#### Example 1: Shifted inputs and targets
+### Example 1: Shifted inputs and targets
 
 The target sentence is `<sos> je suis étudiant <eos>`. What are the decoder's inputs and targets with teacher forcing?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-4-encoder-decoder-and-beam-search-example-1.svg" alt="Which tokens are shifted inputs and targets?"}
 
 **Solution**
 
@@ -108,33 +113,43 @@ Beam search usually gives noticeably better translations and summaries than gree
 ```python
 import math
 
-def beam_search(step_probs, k=2):
-    beams = [([], 0.0)]                                        # (tokens, total log-probability)
-    for probs in step_probs:                                   # fixed toy distributions for each step
-        candidates = [(toks + [w], score + math.log(p)) for toks, score in beams for w, p in probs.items()]
-        beams = sorted(candidates, key=lambda c: c[1], reverse=True)[:k]
+# Conditional toy distributions depend on the prefix.
+probs = {():{"the":.5,"a":.4,"an":.1},
+         ("the",):{"cat":.3,"dog":.25,"bird":.25,"book":.2},
+         ("a",):{"cat":.9,"dog":.1},
+         ("an",):{"owl":1.0}}
+def beam_search(k=2):
+    beams=[((),0.0)]
+    for step in range(2):
+        candidates=[(tokens+(w,),score+math.log(p))
+                    for tokens,score in beams
+                    for w,p in probs[tokens].items() if p>0]
+        beams=sorted(candidates,key=lambda x:x[1],reverse=True)[:k]
     return beams
-
-toy = [{"the": 0.5, "a": 0.4, "an": 0.1},
-       {"cat": 0.3, "dog": 0.3, "big": 0.4}]
-for tokens, score in beam_search(toy, k=2):
-    print(tokens, round(math.exp(score), 3))
+assert beam_search(1)[0][0]==("the","cat")
+assert beam_search(2)[0][0]==("a","cat")
+assert abs(math.exp(beam_search(2)[0][1])-.36)<1e-9
+print(beam_search(2))
 ```
 
 (This toy version ignores how each step's probabilities depend on the earlier tokens; a real decoder recomputes them for every candidate.)
 
-#### Example 2: Greedy vs beam
+### Example 2: Greedy vs beam
 
 At step 1, the decoder gives "the" 0.5 and "a" 0.4. If the first word is "the", the best second word has probability 0.3. If the first word is "a", the best second word has probability 0.9. Which two-word sentence does greedy decoding choose, and which does beam search with $k = 2$ choose?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-4-encoder-decoder-and-beam-search-example-2.svg" alt="Compare complete sequence probabilities"}
 
 **Solution**
 
 - Greedy: picks "the" (0.5), then its best follower: $0.5 \times 0.3 = 0.15$.
 - Beam ($k = 2$): keeps both "the" and "a", then compares $0.5 \times 0.3 = 0.15$ with $0.4 \times 0.9 = 0.36$. It chooses the sentence starting with **"a"** (probability 0.36), more than twice as likely overall.
 
-#### Example 3: Evaluate a translation
+### Example 3: Evaluate a translation
 
 How is machine translation usually evaluated automatically?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-4-encoder-decoder-and-beam-search-example-3.svg" alt="Assess translation quality"}
 
 **Solution**
 

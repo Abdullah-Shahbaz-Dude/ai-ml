@@ -4,9 +4,11 @@ description: "Putting it all together: the encoder block, the decoder block with
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Is All You Need: The Original Transformer Architecture"). Written in our own words.
-
 ## Introduction
+
+A transformer block first mixes information between tokens, then processes each token with a small feed-forward network. Skip connections keep the original information available as these blocks become deeper.
+
+![Same sequence shape throughout](/images/ai-ml/dl-sequences-transformers/4-4-the-transformer-architecture.svg)
 
 In 2017, a Google team published a paper with a bold title: "**Attention Is All You Need**" (Vaswani et al.). They threw away recurrence and convolutions entirely and built a translation model from just **attention**, **feed-forward layers**, **residual connections** and **normalization**. It trained much faster than RNN models (because everything runs in parallel) and translated better.
 
@@ -43,11 +45,11 @@ On top of the last decoder block, a **linear layer + softmax** produces a probab
 
 Training uses **teacher forcing** (topic 3.4): the whole target sentence, shifted right, goes into the decoder at once, and the causal mask ensures each position predicts the next token using only earlier ones. All positions train **in parallel**. At inference, the decoder generates one token at a time, feeding each back in (Generative tab, topic 4.1).
 
-> 🎬 **Animation idea:** the classic two-tower diagram builds itself: on the left, an encoder tower of N blocks (attention + feed-forward); on the right, a decoder tower of N blocks (masked attention, cross-attention, feed-forward). Arrows from the top of the encoder fan into every decoder block's cross-attention. A sentence in English enters the left; the French translation emerges word by word from the right.
-
-#### Example 1: Which attention is which?
+### Example 1: Which attention is which?
 
 In a transformer translating English to French, identify the queries, keys and values for (a) encoder self-attention, (b) decoder masked self-attention, (c) cross-attention.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-4-the-transformer-architecture-example-1.svg" alt="Identify self- and cross-attention"}
 
 **Solution**
 
@@ -90,23 +92,27 @@ class EncoderBlock(nn.Module):
         x = x + self.drop(self.ffn(self.ln2(x)))                        # residual 2
         return x
 
-block = EncoderBlock()
-x = torch.randn(2, 10, 512)
-print(block(x).shape)                                                   # torch.Size([2, 10, 512])
+block = EncoderBlock(d_model=32, n_heads=4, d_ff=64)
+x = torch.randn(2, 10, 32)
+print(block(x).shape)                                                   # torch.Size([2, 10, 32])
 
-built_in = nn.Transformer(d_model=512, nhead=8, num_encoder_layers=6, num_decoder_layers=6,
-                          dim_feedforward=2048, batch_first=True, norm_first=True)
-src, tgt = torch.randn(2, 12, 512), torch.randn(2, 9, 512)              # embedded source and shifted target
+built_in = nn.Transformer(d_model=32, nhead=4, num_encoder_layers=1, num_decoder_layers=1,
+                          dim_feedforward=64, batch_first=True, norm_first=True)
+src, tgt = torch.randn(2, 12, 32), torch.randn(2, 9, 32)              # embedded source and shifted target
 causal = nn.Transformer.generate_square_subsequent_mask(9)
-print(built_in(src, tgt, tgt_mask=causal).shape)                        # torch.Size([2, 9, 512])
+result = built_in(src, tgt, tgt_mask=causal)
+assert result.shape == (2,9,32)
+print(result.shape)                        # torch.Size([2, 9, 32])
 print(f"{sum(p.numel() for p in built_in.parameters())/1e6:.1f}M parameters (without embeddings)")
 ```
 
 The original "base" transformer: $d_{\text{model}} = 512$, 8 heads, FFN size 2,048, 6 encoder + 6 decoder blocks, about 65 million parameters including embeddings. It was trained with Adam, a **warm-up then decay** learning-rate schedule (Training tab, topic 2.3), dropout 0.1 and label smoothing 0.1.
 
-#### Example 2: Count an encoder block's parameters
+### Example 2: Count an encoder block's parameters
 
 Count the weights (ignore biases and LayerNorm) of one encoder block with $d_{\text{model}} = 512$ and $d_{\text{ff}} = 2{,}048$.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-4-the-transformer-architecture-example-2.svg" alt="Model width 512; feed-forward width 2048"}
 
 **Solution**
 
@@ -115,9 +121,11 @@ Count the weights (ignore biases and LayerNorm) of one encoder block with $d_{\t
 
 Total ≈ **3.1 million** per block. The FFN holds **two thirds** of the block's weights.
 
-#### Example 3: Why pre-norm?
+### Example 3: Why pre-norm?
 
 A team trains a 48-block post-norm transformer and finds it diverges unless they use a very long warm-up and a small learning rate. What architectural change is commonly made to fix this?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-4-the-transformer-architecture-example-3.svg" alt="Normalization and residual path"}
 
 **Solution**
 

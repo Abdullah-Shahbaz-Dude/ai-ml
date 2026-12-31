@@ -2,32 +2,51 @@
 title: "3.1 Encryption"
 description: "Subtopics: Encryption at Rest and Encryption in Transit."
 order: 1
-reference: "Beyond the books"
+reference: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
 subtopics: ["Encryption at Rest", "Encryption in Transit"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A backend stores assignments on disk and sends them across a network. Are these the same encryption problem?
+
+![Encryption at Rest illustration](/images/ai-ml/be-security/3-1-concept.svg)
 
 ### 3.1.1 Encryption at Rest
 
-Cloud disks, S3, and database storage use AES keys held in KMS. The app may also encrypt specific columns.
+Encryption at rest protects stored data such as files, databases and backups against storage access without the required key. Managed services may support encryption through a key management service. Verify real settings for primary storage, replicas and backups; do not assume all systems have identical defaults.
 
-#### Why it matters
+Encryption is reversible with an authorized key; hashing is a different, typically one-way operation. An encrypted database can still be readable by applications with approved decrypt access. Restrict key permissions and audit use. Field-level encryption may separate privileges but complicates querying and key management.
 
-Hardware reuse, backup tapes, and stolen laptops should not dump the user table.
+Use maintained authenticated encryption libraries, not homemade cryptography. This pure policy example models access to a fictional encrypted backup; it does not perform encryption.
 
-#### How it is used
+```python
+policy={"backup-service":{"decrypt-backup"}}
+assert "decrypt-backup" in policy["backup-service"]
+assert "decrypt-backup" not in policy.get("unknown-service",set())
+```
 
-Turn on default encryption for every bucket and RDS instance. Restrict KMS key users. Column encryption for SSNs when compliance asks — know the query tradeoffs.
 
 ### 3.1.2 Encryption in Transit
 
-HTTPS to clients. TLS or mTLS between services. Encrypted DB connections.
+Encryption in transit protects communication between endpoints. HTTPS uses TLS for HTTP. Correctly verified server identity matters; encryption alone does not establish which peer received the data. If TLS terminates at a proxy, consider downstream encryption and authentication too.
 
-#### Why it matters
+Protect private keys, credentials and plaintext at endpoints. Never disable certificate verification to ignore a failure. This toy condition models a verified connection policy rather than validating an actual certificate.
 
-The public internet and even a “private” VPC can be sniffed or MITM'd.
+```python
+def connection_allowed(tls,verified_identity):
+    return tls and verified_identity
+assert connection_allowed(True,True)
+assert not connection_allowed(True,False)
+```
 
-#### How it is used
+At-rest and in-transit encryption protect different boundaries. Both complement access control and audit.
 
-HSTS, TLS 1.2+. Internal mesh (Istio, Linkerd) for mTLS. Disable plaintext listeners in prod.
+
+### Example 3.1.1
+
+The database has encrypted storage, but client traffic is unprotected. Is storage encryption enough?
+
+:::question-visual{src="/images/ai-ml/be-security/3-1-setup.svg" alt="Input to the worked example"}
+
+**Solution**
+
+No. Use secure transport for network traffic and independently enforce access control at both ends.

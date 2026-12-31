@@ -2,6 +2,63 @@
 title: "2.1 Quantization"
 description: "Subtopics: Post-Training Quantization, Quantization-Aware Training and Low-Bit Formats."
 order: 1
-reference: "Huyen, AI Engineering, Ch. 9"
 subtopics: ["Post-Training Quantization", "Quantization-Aware Training", "Low-Bit Formats"]
 ---
+
+## Start with a question
+
+![Continuous weights; Integer levels; Approximate reconstruction](/images/ai-ml/aie-foundations-serving/serv-2-1-quantization-concept.svg)
+
+A model stores many floating-point weights. Could fewer bits reduce memory without losing too much accuracy?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.1.1 Post-Training Quantization
+
+Post-training quantization (PTQ) maps floating-point weights or activations to a smaller set of representable values after training. In symmetric uniform quantization, q=round(x/s) clipped to an integer range, then x̂=sq. Asymmetric schemes may also use a zero point. Calibrate representative data when needed; compare accuracy, memory and latency on deployment hardware.
+
+### 2.1.2 Quantization-Aware Training
+
+Quantization-aware training simulates the rounding/clipping effects during training or adaptation. Fake quantization keeps high-precision computation while introducing quantization-like errors; a straight-through estimator is often used to approximate gradients through rounding. After training, conversion uses the actual quantized representation and compatible kernels. QAT can improve quantized quality but costs training and evaluation.
+
+### 2.1.3 Low-Bit Formats
+
+INT8, packed INT4 and lower-precision floating formats use different numeric formats and scaling granularity. Weight-only quantization reduces weight storage but not necessarily activation or KV-cache memory. Real storage includes scale metadata, padding and unquantized parameters. Speed depends on supported kernels and hardware, not just fewer bits. Test quality and peak memory before making claims.
+
+### Example 2.1.1: Quantize three weights
+
+For weights [−1.1,0.3,1.8], use scale 0.5, signed integer range −4…3. Quantize and reconstruct.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-1-quantization-example-1.svg" alt="Weights −1.1, .3, 1.8; Scale .5; q range −4…3"}
+
+**Solution**
+
+Round divided values then clip. The integer codes are −2,1,3 and reconstruction −1,0.5,1.5.
+
+```python
+x=[-1.1,.3,1.8]; scale=.5
+q=[min(3,max(-4,round(v/scale))) for v in x]
+assert q==[-2,1,3]
+assert [scale*v for v in q]==[-1,.5,1.5]
+```
+
+### Example 2.1.2: Estimate ideal weight storage
+
+A 1-million-parameter matrix uses 32-bit values. Estimate size if every weight is packed into 4 bits, ignoring metadata.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-1-quantization-example-2.svg" alt="1M weights; 32 bits / weight; 4 bits / weight"}
+
+**Solution**
+
+FP32 stores 4 MB; ideal packed INT4 stores 0.5 MB in decimal units. Real models include additional overhead.
+
+```python
+n=1_000_000
+assert n*32//8==4_000_000
+assert n*4//8==500_000
+assert (n*32//8)/(n*4//8)==8
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

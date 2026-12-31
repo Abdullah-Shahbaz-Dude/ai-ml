@@ -2,6 +2,91 @@
 title: "2.1 A/B Testing & Online Evaluation"
 description: "Subtopics: Shadow Deployment, A/B Tests and Canary & Bandits."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 9"
 subtopics: ["Shadow Deployment", "A/B Tests", "Canary & Bandits"]
 ---
+
+## Introduction
+
+A delivery company wants to compare a candidate ETA model against its existing version. The safest experiment depends on whether we want operational evidence, a causal estimate of user impact, or a controlled rollout.
+
+![Separate shadow, experiment and rollout objectives](/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-1-a-b-testing-and-online-evaluation.svg)
+
+### 2.1.1 Shadow Deployment
+
+A shadow model receives a copy of approved request inputs and computes a candidate prediction without influencing the user's normal response. Compare predictions, latency and errors while keeping side effects disabled. Shadowing can still use sensitive data, incur cost and add load; obtain authorization, minimize inputs, isolate outputs and limit traffic. It does not estimate downstream user behavior under the candidate because the user only sees the current model. The local toy returns only the existing output.
+
+### Example 1: Work through the decision
+
+The current model predicts 12 minutes, and a shadow candidate predicts 15. What does the user see?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-1-a-b-testing-and-online-evaluation-example-1.svg" alt="Shadow output does not control user action"}
+
+**Solution**
+
+Twelve. The candidate's 15 is recorded only in the isolated evaluation record, not used for the displayed prediction.
+
+```python
+def shadow(features,old,new):
+    shown=old(features)
+    candidate=new(features)
+    return {"response":shown,"shadow_metric":abs(candidate-shown)}
+result=shadow(10,lambda x:x+2,lambda x:x+5)
+assert result=={"response":12,"shadow_metric":3}
+```
+
+### 2.1.2 A/B Tests
+
+Randomly assign a suitable unit (often user or session) to a control or treatment. Choose one primary metric, guardrails, minimum effect, duration, sample size and analysis plan up front. Ensure stable assignment, instrument sample-ratio mismatch and check interference; if users affect each other a simple independent-user analysis may not be valid. Use confidence intervals and practical thresholds, not only p-values. Avoid stopping as soon as significance appears unless a valid sequential method was planned. The local binary outcome example calculates a difference and approximate CI, not an actual experiment.
+
+### Example 2: Work through the decision
+
+Control has 40 successes out of 1000; treatment has 55 out of 1000. What is absolute lift?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-1-a-b-testing-and-online-evaluation-example-2.svg" alt="1,000 users per arm"}
+
+**Solution**
+
+The rates are 4.0% and 5.5%, an absolute increase of 1.5 percentage points. The uncertainty interval matters before drawing a conclusion.
+
+```python
+import math
+a,b,n=40,55,1000
+pa,pb=a/n,b/n
+lift=pb-pa
+se=math.sqrt((pa*(1-pa)+pb*(1-pb))/n)
+ci=(lift-1.96*se,lift+1.96*se)
+assert abs(lift-.015)<1e-9
+assert ci[0]<0<ci[1] # approximate 95% normal interval
+print(lift,ci)
+```
+
+### 2.1.3 Canary & Bandits
+
+A canary releases to a small pre-approved traffic fraction to evaluate operational safety before expanding or rolling back. Randomized A/B tests answer planned causal questions; multi-armed bandits adapt assignment toward options estimated to perform better while exploring uncertainty. Adaptive assignment complicates inference, and user fairness, exploration costs and delayed feedback matter. Set guardrail thresholds, stop rules and rollback ownership first. The example uses a deterministic local hash bucket for stable assignment; it sends no traffic or requests.
+
+### Example 3: Work through the decision
+
+A canary uses buckets 0–4 out of 100. Does a person with stable bucket 3 see the candidate, while bucket 6 stays on control?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-1-a-b-testing-and-online-evaluation-example-3.svg" alt="Stable assignment, capped exposure"}
+
+**Solution**
+
+Yes. A five-bucket rule approximates 5% assignment for uniform hashing; verify actual allocation and guardrails in a real rollout.
+
+```python
+import hashlib
+def bucket(entity):
+    return int.from_bytes(hashlib.sha256(entity.encode()).digest()[:8],"big")%100
+def arm_from_bucket(b,pct):
+    if not 0<=b<100 or not 0<=pct<=100:raise ValueError("invalid allocation")
+    return "candidate" if b<pct else "control"
+assert arm_from_bucket(3,5)=="candidate"
+assert arm_from_bucket(6,5)=="control"
+assert bucket("anonymous-fixture")==bucket("anonymous-fixture")
+assert sum(arm_from_bucket(b,5)=="candidate" for b in range(100))==5
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

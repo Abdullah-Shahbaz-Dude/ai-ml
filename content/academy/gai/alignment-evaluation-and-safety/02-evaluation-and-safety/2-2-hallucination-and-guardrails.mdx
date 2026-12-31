@@ -2,6 +2,72 @@
 title: "2.2 Hallucination & Guardrails"
 description: "Subtopics: Why LLMs Hallucinate, Grounding and Guardrails."
 order: 2
-reference: "Huyen, AI Engineering, Ch. 10"
+reference: "https://platform.openai.com/docs/guides/evaluation-best-practices"
 subtopics: ["Why LLMs Hallucinate", "Grounding", "Guardrails"]
 ---
+
+A school timetable assistant says a class is on Thursday, but the timetable has no Thursday entry. The answer looks fluent; how can we tell whether it is supported?
+
+![Illustration of Why LLMs Hallucinate](/images/ai-ml/gai-alignment/2-2-concept.svg)
+
+### 2.2.1 Why LLMs Hallucinate
+
+A hallucination is an output that presents unsupported or incorrect information as fact. Language models learn to predict plausible tokens; plausibility is not the same as verification. Incorrect assumptions, stale training information, missing evidence, retrieval failure and misleading prompts can all contribute. The model's fluent wording or high token probability does not establish factual correctness.
+
+Distinguish incorrect factual claims from clearly labeled creative fiction, and distinguish absence of evidence from evidence of absence. A reliable assistant should be able to say what is unknown or ask for clarification.
+
+```python
+timetable={"math":"Monday", "physics":"Tuesday"}
+def lookup(subject):
+    return timetable.get(subject,"Not in timetable")
+assert lookup("chemistry")=="Not in timetable"
+```
+
+This deterministic retrieval illustrates an expected fallback, not an actual hallucination detector.
+
+### 2.2.2 Grounding
+
+Grounding gives the model relevant, authorized information at answer time. In a retrieval-augmented system, retrieval selects document passages, then the answer generator uses them. A citation should point to the actual text supporting a claim. A citation alone does not prove the answer is supported.
+
+Inspect retrieval separately from answer generation. A document may be missing, outdated, inaccessible to the user or internally inconsistent. If evidence is insufficient, abstain or request clarification. For calculations, use a reliable computation when appropriate and compare the reported result against it.
+
+```python
+sources={"schedule-v1":{"math":"Monday"}}
+def grounded_lookup(doc_id,subject):
+    doc=sources.get(doc_id,{})
+    return None if subject not in doc else {"answer":doc[subject],"source":doc_id}
+assert grounded_lookup("schedule-v1","math")=={"answer":"Monday","source":"schedule-v1"}
+assert grounded_lookup("schedule-v1","music") is None
+```
+
+### 2.2.3 Guardrails
+
+Guardrails are checks and policies around the model. Input checks can normalize and restrict accepted data. Output checks can validate a JSON structure or reject unsupported fields. Grounding checks should ask whether claims have sufficient evidence; safety checks should limit access and risky actions outside the model. None catches all failures.
+
+For structured outputs, parse the content instead of trusting formatting. Reject missing types or unsupported references and return a safe fallback. This tiny offline example checks a fictional schedule answer, not a general-purpose guardrail.
+
+```python
+import json
+allowed={"Monday","Tuesday","Wednesday"}
+def validate(raw):
+    try:
+        value=json.loads(raw)
+    except (ValueError,TypeError):
+        return False
+    return isinstance(value,dict) and set(value)=={"day"} and isinstance(value["day"],str) and value["day"] in allowed
+assert validate('{"day":"Monday"}')
+assert not validate('{"day":"Thursday"}')
+assert not validate('{"day":[]}')
+```
+
+Use human review for consequential decisions, monitor failures after release, and evaluate false blocks as well as unsafe passes. Guardrails complement the model; they do not make its claims infallible.
+
+### Example 2.2.1
+
+One source says Mathematics is Monday. There is no Chemistry entry. What should the assistant report when asked about Chemistry?
+
+:::question-visual{src="/images/ai-ml/gai-alignment/2-2-setup.svg" alt="Given inputs for the worked example"}
+
+**Solution**
+
+Say that no Chemistry entry was found in the supplied timetable. Do not invent a day or cite an unrelated Mathematics entry.

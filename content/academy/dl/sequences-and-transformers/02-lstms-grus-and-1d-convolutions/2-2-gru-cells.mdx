@@ -4,9 +4,11 @@ description: "The gated recurrent unit, a simpler LSTM: its update and reset gat
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("GRU Cells"). Written in our own words.
-
 ## Introduction
+
+A GRU keeps one main memory instead of separate cell and hidden memories. It decides how much history to use in a new candidate, and how to blend that candidate with the old state.
+
+![One recurrent state](/images/ai-ml/dl-sequences-transformers/2-2-gru-cells.svg)
 
 The LSTM works brilliantly but has a lot of moving parts: two state vectors and four sets of weights. In 2014, Kyunghyun Cho and colleagues proposed the **gated recurrent unit (GRU)**, a streamlined version that keeps the key idea (gates that control memory) with fewer pieces.
 
@@ -42,13 +44,13 @@ The last line is the GRU's equivalent of the LSTM's additive cell-state update: 
 
 There's no output gate: the whole state is the output.
 
-(Different papers and libraries swap the roles of $\mathbf{z}$ and $1 - \mathbf{z}$. PyTorch's documentation, for example, writes $\mathbf{h}_t = (1 - \mathbf{z}_t)\otimes\tilde{\mathbf{h}}_t + \mathbf{z}_t\otimes\mathbf{h}_{t-1}$, so there $\mathbf{z}_t$ means "keep". It also applies the reset gate slightly differently. The idea is the same: one gate blends old and new.)
+(Different papers and libraries swap the roles of $\mathbf{z}$ and $1 - \mathbf{z}$. PyTorch's documentation, for example, writes $\mathbf{h}_t = (1 - \mathbf{z}_t)\otimes\tilde{\mathbf{h}}_t + \mathbf{z}_t\otimes\mathbf{h}_{t-1}$, so there $\mathbf{z}_t$ means "keep". PyTorch applies the reset gate after the recurrent affine transformation of the candidate, including the recurrent bias, rather than first multiplying the old hidden state elementwise. The hand calculation uses the stated replace convention, not PyTorch’s keep convention. The idea is the same: one gate blends old and new.)
 
-> 🎬 **Animation idea:** a single state bar passes through a GRU cell. A "reset" dimmer controls how much of the bar feeds into a mixer that produces a new candidate bar. Then an "update" slider blends old and new bars: at 0 the old bar passes untouched; at 1 the new bar replaces it.
+### Example 1: One GRU step
 
-#### Example 1: One GRU step
+Under the replace convention above, a one-unit GRU has $h_{t-1} = 0.8$. At this step $z_t = 0.25$ and the candidate is $\tilde{h}_t = -0.4$. What's $h_t$? What if $z_t = 0$? If $z_t = 1$?
 
-A one-unit GRU has $h_{t-1} = 0.8$. At this step $z_t = 0.25$ and the candidate is $\tilde{h}_t = -0.4$. What's $h_t$? What if $z_t = 0$? If $z_t = 1$?
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-2-gru-cells-example-1.svg" alt="Use stated update-gate convention"}
 
 **Solution**
 
@@ -57,9 +59,11 @@ $h_t = (1 - 0.25) \times 0.8 + 0.25 \times (-0.4) = 0.6 - 0.1 = $ **0.5**.
 - $z_t = 0$: $h_t = 0.8$ (old state kept exactly).
 - $z_t = 1$: $h_t = -0.4$ (fully replaced by the candidate).
 
-#### Example 2: The reset gate's effect
+### Example 2: The reset gate's effect
 
 The previous state is $h_{t-1} = 0.9$ and the reset gate is $r_t = 0$. What part of the old state does the candidate $\tilde{h}_t$ see? Why is that useful?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-2-gru-cells-example-2.svg" alt="Which history reaches the candidate?"}
 
 **Solution**
 
@@ -110,9 +114,11 @@ class GRUForecaster(nn.Module):
 print(GRUForecaster()(torch.randn(8, 56, 1)).shape)    # torch.Size([8, 14])
 ```
 
-#### Example 3: Count GRU parameters
+### Example 3: Count GRU parameters
 
 Verify that `nn.GRU(input_size=10, hidden_size=20)` has 1,920 parameters (PyTorch uses two bias vectors per gate set).
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-2-gru-cells-example-3.svg" alt="Three gate/candidate sets"}
 
 **Solution**
 

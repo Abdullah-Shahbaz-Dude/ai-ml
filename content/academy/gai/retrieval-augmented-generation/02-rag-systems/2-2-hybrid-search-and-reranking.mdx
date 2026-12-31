@@ -2,6 +2,65 @@
 title: "2.2 Hybrid Search & Reranking"
 description: "Subtopics: Keyword + Vector Search, Rerankers and Query Rewriting."
 order: 2
-reference: "Huyen, AI Engineering, Ch. 6"
 subtopics: ["Keyword + Vector Search", "Rerankers", "Query Rewriting"]
 ---
+
+## Start with a question
+
+![Keyword ranking; Vector ranking; Merged candidates](/images/ai-ml/gai-rag-agents/rag-2-2-hybrid-search-and-reranking-concept.svg)
+
+One query contains an exact product code and another is phrased naturally. How can we combine keyword matching with semantic search?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 2.2.1 Keyword + Vector Search
+
+Keyword retrieval (e.g. BM25) is strong for exact uncommon terms and codes. Vector retrieval can capture related meanings without exact words. Hybrid search combines candidates from both. Scores may be on different scales, so use calibrated score normalization or a rank-based method such as reciprocal rank fusion (RRF). RRF adds 1/(k+rank) for each list containing a candidate; k controls how much early ranks dominate.
+
+### 2.2.2 Rerankers
+
+A reranker examines a shortlist more closely, often with a model jointly reading query and passage. It can improve relevance but costs latency, so retrieve broadly then rerank a smaller candidate set. Reranking cannot recover a missing relevant passage from the initial shortlist without further retrieval. Recheck authorization and deduplicate before context assembly.
+
+### 2.2.3 Query Rewriting
+
+Query rewriting can clarify a short follow-up with known conversation context, expand abbreviations, or produce multiple search queries. Preserve the user's original intent and exact constraints, especially product IDs, dates and authorization. Never let a rewritten query widen access scope. Compare rewritten retrieval with the direct query and measure whether it actually helps.
+
+### Example 2.2.1: Fuse two rankings
+
+Keyword list [a,b,c]; vector list [b,d,a]. Use RRF with k=10 and rank starting at 1. Find the first result.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-2-hybrid-search-and-reranking-example-1.svg" alt="Keyword: a,b,c; Vector: b,d,a; RRF k=10"}
+
+**Solution**
+
+b appears near the top of both lists; adding reciprocal-rank scores puts it first.
+
+```python
+from collections import defaultdict
+scores=defaultdict(float)
+for ranking in [['a','b','c'],['b','d','a']]:
+    for r,doc in enumerate(ranking,1): scores[doc]+=1/(10+r)
+result=sorted(scores,key=lambda doc:(-scores[doc],doc))
+assert result[0]=='b'
+```
+
+### Example 2.2.2: Rerank a local shortlist
+
+Initial shortlist is ['b','a','c']; the query requires code P42. A says 'P42 blue pen', B says 'blue pen', C says 'P21 pencil'. Prefer exact code as a toy reranker.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-2-hybrid-search-and-reranking-example-2.svg" alt="b: blue pen; a: P42 blue pen; c: P21 pencil"}
+
+**Solution**
+
+Use the code match as the first criterion and keep the initial rank for ties. This toy rule is not a learned cross-encoder.
+
+```python
+docs={'a':'P42 blue pen','b':'blue pen','c':'P21 pencil'}
+shortlist=['b','a','c']
+ranked=sorted(shortlist,key=lambda d:('P42' not in docs[d].split(),shortlist.index(d)))
+assert ranked==['a','b','c']
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

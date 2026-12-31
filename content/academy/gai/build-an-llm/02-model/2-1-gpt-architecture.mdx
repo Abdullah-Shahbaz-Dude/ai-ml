@@ -2,6 +2,106 @@
 title: "2.1 GPT Architecture"
 description: "Subtopics: Transformer Blocks, Layer Norm & Feed-Forward and Putting the Model Together."
 order: 1
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 4"
 subtopics: ["Transformer Blocks", "Layer Norm & Feed-Forward", "Putting the Model Together"]
 ---
+
+## Introduction
+
+We have token vectors. A decoder block lets a token look back at earlier tokens, then transforms each token's representation independently. Stacking blocks and adding a vocabulary-sized output layer creates a small autoregressive language model.
+
+![Only previous/current positions are visible](/images/ai-ml/gai-build-llm/2-1-gpt-architecture.svg)
+
+### 2.1.1 Transformer Blocks
+
+Self-attention forms queries, keys and values from token vectors. Similarity scores are scaled by the square root of key width, masked so future keys cannot be used, then normalized to produce weighted value sums. Multiple heads split model width into equal subspaces. In nn.MultiheadAttention, a boolean attention mask uses True for blocked positions; torch.nn.functional.scaled_dot_product_attention uses the opposite boolean convention, so verify the API. This tiny example checks that changing later input cannot alter the earlier result when the mask is correct.
+
+### Example 1: Work out the next step
+
+A sequence has four tokens. Which keys can query position 2 (zero-based) access under causal masking?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-1-gpt-architecture-example-1.svg" alt="Lower-triangular visibility, future cells blocked"}
+
+**Solution**
+
+Only positions 0,1,2. Position 3 is future information and is blocked.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(0)
+attn=nn.MultiheadAttention(16,2,batch_first=True).eval()
+x=torch.randn(1,4,16)
+mask=torch.triu(torch.ones(4,4,dtype=torch.bool),diagonal=1)
+with torch.no_grad():
+    a,w=attn(x,x,x,attn_mask=mask)
+    x2=x.clone();x2[:,3]+=100
+    b,_=attn(x2,x2,x2,attn_mask=mask)
+torch.testing.assert_close(a[:,:3],b[:,:3],atol=1e-5,rtol=1e-5)
+assert w[0,2,3]==0
+```
+
+### 2.1.2 Layer Norm & Feed-Forward
+
+LayerNorm normalizes a token's feature vector across its last dimension, then usually learns per-feature scale and bias. The feed-forward network processes every token with the same small MLP independently. A pre-norm block uses y=x+attention(LN(x)), then z=y+MLP(LN(y)). The skip connections preserve a route for information and gradients. Feed-forward hidden width may be larger than model width, but the output must match model width before residual addition. Dropout is disabled during evaluation.
+
+### Example 2: Work out the next step
+
+Model width 16 and inner MLP width 64. What shape returns from the MLP for a (2,4,16) input?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-1-gpt-architecture-example-2.svg" alt="MLP width 16 → 64 → 16"}
+
+**Solution**
+
+The inner activation is (2,4,64), and the final linear layer restores (2,4,16), so residual addition works.
+
+```python
+import torch
+from torch import nn
+ln=nn.LayerNorm(16)
+mlp=nn.Sequential(nn.Linear(16,64),nn.GELU(),nn.Linear(64,16))
+x=torch.randn(2,4,16)
+z=x+mlp(ln(x))
+assert z.shape==x.shape
+assert torch.isfinite(z).all()
+```
+
+### 2.1.3 Putting the Model Together
+
+A minimal decoder includes learned token/position embeddings, causal pre-norm TransformerEncoderLayer modules (used with a causal mask despite their class name), final LayerNorm and a linear vocabulary head. The output is raw logits of shape (B,T,V), not already normalized probabilities. A real GPT implementation may tie embedding and head weights, use rotary positions or optimized attention kernels; this small original version prioritizes understanding and correctness. No pretrained model is downloaded.
+
+### Example 3: Work out the next step
+
+For batch 2, context 4 and vocabulary 20, what comes out of the tiny decoder?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-1-gpt-architecture-example-3.svg" alt="Scores at each position"}
+
+**Solution**
+
+A logits tensor (2,4,20): one score per possible next token at each input position.
+
+```python
+import torch
+from torch import nn
+class TinyGPT(nn.Module):
+    def __init__(self,vocab=20,width=16,context=8):
+        super().__init__()
+        self.context=context
+        self.token=nn.Embedding(vocab,width)
+        self.position=nn.Embedding(context,width)
+        self.block=nn.TransformerEncoderLayer(width,2,width*2,
+            dropout=0,batch_first=True,norm_first=True)
+        self.norm=nn.LayerNorm(width)
+        self.head=nn.Linear(width,vocab)
+    def forward(self,ids):
+        T=ids.size(1)
+        if not 1<=T<=self.context:raise ValueError("invalid context")
+        x=self.token(ids)+self.position(torch.arange(T,device=ids.device))
+        mask=torch.triu(torch.ones(T,T,dtype=torch.bool,device=ids.device),1)
+        return self.head(self.norm(self.block(x,src_mask=mask)))
+model=TinyGPT()
+assert model(torch.randint(0,20,(2,4))).shape==(2,4,20)
+```
+
+## Key idea
+
+Use causal masking, residual connections and a vocabulary head to score the next token at every step.

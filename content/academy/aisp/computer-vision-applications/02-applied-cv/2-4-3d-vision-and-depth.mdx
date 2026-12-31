@@ -2,6 +2,47 @@
 title: "2.4 3D Vision & Depth"
 description: "Subtopics: Stereo & Depth, Structure from Motion and 3D Reconstruction."
 order: 4
-reference: "Szeliski, Computer Vision: Algorithms and Applications (2nd ed.), Ch. 11–13"
 subtopics: ["Stereo & Depth", "Structure from Motion", "3D Reconstruction"]
 ---
+
+## Start with a familiar problem
+
+Cover one eye, then the other, while looking at a nearby pencil. Its apparent position moves against distant objects. Two cameras can use this difference to estimate depth when their geometry is known.
+
+![cv07 concept illustration](/images/ai-ml/applied-vision-domain/cv07-intro.svg)
+
+### 2.4.1 Stereo & Depth
+
+For rectified parallel stereo with focal length f in pixels, physical baseline B, and disparity d in pixels, depth is Z=fB/d. Depth uncertainty grows when disparity is small. Invalid correspondence, occlusion and uncalibrated cameras can cause wrong estimates.
+
+### 2.4.2 Structure from Motion
+
+Multiple views of a stationary scene reveal relative camera motion and 3D point positions through matching observations. Reconstruction needs consistent features and suitable geometry; monocular structure is generally determined only up to scale without additional measurements.
+
+### 2.4.3 3D Reconstruction
+
+Triangulation estimates a 3D point by combining view rays. Dense reconstruction builds many points or surfaces. Depth maps, point clouds and meshes store different kinds of geometry. Evaluate using known calibration and reference distances; do not use unvalidated reconstructions for safety-critical decisions.
+
+### Example 2.4.1: Work through a small case
+
+A rectified teaching stereo pair has focal length 400 px, baseline 0.10 m and a disparity of 20 px. Estimate distance.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv07-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Use the idealized stereo formula; units in pixels cancel. The result is 2 metres in this calibrated synthetic setup.
+
+```python
+f_px=400; baseline_m=.1; disparity_px=20
+depth_m=f_px*baseline_m/disparity_px
+assert depth_m==2.0
+```
+
+### Example 2.4.2: Check your understanding
+
+A point has disparity close to zero. Is its depth estimate precise?
+
+**Solution**
+
+No. The inverse relation amplifies small disparity errors at long range; zero disparity cannot yield finite depth with this formula.

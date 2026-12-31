@@ -2,6 +2,67 @@
 title: "2.2 Feature Engineering at Scale"
 description: "Subtopics: Common Feature Operations, Data Leakage and Feature Importance."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 5"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Common Feature Operations", "Data Leakage", "Feature Importance"]
 ---
+
+## Start with a question
+
+A delivery prediction system needs order history available before each prediction. Features may be generated from past records, but accidentally joining future records can make offline scores unrealistically good.
+
+![2.2 system illustration](/images/ai-ml/aie-system-core/ml-systems-design-2-2-concept.svg)
+
+### 2.2.1 Common Feature Operations
+
+Feature engineering transforms raw data into model inputs: numerical scaling, categorical encoding, timestamps, lagged counts, aggregations and text embeddings. Fit learned transformations on training data and reuse them at serving time. Feature definitions should be versioned and input schemas validated. Use point-in-time joins for historical features; distinguish event time and availability time.
+
+```python
+events=[(1,5),(2,7),(4,20)]
+prediction_time=3
+past_total=sum(v for ts,v in events if ts<prediction_time)
+assert past_total==12
+```
+
+### 2.2.2 Data Leakage
+
+Leakage occurs when model inputs or training/evaluation procedures use information unavailable at inference or inadvertently incorporate test information. Examples include target-derived columns, fitting a scaler across all data, future events and duplicate entities spanning splits. Pipelines can keep preprocessing inside each training fold. Identify what was known at decision time and validate the temporal split.
+
+```python
+from sklearn.preprocessing import StandardScaler
+train=[[0.],[2.]]
+test=[[100.]]
+scaler=StandardScaler().fit(train)
+assert scaler.mean_[0]==1
+assert scaler.transform(test)[0,0]==99
+```
+
+### 2.2.3 Feature Importance
+
+Feature importance helps inspect how a fitted model uses data, not establish causation. Permutation importance shuffles one feature and measures score degradation on held-out representative examples. Results depend on metric and correlations; correlated features can substitute for one another. Gain/impurity importance has other biases, and explanations should be validated against domain knowledge. This toy computation checks score changes only.
+
+```python
+normal_score=.90
+shuffled_scores={"time":.65,"index":.91}
+drops={k:normal_score-v for k,v in shuffled_scores.items()}
+assert drops["time"]>drops["index"]
+assert drops["index"]<0
+```
+
+### Example 2.2.1: Apply what you learned
+
+A prediction at time 5 needs the total of orders available strictly before time 5. Orders are (time=1,qty=4), (time=4,qty=6), (time=5,qty=10). What feature value is correct?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/ml-systems-design-2-2-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+Only times 1 and 4 qualify. Total 10. If equal timestamps are available at decision time, a different documented boundary may be valid.
+
+```python
+events=[(1,4),(4,6),(5,10)]
+assert sum(q for t,q in events if t<5)==10
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

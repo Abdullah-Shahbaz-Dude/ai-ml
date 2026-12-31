@@ -4,13 +4,12 @@ description: "Build AND, OR and NOT gates from single neurons, see why XOR is im
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Logical Computations with Neurons", "The Perceptron"). Written in our own words.
 
 ## Introduction
 
-Computers are built from tiny logic gates — AND, OR, NOT — combined in huge numbers. In 1943, McCulloch and Pitts showed that simple artificial neurons can act as these gates. That was a big idea: if neurons can do logic, then **networks of neurons can, in principle, compute anything** a computer can.
+A light is on when exactly one of two switches is on. Plot the four possible switch combinations. Can a single straight boundary separate on from off?
 
-But one innocent-looking gate, **XOR** ("exclusive or"), can't be built from a **single** neuron. Understanding why — and how a **second layer** fixes it — is the clearest way to see why neural networks need **hidden layers**.
+![Visual explanation for 1.3](/images/ai-ml/dl-neural/1-3-concept.svg)
 
 ### 1.3.1 AND, OR, NOT with Neurons
 
@@ -38,11 +37,12 @@ Use the threshold unit from topic 1.2: output **1** if $w_1x_1 + w_2x_2 + b \ge 
 
 Notice: AND and OR use the **same weights** — only the **bias** (the threshold) differs. A high bar (−1.5) needs both inputs; a low bar (−0.5) needs just one.
 
-> 🎬 **Animation idea:** a 2×2 grid of the four input combinations. For AND, a straight line slides into position cutting off only the (1,1) corner; for OR, the line moves to cut off only the (0,0) corner. Then, for XOR, the line tries every position and never succeeds.
 
-#### Example 1: Design a gate
+### Example 1.3.1: Design a gate
 
 Find weights and a bias so a single neuron outputs 1 only when x₁ = 1 **and** x₂ = 0 ("x₁ AND NOT x₂").
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-3-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -100,17 +100,21 @@ It works. What happened geometrically? The **hidden layer transformed the inputs
 
 This is the central idea of deep learning: **hidden layers learn new representations in which the problem becomes easy.** With enough hidden neurons and layers, networks can represent extremely complicated boundaries. And instead of designing the weights by hand, as we did here, **backpropagation** (topic 2.3) learns them from data.
 
-#### Example 2: Check the network
+### Example 1.3.2: Check the network
 
 Using the weights above, compute the hidden outputs and the final output for input (1, 1).
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-3-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
 OR: 1 + 1 − 0.5 = 1.5 → **1**. NAND: −1 − 1 + 1.5 = −0.5 → **0**. Output: 1(1) + 1(0) − 1.5 = −0.5 → **0** ✓ (XOR of equal inputs is 0).
 
-#### Example 3: XNOR
+### Example 1.3.3: XNOR
 
 XNOR outputs 1 when the inputs are **equal**. How could you build it with the same idea?
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-3-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 

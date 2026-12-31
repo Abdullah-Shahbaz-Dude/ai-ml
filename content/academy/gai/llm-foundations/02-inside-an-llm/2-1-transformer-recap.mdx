@@ -2,6 +2,76 @@
 title: "2.1 Transformer Recap"
 description: "Subtopics: Decoder-Only Transformers, The Forward Pass and Logits to Tokens."
 order: 1
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 3"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Decoder-Only Transformers", "The Forward Pass", "Logits to Tokens"]
 ---
+
+## Start with a question
+
+To predict a missing word, a decoder-only Transformer converts input tokens to hidden vectors, lets them read earlier context and converts the last vector into scores for the next token.
+
+![2.1 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-2-1-concept.svg)
+
+### 2.1.1 Decoder-Only Transformers
+
+A decoder-only architecture predicts tokens left to right. Its hidden state at position i depends on the prefix up to i, enforced by causal attention. Typical blocks combine self-attention, feed-forward layers, residual paths and normalization. Positions are supplied by learned or mathematical mechanisms, and details vary across models. During training, causal masking permits all positions to be processed in parallel.
+
+```python
+import torch
+T=4
+allowed=torch.ones(T,T,dtype=torch.bool).tril()
+assert allowed[3].sum()==4
+assert not allowed[0,1]
+```
+
+### 2.1.2 The Forward Pass
+
+Input IDs have shape (B,T). Embedding yields (B,T,D), attention mixes information among positions, feed-forward layers transform each position, and the output projection yields (B,T,V) logits. A one-head demonstration below uses a random embedding plus causal attention and a projection. It omits full Transformer normalization, residual and feed-forward blocks; its predictions have not been trained.
+
+```python
+import torch
+from torch import nn
+from torch.nn.functional import scaled_dot_product_attention
+torch.manual_seed(0)
+ids=torch.tensor([[1,2,3]])
+x=nn.Embedding(8,4)(ids)
+a=scaled_dot_product_attention(x[:,None],x[:,None],x[:,None],is_causal=True).squeeze(1)
+logits=nn.Linear(4,8)(x+a)
+assert x.shape==(1,3,4) and logits.shape==(1,3,8)
+```
+
+### 2.1.3 Logits to Tokens
+
+At generation time, read the last position's vocabulary logits. Greedy decoding picks the largest score; sampling draws from softmax probabilities, often with temperature, top-k or top-p controls. Positive temperature rescales logits before softmax. Higher temperature usually flattens probabilities; greedy decoding does not need dividing by zero. Generation appends the next token until a stop condition or budget is reached.
+
+```python
+import torch
+logits=torch.tensor([[2.,0.,-1.]])
+cold=(logits/.5).softmax(-1)
+hot=(logits/2).softmax(-1)
+assert cold[0,0]>hot[0,0] and logits.argmax(-1).item()==0
+torch.manual_seed(2)
+assert torch.multinomial(hot,1).shape==(1,1)
+```
+
+### Example 2.1.1: Apply what you learned
+
+A batch contains two sequences of five tokens, hidden dimension 8, vocabulary 12. What shapes enter and leave the output projection? Which position is used for next-token generation?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-2-1-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Hidden states are (2,5,8); projection gives (2,5,12). For ordinary unpadded inputs, use logits[:,−1,:] to obtain (2,12). With padding, choose the actual last valid position according to layout.
+
+```python
+import torch
+from torch import nn
+x=torch.zeros(2,5,8)
+z=nn.Linear(8,12)(x)
+assert z.shape==(2,5,12) and z[:,-1].shape==(2,12)
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

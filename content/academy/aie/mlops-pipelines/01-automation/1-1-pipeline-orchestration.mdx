@@ -2,6 +2,96 @@
 title: "1.1 Pipeline Orchestration"
 description: "Subtopics: DAGs & Schedulers, Airflow, Prefect & Kubeflow and Pipeline Design."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 10"
 subtopics: ["DAGs & Schedulers", "Airflow, Prefect & Kubeflow", "Pipeline Design"]
 ---
+
+## Introduction
+
+Imagine a delivery company wants to refresh a model every night. It must collect completed-trip data, validate it, train a candidate and evaluate it before anyone considers a release. Running these tasks in the wrong order can produce a model trained on incomplete data.
+
+![A pipeline runs after dependencies succeed](/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-1-pipeline-orchestration.svg)
+
+### 1.1.1 DAGs & Schedulers
+
+A directed acyclic graph (DAG) describes tasks and their dependencies. An arrow from A to B means B cannot start until A has met its dependency condition. A scheduler checks when runs are due and which tasks are ready; workers execute the tasks. Independent branches may run concurrently, and a cycle cannot be scheduled using ordinary dependency order. A retry policy should distinguish transient failures from deterministic validation failures. The local topological sort below demonstrates dependency readiness; it is not a production scheduler.
+
+### Example 1: Work through the decision
+
+A pipeline has collect→validate→train→evaluate. Can training start before validation succeeds?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-1-pipeline-orchestration-example-1.svg" alt="Which task is ready after collect?"}
+
+**Solution**
+
+No. A training task must wait for validation. A failed validation should stop or route the run explicitly rather than pretending it passed.
+
+```python
+from graphlib import TopologicalSorter, CycleError
+dependencies={"collect":set(),"validate":{"collect"},
+              "train":{"validate"},"evaluate":{"train"}}
+order=list(TopologicalSorter(dependencies).static_order())
+assert order==["collect","validate","train","evaluate"]
+try:
+    list(TopologicalSorter({"a":{"b"},"b":{"a"}}).static_order())
+except CycleError: pass
+else: raise AssertionError("cycle must fail")
+```
+
+### 1.1.2 Airflow, Prefect & Kubeflow
+
+Apache Airflow orchestrates recurring or event-driven workflows using DAGs, scheduled runs and task execution infrastructure. Prefect organizes Python flows and tasks with deployment/worker infrastructure for scheduling and execution. Kubeflow Pipelines runs containerized components on Kubernetes and tracks artifacts and metadata. Their trade-offs differ: existing infrastructure, the execution model, observability, dependencies and operational cost. No product is automatically best. A real deployment requires an approved environment and version-specific setup; this offline example only demonstrates dependency semantics.
+
+### Example 2: Work through the decision
+
+A team already operates Kubernetes and needs to run isolated training containers while passing model artifacts between steps. Which tool is worth evaluating first?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-1-pipeline-orchestration-example-2.svg" alt="Orchestration responsibilities, not vendor commands"}
+
+**Solution**
+
+Kubeflow Pipelines fits that starting requirement. Compare maintenance cost and other orchestration tools before committing.
+
+```python
+from graphlib import TopologicalSorter
+g=TopologicalSorter({"ingest":set(),"features":{"ingest"},
+                     "quality":{"ingest"},"train":{"features","quality"}})
+g.prepare()
+assert set(g.get_ready())=={"ingest"}
+g.done("ingest")
+assert set(g.get_ready())=={"features","quality"}
+g.done("features")
+assert not g.get_ready()
+g.done("quality")
+assert g.get_ready()==("train",)
+```
+
+### 1.1.3 Pipeline Design
+
+Make each task consume versioned inputs and produce identifiable outputs. A run needs a stable identifier, time interval, data snapshot, configuration, code version and metrics. Design retries to be idempotent: retrying the same run should not duplicate records or publish unintended versions. Checkpoint expensive steps where justified, avoid secret or raw personal data in logs, and separate approval from training. A release gate verifies candidate quality and records a decision; orchestration does not grant deployment authority.
+
+### Example 3: Work through the decision
+
+A validation task rejects negative delivery times. Should the model registry receive a new approved model?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-1-pipeline-orchestration-example-3.svg" alt="Failed check blocks model promotion"}
+
+**Solution**
+
+No. The pipeline records the failure, fixes or quarantines data, and skips approval. The existing model stays unchanged.
+
+```python
+def pipeline(rows):
+    report={"validated":all(t>=0 for t in rows) and bool(rows)}
+    if not report["validated"]:
+        return report
+    report["candidate_mean"]=sum(rows)/len(rows)
+    report["eligible_for_review"]=True
+    return report
+assert pipeline([12,18])["candidate_mean"]==15
+assert pipeline([12,-1])=={"validated":False}
+assert pipeline([])=={"validated":False}
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

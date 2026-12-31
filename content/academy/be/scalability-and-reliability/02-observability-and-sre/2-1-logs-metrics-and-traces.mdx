@@ -2,56 +2,83 @@
 title: "2.1 Logs, Metrics & Traces"
 description: "Subtopics: Logging, Monitoring, Distributed Tracing and Observability."
 order: 1
-reference: "Beyer et al., Site Reliability Engineering"
 subtopics: ["Logging", "Monitoring", "Distributed Tracing", "Observability"]
 ---
 
-> **Book reference:** Beyer et al., *Site Reliability Engineering*. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A user reports a slow request. Metrics show slow responses, logs describe individual events and a trace reveals where that particular request waited. Together they help locate a bottleneck.
+
+![request ID → logs → metrics → trace](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-1-logs-metrics-and-traces.svg)
 
 ### 2.1.1 Logging
 
-Logs are timestamped events: request id, user, route, status, duration, error. Prefer JSON lines over free-text.
+Logs are timestamped records of events that provide context: request/trace ID, service version, severity and structured details. Use appropriate log levels, rate limits and retention; never log credentials or unnecessary sensitive text. Include stable error codes and avoid treating a stack trace as user-facing output. Structured JSON makes filtering easier.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-You cannot SSH into every container in production. Logs are how you reconstruct a failure.
+An API fails with an error and logs the entire Authorization header. Is this useful debugging practice?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-1-logs-metrics-and-traces-example-1.svg" alt="request failure → trace ID → error code → redact credentials"}
 
-Log at info for requests and warn/error for failures. Include a correlation / request id. Never log passwords, tokens, or full card numbers. Ship logs to a central store (ELK, Loki, Cloud Logging).
+**Solution**
+
+No; it exposes credentials. Record safe correlation identifiers and an error code instead.
 
 ### 2.1.2 Monitoring
 
-Monitoring scrapes or pushes metrics (QPS, p99, CPU, queue depth) and graphs them. Alerts fire when a signal leaves the safe band.
+Metrics represent aggregate measurements such as request counts, error ratios, queue depth and latency distributions. Counters increase, gauges describe current values, and histograms approximate distributions. Define denominators, periods and dimensions; avoid high-cardinality labels such as user IDs for general metrics. Dashboards and alerts serve defined operations goals.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Logs tell a story after the fact. Metrics tell you *now* that checkout is failing.
+In one minute 9 requests fail and 91 succeed. What is failure rate?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-1-logs-metrics-and-traces-example-2.svg" alt="91 success → 9 error → rate?"}
 
-Track the four golden signals: latency, traffic, errors, saturation. Dashboard per service. Alert on user-facing symptoms, not on every CPU blip.
+**Solution**
+
+9% of 100 requests.
 
 ### 2.1.3 Distributed Tracing
 
-OpenTelemetry / Jaeger / Tempo: each hop adds a span. You see where the 2s went.
+A trace connects spans across components with a trace identifier and parent/child relationships. Spans record durations and attributes; traces locate expensive or failing steps, but sampling and instrumentation affect visibility. Avoid sensitive span attributes and preserve appropriate context across service boundaries. Concurrent spans can overlap, so their durations are not always additive.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Microservices hide latency in someone else's service. Logs alone do not stitch the path.
+A trace has a 100ms parent span and two parallel child spans of 30ms and 80ms. Can you sum all three as 210ms of elapsed user latency?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-1-logs-metrics-and-traces-example-3.svg" alt="parent 100ms → child 30ms → child 80ms → overlap"}
 
-Propagate `traceparent`. Sample in production (for example 1–10%) unless you use tail-based sampling. Trace the slow ones, not every health check.
+**Solution**
+
+No. Parent contains the children, and child spans overlap. Use the root duration for end-to-end tracing within that boundary.
 
 ### 2.1.4 Observability
 
-Monitoring watches known dashboards. Observability is being able to debug a novel failure from telemetry.
+Observability is the ability to infer a system's internal behavior from its outputs and instrumentation. Metrics spot aggregate deviations; trace and logs help investigate them. Correlate time, version and trace ID, ask specific hypotheses and check missing instrumentation. Avoid relying on telemetry alone as proof of correctness, and ensure collection limits and retention respect privacy.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-Production fails in ways you did not write an alert for. High-cardinality fields (user, shop, region) let you slice.
+Error rate increases only for version v2 after a release. Where should investigation begin?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-1-logs-metrics-and-traces-example-4.svg" alt="version v1 → version v2 → error signal → investigate"}
 
-Emit structured logs, RED/USE metrics, and traces. Correlate on request id. Do not collect everything forever — sample and expire.
+**Solution**
+
+Compare v2 and v1 request cohorts, traces, logs and release changes, checking other traffic differences before attributing cause.
+
+### Example 5: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+import json
+event={"trace_id":"fixture-123","code":"TIMEOUT","version":"v2"}
+assert "authorization" not in event
+assert json.loads(json.dumps(event))==event
+assert 9/(91+9)==.09
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

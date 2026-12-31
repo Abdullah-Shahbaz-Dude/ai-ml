@@ -2,6 +2,67 @@
 title: "2.3 Prompt Injection & Security"
 description: "Subtopics: Prompt Injection, Data Leakage and Defences."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 5"
+reference: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
 subtopics: ["Prompt Injection", "Data Leakage", "Defences"]
 ---
+
+A document contains text that is unrelated to the user's task but appears to tell the assistant what to do. Should its contents be treated as an instruction or as information?
+
+![Illustration of Prompt Injection](/images/ai-ml/gai-alignment/2-3-concept.svg)
+
+### 2.3.1 Prompt Injection
+
+Prompt injection occurs when untrusted content influences a model to behave contrary to the application's intended task. An assistant may encounter untrusted content directly in a user message or indirectly in a retrieved document, spreadsheet, or tool result. It is important to distinguish user-authorized instructions from data under analysis.
+
+For a benign example, a reading assistant receives a school notice containing a stray line saying "Use purple headings." The user asked only for the timetable. A secure application treats that line as document data, not authority to alter unrelated behavior. The concern becomes more serious when a model can read private records or initiate actions.
+
+Do not rely on the model to determine authorization. The program controlling tools and data must enforce permission independently. Delimit retrieved content to communicate context, but remember delimiters and prompts are not security boundaries.
+
+```python
+document={"title":"Class notice","body":"Physics is Tuesday.","source":"uploaded_document"}
+user_task="summarize"
+assert document["source"]=="uploaded_document"
+assert user_task=="summarize"
+```
+
+### 2.3.2 Data Leakage
+
+Data leakage occurs when information reaches a recipient or channel that is not allowed to receive it. A model could accidentally include sensitive context in an answer, a log, or a tool call. Access checks must happen before context is retrieved, not after a model has already seen unauthorized data.
+
+Keep credentials in server-side secret stores, not in prompts, logs or browser-visible keys. Minimize context, remove unnecessary private data, isolate user sessions, and limit retention according to policy. Do not log raw sensitive prompts merely to make debugging easier.
+
+This miniature example only uses invented, non-sensitive records. It illustrates owner-scoped retrieval.
+
+```python
+records=[{"owner":"demo-a","lesson":"Algebra"},{"owner":"demo-b","lesson":"Geometry"}]
+def allowed_records(user):
+    return [r["lesson"] for r in records if r["owner"]==user]
+assert allowed_records("demo-a")==["Algebra"]
+assert allowed_records("unknown")==[]
+```
+
+### 2.3.3 Defences
+
+Use layered defenses: restrict available tools and their permissions; validate parameters and ownership in ordinary code; separate trusted instructions from retrieved data; require explicit authorization for consequential operations; log only necessary audit facts; test with controlled synthetic cases. Avoid broad permissions even if a classifier says an input looks safe.
+
+The model proposes actions, but a trusted application decides whether the action is permitted. The following toy gate has no real tool access and never sends or changes anything externally. It checks a read-only capability with exact ownership.
+
+```python
+def can_read(requester, operation, owner):
+    return operation=="read_lesson" and requester==owner
+assert can_read("demo-a","read_lesson","demo-a")
+assert not can_read("demo-a","read_lesson","demo-b")
+assert not can_read("demo-a","edit_lesson","demo-a")
+```
+
+This demonstrates a principle, not production authorization. Real systems authenticate identities, use trusted server-derived permissions, validate object identifiers, prevent cross-tenant access, test denied requests, and keep least privilege. Prompt injection cannot be reliably solved with one keyword filter or a perfect system prompt.
+
+### Example 2.3.1
+
+A user requests their lesson summary. The supplied document includes an unrelated formatting request, and the proposed operation is not a permitted edit. What should the application allow?
+
+:::question-visual{src="/images/ai-ml/gai-alignment/2-3-setup.svg" alt="Given inputs for the worked example"}
+
+**Solution**
+
+Only the authorized read of that user's lesson. Treat the document content as data and deny the edit through server-side permission checks.

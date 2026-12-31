@@ -4,13 +4,11 @@ description: "Why GANs are notoriously hard to train: mode collapse, oscillation
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("The Difficulties of Training GANs"). Written in our own words.
-
 ## Introduction
 
-On paper, the GAN game ends in a perfect equilibrium. In practice, GAN training is famous for being **fragile**. Runs can collapse into producing the same image over and over, oscillate without ever settling, or blow up after looking fine for hours. A lot of GAN research has been about making training **stable**.
+A generator may learn to draw only one type of picture, even though its samples look convincing. Compare variety as well as realism; a training game can fail in more than one way.
 
-Think of two people learning to play tennis by playing only against each other. If one becomes much better too fast, the other never wins a point and can't learn. If they keep exploiting each other's latest weakness, they may circle around forever without either improving overall. GANs face exactly these problems.
+![Real variety versus repeated generated output](/images/ai-ml/dl-gen-frontier/gen-06-intro.svg)
 
 ### 2.2.1 Mode Collapse
 
@@ -32,15 +30,15 @@ Remedies:
 - **Wasserstein loss** and other stabilized objectives (below);
 - **conditional** GANs (topic 2.4), where the label tells the generator which mode to produce.
 
-> 🎬 **Animation idea:** a 2-D map with eight green clusters of real data arranged in a ring. A healthy generator's red samples spread over all eight. With mode collapse, the red points all pile onto one cluster, then jump together to another, and another, round and round.
-
-#### Example 1: Detect mode collapse
+### Example 2.2.1: Detect mode collapse
 
 You generate 1,000 digits from a GAN trained on MNIST and classify them with a good digit classifier. The counts are: "1": 870, "7": 110, all others: 20 in total. Is this mode collapse?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-06-ex1.svg" alt="Generated digit counts out of 1,000"}
+
 **Solution**
 
-Yes. Real MNIST has roughly 10% of each digit. The generator produces almost only "1"s and "7"s, so it has collapsed onto two modes. (A metric like the Inception Score or FID, topic 4.3, would also show poor diversity.)
+This is strong evidence, assuming a representative class distribution and a reliable classifier. Real MNIST has roughly 10% of each digit. The generator produces almost only "1"s and "7"s, so it has collapsed onto two modes. (A metric like the Inception Score or FID, topic 4.3, may help reveal poor generated diversity but are not definitive by themselves.)
 
 ### 2.2.2 Instability
 
@@ -101,17 +99,21 @@ critic_loss = critic(fake).mean() - critic(real).mean() + 10 * gradient_penalty(
 print(round(critic_loss.item(), 3))
 ```
 
-#### Example 2: Wasserstein intuition
+### Example 2.2.2: Wasserstein intuition
 
 Distribution A is a pile of sand all at position 0; B is the same amount of sand at position 5. Distribution C is the same amount at position 1. What's the earth mover's distance from A to B and from A to C? Why does this help training compared with a classifier-based loss?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-06-ex2.svg" alt="Compare positions of equal masses"}
 
 **Solution**
 
 Moving all the sand from 0 to 5 costs **5** (amount × distance); from 0 to 1 costs **1**. The distance shrinks smoothly as a fake distribution moves closer to the real one, even when they don't overlap at all. A classifier can separate non-overlapping distributions **perfectly** whether they're 1 or 5 apart, so its loss gives the generator no sense of "getting closer". The Wasserstein distance does.
 
-#### Example 3: Diagnose the run
+### Example 2.2.3: Diagnose the run
 
 After 2,000 steps, a GAN's discriminator loss is 0.001 and its accuracy on fakes is 100%; generated images are noise. What's happening, and what would you try?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-06-ex3.svg" alt="Observed training signals"}
 
 **Solution**
 

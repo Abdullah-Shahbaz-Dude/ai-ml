@@ -2,44 +2,69 @@
 title: "3.2 Storage & Delivery"
 description: "Subtopics: S3, RDS and CloudFront."
 order: 2
-reference: "Beyond the books"
 subtopics: ["S3", "RDS", "CloudFront"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A website serves PDFs, keeps user accounts and delivers static content to visitors around the world. Those needs use different storage and delivery tools rather than one universal database.
+
+![browser → CDN → object origin → database API](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-2-storage-and-delivery.svg)
 
 ### 3.2.1 S3
 
-Object storage.
+Amazon S3 is object storage: objects live in buckets and are addressed by keys. It fits media, backups and large immutable artifacts. Access should be private by default; carefully scoped authorization or time-limited signed access can expose appropriate files. Versioning, encryption, lifecycle and retention policies depend on requirements. Do not store secrets in public object metadata or assume an object store supports relational transactions.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Should a film file itself be stored in a relational account row just because its title belongs there?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-2-storage-and-delivery-example-1.svg" alt="film file → object key → DB metadata → authorized delivery"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Usually keep large media in object storage and store appropriate object identifiers/metadata in the database. Evaluate access and lifecycle requirements.
 
 ### 3.2.2 RDS
 
-Managed relational databases.
+Amazon RDS manages relational database infrastructure for supported engines. Applications still own schemas, transactions, query design, access permissions and migration safety. Prefer private database connectivity and least-privilege credentials stored appropriately. Review backups and restore tests, not just a snapshot's existence; point-in-time restore typically creates a separate instance to verify before switching. No RDS operation is executed here.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+A backup exists but has never been restored. Does this prove records are recoverable within the required objective?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-2-storage-and-delivery-example-2.svg" alt="DB → backup → isolated restore → verify"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+No. Run authorized restore drills in an isolated environment, verify schema/data integrity and timing.
 
 ### 3.2.3 CloudFront
 
-AWS CDN.
+CloudFront is a content delivery network that can cache origin responses at edge locations. Cache behavior depends on cache keys, policies, TTL and headers. User-specific or protected responses need appropriate authorization and cache isolation; never cache one user's private response for another. Version static objects to avoid stale releases, and test origin fallback and invalidation behavior where relevant.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+A public static logo is shared between visitors; a dashboard response contains private account data. Should both use the same broad cache key?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-2-storage-and-delivery-example-3.svg" alt="edge cache → public logo → private dashboard → different policies"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+No. Public static caching is appropriate; private responses need safe cache policy/identity controls or no shared caching.
+
+### Example 4: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def shared_cache_allowed(public,authorization_dependent):
+ return public and not authorization_dependent
+assert shared_cache_allowed(True,False)
+assert not shared_cache_allowed(True,True)
+assert not shared_cache_allowed(False,True)
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

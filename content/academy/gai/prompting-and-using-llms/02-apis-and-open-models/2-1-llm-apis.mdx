@@ -2,6 +2,67 @@
 title: "2.1 LLM APIs"
 description: "Subtopics: Chat Completions, Streaming and Errors & Retries."
 order: 1
-reference: "Huyen, AI Engineering"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Chat Completions", "Streaming", "Errors & Retries"]
 ---
+
+## Start with a question
+
+A website sends a request to a model service and receives generated text. Unlike running local Python, the network can time out, and models may impose usage and cost limits. Plan for these cases.
+
+![2.1 visual explanation](/images/ai-ml/gai-llm-core/prompting-and-using-llms-2-1-concept.svg)
+
+### 2.1.1 Chat Completions
+
+Many hosted models provide HTTP APIs with a model identifier, conversation or input, and generation settings. Some providers separate newer response APIs from legacy chat endpoints. Read the service's official API documentation for exact schemas and authentication. Keep credentials server-side in secure environment settings, never in browser bundles, logs or source files. This mock request/response illustrates parsing only; no network or paid service is called.
+
+```python
+request={"model":"MODEL_ID","messages":[{"role":"user","content":"Summarize this notice."}]}
+mock_response={"choices":[{"message":{"content":"Workshop on Friday."},"finish_reason":"stop"}]}
+assert request["model"]=="MODEL_ID"
+assert mock_response["choices"][0]["message"]["content"].endswith("Friday.")
+```
+
+### 2.1.2 Streaming
+
+Streaming delivers incremental chunks as generated rather than waiting for the whole response. Server-sent events, WebSocket messages or SDK iterators may carry text deltas and separate metadata. Treat chunks as partial text; concatenate in order and wait for the completion event before acting on structured output. Provide cancellation and handle timeouts; time to first token differs from total completion time.
+
+```python
+chunks=["Workshop"," on ","Friday."]
+assembled=""
+for delta in chunks:assembled+=delta
+assert assembled=="Workshop on Friday."
+# Local simulated streaming chunks only.
+```
+
+### 2.1.3 Errors & Retries
+
+Handle authentication/authorization failures by correcting credentials or permissions, validation errors by fixing requests, and rate limits or transient server failures with bounded retries and exponential backoff plus jitter. Honor Retry-After when supported; avoid retries for permanent errors. A request may have already been processed even if the response was lost, so protect side-effect operations from duplicate execution. Track cost and cap attempts. The code below models a decision, not an actual API call.
+
+```python
+def retryable(status):
+    return status in {408,429,500,502,503,504}
+def delays(max_retries):
+    return [min(8,2**i) for i in range(max_retries)]
+assert retryable(429) and not retryable(401)
+assert delays(4)==[1,2,4,8]
+```
+
+### Example 2.1.1: Apply what you learned
+
+An API call returns 429, then a retry returns 401. What should the application do in each case?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/prompting-and-using-llms-2-1-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+429 usually indicates rate limiting: honor Retry-After and retry with a cap if appropriate. 401 indicates authentication failure: stop retrying and check credentials/configuration privately. Do not log the bearer secret.
+
+```python
+assert 429 in {408,429,500,502,503,504}
+assert 401 not in {408,429,500,502,503,504}
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

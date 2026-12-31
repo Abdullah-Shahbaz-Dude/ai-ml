@@ -4,9 +4,11 @@ description: "Two simple tools for stable deep training: capping gradients that 
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Gradient Clipping") and Ch. 14 ("ResNet") for residual connections. Written in our own words.
-
 ## Introduction
+
+![How can a large gradient be shortened without turning its arrow?](/images/ai-ml/dl-training-networks/1-5-gradient-clipping-and-skip-connections-concept.svg)
+
+How can a large gradient be shortened without turning its arrow?
 
 The previous topics prevent unstable gradients by setting things up well: good initial weights, good activations, normalization. This topic adds two more tools:
 
@@ -57,11 +59,11 @@ Practical tips:
 - **log the gradient norm** returned by `clip_grad_norm_`; if it's clipped on almost every step, the threshold is too low or the learning rate too high;
 - clipping is essential for **RNNs** (Sequences tab) and standard for large transformers, where batch norm isn't used.
 
-> 🎬 **Animation idea:** a gradient arrow on a 2-D loss surface. Most steps are short; suddenly one arrow shoots off the edge of the screen. With "clip by norm" on, the same arrow is shrunk to the dashed circle of radius c while pointing the same way; with "clip by value" it's squashed into the square and visibly changes direction.
-
-#### Example 1: Clip by norm
+### Example 1.5.1: Clip by norm
 
 A gradient vector is $\mathbf{g} = (6, 8)$. Clip it by norm with $c = 5$, and also by value with $c = 5$.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-5-gradient-clipping-and-skip-connections-example-1.svg" alt="g=(6,8); clip limit 5"}
 
 **Solution**
 
@@ -106,14 +108,16 @@ class ResidualBlock(nn.Module):
 deep = nn.Sequential(nn.Linear(20, 128), *[ResidualBlock(128) for _ in range(30)], nn.Linear(128, 1))
 x = torch.randn(64, 20)
 deep(x).sum().backward()
-print(deep[1].f[1].weight.grad.norm())         # still a healthy gradient after 30 blocks
+print(deep[1].f[1].weight.grad.norm())         # inspect the gradient after 30 blocks; no particular magnitude is guaranteed
 ```
 
 If the input and output of a block have **different shapes** (e.g. more channels, or a smaller image), the shortcut needs a small layer too, such as a 1×1 convolution or a linear layer, to make the shapes match before adding.
 
-#### Example 2: Gradient through a residual stack
+### Example 1.5.2: Gradient through a residual stack
 
 Without skip connections, suppose each of 20 blocks scales the gradient by 0.6. With skip connections, each block's local derivative is $1 + F'$, where $F'$ is about $-0.1$ to $0.1$. Roughly how much signal reaches the first block in each case?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-5-gradient-clipping-and-skip-connections-example-2.svg" alt="20 blocks; factor 0.6; residual derivative 1+F′"}
 
 **Solution**
 
@@ -121,9 +125,11 @@ Without skips: $0.6^{20} \approx 0.00004$, almost nothing.
 
 With skips: the factors are between $0.9$ and $1.1$. Even in the worst case, $0.9^{20} \approx 0.12$, and typically positive and negative deviations partly cancel, keeping the total around **1**. The gradient arrives with a healthy size.
 
-#### Example 3: Choose the tools
+### Example 1.5.3: Choose the tools
 
 You're training a 24-layer transformer for text and the loss occasionally spikes to very large values before recovering. Which tools from this chapter should you check or add?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-5-gradient-clipping-and-skip-connections-example-3.svg" alt="24-layer transformer; occasional loss spikes"}
 
 **Solution**
 

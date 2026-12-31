@@ -2,44 +2,56 @@
 title: "2.4 HTTPS & TLS"
 description: "Subtopics: HTTPS, TLS and TLS."
 order: 4
-reference: "Xu, System Design Interview"
+reference: "https://www.rfc-editor.org/rfc/rfc8446.html"
 subtopics: ["HTTPS", "TLS", "TLS"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+A browser sends a login request. How does it keep the contents private while also checking the server's identity?
+
+![HTTPS illustration](/images/ai-ml/be-linux-network/2-4-concept.svg)
 
 ### 2.4.1 HTTPS
 
-HTTP over TLS.
+HTTPS means HTTP carried through a secure connection using TLS. It protects confidentiality and integrity of traffic in transit and authenticates the server when the client validates the certificate and requested hostname. HTTPS does not guarantee that a website is honest, that stored data is encrypted, or that the application's authorization is correct.
 
-#### Why it matters
+A reverse proxy may terminate TLS and send the request upstream. That creates a new trust boundary: configure the next hop appropriately and accept forwarded HTTPS information only from trusted proxies. Do not disable certificate verification to make a failing request work.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+This tiny local model shows the distinction between encrypted traffic and application access.
 
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+request={"tls":True,"authenticated":False}
+assert request["tls"] and not request["authenticated"]
+```
 
 ### 2.4.2 TLS
 
-TLS (the modern name for HTTPS) handshakes a shared key, then encrypts the HTTP bytes. Certificates prove the server is who the client asked for.
+TLS is a cryptographic protocol. In a typical TLS 1.3 handshake the client and server agree on supported parameters and share key agreement material. The server proves ownership of a private key associated with a validated certificate. Both sides derive traffic keys; encrypted application messages use authenticated encryption.
 
-#### Why it matters
+Certificates bind identities such as DNS hostnames to public keys under a chain of trust. Validation checks trust, validity and hostname or other applicable identity rules. Certificates do not contain the server's private key. Do not share private keys or credentials in prompts, source code or logs.
 
-On plain HTTP, anyone on the path can read or change the request. Tokens leak. Users get phished onto fake hosts.
-
-#### How it is used
-
-Terminate TLS at the proxy or load balancer. Redirect HTTP to HTTPS. Use managed certs (Let's Encrypt, ACM). Inside the VPC, still encrypt if you handle regulated data.
+TLS 1.3 has resumption mechanisms; exact handshake details vary, and some early data can be replayed, so do not assume every request is safe to replay.
 
 ### 2.4.3 TLS
 
-Encrypt connections (also under Networking).
+After establishing TLS, application data is protected against unauthorised reading and modification on the wire under normal cryptographic assumptions. Visible metadata such as IP traffic patterns may still reveal information; TLS does not hide all network activity.
 
-#### Why it matters
+For a deployment, verify certificate validity, correct hostname, supported protocol, trust chain, redirects and proxy configuration. Diagnose a certificate problem rather than ignoring warnings. The following Python exercise checks fictional verification conditions only, not a real certificate.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+```python
+def accept(valid_time, trusted_chain, correct_name):
+    return valid_time and trusted_chain and correct_name
+assert accept(True,True,True)
+assert not accept(True,True,False)
+```
 
-#### How it is used
+Do not build your own cryptography using this toy model. Use established TLS libraries and current platform guidance.
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+### Example 2.4.1
+
+A service has a valid certificate for lessons.example, but the client requests another hostname. Is encryption alone sufficient?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/2-4-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+No. A validated server identity must match the requested hostname. The certificate check should fail unless the certificate also covers that hostname.

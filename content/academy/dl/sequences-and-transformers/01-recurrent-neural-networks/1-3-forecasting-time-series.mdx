@@ -4,9 +4,11 @@ description: "Predicting future values of a series: naive and seasonal baselines
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Forecasting a Time Series", "The ARMA Model Family", "Preparing the Data for Machine Learning Models", "Forecasting Several Time Steps Ahead"). Written in our own words.
-
 ## Introduction
+
+A bus operator knows passenger counts from previous days. To predict tomorrow, compare a rule that simply repeats yesterday with one that repeats the same day last week. Neural forecasting should be judged against such baselines.
+
+![Two weeks of bus passengers](/images/ai-ml/dl-sequences-transformers/1-3-forecasting-time-series.svg)
 
 A **time series** is a sequence of values measured over time: daily website visitors, hourly electricity demand, a patient's heart rate, the number of passengers on a bus line each day. **Forecasting** means predicting future values from past ones. It's one of the most common business uses of machine learning: planning staff, ordering stock, setting prices.
 
@@ -27,7 +29,7 @@ Measure forecast errors with:
 - **MAPE** (mean absolute percentage error): average error as a percentage of the true value (careful when values are near zero);
 - **RMSE**: penalizes large errors more.
 
-#### Example 1: Compute naive baselines
+### Example 1: Compute naive baselines
 
 Daily bus passengers (in thousands) for two weeks, Monday to Sunday:
 
@@ -36,13 +38,15 @@ Daily bus passengers (in thousands) for two weeks, Monday to Sunday:
 
 Forecast each day of week 2 with (a) the naive forecast, (b) the seasonal naive forecast (period 7). Which has the lower MAE over week 2?
 
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-3-forecasting-time-series-example-1.svg" alt="Observed counts, rolling predictions for week 2"}
+
 **Solution**
 
 (a) Naive: each day predicts the previous day: 18 (from week 1's Sunday), 31, 33, 32, 34, 36, 21. Errors: |31−18| = 13, 2, 1, 2, 2, |21−36| = 15, |19−21| = 2. Sum = 37, MAE ≈ **5.29**.
 
 (b) Seasonal naive: each day predicts the same day last week: 30, 32, 31, 33, 35, 20, 18. Every error is **1**. MAE = **1.0**.
 
-The weekly pattern makes the seasonal baseline much better. Any learned model should beat an MAE of 1.0 to be useful.
+The weekly pattern makes the seasonal baseline much better. Compare the learned model with the baseline on the same evaluation period and forecast horizon. The example uses rolling one-day predictions where each previous actual observation is known. A fixed seven-day forecast must not use later observations from that week.
 
 ### 1.3.2 Simple RNN Forecaster
 
@@ -84,19 +88,21 @@ class RNNForecaster(nn.Module):
         out, _ = self.rnn(x)
         return self.head(out[:, -1])               # use the last time step's hidden state
 
-model = RNNForecaster()
+model = RNNForecaster(hidden=16)
 opt = torch.optim.Adam(model.parameters(), lr=3e-3)
-for epoch in range(200):
+for epoch in range(25):  # short CPU demo, not optimized for accuracy
     opt.zero_grad()
     loss = nn.functional.mse_loss(model(X_train), y_train)
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     opt.step()
 
+model.eval()
 with torch.no_grad():
     pred = model(X_val) * std + mean
     true = y_val * std + mean
     naive = X_val[:, -7, 0] * std + mean            # seasonal naive: value one week before the target
+assert pred.shape == true.shape and torch.isfinite(pred).all()
 print("RNN MAE:", (pred - true).abs().mean().item())
 print("seasonal naive MAE:", (naive.unsqueeze(1) - true).abs().mean().item())
 ```
@@ -107,8 +113,6 @@ Improvements to try:
 - use **LSTM/GRU** cells (Chapter 02), which handle longer patterns better;
 - use **1-D convolutions** before the RNN, or a transformer (Chapter 04);
 - for many related series (e.g. sales in 1,000 shops), train **one global model** on all of them.
-
-> 🎬 **Animation idea:** a long wavy line chart. A highlighted window of 56 points slides along it; for each position, an arrow points to the next point, labelled "target". Then a trained model's predictions appear as a dashed line on the validation section, alongside the seasonal-naive dashed line.
 
 ### 1.3.3 Multi-Step Forecasts
 
@@ -138,17 +142,21 @@ Good practice for multi-step forecasts:
 - give **prediction intervals**, not just single numbers (e.g. MC dropout, Training tab topic 3.2, or quantile losses);
 - compare every horizon with the seasonal naive baseline.
 
-#### Example 2: Count training examples
+### Example 2: Count training examples
 
 A series has 1,000 values. You make windows of 56 inputs with a 14-step target (direct strategy). How many training examples can you create?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-3-forecasting-time-series-example-2.svg" alt="Series contains 1,000 observations"}
 
 **Solution**
 
 Each example needs $56 + 14 = 70$ consecutive values. The number of possible starting positions is $1{,}000 - 70 + 1 = $ **931**.
 
-#### Example 3: Choose a strategy
+### Example 3: Choose a strategy
 
 You must forecast hourly energy demand 24 hours ahead. A recursive model's errors at hour 24 are three times its errors at hour 1. What would you try?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-3-forecasting-time-series-example-3.svg" alt="Compare recursive and direct forecasts"}
 
 **Solution**
 

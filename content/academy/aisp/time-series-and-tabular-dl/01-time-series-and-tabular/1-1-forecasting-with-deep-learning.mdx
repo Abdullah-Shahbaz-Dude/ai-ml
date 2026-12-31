@@ -2,6 +2,50 @@
 title: "1.1 Forecasting with Deep Learning"
 description: "Subtopics: RNN & CNN Forecasters, Transformer Forecasters and Global Models."
 order: 1
-reference: "Beyond the book"
 subtopics: ["RNN & CNN Forecasters", "Transformer Forecasters", "Global Models"]
 ---
+
+## Start with a familiar problem
+
+A shop records daily demand and wants to estimate tomorrow’s orders. Forecasting uses observations from the past, never future values that would be unknown at prediction time. Start from windows of a simple sequence.
+
+![Past window predicts a future point](/images/ai-ml/applied-nlp-recs-audio-timeseries/ts01-intro.svg)
+
+### 1.1.1 RNN & CNN Forecasters
+
+RNNs maintain a recurrent state; temporal convolutions process local time windows and can use dilations. Define lookback length, forecast horizon and known future covariates accurately. Compare with naive and seasonal baselines, and fit preprocessing only on training history.
+
+### 1.1.2 Transformer Forecasters
+
+Attention-based models connect observations across a time window. Positional or calendar representations preserve ordering. Use masks and feature construction that do not reveal future target values. Long lookbacks increase memory and computation; use appropriate architecture and evaluation.
+
+### 1.1.3 Global Models
+
+A global model learns across several related series and can share patterns. It may include item or group embeddings and covariates. Split by time (and by series for unseen-series evaluation), avoid scale domination and report per-series and aggregate error. Distribution shift and missing observations require monitoring.
+
+### Example 1.1.1: Work through a small case
+
+Create two-step windows predicting one following value for the sequence [2,4,6,8,10].
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/ts01-setup.svg" alt="Given time series"}
+
+**Solution**
+
+Each input only includes prior observations. Targets are 6,8,10; keep time-ordered splits before model selection.
+
+```python
+import torch
+values=torch.tensor([2.,4.,6.,8.,10.])
+windows=values.unfold(0,3,1)
+X=windows[:,:2]; y=windows[:,2]
+assert X.tolist()==[[2.,4.],[4.,6.],[6.,8.]]
+assert y.tolist()==[6.,8.,10.]
+```
+
+### Example 1.1.2: Check your understanding
+
+Can random splitting overlapping windows leak nearly identical history into test data?
+
+**Solution**
+
+Yes. Use a chronological split and define a suitable gap or grouping for overlapping windows.

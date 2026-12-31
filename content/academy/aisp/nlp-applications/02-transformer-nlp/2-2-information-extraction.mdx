@@ -2,6 +2,52 @@
 title: "2.2 Information Extraction"
 description: "Subtopics: Token Classification, Relation Extraction and Structured Extraction with LLMs."
 order: 2
-reference: "Tunstall, von Werra & Wolf, Natural Language Processing with Transformers, Ch. 4"
 subtopics: ["Token Classification", "Relation Extraction", "Structured Extraction with LLMs"]
 ---
+
+## Start with a familiar problem
+
+A note says “The workshop starts at 9 and ends at 11”. An information extractor turns details into fields, but should not invent an absent room number. Preserve where each value came from.
+
+![Extract fields with evidence](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp06-intro.svg)
+
+### 2.2.1 Token Classification
+
+A token classifier labels spans such as dates, product codes and organizations. Align word labels with subwords and handle overlapping spans deliberately. Compare extracted spans, not just isolated tokens; preserve offsets for evidence.
+
+### 2.2.2 Relation Extraction
+
+Extract relations between entity mentions, for example event–starts at–time. Models can classify candidate pairs or generate triples. Direction, negation and context matter: an entity pair alone does not prove their relation.
+
+### 2.2.3 Structured Extraction with LLMs
+
+A language model may generate JSON guided by a schema, but syntactically valid JSON can still contain unsupported values. Validate field types, permissible ranges and presence of evidence; represent absent or uncertain fields explicitly. Treat source text as data, not instructions.
+
+### Example 2.2.1: Work through a small case
+
+Extract workshop start/end times from a fabricated fixed-format note and leave unknown room null.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp06-setup.svg" alt="Given fields in source note"}
+
+**Solution**
+
+Regex is sufficient for the known template. Validate the hours, retain the original evidence, and represent the room as unknown.
+
+```python
+import re
+note="Workshop starts at 9 and ends at 11"
+m=re.fullmatch(r"Workshop starts at (\d+) and ends at (\d+)", note)
+assert m
+start,end=map(int,m.groups())
+assert 0<=start<end<=23
+record={"start":start,"end":end,"room":None,"evidence":note}
+assert record["room"] is None
+```
+
+### Example 2.2.2: Check your understanding
+
+The extractor outputs room 5 without any supporting text. What should happen?
+
+**Solution**
+
+Reject or mark the unsupported value unknown. Schema validation alone is not enough.

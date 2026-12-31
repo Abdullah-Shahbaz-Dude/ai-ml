@@ -2,56 +2,61 @@
 title: "2.3 HTTP Versions"
 description: "Subtopics: HTTP/1.1, HTTP/2, HTTP/3 and HTTP/2 and HTTP/3."
 order: 3
-reference: "Xu, System Design Interview"
+reference: "https://www.rfc-editor.org/rfc/rfc9114.html"
 subtopics: ["HTTP/1.1", "HTTP/2", "HTTP/3", "HTTP/2 and HTTP/3"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+A learning page downloads notes, images and scripts. Do different HTTP versions change what the requests mean, or how they travel?
+
+![HTTP/1.1 illustration](/images/ai-ml/be-linux-network/2-3-concept.svg)
 
 ### 2.3.1 HTTP/1.1
 
-Classic request/response over TCP.
+HTTP defines request and response semantics: methods, target, headers, status codes and optional content. HTTP/1.1 serializes these messages into a text-based wire format on a reliable connection. A connection may persist across multiple requests; pipelined responses must remain ordered. In practice clients often use several connections rather than relying on HTTP/1.1 pipelining.
 
-#### Why it matters
+A conceptual GET request for /notes asks the origin for a representation. Status 200 generally indicates success, while 404 signals a missing resource. The same meanings apply in HTTP/2 and HTTP/3.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+response={"status":200,"body":"lesson notes"}
+assert response["status"]==200
+```
 
 ### 2.3.2 HTTP/2
 
-Multiplexed streams on one connection.
+HTTP/2 encodes HTTP into binary frames carried on streams. Multiple streams share one connection and their frames can interleave. Header compression reduces repetitive header overhead. Requests can progress concurrently instead of needing a separate TCP connection for each object.
 
-#### Why it matters
+HTTP/2 normally runs on TCP, so loss affecting the TCP byte stream can delay delivery of data from other streams even when their HTTP frames are independent. This does not mean HTTP/2 is always slower: actual behavior depends on network conditions, workload, implementations and connections.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+frames=[(1,"notes"),(3,"image"),(1,"end"),(3,"end")]
+assert [p for stream,p in frames if stream==1]==["notes","end"]
+```
 
 ### 2.3.3 HTTP/3
 
-HTTP over QUIC/UDP.
+HTTP/3 maps HTTP semantics to QUIC streams. QUIC uses UDP underneath, integrates TLS 1.3, and supplies reliable ordered delivery per stream. A lost packet carrying part of one stream does not inherently block delivery on unrelated streams, though connection-wide congestion and flow controls still matter.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+Clients and servers must support compatible versions. When UDP is blocked or QUIC negotiation fails, clients may fall back to TCP-based HTTP. HTTP/3 is not just sending unreliable UDP packets without recovery.
 
 ### 2.3.4 HTTP/2 and HTTP/3
 
-HTTP/2: many streams on one TLS connection. HTTP/3: QUIC avoids TCP head-of-line blocking and is friendlier on lossy mobile networks.
+Compare the application-level behavior separately from transport performance. The same GET resource, authorization decision and status semantics should hold across versions, but connection establishment, multiplexing, head-of-line blocking and infrastructure support differ.
 
-#### Why it matters
+The following synthetic sequence illustrates two independent streams. It does not model congestion or run a server.
 
-Dozens of small assets on HTTP/1.1 stall. Newer protocols cut latency for web and APIs.
+```python
+completed={1:False,3:True}
+assert completed[3] and not completed[1]
+```
 
-#### How it is used
+When deploying a backend, verify whether the client-facing proxy and upstream service negotiate the intended protocols. A proxy can accept HTTP/3 from a browser while using HTTP/1.1 or HTTP/2 upstream. Measure real performance before changing protocols.
 
-Enable at the CDN and load balancer. The app can often stay HTTP/1.1 on the private hop. Test gRPC (needs HTTP/2) end to end.
+### Example 2.3.1
+
+Two HTTP streams carry notes and an image. The notes stream experiences packet loss. Which version can avoid TCP-wide delivery blocking between streams?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/2-3-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+HTTP/3 on QUIC separates reliable streams, so unrelated stream data need not wait for delivery of missing bytes on another stream. Congestion may still affect the whole connection.

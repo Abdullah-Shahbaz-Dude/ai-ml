@@ -4,9 +4,11 @@ description: "Why attention alone ignores word order, the original sinusoidal po
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Positional encodings"). RoPE and other modern variants are beyond the book. Written in our own words.
-
 ## Introduction
+
+The words 'dog bites man' and 'man bites dog' contain the same pieces, but their order changes the meaning. Attention needs a source of position information to distinguish such arrangements.
+
+![Swap the subject and object](/images/ai-ml/dl-sequences-transformers/4-3-positional-encodings.svg)
 
 Self-attention (topic 4.2) has a surprising blind spot: it doesn't know the **order** of the tokens. Each token attends to all others based only on their content, and the result is the same whether the sentence is "the dog bit the man" or "the man bit the dog". Mathematically, if you shuffle the input tokens, the outputs are just shuffled the same way.
 
@@ -33,9 +35,11 @@ $$
 
 where $\mathbf{x}_i$ is the token embedding at position $i$. Every later layer then sees a mix of "what" and "where".
 
-#### Example 1: Order blindness
+### Example 1: Order blindness
 
 Without positional information, would a transformer's representation of "dog" be different in "dog bites man" and "man bites dog"?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-3-positional-encodings-example-1.svg" alt="Same tokens, different order"}
 
 **Solution**
 
@@ -63,6 +67,7 @@ import math
 import torch
 
 def sinusoidal_positions(n_positions, d):
+    if d % 2: raise ValueError("use an even model width")
     pos = torch.arange(n_positions).unsqueeze(1)                    # (n, 1)
     div = torch.exp(torch.arange(0, d, 2) * (-math.log(10000.0) / d))   # 1 / 10000^(2i/d)
     pe = torch.zeros(n_positions, d)
@@ -75,11 +80,11 @@ print(pe.shape)              # torch.Size([100, 16])
 print(pe[0, :4], pe[1, :4])  # position 0: [0, 1, 0, 1]; position 1 differs mostly in the fast dimensions
 ```
 
-> 🎬 **Animation idea:** a heat map with positions down the side and dimensions across. The left columns flicker quickly between light and dark (fast waves); the right columns change slowly. Picking out one row shows a unique "barcode" for that position.
-
-#### Example 2: Compute two values
+### Example 2: Compute two values
 
 For $d = 4$, compute the encoding of position 1. Dimension pair 0 uses frequency $1/10000^{0} = 1$; pair 1 uses $1/10000^{2/4} = 1/100$. ($\sin 1 \approx 0.841$, $\cos 1 \approx 0.540$, $\sin 0.01 \approx 0.010$, $\cos 0.01 \approx 1.000$.)
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-3-positional-encodings-example-2.svg" alt="Sinusoidal position signal, d=4"}
 
 **Solution**
 
@@ -104,6 +109,7 @@ The magic: when you take the dot product of a query rotated by $m\theta$ and a k
 ```python
 def apply_rope(x, positions, base=10000.0):
     d = x.shape[-1]
+    if d % 2: raise ValueError("use paired dimensions")
     freqs = base ** (-torch.arange(0, d, 2) / d)                    # one frequency per pair
     angles = positions[:, None] * freqs[None, :]                     # (n, d/2)
     cos, sin = angles.cos(), angles.sin()
@@ -117,6 +123,7 @@ q = torch.randn(1, 8)
 k = torch.randn(1, 8)
 s1 = apply_rope(q, torch.tensor([5.])) @ apply_rope(k, torch.tensor([3.])).T
 s2 = apply_rope(q, torch.tensor([12.])) @ apply_rope(k, torch.tensor([10.])).T
+assert torch.allclose(s1, s2, atol=1e-5)
 print(torch.allclose(s1, s2, atol=1e-5))     # True: same relative distance (2) gives the same score
 ```
 
@@ -127,9 +134,11 @@ print(torch.allclose(s1, s2, atol=1e-5))     # True: same relative distance (2) 
 | relative bias / ALiBi | added to attention scores | few / none | good | T5, some LLMs |
 | **RoPE** | rotates queries and keys | none | good with scaling tricks | Llama and most modern LLMs |
 
-#### Example 3: Relative distance with RoPE
+### Example 3: Relative distance with RoPE
 
 With RoPE, is the attention score between a query at position 7 and a key at position 4 the same as between a query at position 107 and a key at position 104 (for the same query and key vectors)?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-3-positional-encodings-example-3.svg" alt="Compare relative offsets"}
 
 **Solution**
 

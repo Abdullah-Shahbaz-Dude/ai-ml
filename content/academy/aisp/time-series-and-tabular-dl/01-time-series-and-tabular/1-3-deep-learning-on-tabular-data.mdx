@@ -2,6 +2,53 @@
 title: "1.3 Deep Learning on Tabular Data"
 description: "Subtopics: Embeddings for Categorical Features, Tabular Architectures and DL vs Gradient Boosting."
 order: 3
-reference: "Beyond the book"
 subtopics: ["Embeddings for Categorical Features", "Tabular Architectures", "DL vs Gradient Boosting"]
 ---
+
+## Start with a familiar problem
+
+A dataset of book orders contains numbers, categories and some missing entries. Neural models can learn richer combinations of features, but tree models often provide strong baselines on ordinary tables. Compare fairly rather than assuming deep learning wins.
+
+![Combine numeric and category inputs](/images/ai-ml/applied-nlp-recs-audio-timeseries/ts03-intro.svg)
+
+### 1.3.1 Embeddings for Categorical Features
+
+A category can be mapped to an integer ID and a learned embedding vector. Reserve an unknown-category ID for unseen values. Build mappings only from training data. Embeddings share learned representation across examples and should not encode sensitive category information unnecessarily.
+
+### 1.3.2 Tabular Architectures
+
+An MLP can concatenate standardized numerical values with categorical embeddings, then predict a target. Specialized tabular transformers and attention mechanisms represent interactions differently. Handle missingness consistently and use suitable loss, regularization and validation.
+
+### 1.3.3 DL vs Gradient Boosting
+
+Gradient-boosted trees often work well on heterogeneous small/medium datasets and can be comparatively efficient. Neural models may help with extremely large data, learned representations or multimodal features. Use the same split, target and metric, and compare latency, calibration and robustness as well as score.
+
+### Example 1.3.1: Work through a small case
+
+Two fictional category IDs and one numerical feature per row feed an embedding+MLP classifier. Check feature shapes.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/ts03-setup.svg" alt="Two rows entering embedding + numeric model"}
+
+**Solution**
+
+The embedding maps each category to two numbers. Concatenating one numeric value yields three features per row.
+
+```python
+import torch
+from torch import nn
+embedding=nn.Embedding(4,2)
+ids=torch.tensor([1,2])
+numeric=torch.tensor([[.2],[.8]])
+features=torch.cat([embedding(ids),numeric],dim=1)
+head=nn.Linear(3,1)
+assert features.shape==(2,3)
+assert head(features).shape==(2,1)
+```
+
+### Example 1.3.2: Check your understanding
+
+Should a new unseen category break inference?
+
+**Solution**
+
+No. A predefined unknown-category strategy keeps feature mappings well-defined, while monitoring unseen-category rates.

@@ -2,32 +2,56 @@
 title: "1.2 Processes & Threads"
 description: "Subtopics: Processes and Threads."
 order: 2
-reference: "Beyond the books"
+reference: "https://docs.python.org/3/library/threading.html"
 subtopics: ["Processes", "Threads"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A backend handles several clients. Is starting a second program the same as starting another worker inside the same program?
+
+![Processes illustration](/images/ai-ml/be-linux-network/1-2-concept.svg)
 
 ### 1.2.1 Processes
 
-How Linux runs and manages processes.
+A process is a running instance of a program with its own virtual address space and resources. The operating system assigns it a process identifier (PID). The kernel schedules runnable processes on available CPU cores. Separate processes can communicate via pipes, sockets or shared memory, but ordinary variables are not automatically shared.
 
-#### Why it matters
+A parent process may start a child. The child can finish independently; the parent may collect its exit status. A process may be waiting for input, runnable, running, or terminated. Reading process status is different from stopping or restarting a service.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+The following example starts only a short local Python child process and collects its output.
 
-#### How it is used
+```python
+import subprocess,sys
+result=subprocess.run([sys.executable,"-c","print(2+3)"],capture_output=True,text=True,check=True,timeout=5)
+assert result.stdout.strip()=="5"
+```
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+For diagnosis, conceptual read-only commands such as ps and top show process information; no actual system process inspection is needed in this lab.
 
 ### 1.2.2 Threads
 
-Threads vs processes and when to use each.
+Threads are execution paths within a process. Threads generally share the process's memory and resources, but each has its own stack and execution state. Shared memory allows communication but can introduce races when concurrent writes overlap. Protect shared mutable state with a lock or pass messages through a queue.
 
-#### Why it matters
+In standard GIL-enabled CPython, threads often help I/O-bound work but do not necessarily speed pure Python CPU-bound operations. Multiprocessing or supported native code can use additional cores; free-threaded builds differ, so measure your actual interpreter and task.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+```python
+import threading
+from queue import Queue
+results=Queue()
+def work(n):
+    results.put(n*n)
+threads=[threading.Thread(target=work,args=(n,)) for n in [2,3]]
+for t in threads: t.start()
+for t in threads: t.join()
+assert sorted([results.get(),results.get()]) == [4,9]
+```
 
-#### How it is used
+Do not create unbounded workers. A pool, cancellation, deadlines and graceful shutdown usually make production behavior easier to reason about.
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+### Example 1.2.1
+
+A service has two threads within one process. Do they have separate address spaces?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/1-2-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+No. Threads in the same process generally share the address space, so shared mutable data needs coordination. Separate processes normally have separate address spaces.

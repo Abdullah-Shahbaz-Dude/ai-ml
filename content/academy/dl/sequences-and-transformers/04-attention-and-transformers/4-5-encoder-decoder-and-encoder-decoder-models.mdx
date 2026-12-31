@@ -4,9 +4,11 @@ description: "The three families of transformer models: BERT-style encoders for 
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("An Avalanche of Transformer Models": BERT, GPT, T5 and others). Written in our own words. LLM pre-training and alignment are covered in the Generative AI & LLMs track.
-
 ## Introduction
+
+Some transformers read an entire input before producing a label, others generate tokens from left to right, and a third group reads one input sequence before generating a separate output. Choose the architecture based on the task.
+
+![Encoder · decoder · encoder-decoder](/images/ai-ml/dl-sequences-transformers/4-5-encoder-decoder-and-encoder-decoder-models.svg)
 
 The original transformer (topic 4.4) had **two halves**: an encoder and a decoder. Soon researchers found that you can use **just one half** for many tasks. This produced three families of models:
 
@@ -64,11 +66,11 @@ The encoder reads the whole input **bidirectionally** (like BERT), and the decod
 
 Related models: **BART** (encoder–decoder pretrained by denoising corrupted text; strong for summarization), **mT5** (multilingual), **Flan-T5** (instruction-tuned).
 
-> 🎬 **Animation idea:** three model diagrams side by side. BERT: a single tower with arrows between all tokens in both directions, filling in a [MASK]. GPT: a single tower with arrows only pointing left, writing the next word. T5: two towers, the left reading an input sentence in full, the right writing an output while looking across at the left.
-
-#### Example 1: Masked or causal?
+### Example 1: Masked or causal?
 
 For each pretraining task, which model family uses it and which tokens can each position see? (a) Predict the next word. (b) Predict a hidden word in the middle of the sentence.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-5-encoder-decoder-and-encoder-decoder-models-example-1.svg" alt="Compare full visibility with causal visibility"}
 
 **Solution**
 
@@ -92,27 +94,48 @@ Practical considerations:
 - **labelled data**: none → prompt a large decoder; hundreds to thousands → fine-tune an encoder (or a small decoder with LoRA, Training tab topic 5.3);
 - **input/output shape**: if you need a **label** or **span**, think encoder; if you need **new text**, think decoder or encoder–decoder.
 
-```python
-from transformers import AutoModelForSequenceClassification, AutoModelForCausalLM, AutoModelForSeq2SeqLM
+These offline randomly initialized tiny models show the output shapes of each architecture, not pretrained capabilities or actual checkpoint sizes. Actual checkpoints require separate access, review and evaluation.
 
-encoder = AutoModelForSequenceClassification.from_pretrained("distilbert-base-uncased", num_labels=2)
-decoder = AutoModelForCausalLM.from_pretrained("gpt2")
-enc_dec = AutoModelForSeq2SeqLM.from_pretrained("t5-small")
-for name, m in [("DistilBERT (encoder)", encoder), ("GPT-2 (decoder)", decoder), ("T5-small (encoder-decoder)", enc_dec)]:
-    print(f"{name:28s} {sum(p.numel() for p in m.parameters())/1e6:.0f}M parameters")
+```python
+import torch
+from transformers import (BertConfig, BertForSequenceClassification,
+    GPT2Config, GPT2LMHeadModel, T5Config, T5ForConditionalGeneration)
+
+torch.manual_seed(0)
+encoder = BertForSequenceClassification(BertConfig(
+    vocab_size=32, hidden_size=16, num_hidden_layers=1,
+    num_attention_heads=2, intermediate_size=32, num_labels=2)).eval()
+decoder = GPT2LMHeadModel(GPT2Config(vocab_size=32,
+    n_embd=16, n_layer=1, n_head=2, n_positions=16)).eval()
+enc_dec = T5ForConditionalGeneration(T5Config(vocab_size=32,
+    d_model=16, d_ff=32, d_kv=8, num_layers=1,
+    num_decoder_layers=1, num_heads=2, decoder_start_token_id=0)).eval()
+x = torch.tensor([[1, 2, 3]])
+with torch.no_grad():
+    a = encoder(input_ids=x).logits
+    b = decoder(input_ids=x).logits
+    c = enc_dec(input_ids=x, decoder_input_ids=torch.tensor([[0, 4]])).logits
+assert a.shape == (1, 2)
+assert b.shape == (1, 3, 32)
+assert c.shape == (1, 2, 32)
+print(a.shape, b.shape, c.shape)
 ```
 
-#### Example 2: Pick a family
+### Example 2: Pick a family
 
 Which model family would you choose? (a) Tagging every word of a medical note as drug / dose / symptom / other, with 5,000 labelled notes. (b) Summarizing legal contracts into one paragraph. (c) An assistant that answers arbitrary user questions in conversation.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-5-encoder-decoder-and-encoder-decoder-models-example-2.svg" alt="Choose a model family"}
 
 **Solution**
 
 (a) **Encoder** with a token-classification head (fine-tuned): exactly the kind of labelling encoders excel at. (b) **Encoder–decoder** (e.g. BART or T5 fine-tuned for summarization) or a capable instruction-tuned decoder. (c) **Decoder-only** instruction-tuned LLM.
 
-#### Example 3: Cost comparison
+### Example 3: Cost comparison
 
-A fine-tuned DistilBERT classifies a support ticket in about 10 ms on a CPU. A large decoder LLM takes about 1 second and costs money per call. You must classify 2 million tickets per day into 12 known categories, with 20,000 labelled examples available. Which do you use?
+Assume in a hypothetical benchmark a fine-tuned DistilBERT classifies a ticket in 10 ms on a CPU, and a large decoder takes 1 second and costs money per call. You must classify 2 million tickets per day into 12 known categories, with 20,000 labelled examples available. Which do you use?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-5-encoder-decoder-and-encoder-decoder-models-example-3.svg" alt="Hypothetical latency per ticket (ms)"}
 
 **Solution**
 

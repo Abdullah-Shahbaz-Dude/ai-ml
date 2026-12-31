@@ -2,6 +2,61 @@
 title: "2.3 Responsible AI & Governance"
 description: "Subtopics: Fairness & Bias, Transparency and Regulation & Governance."
 order: 3
-reference: "Huyen, Designing Machine Learning Systems, Ch. 11"
 subtopics: ["Fairness & Bias", "Transparency", "Regulation & Governance"]
 ---
+
+## Start with a question
+
+![Group A outcomes; Group B outcomes; Compare error rates](/images/ai-ml/aie-foundations-serving/fme-2-3-responsible-ai-and-governance-concept.svg)
+
+A model has 90% overall accuracy. Could it still systematically fail some groups of users?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.3.1 Fairness & Bias
+
+Fairness depends on the task and harms. Compare relevant performance and error rates across groups using appropriate, authorized data and sufficient sample size. Overall accuracy can hide disparities. Different fairness measures may conflict when group conditions differ, so do not choose a metric without stakeholder context. Consider representation, labels, access, accessibility and feedback loops.
+
+### 2.3.2 Transparency
+
+Transparency means explaining what the system does, where it may fail, what data and model versions are involved, and how users can challenge or correct outputs. Document intended uses, limitations, evaluation evidence, uncertainty and oversight. Avoid exposing confidential information or private reasoning; observable evidence and decision criteria are more useful.
+
+### 2.3.3 Regulation & Governance
+
+Responsible governance assigns owners, risk assessments, approval gates, monitoring, incident response and retirement plans. The NIST AI Risk Management Framework offers a voluntary organizing approach through govern, map, measure and manage. Legal obligations vary by jurisdiction, sector, data use and system risk; consult up-to-date official rules and qualified advice rather than treating a generic checklist as compliance.
+
+### Example 2.3.1: Compare group accuracy
+
+Fictional group A has 18 correct of 20; B has 12 correct of 20. Compute rates and difference.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-2-3-responsible-ai-and-governance-example-1.svg" alt="Group A: 18/20; Group B: 12/20; Compare"}
+
+**Solution**
+
+A accuracy is 0.9, B 0.6; the difference is 0.3, or 30 percentage points. Investigate causes and sample uncertainty.
+
+```python
+a=18/20; b=12/20
+assert a==.9 and b==.6
+assert abs(a-b-.3)<1e-12
+```
+
+### Example 2.3.2: A release gate
+
+A toy application has failed a privacy test and passed accuracy. Should a release proceed under a policy requiring all checks?
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-2-3-responsible-ai-and-governance-example-2.svg" alt="Accuracy: pass; Privacy: fail; Required: both"}
+
+**Solution**
+
+The release gate fails. Do not hide privacy failure behind an average of test scores.
+
+```python
+checks={'accuracy':True,'privacy':False}
+assert not all(checks.values())
+assert [k for k,v in checks.items() if not v]==['privacy']
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

@@ -2,32 +2,61 @@
 title: "2.3 Event-Driven Architecture"
 description: "Subtopics: Event-Driven Architecture and Dead Letter Queue."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 11"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Event-Driven Architecture", "Dead Letter Queue"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 11. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+When an order is created, inventory, reporting and notification systems may react independently. Some events fail repeatedly because they are malformed. The system needs a place for failures rather than retrying forever.
+
+![2.3 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-3-concept.svg)
 
 ### 2.3.1 Event-Driven Architecture
 
-A service writes an event to a bus. Others subscribe and update their own data.
+An event describes something that happened, such as order-created; a command requests work. Producers and consumers communicate asynchronously through contracts. Use immutable event IDs, version schemas, define ordering requirements, and account for duplicates and out-of-order delivery. A transactional outbox can persist business changes and an event record in the same local transaction, then publish asynchronously with deduplication. Eventual consistency is an explicit design choice, not ignoring failures.
 
-#### Why it matters
-
-You avoid a web of synchronous calls. New subscribers can appear without changing the publisher.
-
-#### How it is used
-
-Events are past tense and immutable. Include enough data (or a pointer). Design for at-least-once delivery: consumers must be idempotent.
+```python
+events=[]
+orders={}
+def create(order_id):
+    if order_id in orders:return
+    orders[order_id]={"status":"created"}
+    events.append({"id":f"created-{order_id}","order":order_id})
+create(1);create(1)
+assert len(events)==len(orders)==1
+# In-memory illustration only: real outbox requires durable transaction.
+```
 
 ### 2.3.2 Dead Letter Queue
 
-After N retries, the broker moves the message to a DLQ. Humans or a replay job inspect it.
+A dead-letter queue holds messages that exceed retry limits, expire or cannot be processed according to configured rules. Store failure reason and identifiers, avoid sensitive payload exposure, and monitor the backlog. Repair underlying issues and replay only when safe; repeated redelivery can cause a poison-message loop. Acknowledgement and dead-letter configuration must be tested in the actual broker.
 
-#### Why it matters
+```python
+attempts=0;dlq=[]
+event={"id":"x","valid":False}
+while attempts<3:
+    attempts+=1
+    if event["valid"]:break
+else:dlq.append({"id":event["id"],"reason":"invalid"})
+assert attempts==3 and len(dlq)==1
+```
 
-One bad payload should not retry forever and hide behind “queue lag.”
+### Example 2.3.1: Apply what you learned
 
-#### How it is used
+A message repeatedly fails schema validation. After the configured three attempts, what should the system do?
 
-Alert on DLQ depth. Fix the bug or the data, then replay. Do not silently drop — that is data loss.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-3-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Route to a dead-letter or reviewed failure path according to policy. Record reason, alert when appropriate, and replay only after the cause is fixed.
+
+```python
+failed=3;max_attempts=3
+assert failed>=max_attempts
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

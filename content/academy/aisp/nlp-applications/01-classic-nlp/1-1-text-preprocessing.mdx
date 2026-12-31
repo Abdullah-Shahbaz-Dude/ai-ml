@@ -2,6 +2,48 @@
 title: "1.1 Text Preprocessing"
 description: "Subtopics: Regular Expressions, Tokenization & Normalization and Stemming & Lemmatization."
 order: 1
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 2"
 subtopics: ["Regular Expressions", "Tokenization & Normalization", "Stemming & Lemmatization"]
 ---
+
+## Start with a familiar problem
+
+A search box receives “MATH books!!” and “math books”. The same meaning can appear with different spelling, cases and punctuation. Text preprocessing chooses a useful representation without throwing away vital signals.
+
+![Raw text becomes task-specific tokens](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp01-intro.svg)
+
+### 1.1.1 Regular Expressions
+
+A regular expression describes a pattern, for example digits or letter ranges. Use it for targeted extraction or formatting. Test edge cases and Unicode: a pattern for ASCII letters does not cover every language. Do not use regex blindly to parse complex nested formats.
+
+### 1.1.2 Tokenization & Normalization
+
+Tokenization divides text into units: words, characters or subwords. Normalization may lowercase, standardize Unicode or remove selected punctuation. Choices depend on task: removing “not” or punctuation can change sentiment and meaning. Record the transformations and use the same preprocessing in training and inference.
+
+### 1.1.3 Stemming & Lemmatization
+
+Stemming applies approximate rules to reduce word endings; it may return nonwords. Lemmatization selects a dictionary form using lexical and grammatical information. Both can reduce vocabulary in classical models, but modern pretrained tokenizers often require their original input conventions. Test instead of assuming a benefit.
+
+### Example 1.1.1: Work through a small case
+
+Extract word tokens from a simple English sentence and lowercase them without removing negation.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp01-setup.svg" alt="Given input and tokens to identify"}
+
+**Solution**
+
+The regex below deliberately handles ASCII letters for this English toy example; “not” is kept as a meaningful token.
+
+```python
+import re
+sentence="I do NOT like cold tea!"
+tokens=re.findall(r"[A-Za-z]+",sentence.lower())
+assert tokens == ["i","do","not","like","cold","tea"]
+```
+
+### Example 1.1.2: Check your understanding
+
+Should every NLP task remove punctuation?
+
+**Solution**
+
+No. Punctuation may be meaningful for syntax, sentiment, code or document structure. Choose task-specific rules.

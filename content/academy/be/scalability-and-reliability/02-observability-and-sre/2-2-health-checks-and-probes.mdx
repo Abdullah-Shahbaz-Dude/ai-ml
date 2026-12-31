@@ -2,44 +2,69 @@
 title: "2.2 Health Checks & Probes"
 description: "Subtopics: Health Checks, Liveness and Readiness Probes and Readiness Probes."
 order: 2
-reference: "Beyer et al., Site Reliability Engineering"
 subtopics: ["Health Checks", "Liveness and Readiness Probes", "Readiness Probes"]
 ---
 
-> **Book reference:** Beyer et al., *Site Reliability Engineering*. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A server may be alive but still warming up, or it may be stuck and unable to handle requests. Separate checks help the platform decide whether to restart a process or temporarily withhold traffic.
+
+![process starts → startup check → ready? → send traffic](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-2-health-checks-and-probes.svg)
 
 ### 2.2.1 Health Checks
 
-`GET /health` (or a probe) returns 200 when the process can serve work. Liveness means “restart me if this fails.” Readiness means “do not send traffic yet.”
+Health checks are explicit reports of service conditions. Liveness determines whether a process should be restarted after configured failures; readiness controls eligibility for traffic. Startup checks may delay other probes until initialization succeeds. Keep checks cheap and scoped; avoid treating a remote dependency outage as proof every process needs restart. Use separate diagnostics for deep dependency status.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Without probes, the balancer keeps sending requests to a crashed or warming instance.
+The service has started but has not loaded required local configuration. Is it necessarily dead?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-2-health-checks-and-probes-example-1.svg" alt="process alive → config loading → ready?"}
 
-Keep the check fast. Do not hit the production database on every probe if that database is the thing that is down — you will flap the whole fleet. Check local process health; use a separate deeper check for dependencies.
+**Solution**
+
+No. It can be live but not ready; delay traffic until initialization completes.
 
 ### 2.2.2 Liveness and Readiness Probes
 
-Liveness failure → kubelet restarts the container. Readiness failure → the Pod stays up but leaves the Service endpoints.
+Kubernetes uses startup, liveness and readiness probes. A failing readiness probe removes a Pod from ordinary Service endpoint eligibility without necessarily restarting the container. Repeated liveness failures can cause kubelet restart according to configured thresholds; startup probes protect slow-starting processes. Avoid broad dependency checks as liveness conditions to prevent cascading restart storms.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-A deadlock should restart. A warming JVM should not get traffic yet. Mixing the two causes restart loops.
+A Pod is alive but its local cache is warming. Should readiness or liveness be false?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-2-health-checks-and-probes-example-2.svg" alt="alive yes → warm no → ready no → restart no"}
 
-Readiness: can we serve? (port open, warmup done). Liveness: is the process stuck? Keep liveness dumb. Never make liveness depend on a remote database.
+**Solution**
+
+Readiness should be false for a service requiring that cache; liveness can remain true.
 
 ### 2.2.3 Readiness Probes
 
-Withhold traffic until ready.
+Readiness reflects ability to handle the intended workload, including essential initialization and appropriately bounded dependency checks. During graceful shutdown, mark an instance unready to drain new traffic, then allow in-flight work to finish within the configured deadline. A readiness check is only a signal, not full validation of all endpoints. Design thresholds and dependencies to avoid flapping.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Three Pods exist but one is warming and another is shutting down. How many eligible ready endpoints remain if the third is ready?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-2-health-checks-and-probes-example-3.svg" alt="warming → ready → draining → route to ready"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+One, under the stated readiness policy. Ensure capacity remains sufficient before replacement.
+
+### Example 4: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def state(alive,initialized,draining):
+ return dict(live=alive,ready=alive and initialized and not draining)
+assert state(True,False,False)=={"live":True,"ready":False}
+assert state(True,True,True)["ready"] is False
+assert state(True,True,False)["ready"] is True
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

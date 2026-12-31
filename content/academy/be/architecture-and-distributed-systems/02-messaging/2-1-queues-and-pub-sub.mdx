@@ -2,32 +2,53 @@
 title: "2.1 Queues & Pub/Sub"
 description: "Subtopics: Message Queues and Pub/Sub."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 11"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Message Queues", "Pub/Sub"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 11. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A document service receives many requests. It can accept a job, place it in a queue, and process later. An event about completion may need to reach several independent subscribers.
+
+![2.1 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-1-concept.svg)
 
 ### 2.1.1 Message Queues
 
-SQS, RabbitMQ, Kafka (log), Redis lists: the producer enqueues; workers dequeue and process.
+A message queue decouples producers from consumers and buffers work. A worker receives a message and acknowledges after successful processing; delivery semantics depend on broker and configuration. At-least-once delivery can repeat messages, so consumers need idempotency, bounded retries and dead-letter handling. Durable messages require appropriate publisher confirmations and storage settings. In-memory deque below illustrates FIFO order, not durable messaging.
 
-#### Why it matters
-
-Slow work (email, video, billing) should not sit on a web thread. Queues absorb spikes.
-
-#### How it is used
-
-Publish after the DB commit (or use outbox). Set visibility timeouts. Dead-letter poison messages. Scale consumers with queue depth.
+```python
+from collections import deque
+jobs=deque([{"id":"A"},{"id":"B"}])
+first=jobs.popleft()
+assert first["id"]=="A" and len(jobs)==1
+```
 
 ### 2.1.2 Pub/Sub
 
-Publish once, many subscribers.
+Publish/subscribe distributes a logical event to independently subscribed consumers, rather than one worker taking a job from a shared queue. Each subscriber may have its own queue, replay position or retention policy. A slow subscriber should not block all consumers when the architecture permits separation. Delivery, ordering and durability vary by system; events should be safe to retry.
 
-#### Why it matters
+```python
+subscribers={"analytics":[],"inventory":[]}
+event={"type":"order-created","id":1}
+for inbox in subscribers.values():inbox.append(event.copy())
+assert all(len(q)==1 for q in subscribers.values())
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 2.1.1: Apply what you learned
 
-#### How it is used
+A report-generation job should run once logically; a completion event should reach both analytics and notification consumers. Which pattern fits each?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-1-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Use a shared work queue or competing-consumer pattern for the job, plus idempotent processing. Publish the completion event to independent subscriptions. This is not a guarantee of exactly-once delivery.
+
+```python
+job_workers=1;subscribers=2
+assert job_workers==1 and subscribers==2
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

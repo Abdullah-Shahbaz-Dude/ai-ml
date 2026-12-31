@@ -2,6 +2,49 @@
 title: "1.4 AI for Science"
 description: "Subtopics: Protein Structure, Weather & Climate Models and Scientific Discovery."
 order: 4
-reference: "Beyond the book"
 subtopics: ["Protein Structure", "Weather & Climate Models", "Scientific Discovery"]
 ---
+
+## Start with a familiar problem
+
+A scientist measures several quantities, trains a model to make predictions, then compares those predictions with new experiments. Machine learning is useful when it helps produce testable explanations or accurate simulations, not when it replaces evidence.
+
+![domain04 concept illustration](/images/ai-ml/applied-vision-domain/domain04-intro.svg)
+
+### 1.4.1 Protein Structure
+
+Structure-prediction systems infer likely protein configurations from sequence and other inputs. Predicted structure and confidence are hypotheses, not a guarantee of biological function or experimental truth. Evaluate against independent structures and use experimental validation. This lesson avoids biological design or modification procedures.
+
+### 1.4.2 Weather & Climate Models
+
+Weather prediction estimates conditions over future times; climate models study longer-term distributions and processes. Learned surrogates can accelerate parts of prediction, but must be validated for spatial and temporal generalization, extreme events, calibration and physical consistency. Do not conflate weather skill with climate-projection skill.
+
+### 1.4.3 Scientific Discovery
+
+ML can rank hypotheses, detect patterns, approximate expensive simulations and suggest measurements. Keep independent validation, uncertainty, reproducibility and conservation constraints. A model can exploit dataset artifacts; compare against simple baselines and use domain expertise to interpret claims.
+
+### Example 1.4.1: Work through a small case
+
+A fictional temperature model predicts 19, 23, 22, 23 for observed 20, 22, 24, 23 degrees. Calculate mean absolute error.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/domain04-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Absolute errors are 1, 1, 2 and 0. The mean is 4/4 = 1 degree. This toy example shows an evaluation measure, not forecast skill evidence.
+
+```python
+import torch
+observed=torch.tensor([20.,22.,24.,23.])
+predicted=torch.tensor([19.,23.,22.,23.])
+mae=(observed-predicted).abs().mean()
+assert mae.item()==1
+```
+
+### Example 1.4.2: Check your understanding
+
+Is a low test MAE sufficient to prove a scientific theory?
+
+**Solution**
+
+No. It shows predictive agreement in a particular evaluation. A scientific claim also needs evidence, suitable controls, uncertainty and independent reproducibility.

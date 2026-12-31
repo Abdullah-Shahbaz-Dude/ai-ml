@@ -4,63 +4,43 @@ description: "Getting a trained PyTorch model out of the notebook: TorchScript, 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Training and Deploying TensorFlow Models at Scale": SavedModel, TF Serving, TF Lite) — shown here with the PyTorch equivalents. Written in our own words.
-
 ## Introduction
 
-A trained model sitting in a Jupyter notebook helps nobody. To be useful, it has to run **somewhere else**: on a web server answering thousands of requests, inside a mobile app, in a factory's camera, or in a C++ program. That environment might not have Python, might not have PyTorch, or might need the model to run **much faster** than in development.
+Training a model in Python is only the first part of using it elsewhere. Export captures a supported computation graph in a portable form; compilation is a different operation that speeds up execution in a compatible runtime.
 
-**Exporting** converts your model from flexible Python code into a **self-contained, optimized** form. Think of a chef's recipe notes, full of crossings-out and "add salt to taste". To open a chain of restaurants, the recipe must be turned into a precise, standard procedure any kitchen can follow without the original chef. Exporting does that for models.
-
-Before exporting, always:
-
-- put the model in **evaluation mode** (`model.eval()`), so dropout is off and batch norm uses its running statistics;
-- decide on the **input format** (shape, data type, preprocessing) the deployed model will receive;
-- keep a set of **test inputs and expected outputs**, to check the exported model gives the same answers.
+![Train, export, then choose a compatible runtime](/images/ai-ml/dl-gen-frontier/rl-10-intro.svg)
 
 ### 3.1.1 TorchScript & `torch.compile`
 
 PyTorch runs models **eagerly**: Python executes each operation one by one. That's great for development and debugging, but it ties the model to Python and misses whole-program optimizations. PyTorch offers several ways to capture a model as a **graph** of operations:
 
-**TorchScript** (the older approach, still widely used):
-
-- `torch.jit.trace(model, example_input)` runs the model once on an example input and **records** the operations. Simple, but control flow that depends on the data (an `if` on a tensor's value, a loop of variable length) is recorded only for the path taken by the example;
-- `torch.jit.script(model)` **compiles** the Python source of the model into TorchScript, keeping control flow, but supports only a subset of Python;
-- the result can be **saved** to a file and loaded **without the Python class definitions**, including from **C++** (LibTorch).
+**TorchScript** is the historical PyTorch graph capture approach. It was deprecated in PyTorch 2.5 and removed from the public Python APIs in PyTorch 2.16. Older tracing captured only the executed path through data-dependent Python branches; it could silently miss unobserved branches. Prefer supported current export APIs for new projects.
 
 **`torch.export`** (PyTorch 2.x): captures a **full, standardized graph** of the model ahead of time, with explicit support for dynamic shapes. It's the foundation for newer deployment paths such as mobile/edge runtimes (ExecuTorch) and ahead-of-time compilation.
 
-**`torch.compile`** (PyTorch 2.x) is different: it's mainly for **speed within Python**, not for exporting. Wrapping a model with `torch.compile(model)` captures graphs on the fly and generates optimized kernels (fusing operations, reducing memory traffic). Training and inference often get **1.3–2× faster** with a one-line change. The first call is slow (compilation); later calls are fast.
+**`torch.compile`** (PyTorch 2.x) is different: it's mainly for **speed within Python**, not for exporting. Wrapping a model with `torch.compile(model)` captures graphs on the fly and generates optimized kernels (fusing operations, reducing memory traffic). Performance depends on model, device, shapes and backend; measure after a warm-up. The first call can be slow because it captures and compiles the graph.
 
 ```python
 import torch
 from torch import nn
-
-model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 3)).eval()
-example = torch.randn(1, 20)
-
-traced = torch.jit.trace(model, example)          # record the operations
-traced.save("model_traced.pt")
-loaded = torch.jit.load("model_traced.pt")        # no Python class needed to load it
-print(torch.allclose(loaded(example), model(example)))
-
-exported = torch.export.export(model, (example,)) # full graph capture (PyTorch 2.x)
-print(exported.graph_module.code[:200])
-
-fast_model = torch.compile(model)                 # faster execution inside Python
-with torch.no_grad():
-    print(fast_model(example).shape)
+model = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,3)).eval()
+example = torch.randn(2,20)
+exported = torch.export.export(model, (example,))
+assert torch.allclose(exported.module()(example), model(example))
+# Eager backend demonstrates capture without expensive kernel compilation.
+compiled = torch.compile(model, backend="eager")
+assert torch.allclose(compiled(example), model(example))
 ```
 
-> 🎬 **Animation idea:** a Python model shown as a person reading a recipe line by line (eager mode). Then the recipe is "photographed" into a flowchart (graph capture); neighbouring steps merge into combined steps (kernel fusion), and the flowchart is packed into a box labelled "model.pt" that ships to a server, a phone and a C++ app.
-
-#### Example 1: Tracing and control flow
+### Example 3.1.1: Tracing and control flow
 
 A model's `forward` contains `if x.sum() > 0: return self.a(x) else: return self.b(x)`. You trace it with an example input whose sum is positive. What does the traced model do on an input with a negative sum?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-10-ex1.svg" alt="Tracing one branch may hide the other"}
+
 **Solution**
 
-Tracing only recorded the path that was taken: `self.a(x)`. The traced model **always** uses `self.a`, even for negative-sum inputs, silently giving wrong results. (PyTorch prints a tracer warning.) Use `torch.jit.script` or `torch.export` with proper control-flow support, or rewrite the logic with tensor operations like `torch.where`.
+Tracing only recorded the path that was taken: `self.a(x)`. The traced model **always** uses `self.a`, even for negative-sum inputs, silently giving wrong results. (PyTorch prints a tracer warning.) For new code, use tensor operations like `torch.where` where both branches are valid, or explicit supported control flow such as `torch.cond` with compatible branch outputs before export.
 
 ### 3.1.2 ONNX
 
@@ -73,20 +53,21 @@ Tracing only recorded the path that was taken: `self.a(x)`. The traced model **a
 This decouples **training** (PyTorch) from **serving** (whatever is fastest on the target hardware).
 
 ```python
+import tempfile
+from pathlib import Path
 import numpy as np
-import onnxruntime as ort                           # pip install onnx onnxruntime
-
-torch.onnx.export(
-    model, example, "model.onnx",
-    input_names=["features"], output_names=["logits"],
-    dynamic_axes={"features": {0: "batch"}, "logits": {0: "batch"}},   # allow any batch size
-)
-
-session = ort.InferenceSession("model.onnx", providers=["CPUExecutionProvider"])
-batch = np.random.randn(8, 20).astype(np.float32)
-onnx_out = session.run(["logits"], {"features": batch})[0]
-torch_out = model(torch.from_numpy(batch)).detach().numpy()
-print(onnx_out.shape, np.abs(onnx_out - torch_out).max())          # tiny difference (floating-point rounding)
+import onnxruntime as ort
+from torch.export import Dim
+with tempfile.TemporaryDirectory() as tmp:
+    path = str(Path(tmp) / "model.onnx")
+    torch.onnx.export(model, (example,), path, dynamo=True,
+                      input_names=["features"], output_names=["logits"],
+                      dynamic_shapes=({0: Dim("batch", min=1, max=32)},))
+    session = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+    batch = np.random.default_rng(1).normal(size=(8,20)).astype(np.float32)
+    onnx_out = session.run(["logits"], {"features": batch})[0]
+    torch_out = model(torch.from_numpy(batch)).detach().numpy()
+    assert np.allclose(onnx_out, torch_out, atol=1e-5, rtol=1e-5)
 ```
 
 Practical tips:
@@ -99,26 +80,30 @@ Practical tips:
 | Format / tool | Main purpose | Runs where |
 |---|---|---|
 | `state_dict` (.pt) | saving weights for PyTorch (Neural Networks tab, topic 4.5) | Python + PyTorch |
-| TorchScript | portable PyTorch graph | Python or C++ (LibTorch) |
+| TorchScript (legacy only) | portable PyTorch graph | Python or C++ (LibTorch) |
 | `torch.export` | standardized full graph for compilers and edge runtimes | ExecuTorch, AOT compilation |
 | `torch.compile` | speed-ups during Python training/inference | Python + PyTorch |
 | ONNX | framework-independent exchange format | ONNX Runtime, TensorRT, OpenVINO, browsers, mobile |
 
-#### Example 2: Fixed shapes
+### Example 3.1.2: Fixed shapes
 
 A text classifier is exported to ONNX with an example input of shape (1, 128) and no dynamic axes. In production, requests arrive in batches of 16 with sequence length 64. What happens?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-10-ex2.svg" alt="Exported input vs production input"}
 
 **Solution**
 
 The exported graph expects **exactly** (1, 128), so inputs of shape (16, 64) are rejected (or, in some runtimes, produce errors deep inside the graph). Re-export with **dynamic axes** for the batch and sequence dimensions (or pad/batch inputs to the fixed shape).
 
-#### Example 3: Choose an export path
+### Example 3.1.3: Choose an export path
 
 (a) A C++ robotics program must run a PyTorch policy network. (b) A web app must run a small image classifier directly in users' browsers. (c) You want faster training in your Python script without changing deployment. Which tool fits each?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-10-ex3.svg" alt="Choose a compatible runtime"}
+
 **Solution**
 
-(a) **TorchScript** loaded via LibTorch in C++ (or ONNX with ONNX Runtime's C++ API). (b) **ONNX** with **ONNX Runtime Web** (WebAssembly/WebGPU). (c) **`torch.compile`**.
+(a) **ONNX** with ONNX Runtime’s C++ API if operators are supported, or a compatible ahead-of-time PyTorch runtime. (b) **ONNX** with **ONNX Runtime Web** (WebAssembly/WebGPU). (c) **`torch.compile`**.
 
 > 💡 **Common mistake:** exporting a model while it's still in **training mode**. Dropout is then baked into the exported graph (or batch norm uses batch statistics), and predictions are random or wrong. Call `model.eval()` before tracing or exporting.
 
@@ -129,5 +114,5 @@ The exported graph expects **exactly** (1, 128), so inputs of shape (16, 64) are
 > **Key takeaways**
 > - Exporting turns a Python model into a portable, optimizable graph; call `model.eval()`, fix the input format, and verify outputs.
 > - **TorchScript** (`trace` / `script`) runs without Python class code and from C++; tracing ignores data-dependent control flow.
-> - **`torch.export`** captures full standardized graphs; **`torch.compile`** speeds up execution inside Python (often 1.3–2×).
+> - **`torch.export`** captures full standardized graphs; **`torch.compile`** speeds up execution inside Python (measure on your workload).
 > - **ONNX** decouples training from serving (ONNX Runtime, TensorRT, OpenVINO, browsers); declare dynamic axes and check opset support.

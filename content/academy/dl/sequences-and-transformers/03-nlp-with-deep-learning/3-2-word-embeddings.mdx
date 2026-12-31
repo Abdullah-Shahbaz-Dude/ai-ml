@@ -4,9 +4,11 @@ description: "Representing tokens as dense vectors that capture meaning: why one
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 13 ("Encoding Categorical Features Using Embeddings") and Ch. 16 ("Reusing Pretrained Embeddings and Language Models"). Written in our own words.
-
 ## Introduction
+
+Imagine describing a word using a short list of learned numbers rather than a huge checklist with just one tick. Similar words may acquire related vector representations, and context-dependent models can vary those vectors by sentence.
+
+![Learned vectors in a toy 2-D picture](/images/ai-ml/dl-sequences-transformers/3-2-word-embeddings.svg)
 
 After tokenization, each token is just an integer ID: "cat" might be 2,341 and "dog" 5,872. Those numbers mean nothing by themselves: 2,341 isn't "closer" to 5,872 than to anything else. The network needs a representation where **similar words look similar**.
 
@@ -42,9 +44,11 @@ print(torch.allclose(one_hot @ emb.weight, emb.weight[845]))  # True: lookup = o
 
 Embeddings are used for **any** categorical input with many values (product IDs, user IDs, zip codes), not just words.
 
-#### Example 1: Size comparison
+### Example 1: Size comparison
 
 Represent a sequence of 200 tokens from a 50,000-token vocabulary (a) as one-hot vectors, (b) with 300-dimensional embeddings. How many numbers does each take?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-2-word-embeddings-example-1.svg" alt="200 tokens · one-hot width 50,000 vs dense 300"}
 
 **Solution**
 
@@ -88,11 +92,11 @@ which ranges from −1 (opposite directions) through 0 (unrelated) to 1 (same di
 
 An important caution: embeddings learned from human text also learn **human biases** (e.g. associating certain jobs with one gender). This matters when they're used in real decisions.
 
-> 🎬 **Animation idea:** a 2-D projection of word vectors: animals cluster in one corner, countries in another, verbs elsewhere. Arrows show "man → woman" and "king → queen" running parallel; then "Paris − France + Italy" lands on "Rome".
-
-#### Example 2: Cosine similarity
+### Example 2: Cosine similarity
 
 Three tiny 3-D embeddings: cat = (2, 1, 0), dog = (2, 2, 0), car = (0, 0, 3). Compute cos(cat, dog) and cos(cat, car).
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-2-word-embeddings-example-2.svg" alt="cat=(2,1,0), dog=(2,2,0), car=(0,0,3)"}
 
 **Solution**
 
@@ -120,31 +124,33 @@ With contextual embeddings, "bank" in the two sentences above gets two **differe
 
 Today, the usual approach is not to use static embeddings at all, but to fine-tune a pretrained transformer (Chapter 05) or use its outputs as features. **Sentence embeddings** (e.g. from Sentence-BERT models) go one step further and produce one vector per **sentence**, used for semantic search and retrieval-augmented generation.
 
+This local random encoder illustrates that identical token IDs may acquire different contextual vectors. It does not demonstrate learned semantic meaning.
+
 ```python
-from transformers import AutoTokenizer, AutoModel
+import torch
+from transformers import BertConfig, BertModel
 
-tok = AutoTokenizer.from_pretrained("bert-base-uncased")
-bert = AutoModel.from_pretrained("bert-base-uncased").eval()
-
-def word_vector(sentence, word):
-    enc = tok(sentence, return_tensors="pt")
-    with torch.no_grad():
-        hidden = bert(**enc).last_hidden_state[0]          # (num_tokens, 768)
-    idx = enc.input_ids[0].tolist().index(tok.convert_tokens_to_ids(word))
-    return hidden[idx]
-
-v1 = word_vector("i sat on the river bank", "bank")
-v2 = word_vector("i opened a bank account", "bank")
-v3 = word_vector("she walked along the bank of the stream", "bank")
-cos = nn.functional.cosine_similarity
-print(f"river vs money: {cos(v1, v2, dim=0):.2f}   river vs stream: {cos(v1, v3, dim=0):.2f}")
+torch.manual_seed(0)
+# Tiny, randomly initialized contextual encoder, not a trained BERT.
+model = BertModel(BertConfig(vocab_size=12, hidden_size=16,
+    num_hidden_layers=1, num_attention_heads=2,
+    intermediate_size=32)).eval()
+# Token 3 ("bank") is at the same position in both toy contexts.
+ids = torch.tensor([[1, 3, 4, 5], [1, 3, 6, 7]])
+with torch.no_grad():
+    hidden = model(input_ids=ids).last_hidden_state
+assert hidden.shape == (2, 4, 16)
+assert not torch.allclose(hidden[0, 1], hidden[1, 1])
+print("Same input ID, two context-dependent vectors:", hidden[:, 1, :4])
 ```
 
 You'll typically find the two "riverside" uses more similar to each other than to the "money" use.
 
-#### Example 3: Static or contextual?
+### Example 3: Static or contextual?
 
 For which task would static Word2Vec-style embeddings be **least** adequate? (a) Finding words similar to "happy" for a thesaurus app. (b) Deciding whether "Apple" in a news headline refers to the company or the fruit.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-2-word-embeddings-example-3.svg" alt="Same token, different contexts"}
 
 **Solution**
 

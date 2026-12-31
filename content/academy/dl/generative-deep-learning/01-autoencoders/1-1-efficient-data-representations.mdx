@@ -4,20 +4,11 @@ description: "What an autoencoder is: an encoder that compresses data into a sma
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Efficient Data Representations", "Performing PCA with an Undercomplete Linear Autoencoder"). Written in our own words.
-
 ## Introduction
 
-Which is easier to memorize?
+Imagine sending a tiny sketch instead of a full photograph, then reconstructing an approximation. An autoencoder learns such a compact description from examples. A smaller code is useful only if it retains the information needed for your task.
 
-- (a) 40, 27, 82, 41, 124, 62, 31, 94, 47, 142
-- (b) 50, 48, 46, 44, 42, 40, 38, 36, 34, 32
-
-Sequence (b) looks just as long, but you only need to remember a **rule**: "start at 50 and count down by 2". You've **compressed** it by finding its structure.
-
-An **autoencoder** is a neural network that learns to do exactly this. It's trained to **copy its input to its output**, but through a narrow **bottleneck** that makes simple copying impossible. To succeed, it must discover the patterns in the data and store a compact **code** from which the input can be rebuilt.
-
-Autoencoders are the first family of **generative** models in this tab. They're used for dimensionality reduction, feature learning, denoising, anomaly detection and, in their variational form (topic 1.4), for generating brand-new data.
+![Compress and reconstruct a picture](/images/ai-ml/dl-gen-frontier/gen-01-intro.svg)
 
 ### 1.1.1 Encoder & Decoder
 
@@ -41,6 +32,8 @@ If the code were as large as the input, the network could just learn to copy, th
 
 An **undercomplete** autoencoder has a code with **fewer dimensions** than the input, for example 784 pixels (a 28 × 28 image) → 32 numbers → 784 pixels. The 32-number bottleneck can't hold every pixel, so the network must learn which features matter most: the stroke shapes of digits, the outline of a shoe, and so on.
 
+These small local CPU examples demonstrate the mechanics. Random synthetic tensors and short training runs do not demonstrate trained image quality.
+
 ```python
 import torch
 from torch import nn
@@ -58,7 +51,7 @@ class Autoencoder(nn.Module):
 model = Autoencoder()
 opt = torch.optim.Adam(model.parameters(), lr=1e-3)
 X = torch.rand(256, 784)                                   # stand-in for flattened images in [0, 1]
-for step in range(200):
+for step in range(20):
     recon, z = model(X)
     loss = nn.functional.binary_cross_entropy(recon, X)    # the input is the target
     opt.zero_grad(); loss.backward(); opt.step()
@@ -71,17 +64,17 @@ What you can do with the trained parts:
 - the **decoder** alone: turn codes back into data, although a plain autoencoder's codes don't form a nice space to sample new data from (topic 1.4 fixes this);
 - both: **compress** and **reconstruct**, and measure the **reconstruction error** to detect unusual inputs (topic 1.3).
 
-> 🎬 **Animation idea:** an hourglass-shaped network. A handwritten "3" enters the wide top, gets squeezed through a narrow waist of 32 glowing dots, and is rebuilt at the bottom, slightly blurry. A slider shrinks the waist to 4 dots; the reconstruction gets blurrier but still looks like a "3".
-
-#### Example 1: Compression ratio
+### Example 1.1.1: Compression ratio
 
 An autoencoder for 64 × 64 colour images uses a 256-dimensional code. What's the compression ratio? Could the bottleneck store every pixel exactly?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-01-ex1.svg" alt="A 64 × 64 colour image becomes a 256-value code"}
 
 **Solution**
 
 Input size: $64 \times 64 \times 3 = 12{,}288$ numbers. Ratio: $12{,}288 / 256 = $ **48×**.
 
-With 48 times fewer numbers, it can't store every pixel independently; it must capture the image's structure (shapes, colours, textures), and reconstructions will lose some fine detail.
+With 48 times fewer numbers, it has fewer independently adjustable coordinates. It can preserve images lying on a sufficiently low-dimensional structure, but cannot reconstruct every arbitrary image exactly; detail may be lost.
 
 ### 1.1.3 PCA with a Linear Autoencoder
 
@@ -104,7 +97,7 @@ data = data - data.mean(0)
 
 linear_ae = nn.Sequential(nn.Linear(3, 2, bias=False), nn.Linear(2, 3, bias=False))   # 3 -> 2 -> 3, no activations
 opt = torch.optim.Adam(linear_ae.parameters(), lr=1e-2)
-for _ in range(2000):
+for _ in range(100):
     loss = nn.functional.mse_loss(linear_ae(data), data)
     opt.zero_grad(); loss.backward(); opt.step()
 
@@ -113,21 +106,25 @@ pca_recon = data @ Vt[:2].T @ Vt[:2]                                     # PCA w
 print(round(loss.item(), 4), round(nn.functional.mse_loss(pca_recon, data).item(), 4))   # nearly equal
 ```
 
-#### Example 2: What gets lost?
+### Example 1.1.2: What gets lost?
 
 Data in 3-D has variances of 4.0, 1.0 and 0.01 along its three principal directions. A linear autoencoder with a 2-D code is trained to convergence with MSE. Roughly what's the mean squared reconstruction error per value (averaged over the 3 coordinates)?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-01-ex2.svg" alt="Variance along three principal directions"}
 
 **Solution**
 
 The best 2-D linear code keeps the two highest-variance directions and drops the one with variance 0.01. The total squared error per point is about 0.01, spread over 3 coordinates: about $0.01/3 \approx$ **0.0033** per value. Almost nothing is lost because the data is nearly flat.
 
-#### Example 3: Choose a code size
+### Example 1.1.3: Choose a code size
 
 An autoencoder with code size 2 gives very blurry digit reconstructions; with code size 64 the reconstructions are sharp. You want to **visualize** the dataset in a scatter plot. Which would you use, and why might you still keep the other?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-01-ex3.svg" alt="Compare two bottleneck sizes"}
+
 **Solution**
 
-Use the **2-D** code for the scatter plot: you can plot it directly, and similar digits usually cluster together. Keep the **64-D** model (or reduce its codes further with t-SNE or UMAP) for tasks that need more information, such as features for a classifier or anomaly detection.
+Use the **2-D** code for the scatter plot: you can plot it directly, and similar digits may cluster, depending on the learned representation. Keep the **64-D** model (or reduce its codes further with t-SNE or UMAP) for tasks that need more information, such as features for a classifier or anomaly detection.
 
 > 💡 **Common mistake:** making the code as large as (or larger than) the input with no other constraint. The autoencoder can then simply learn to copy, giving perfect reconstructions but useless codes. Use a bottleneck, or another constraint such as noise or sparsity (topic 1.3).
 

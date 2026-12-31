@@ -2,32 +2,51 @@
 title: "2.1 TCP/IP & UDP"
 description: "Subtopics: TCP vs UDP and UDP."
 order: 1
-reference: "Xu, System Design Interview"
+reference: "https://www.rfc-editor.org/rfc/rfc9293.html"
 subtopics: ["TCP vs UDP", "UDP"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+One client sends a series of messages across a network. What happens if the second packet arrives before the first?
+
+![TCP vs UDP illustration](/images/ai-ml/be-linux-network/2-1-concept.svg)
 
 ### 2.1.1 TCP vs UDP
 
-TCP retransmits and orders. UDP does not. HTTP and gRPC ride TCP (HTTP/3 uses QUIC over UDP).
+IP connects hosts by routing datagrams across networks. TCP and UDP are transport protocols that use port numbers to identify endpoints. TCP provides a reliable, ordered byte stream within a connection: sequence numbers, acknowledgements, retransmission and flow control help it recover from loss and manage receiver capacity. Congestion control also adapts to network conditions.
 
-#### Why it matters
+TCP does not preserve application message boundaries. A sender may write two pieces of data, yet the receiver might read both together or one part at a time. The application defines how a complete message is identified. TCP can still fail, and success of a connection does not prove that an application completed its work.
 
-Games, voice, and some telemetry want UDP. Banks want TCP (or QUIC with reliability).
+The following demonstration simulates received sequence-labeled bytes without opening a socket.
 
-#### How it is used
+```python
+arrivals=[(2,"C"),(0,"A"),(1,"B")]
+ordered="".join(value for _,value in sorted(arrivals))
+assert ordered=="ABC"
+```
 
-Default to TCP/HTTP. Use UDP when you will handle loss yourself. Open firewalls knowingly — UDP amplification is a DDoS classic.
+HTTP/1.1 and typical HTTP/2 use TCP. HTTP/3 uses QUIC over UDP, whose own protocols provide reliable streams and congestion control.
 
 ### 2.1.2 UDP
 
-Connectionless datagrams and when to use them.
+UDP sends individual datagrams, rather than a reliable stream. It uses ports and a checksum but does not itself provide delivery guarantees, retransmission, ordering or congestion control. The receiver sees discrete datagrams; a message may arrive, be duplicated, arrive out of order or not arrive at all.
 
-#### Why it matters
+Applications can choose what to do with gaps. For live audio a very late packet may be less useful than skipping it. Other protocols build reliability, security and congestion control over UDP, such as QUIC. Choosing UDP does not automatically make an application faster, and TCP is appropriate whenever reliable ordered bytes match the task.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+```python
+sent=[0,1,2,3]
+arrived=[0,2,3]
+missing=set(sent)-set(arrived)
+assert missing=={1}
+```
 
-#### How it is used
+The lab is a simulation only, not a network scan or a recommendation to implement transport security yourself.
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+### Example 2.1.1
+
+Packets labeled A, B and C arrive in the order C, A, B. How would TCP and plain UDP delivery differ?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/2-1-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+TCP's byte-stream ordering hides the out-of-order arrival from the app when recovery succeeds. UDP alone preserves datagram boundaries but does not reorder them into a reliable sequence.

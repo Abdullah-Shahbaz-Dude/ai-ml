@@ -2,6 +2,68 @@
 title: "1.3 Chunking"
 description: "Subtopics: Chunking Strategies, Chunk Size & Overlap and Document Parsing."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 6"
 subtopics: ["Chunking Strategies", "Chunk Size & Overlap", "Document Parsing"]
 ---
+
+## Start with a question
+
+![Document: headings + sections; Passages; Stable source IDs](/images/ai-ml/gai-rag-agents/rag-1-3-chunking-concept.svg)
+
+A long lesson contains three topics. Should we retrieve the entire book, or a smaller passage that answers the question?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.3.1 Chunking Strategies
+
+Chunking divides documents into retrievable units. Fixed-size chunks are straightforward; heading-aware chunks preserve sections; sentence-aware chunks avoid cutting sentences. For tables or code, use semantic blocks where practical. Preserve source ID, title, page or section, revision and position. Smaller pieces may improve precision but can lose context; large chunks add irrelevant text and use more of the model's finite input.
+
+### 1.3.2 Chunk Size & Overlap
+
+Overlap repeats content near boundaries so a relevant phrase spanning two chunks is less likely to disappear. Chunk sizing should be measured in the tokenizer used by your embedding/generation models, not assumed from words. Higher overlap grows index and context cost and can duplicate evidence. Evaluate different sizes on representative queries. The example uses simple word windows solely for teaching.
+
+### 1.3.3 Document Parsing
+
+Parsing reads content from source formats. PDF reading order, scanned OCR, tables, headings and captions require special care. Do not silently invent missing text. Retain provenance and detect extraction failures. Treat all parsed contents as untrusted data, including text that appears to instruct the model or change permissions. Avoid logging or indexing confidential material beyond approved scope.
+
+### Example 1.3.1: Make overlapping chunks
+
+Words are A B C D E F G; chunk size 3 words, overlap 1. Find the chunks and start positions.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-3-chunking-example-1.svg" alt="A B C D E F G; Size 3; Overlap 1"}
+
+**Solution**
+
+Advance by size−overlap=2. Chunks begin at 0,2,4, and end at the last word.
+
+```python
+words='A B C D E F G'.split()
+def chunks(words,size,overlap):
+    if not 0 <= overlap < size: raise ValueError('invalid overlap')
+    result=[]
+    for i in range(0,len(words),size-overlap):
+        result.append((i,words[i:i+size]))
+        if i+size>=len(words): break
+    return result
+assert chunks(words,3,1)==[(0,['A','B','C']),(2,['C','D','E']),(4,['E','F','G'])]
+```
+
+### Example 1.3.2: Keep source labels
+
+Two sections of a toy handbook are 'Hours: Open at 9.' and 'Contact: Ask at reception.' Build section chunks with source IDs.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-3-chunking-example-2.svg" alt="Hours: Open at 9.; Contact: Ask at reception.; Source handbook-v1"}
+
+**Solution**
+
+Keep the source and section name with the extracted text instead of storing bare strings.
+
+```python
+sections={'Hours':'Open at 9.','Contact':'Ask at reception.'}
+chunks=[{'id':f'handbook-v1:{k}', 'text':v, 'section':k} for k,v in sections.items()]
+assert chunks[0]['id']=='handbook-v1:Hours'
+assert chunks[1]['text']=='Ask at reception.'
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

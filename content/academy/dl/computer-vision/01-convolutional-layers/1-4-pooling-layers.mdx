@@ -4,11 +4,11 @@ description: "Shrinking feature maps by summarizing small regions: max and avera
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Pooling Layers"). Written in our own words.
-
 ## Introduction
 
-After a convolution, a feature map tells you where a pattern appears, pixel by pixel. Often you don't need that much detail: knowing that "there's a vertical edge somewhere in this 2 × 2 area" is enough. **Pooling layers** shrink feature maps by **summarizing** small regions with a single number.
+Imagine reducing a 4×4 patch to a 2×2 map. Max pooling chooses the strongest value in each small window; average pooling calculates its mean. Both reduce spatial detail.
+
+![Four 2×2 pooling windows](/images/ai-ml/dl-vision/1-4-concept.svg)
 
 Think of describing a city map to someone. You don't list every house; you say "this neighbourhood has a park, that one has shops". Pooling does the same: each small neighbourhood of the feature map is summarized, so later layers work with a smaller, more general picture.
 
@@ -41,15 +41,15 @@ Max vs average:
 
 Modern architectures often replace inner pooling layers with **stride-2 convolutions**, which downsample while learning how to do it.
 
-> 🎬 **Animation idea:** a coloured 4 × 4 feature map. A 2 × 2 window jumps across it in four moves; in each window the biggest number glows and flies into a 2 × 2 output grid. Then the same input repeats with averages flowing out instead.
-
-#### Example 1: Pool by hand
+### Example 1: Pool by hand
 
 Apply 2 × 2 max pooling and 2 × 2 average pooling (stride 2) to:
 
 $$
 \begin{pmatrix} 0 & 8 & 1 & 1 \\ 2 & 2 & 1 & 5 \\ 3 & 3 & 0 & 0 \\ 3 & 7 & 0 & 4 \end{pmatrix}
 $$
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-4-example-1.svg" alt="Compute max and average"}
 
 **Solution**
 
@@ -93,9 +93,11 @@ print(head(torch.randn(2, 512, 7, 7)).shape)     # torch.Size([2, 10])
 print(head(torch.randn(2, 512, 10, 14)).shape)   # also works: torch.Size([2, 10])
 ```
 
-#### Example 2: Parameters saved
+### Example 2: Parameters saved
 
 A CNN's last feature maps are 512 × 7 × 7. Compare the number of weights for (a) flattening and connecting to a 1,000-class dense layer, and (b) global average pooling followed by a 1,000-class dense layer. Ignore biases.
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-4-example-2.svg" alt="Dense head weights"}
 
 **Solution**
 
@@ -119,9 +121,11 @@ A useful distinction:
 - **equivariance**: when the input shifts, the output shifts in the same way (convolution);
 - **invariance**: when the input shifts, the output doesn't change (pooling, approximately; global pooling, much more).
 
-#### Example 3: Shift and pool
+### Example 3: Shift and pool
 
 A 1-D feature map is $(0, 9, 0, 0)$. After shifting by one position it becomes $(0, 0, 9, 0)$. Apply max pooling with window 2 and stride 2 to both. Is the output the same? What about a shift of $(0, 9, 0, 0) \to (9, 0, 0, 0)$?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-4-example-3.svg" alt="Shifted 1-D feature maps"}
 
 **Solution**
 
@@ -142,3 +146,16 @@ Pooling gives invariance only to small shifts that stay within a window. Global 
 > - **Max pooling** keeps the strongest response; **average pooling** keeps the mean.
 > - **Global average pooling** turns each map into one number, replacing huge dense heads and allowing any input size.
 > - Pooling gives limited invariance to small shifts but discards location detail; many modern nets downsample with stride-2 convolutions instead.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch.nn.functional import max_pool2d, avg_pool2d
+x=torch.tensor([[[[0.,8,1,1],[2,2,1,5],[3,3,0,0],[3,7,0,4]]]])
+assert torch.equal(max_pool2d(x,2),torch.tensor([[[[8.,5],[7,4]]]]))
+assert torch.allclose(avg_pool2d(x,2),torch.tensor([[[[3.,2],[4.,1]]]]))
+```

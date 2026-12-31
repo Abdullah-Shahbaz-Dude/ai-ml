@@ -4,9 +4,11 @@ description: "When training blows up: the usual causes of NaN losses and diverge
 order: 3
 ---
 
-> **Book reference:** Beyond the book (Géron discusses exploding gradients and clipping in Ch. 11). Written in our own words.
-
 ## Introduction
+
+![How can one nonfinite number spread through a whole network?](/images/ai-ml/dl-training-networks/4-3-nans-divergence-and-loss-spikes-concept.svg)
+
+How can one nonfinite number spread through a whole network?
 
 The most dramatic training failure is a loss that suddenly becomes `nan` ("not a number") or `inf`. Once a single `nan` appears, it spreads: every weight it touches becomes `nan` on the next update, and the whole run is ruined. A milder cousin is the **loss spike**: the loss jumps up sharply, then slowly recovers, wasting training time and sometimes leaving the model worse.
 
@@ -27,9 +29,11 @@ Think of a smoke alarm in a kitchen. The alarm (the `nan`) tells you something w
 
 Why prefer the built-in losses? `nn.CrossEntropyLoss` takes **raw logits** and combines log-softmax and the loss in one numerically stable step; computing `softmax` yourself and then `log` can produce $\ln 0$ when a probability rounds to zero.
 
-#### Example 1: Why is it unstable?
+### Example 4.3.1: Why is it unstable?
 
 A student computes the classification loss as `-(torch.log(torch.softmax(logits, 1)) * onehot).sum(1).mean()`. It works at first, then gives `inf` once the model becomes very confident. Why, and what's the fix?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-3-nans-divergence-and-loss-spikes-example-1.svg" alt="Log(softmax(logits)) × one-hot"}
 
 **Solution**
 
@@ -83,11 +87,11 @@ except RuntimeError as err:
 - check whether spikes follow a rise in the gradient norm or in the size of some layer's activations (e.g. attention logits growing very large);
 - common remedies: lower the peak learning rate, longer warm-up, gradient clipping, **pre-norm** layer normalization (Sequences tab, topic 4.4), and, as a last resort, rolling back to an earlier checkpoint and **skipping** the offending batches.
 
-> 🎬 **Animation idea:** a network diagram with values flowing through it. One input cell turns red ("nan"); at the next layer, every connected neuron turns red; after one update, every weight is red. Then rewind: hooks placed on each layer light up a warning on the very first red layer, and the timeline highlights the step where the gradient norm started climbing.
-
-#### Example 2: Read the warning signs
+### Example 4.3.2: Read the warning signs
 
 Training runs fine for 2,000 steps, then the loss becomes `nan`. The gradient norm was around 1 for most of training but rose to 300 in the 50 steps before the `nan`. What's the likely cause, and what are two fixes?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-3-nans-divergence-and-loss-spikes-example-2.svg" alt="Step 2000: NaN; grad 1→300"}
 
 **Solution**
 
@@ -108,9 +112,11 @@ When training misbehaves, work through this order. Each step is cheap and rules 
 
 Changing one thing at a time matters: if you change the learning rate, the augmentation and the model size together and the run improves, you don't know which change helped, and if it gets worse, you don't know which one broke it.
 
-#### Example 3: Which step first?
+### Example 4.3.3: Which step first?
 
 A new model's loss is `nan` from the **very first** step, before any update. Which items on the checklist are most likely, and which can you skip?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-3-nans-divergence-and-loss-spikes-example-3.svg" alt="NaN from first forward pass"}
 
 **Solution**
 

@@ -4,11 +4,11 @@ description: "The settings that control a convolution's output size: stride, pad
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Convolutional Layers": zero padding, stride, receptive fields). Written in our own words.
-
 ## Introduction
 
-A convolution has a few settings that control **how big** the output is and **how much** of the image each output value "sees". Getting the shapes right is half the battle when building a CNN. Most error messages in vision code are shape mismatches.
+A filter may move one pixel or jump two pixels at a time. Padding adds border pixels so that the filter can reach the edges. Together these choices determine output height and width.
+
+![Zero-padded image and receptive window](/images/ai-ml/dl-vision/1-3-concept.svg)
 
 Think of mowing a lawn with a small mower. The **stride** is how far you move between passes (overlapping a lot, or leaving gaps). **Padding** is like adding a strip of path around the lawn so the mower can reach the very edges. The **channels** are like having several different mowers (filters), each leaving its own pattern.
 
@@ -32,8 +32,6 @@ Without padding, a 3 × 3 filter can't be centred on the edge pixels, so the out
 
 PyTorch accepts `padding="same"` for stride 1. Other padding modes copy or mirror edge pixels instead of using zeros (`padding_mode="reflect"`), which can reduce edge artefacts in image-to-image tasks.
 
-> 🎬 **Animation idea:** a 5 × 5 grid with a 3 × 3 filter. First with no padding: the filter visits 3 × 3 positions and the output grid is small. Then a ring of grey zero-cells appears around the input, the filter visits 5 × 5 positions, and the output matches the input size. Finally the stride changes to 2 and the filter hops, producing a 3 × 3 output.
-
 ### 1.3.3 Colour Channels & Output Shapes
 
 The **output height** (and similarly the width) is:
@@ -51,9 +49,11 @@ A convolution's input and output, in PyTorch:
 
 Images loaded with PIL or OpenCV are usually **height × width × channels** ("channels last"); `transforms.ToTensor()` converts them to PyTorch's **channels × height × width** ("channels first").
 
-#### Example 1: Output size
+### Example 1: Output size
 
 An input is 32 × 32. Compute the output size for: (a) $k=3$, $p=1$, $s=1$; (b) $k=3$, $p=0$, $s=1$; (c) $k=3$, $p=1$, $s=2$; (d) $k=7$, $p=3$, $s=2$ on a 224 × 224 input.
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-3-example-1.svg" alt="Output size inputs"}
 
 **Solution**
 
@@ -62,9 +62,11 @@ An input is 32 × 32. Compute the output size for: (a) $k=3$, $p=1$, $s=1$; (b) 
 - (c) $\lfloor(32 + 2 - 3)/2\rfloor + 1 = \lfloor 15.5\rfloor + 1 = $ **16** (halved).
 - (d) $\lfloor(224 + 6 - 7)/2\rfloor + 1 = \lfloor 111.5\rfloor + 1 = $ **112**. (This is ResNet's first layer.)
 
-#### Example 2: Track a shape through layers
+### Example 2: Track a shape through layers
 
 A (1, 3, 64, 64) image goes through: Conv(3→32, k=3, p=1, s=1), then Conv(32→64, k=3, p=1, s=2), then Conv(64→128, k=3, p=1, s=2). What's the final shape?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-3-example-2.svg" alt="Track shape"}
 
 **Solution**
 
@@ -100,13 +102,15 @@ The **receptive field** of a neuron is the region of the **original input image*
 
 Strides and pooling make the receptive field grow **much faster**: after a stride-2 layer, each step in the next layer jumps 2 pixels in the original image.
 
-Why it matters: to recognize a large object, the deep neurons must have a receptive field **as big as the object**. That's why CNNs alternate convolutions with downsampling.
+Why it matters: larger receptive fields allow deeper units to use more context, although pooled and distributed representations can also combine evidence across locations. That's why CNNs alternate convolutions with downsampling.
 
-A famous insight from VGG (topic 2.2): **two stacked 3 × 3 convolutions** have the same 5 × 5 receptive field as **one 5 × 5** convolution, but use fewer parameters ($2 \times 9 = 18$ vs $25$ per channel pair) and add an extra non-linearity.
+A famous insight from VGG (topic 2.2): **two stacked 3 × 3 convolutions** have the same 5 × 5 receptive field as **one 5 × 5** convolution, but use fewer parameters ($2 \times 9 = 18$ vs $25$ per channel pair when channel widths match) and add an extra non-linearity.
 
-#### Example 3: Receptive field growth
+### Example 3: Receptive field growth
 
 Three 3 × 3 conv layers with stride 1 are stacked. What's the receptive field of a neuron in layer 3? How many weights per channel pair do they use, compared with a single 7 × 7 layer?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-3-example-3.svg" alt="Receptive field layers"}
 
 **Solution**
 
@@ -125,3 +129,16 @@ Weights: three 3 × 3 layers use $3 \times 9 = 27$ per channel pair; one 7 × 7 
 > - **Padding** (usually zeros) controls shrinkage; padding $(k-1)/2$ with stride 1 keeps the size ("same").
 > - Output size: $\lfloor (H + 2p - k)/s \rfloor + 1$; output channels = number of filters; PyTorch uses $N \times C \times H \times W$.
 > - The **receptive field** grows with depth, and much faster with strides/pooling; stacks of 3 × 3 filters are efficient.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch import nn
+x=torch.zeros(1,3,32,32)
+for padding,stride,size in [(1,1,32),(0,1,30),(1,2,16)]:
+    assert nn.Conv2d(3,4,3,stride=stride,padding=padding)(x).shape[-2:]==(size,size)
+```

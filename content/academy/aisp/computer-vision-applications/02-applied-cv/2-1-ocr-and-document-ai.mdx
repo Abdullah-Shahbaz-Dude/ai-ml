@@ -2,6 +2,50 @@
 title: "2.1 OCR & Document AI"
 description: "Subtopics: Text Detection, Text Recognition and Document Layout Understanding."
 order: 1
-reference: "Beyond the book"
 subtopics: ["Text Detection", "Text Recognition", "Document Layout Understanding"]
 ---
+
+## Start with a familiar problem
+
+A paper receipt has words, numbers and positions. Turning it into searchable text requires finding where text is, reading it, then interpreting how the fields relate. A text-only list can lose the meaning provided by the layout.
+
+![cv04 concept illustration](/images/ai-ml/applied-vision-domain/cv04-intro.svg)
+
+### 2.1.1 Text Detection
+
+A text detector predicts regions containing text. Bounding polygons can represent rotated lines better than horizontal boxes. Evaluate detection separately from recognition with overlap or detection precision and recall. Image resolution, skew and contrast influence detection.
+
+### 2.1.2 Text Recognition
+
+A recognizer maps each detected line or word image to characters. CTC and encoder-decoder models are common approaches. Character error rate uses insertion, deletion and substitution distance normalized by reference characters. A confident incorrect number can still cause important downstream errors.
+
+### 2.1.3 Document Layout Understanding
+
+Layout systems associate labels with values, group lines into tables and preserve reading order. Structured extraction should retain provenance (page, bounding box, detected text), validate types and reconcile arithmetic. Never silently assert a field that was unreadable. For sensitive documents minimize storage and access.
+
+### Example 2.1.1: Work through a small case
+
+A fictitious invoice contains pencils totaling 40 and notebooks totaling 60, with a printed total 100. Check if extracted sum agrees.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv04-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Post-OCR validation cannot prove text is correct, but it catches contradictory arithmetic. Store field-level confidence and send inconsistent documents for review.
+
+```python
+items=[{"amount":40},{"amount":60}]
+printed_total=100
+calculated=sum(x["amount"] for x in items)
+assert calculated==printed_total
+bad_total=1000
+assert calculated!=bad_total
+```
+
+### Example 2.1.2: Check your understanding
+
+If a blurry line cannot be read, should the extraction model guess?
+
+**Solution**
+
+No. Mark it uncertain or missing and request human review rather than inventing a number.

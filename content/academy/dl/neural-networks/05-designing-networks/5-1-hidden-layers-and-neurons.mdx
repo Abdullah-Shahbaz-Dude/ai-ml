@@ -4,13 +4,12 @@ description: "How many hidden layers and how many neurons per layer? Practical r
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Number of Hidden Layers", "Number of Neurons per Hidden Layer"). Written in our own words.
 
 ## Introduction
 
-Neural networks are flexible — maybe too flexible. You can choose any number of layers, any number of neurons in each, any activation, any optimiser… How do you pick sensible values without trying millions of combinations?
+A very small network may miss patterns; a huge network can fit training noise and cost more to run. Start with a reasonable architecture and compare training with validation results before increasing complexity.
 
-The honest answer is that there's no formula. But experience has produced good **rules of thumb**, and one especially useful mindset: **start from an architecture that's known to work, make it somewhat bigger than you think you need, and control overfitting with regularization.**
+![Visual explanation for 5.1](/images/ai-ml/dl-neural/5-1-concept.svg)
 
 ### 5.1.1 How Many Layers?
 
@@ -24,11 +23,12 @@ A practical approach:
 2. increase the number of layers until the network starts **overfitting** the training set (training error keeps falling but validation error rises);
 3. then add **regularization** (dropout, weight decay, early stopping) rather than shrinking the network.
 
-> 🎬 **Animation idea:** a network diagram grows layer by layer while two curves (training and validation error) update; after a few layers, validation error stops improving, and a "dropout" toggle brings it back down.
 
-#### Example 1: Pick a starting depth
+### Example 5.1.1: Pick a starting depth
 
 Suggest a starting architecture for: (a) predicting customer churn from 25 tabular features with 20,000 rows; (b) classifying 224×224 photos into 50 plant species with 5,000 labelled images.
+
+:::question-visual{src="/images/ai-ml/dl-neural/5-1-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -49,13 +49,15 @@ Common practices:
 
 As with layers, increase the number of neurons until the network starts overfitting. In practice, adding **more layers** often pays off more than adding more neurons per layer.
 
-#### Example 2: Spot the bottleneck
+### Example 5.1.2: Spot the bottleneck
 
 A network for 10-class image recognition uses layers 784 → 512 → **3** → 512 → 10. Why is it likely to perform badly?
 
+:::question-visual{src="/images/ai-ml/dl-neural/5-1-example-2.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-The 3-neuron layer squeezes everything into **3 numbers**. Information that doesn't fit through those 3 numbers is lost, and later layers can't recover it — with 10 classes to distinguish, that's very restrictive. Remove the bottleneck or make it much wider.
+The 3-neuron layer squeezes everything into **3 numbers**. Information that doesn't fit through those 3 numbers is lost, and later layers can't recover it — for complex image features it may be overly restrictive, although three real-valued units do not mathematically prevent classification into ten classes. Remove the bottleneck or make it much wider.
 
 ### 5.1.3 Stretch-Pants Approach
 
@@ -69,13 +71,15 @@ Why it works:
 
 The trade-off is cost: bigger networks are slower to train and to run. So "big enough", not "as big as possible".
 
-#### Example 3: Choose between two runs
+### Example 5.1.3: Choose between two runs
 
-Network A (2 × 64 neurons, no dropout) reaches 88% validation accuracy, with training accuracy 90%. Network B (3 × 256 neurons, dropout 0.3, early stopping) reaches 91% validation accuracy, with training accuracy 95%. Which follows the stretch-pants idea, and which would you keep?
+Network A (2 × 64 neurons, no dropout) reaches 88% validation accuracy, with training accuracy 90%. Network B (3 × 256 neurons, dropout 0.3, early stopping) reaches 91% validation accuracy, with training accuracy 95%. Which follows the larger regularized-network approach, and which would you keep?
+
+:::question-visual{src="/images/ai-ml/dl-neural/5-1-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
-**B** — a larger network kept in check by dropout and early stopping. It has a slightly bigger train/validation gap, but its validation accuracy is higher. Keep B (unless its speed or size is a problem for deployment).
+**B** — a larger network kept in check by dropout and early stopping. It has a slightly bigger train/validation gap, but its validation accuracy is higher. B is the better candidate on this validation comparison, subject to repeated runs and deployment cost.
 
 ```python
 import torch

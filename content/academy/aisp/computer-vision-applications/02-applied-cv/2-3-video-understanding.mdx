@@ -2,6 +2,48 @@
 title: "2.3 Video Understanding"
 description: "Subtopics: Optical Flow, Action Recognition and Video Models."
 order: 3
-reference: "Szeliski, Computer Vision: Algorithms and Applications (2nd ed.), Ch. 9"
 subtopics: ["Optical Flow", "Action Recognition", "Video Models"]
 ---
+
+## Start with a familiar problem
+
+In a sequence of photos, a ball moves across the background. A still picture shows where it is, but several frames tell us how it moved. Video understanding uses both appearance and time.
+
+![cv06 concept illustration](/images/ai-ml/applied-vision-domain/cv06-intro.svg)
+
+### 2.3.1 Optical Flow
+
+Optical flow estimates apparent pixel motion between frames. Classical methods may assume brightness constancy and locally smooth small motion; learned models use larger context. Occlusions and lighting changes create ambiguity. Flow vectors are image-plane displacement, not automatically real-world speed.
+
+### 2.3.2 Action Recognition
+
+An action classifier uses temporal evidence to distinguish motions that look similar in a single frame. Sampling rate, clip duration, viewpoint and labels matter. Evaluate on independent videos or people where appropriate; randomly splitting adjacent frames can leak test information.
+
+### 2.3.3 Video Models
+
+2D CNNs followed by temporal aggregation, 3D convolutions and spatiotemporal transformers are different approaches. Longer clips and higher resolution can greatly increase computation. Select a temporal window, frame rate and latency budget using actual downstream evaluation.
+
+### Example 2.3.1: Work through a small case
+
+The detected ball center is at (2,3), (4,4), (6,5) in three equally spaced frames. Find the displacement vectors.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv06-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Subtract consecutive centers. Both displacement vectors are (2,1) image units per frame, not meters per second.
+
+```python
+import torch
+centers=torch.tensor([[2.,3.],[4.,4.],[6.,5.]])
+flow=centers[1:]-centers[:-1]
+assert torch.equal(flow,torch.tensor([[2.,1.],[2.,1.]]))
+```
+
+### Example 2.3.2: Check your understanding
+
+Can frame displacement alone provide real-world velocity?
+
+**Solution**
+
+No. You also need time interval and suitable spatial calibration or geometry.

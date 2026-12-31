@@ -4,9 +4,11 @@ description: "Stopping training at the right moment using validation performance
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Early Stopping") and Ch. 11 ("Max-Norm Regularization"). Written in our own words.
-
 ## Introduction
+
+![When validation loss starts rising, should we continue training or restore an earlier checkpoint?](/images/ai-ml/dl-training-networks/3-4-early-stopping-and-max-norm-concept.svg)
+
+When validation loss starts rising, should we continue training or restore an earlier checkpoint?
 
 Overfitting usually doesn't happen all at once. During training, the validation error first goes **down** with the training error. Then, at some point, it **levels off and starts rising** while the training error keeps falling: the network has started memorizing noise.
 
@@ -67,11 +69,11 @@ How it relates to other regularizers:
 
 A curious exception: in very large models, validation error can go down, up, and then **down again** ("**double descent**"). Patience that's too short can stop just before the second improvement. This is mostly relevant for very over-parameterized models trained a long time.
 
-> 🎬 **Animation idea:** training and validation loss curves draw themselves epoch by epoch. A green star marks each new best validation point; a counter "bad epochs: 1, 2, 3…" ticks up after the minimum; when it hits the patience, the curves freeze and a dotted line snaps back to the green star.
-
-#### Example 1: When does it stop?
+### Example 3.4.1: When does it stop?
 
 Validation losses by epoch: 0.80, 0.65, 0.58, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59. Patience = 3, min_delta = 0. When does training stop and which epoch's weights are kept? (First epoch is epoch 1.)
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-4-early-stopping-and-max-norm-example-1.svg" alt="0.80,0.65,0.58,0.55,0.56,0.54,0.57,0.58,0.59; patience 3"}
 
 **Solution**
 
@@ -80,9 +82,11 @@ Validation losses by epoch: 0.80, 0.65, 0.58, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59
 
 Training stops after **epoch 9**, and the **epoch 6** weights (0.54) are restored.
 
-#### Example 2: The effect of min_delta
+### Example 3.4.2: The effect of min_delta
 
 Same losses, but with min_delta = 0.02. What changes?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-4-early-stopping-and-max-norm-example-2.svg" alt="Same losses; min_delta=0.02"}
 
 **Solution**
 
@@ -141,9 +145,11 @@ In `nn.Linear`, each **row** of `weight` holds the incoming weights of one outpu
 
 A related idea is **weight normalization** and **spectral normalization** (used in GANs, Generative tab, topic 2.2), which control the size of whole weight matrices.
 
-#### Example 3: Apply max-norm
+### Example 3.4.3: Apply max-norm
 
 A neuron's weights are $\mathbf{w} = (4, 0, 3)$ and the max-norm is $r = 2.5$. What are the weights after the constraint is applied? What if $\mathbf{w} = (1, 1, 1)$?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-4-early-stopping-and-max-norm-example-3.svg" alt="w=(4,0,3) or (1,1,1); r=2.5"}
 
 **Solution**
 

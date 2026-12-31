@@ -4,18 +4,11 @@ description: "The core idea behind diffusion models: gradually destroy an image 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Diffusion Models"). Written in our own words.
-
 ## Introduction
 
-Imagine dropping ink into a glass of water. Over time, it **diffuses** until the water is uniformly tinted: the original drop's shape is completely gone. Running that film **backwards** would show uniform tint gathering back into a crisp drop. In physics, that reverse never happens on its own. But what if a neural network could learn to run it backwards?
+Sprinkle random specks over a picture, a little more at each step until the original is hidden. Diffusion learns how to remove noise step by step. During training the noise is known, so the denoising task has a clear target.
 
-That's the idea of **diffusion models**, the technology behind Stable Diffusion, DALL·E 2 and 3, Imagen, Midjourney and many video and audio generators:
-
-- a **forward process** gradually adds noise to an image over many steps until only pure noise remains. This needs **no learning**;
-- a network learns the **reverse process**: given a noisy image, remove a little bit of noise. Repeating this many times turns **pure random noise** into a **brand-new image**.
-
-Think of a sculptor who starts with a rough block of marble and removes a little at a time. Each cut is small and simple; after hundreds of cuts, a statue emerges. A diffusion model is a sculptor whose block is random noise and whose every cut is a small denoising step.
+![A clean image gradually loses structure](/images/ai-ml/dl-gen-frontier/gen-09-intro.svg)
 
 ### 3.1.1 Adding Noise Step by Step
 
@@ -59,11 +52,11 @@ print(noisy.shape)
 
 Other schedules exist: the **cosine schedule** (Nichol and Dhariwal, 2021) destroys information more gradually and often works better for small images.
 
-> 🎬 **Animation idea:** a photo of a cat with a timeline slider from t = 0 to t = 1,000. As the slider moves right, grain increases until the cat is unrecognizable static. Two bars beside it show the "image weight" √ᾱₜ shrinking and the "noise weight" √(1 − ᾱₜ) growing.
-
-#### Example 1: Mix image and noise
+### Example 3.1.1: Mix image and noise
 
 At some step $t$, $\bar\alpha_t = 0.64$. A pixel of the original image has value 0.5, and the sampled noise for that pixel is 1.0. What's the noisy pixel value?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-09-ex1.svg" alt="A single pixel at one diffusion step"}
 
 **Solution**
 
@@ -71,7 +64,7 @@ $\sqrt{0.64} = 0.8$ and $\sqrt{1 - 0.64} = \sqrt{0.36} = 0.6$.
 
 $x_t = 0.8 \times 0.5 + 0.6 \times 1.0 = 0.4 + 0.6 = $ **1.0**.
 
-The noisy pixel is now 40% "image contribution" and 60% "noise contribution" in value.
+Here the two arithmetic contributions are 0.4 and 0.6 for this particular pixel; in general they are signed random values, not fixed percentages.
 
 ### 3.1.2 Learning to Denoise
 
@@ -99,21 +92,25 @@ Connections:
 | diversity / mode coverage | good | risk of mode collapse | **excellent** |
 | sampling speed | one pass | one pass | **many steps** (slow; topic 3.2) |
 
-#### Example 2: What does the network see?
+### Example 3.1.2: What does the network see?
 
 During training, a clean image $\mathbf{x}_0$, a step $t = 600$ and noise $\boldsymbol\varepsilon$ are drawn, and $\mathbf{x}_{600}$ is computed. What are the network's inputs and its training target?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-09-ex2.svg" alt="Training inputs and known target"}
 
 **Solution**
 
 Inputs: the noisy image $\mathbf{x}_{600}$ and the step number $600$. Target: the noise $\boldsymbol\varepsilon$ that was mixed in. The loss is the mean squared error between the network's predicted noise and $\boldsymbol\varepsilon$ (topic 3.2).
 
-#### Example 3: Why many small steps?
+### Example 3.1.3: Why many small steps?
 
 Why don't diffusion models simply train a network to turn pure noise into an image in **one** step?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-09-ex3.svg" alt="Compare possible generation routes"}
+
 **Solution**
 
-Going from noise straight to a realistic image is an enormously hard, highly uncertain mapping (any image could come from any noise). A network trained to do it with a regression loss would output a **blurry average** of all possible images. Removing a **small** amount of noise is a much easier, nearly Gaussian step that a network can learn accurately, and chaining many such steps produces sharp samples. (Distillation methods do later compress the process into a few steps, topic 3.2.)
+Going from noise straight to a realistic image is an enormously hard, highly uncertain mapping (many clean images are plausible given a very noisy observation). A pointwise regression objective between independent noise and target images can learn an average-like prediction. One-step generative methods are possible with different objectives and distillation; iterative denoising is one practical approach. Removing a **small** amount of noise is a much easier, nearly Gaussian step that a network can learn accurately, and chaining many such steps produces sharp samples. (Distillation methods do later compress the process into a few steps, topic 3.2.)
 
 > 💡 **Common mistake:** forgetting to give the network the **time step** $t$. Without it, the network can't tell whether an image is slightly or heavily noisy, so it can't know how much noise to remove, and samples come out poorly.
 

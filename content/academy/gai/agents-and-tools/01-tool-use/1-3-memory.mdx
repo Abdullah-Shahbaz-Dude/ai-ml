@@ -2,6 +2,64 @@
 title: "1.3 Memory"
 description: "Subtopics: Conversation Memory, Long-Term Memory and Summarisation."
 order: 3
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 7"
 subtopics: ["Conversation Memory", "Long-Term Memory", "Summarisation"]
 ---
+
+## Start with a question
+
+![Recent messages; Scoped preference store; Summary](/images/ai-ml/gai-rag-agents/agents-1-3-memory-concept.svg)
+
+A learner tells an assistant their class, then later asks for suitable notes. How can the app remember relevant information without collecting everything?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.3.1 Conversation Memory
+
+Conversation memory is information supplied from recent user/assistant turns or structured session state. A model has a finite context window, so a host selects the relevant prior content within a budget. A token budget differs from a count of words or messages. Preserve exact recent corrections and trusted system policies; never let conversation history override authorization.
+
+### 1.3.2 Long-Term Memory
+
+Long-term memory persists selected facts or preferences across sessions. Store only useful, authorized information, with owner scope, timestamps and provenance. Permit correction and deletion, avoid unnecessary sensitive data, and enforce account separation. Retrieval from memory is untrusted evidence, not a source of new permissions. A preference is not standing approval for unrelated actions.
+
+### 1.3.3 Summarisation
+
+Summarization compresses older context, but may lose details, confuse chronology or invent facts. Preserve important identifiers and commitments in structured state rather than relying only on a free-text summary. Distinguish explicit statements from inference and update when the user corrects a fact. Keep recent messages plus a short relevant summary, and verify uncertain information when it matters.
+
+### Example 1.3.1: Keep recent messages
+
+Given five messages, retain the last two for a toy context window.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-3-memory-example-1.svg" alt="m1,m2,m3; m4,m5; Limit: 2 messages"}
+
+**Solution**
+
+Slice the message list to preserve the latest two. This is a message-count example, not true token accounting.
+
+```python
+messages=['m1','m2','m3','m4','m5']
+recent=messages[-2:]
+assert recent==['m4','m5']
+```
+
+### Example 1.3.2: Scope and correct a preference
+
+A and B have separate class preferences. A changes from Class 11 to Class 12. Read only A's latest value.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-3-memory-example-2.svg" alt="A: Class 11 → 12; B: Class 9; Requester: A"}
+
+**Solution**
+
+A scoped store keys facts by authenticated user. Update A's record only; B's record stays unchanged.
+
+```python
+store={'A':{'class':11},'B':{'class':9}}
+def save_preference(owner,cls):
+    if owner not in store or cls not in (9,10,11,12): raise ValueError('invalid')
+    store[owner]['class']=cls
+save_preference('A',12)
+assert store['A']['class']==12 and store['B']['class']==9
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

@@ -4,15 +4,11 @@ description: "How language models generate text one token at a time, and the dec
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Generating Shakespearean Text", "Generating Fake Shakespearean Text": temperature and sampling). Written in our own words.
-
 ## Introduction
 
-GPT-style models (Sequences tab, topic 4.5) don't write a whole paragraph at once. They generate **one token at a time**: predict a probability for every possible next token, pick one, append it to the text, and repeat. This is **autoregressive generation**: each new output depends on all the previous outputs.
+When typing a sentence, several words could reasonably come next. A language model assigns scores to candidates. Sampling settings turn those scores into different choices without changing the model weights.
 
-How you **pick** each token matters enormously. Always picking the most likely one gives safe but dull, often repetitive text. Picking randomly from the full distribution gives variety but sometimes nonsense. **Sampling strategies** like temperature, top-k and top-p let you choose a point between "predictable" and "creative".
-
-Think of a jazz musician improvising. At each beat they choose the next note. A cautious player always plays the most expected note: correct but boring. A wild player picks any note: surprising but often wrong. Great improvisers choose among the **good** options, with a bit of surprise. That's what good sampling does.
+![A prefix creates next-token probabilities](/images/ai-ml/dl-gen-frontier/gen-12-intro.svg)
 
 ### 4.1.1 Next-Token Prediction
 
@@ -52,11 +48,11 @@ $$
 
 Common choices: low temperature (0–0.3) for factual answers, code and extraction; moderate (0.7–1.0) for creative writing and brainstorming.
 
-> 🎬 **Animation idea:** a bar chart of next-word probabilities after "The cat sat on the…": "mat" tall, "sofa" medium, "moon" tiny. A temperature slider: moving left makes "mat" tower over everything; moving right flattens all bars until "moon" is almost as likely as "mat".
-
-#### Example 1: Apply temperature
+### Example 4.1.1: Apply temperature
 
 Three candidate tokens have logits (2, 1, 0). Compute the probabilities at $\tau = 1$ and $\tau = 0.5$. ($e^2 \approx 7.39$, $e^1 \approx 2.72$, $e^4 \approx 54.6$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-12-ex1.svg" alt="Given three token logits"}
 
 **Solution**
 
@@ -111,9 +107,11 @@ def generate(model, ids, max_new_tokens=20, **kw):          # works with any mod
 
 With Hugging Face models, the same settings are arguments of `model.generate(..., do_sample=True, temperature=0.8, top_p=0.9, top_k=50, repetition_penalty=1.1)` (Sequences tab, topic 5.1).
 
-#### Example 2: Build the nucleus
+### Example 4.1.2: Build the nucleus
 
 Next-token probabilities (sorted) are: 0.50, 0.25, 0.12, 0.08, 0.05. Which tokens are in the nucleus for $p = 0.9$? For $p = 0.7$?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-12-ex2.svg" alt="Given sorted next-token probabilities"}
 
 **Solution**
 
@@ -122,9 +120,11 @@ Cumulative sums: 0.50, 0.75, 0.87, 0.95, 1.00.
 - $p = 0.9$: the smallest prefix reaching 0.9 is the first **four** tokens (0.95). The 0.05 token is dropped.
 - $p = 0.7$: the first **two** tokens (0.75) are enough.
 
-#### Example 3: Choose the settings
+### Example 4.1.3: Choose the settings
 
 Suggest decoding settings for: (a) generating SQL queries from questions; (b) writing ten different slogans for a bakery.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-12-ex3.svg" alt="Compare two generation tasks"}
 
 **Solution**
 

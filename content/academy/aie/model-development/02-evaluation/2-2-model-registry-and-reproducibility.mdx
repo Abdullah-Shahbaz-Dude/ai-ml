@@ -2,6 +2,67 @@
 title: "2.2 Model Registry & Reproducibility"
 description: "Subtopics: Model Registries, Model Cards and Reproducible Builds."
 order: 2
-reference: "Treveil et al., Introducing MLOps"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Model Registries", "Model Cards", "Reproducible Builds"]
 ---
+
+## Start with a question
+
+Three model files look alike, but only one passed the required evaluation. A registry connects immutable versions with their evidence so that deployment can select a known release and return to a previous version if needed.
+
+![2.2 system illustration](/images/ai-ml/aie-system-core/model-development-2-2-concept.svg)
+
+### 2.2.1 Model Registries
+
+A model registry records named versions, artifacts, signatures, source runs, tags and approvals. Aliases can point to selected versions without changing the underlying artifact; record which version was served for each evaluation or request. Registration does not deploy a model. A production promotion should follow validation, reviewer approval, rollback preparation and access controls.
+
+```python
+registry={1:{"approved":True},2:{"approved":False}}
+alias={"champion":1}
+candidate=2
+if registry[candidate]["approved"]:alias["champion"]=candidate
+assert alias["champion"]==1
+```
+
+### 2.2.2 Model Cards
+
+A model card documents intended use, out-of-scope use, training/evaluation data summary, relevant metrics and limitations. Include known failure modes, demographic or operational considerations where appropriate and review/update date. Do not claim performance on unmeasured populations. Connect the card to an exact version, and make it accessible to people responsible for decisions.
+
+```python
+card={"version":"v1","purpose":"Toy demand estimate","limitations":["not tested on holiday demand"],"metrics":{"mae":2.1}}
+assert card["limitations"] and card["version"]=="v1"
+# Illustrative metadata, not a verified production card.
+```
+
+### 2.2.3 Reproducible Builds
+
+A reusable model release contains the exact source revision, model artifact digest, preprocessing definition, dependency lock and environment description. Build from reviewed inputs, verify expected artifact digest and run smoke tests before release. Cryptographic digests verify bytes but not whether the model is safe or authorized. Use trusted artifact formats and access controls; do not load arbitrary serialized Python objects.
+
+```python
+import hashlib
+artifact=b"toy-linear-model-weights"
+digest=hashlib.sha256(artifact).hexdigest()
+assert len(digest)==64
+assert hashlib.sha256(b"other-weights").hexdigest()!=digest
+```
+
+### Example 2.2.1: Apply what you learned
+
+Version 2 is registered but its evaluation status is pending. Version 1 is approved and currently selected. Should the registry alias move automatically?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/model-development-2-2-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+No. Registry storage is not approval. Keep the alias on version 1 until agreed checks and authorization are satisfied; retain evidence and a rollback plan.
+
+```python
+current=1
+candidate={"version":2,"approved":False}
+if candidate["approved"]:current=candidate["version"]
+assert current==1
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

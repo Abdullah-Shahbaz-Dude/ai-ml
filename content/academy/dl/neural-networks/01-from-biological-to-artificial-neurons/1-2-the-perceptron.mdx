@@ -4,13 +4,12 @@ description: "The simplest neural network: the threshold logic unit, how the per
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Perceptron"). Written in our own words.
 
 ## Introduction
 
-The **perceptron**, invented by Frank Rosenblatt in 1957, is the grandfather of all neural networks. It's one of the simplest models you can imagine — and studying it shows, in miniature, how neural networks make predictions and how they learn from mistakes.
+Suppose a smart light switches on only when the combined sensor readings exceed a threshold. How can it weight the sensors differently, and how can it change those weights after making a mistake?
 
-Picture a strict bouncer at a club deciding whether to let someone in. They consider a few things — age, dress code, guest list — give each a different importance, add them up, and let the person in only if the total passes a certain bar. That's a perceptron.
+![Visual explanation for 1.2](/images/ai-ml/dl-neural/1-2-concept.svg)
 
 ### 1.2.1 The Threshold Logic Unit
 
@@ -48,9 +47,11 @@ Use the sliders above to experiment with weights and biases. Notice how:
 
 > 📖 **Concept Library Link:** For an in-depth first-principles exploration of single neurons to deep networks, universal approximation, and matrix propagation, see [The Structure of a Neural Network: From Neuron to Network](/concepts/ai-ml/structure-of-a-neural-network).
 
-#### Example 1: Compute a TLU output
+### Example 1.2.1: Compute a TLU output
 
 A TLU has weights w = [0.6, −0.4] and bias b = −0.1. What does it output for x = [1, 1] and for x = [0, 1]?
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-2-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -71,7 +72,7 @@ While people often use the terms interchangeably in casual conversation, there a
 |---|---|---|
 | **Activation Function** | Strictly uses a **step function** (outputs a hard 0 or 1). | Uses smooth, non-linear functions like **ReLU, Sigmoid, or Tanh**. |
 | **Output Values** | **Binary only** (0 or 1, yes or no). | **Continuous numbers** (e.g. 0.87, 4.2, or -0.15). |
-| **Learning Capability** | Cannot be trained with backpropagation because a step function has no useful gradient (slope = 0 almost everywhere). | Can be trained with backpropagation and gradient descent because its activation functions are smooth and differentiable. |
+| **Learning Capability** | Cannot be trained with backpropagation because a step function has no useful gradient (slope = 0 almost everywhere). | Can be trained with backpropagation and gradient descent because many activations are differentiable almost everywhere (ReLU uses a chosen derivative at zero). |
 | **Where It Is Used** | Standalone binary classifiers and historical 1950s models. | Inside hidden and output layers of modern Artificial Neural Networks (ANNs). |
 
 **Why the Confusion Happens:**
@@ -121,11 +122,13 @@ In plain words:
 
 If it wrongly said "no", the weights of the active inputs go **up**; if it wrongly said "yes", they go **down**. It's very close to Hebb's rule from neuroscience — "cells that fire together, wire together" — but driven by errors.
 
-**Perceptron convergence theorem:** if the two classes **can** be separated by a straight line, this procedure is guaranteed to find a line that separates them perfectly (in a finite number of steps).
+**Perceptron convergence theorem:** for a finite strictly linearly separable training set with a positive fixed learning rate and repeated passes, this procedure is guaranteed to find a line that separates them perfectly (in a finite number of steps).
 
-#### Example 2: One learning step
+### Example 1.2.2: One learning step
 
 A perceptron with weights w = [0.2, −0.3], bias b = 0 and learning rate η = 0.5 sees x = [1, 2] with true label y = 1. Make the prediction and update the weights.
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-2-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -150,9 +153,11 @@ The most famous failure is the **XOR** problem (next topic): a tiny dataset with
 
 The fix turned out to be **stacking** perceptrons into layers — the **multilayer perceptron** (Chapter 02). That's why, in practice, people use logistic regression for single-layer problems and MLPs for anything harder.
 
-#### Example 3: Separable or not?
+### Example 1.2.3: Separable or not?
 
 Can a single perceptron perfectly classify these 2-D points? (a) Class 1: (2, 2), (3, 3); class 0: (0, 0), (1, 0). (b) Class 1: (0, 0), (2, 2); class 0: (0, 2), (2, 0).
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-2-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 

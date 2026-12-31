@@ -4,15 +4,17 @@ description: "Adapting a pretrained transformer to your own labelled data: addin
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 (fine-tuning pretrained transformers with Hugging Face). Written in our own words. See also Training tab, topics 5.1 and 5.3.
-
 ## Introduction
+
+Suppose a text model has already learned useful token representations. We can add a smaller classification layer and adapt it using labeled examples, while keeping separate data for evaluation. A tiny synthetic task demonstrates the same training mechanics without external data.
+
+![Adapt a representation to a label](/images/ai-ml/dl-sequences-transformers/5-2-fine-tuning-transformers.svg)
 
 A pretrained transformer already "understands" language in general, but it doesn't know **your** task: your categories, your customers' vocabulary, your definition of "urgent". **Fine-tuning** continues training the model on your labelled examples for a short time, so it specializes. Even with a few thousand examples, a fine-tuned transformer usually beats models trained from scratch by a wide margin.
 
 Think of hiring a fluent, well-read graduate and giving them a week of on-the-job training. They don't need to learn the language again; they learn your company's specific job.
 
-This topic walks through fine-tuning a text classifier end to end, in two ways: with Hugging Face's **Trainer**, and with a plain **PyTorch loop**.
+This topic explains the Trainer workflow and runs a custom PyTorch loop. The local model starts randomly initialized, so this demonstrates training mechanics, not actual transfer learning or a quality benchmark.
 
 ### 5.2.1 Classification Heads
 
@@ -31,9 +33,11 @@ A **classification head** is a small layer added on top of the pretrained body:
 
 With limited GPU memory or a very large model, use **parameter-efficient fine-tuning** (LoRA, Training tab topic 5.3) instead of updating every weight.
 
-#### Example 1: Head parameters
+### Example 1: Head parameters
 
 A RoBERTa-base model (hidden size 768) is fine-tuned for 6-class classification with a single linear head. How many new parameters does the head add? Compare with the body's ~125 million.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-2-fine-tuning-transformers-example-1.svg" alt="One linear head: 768 inputs, 6 outputs"}
 
 **Solution**
 
@@ -41,39 +45,27 @@ $768 \times 6 + 6 = $ **4,614** parameters, about 0.004% of the model. Almost al
 
 ### 5.2.2 Trainer API & Custom Loops
 
-**Option A: the Hugging Face `Trainer`.** It handles batching, the optimizer and schedule, mixed precision, multi-GPU training, evaluation, logging and checkpoints:
+**Option A: the Hugging Face `Trainer`.** It handles batching, optimizers, evaluation and checkpoint policy. In an approved environment with its optional dependencies, prepare separate datasets, construct `TrainingArguments` (including evaluation strategy and output location), pass the model, datasets and collator to `Trainer`, and call `train()` then `evaluate()`. That optional workflow is not executed here; the following creates synthetic data and checks the model/loss interface for the custom loop.
 
 ```python
-import numpy as np
-from datasets import load_dataset                      # pip install datasets evaluate
-from transformers import (AutoTokenizer, AutoModelForSequenceClassification,
-                          TrainingArguments, Trainer, DataCollatorWithPadding)
+import torch
+from transformers import BertConfig, BertForSequenceClassification
 
-checkpoint = "distilbert-base-uncased"
-data = load_dataset("imdb")                            # 25k train / 25k test movie reviews
-tokenizer = AutoTokenizer.from_pretrained(checkpoint)
-tokenized = data.map(lambda b: tokenizer(b["text"], truncation=True, max_length=256), batched=True)
-
-model = AutoModelForSequenceClassification.from_pretrained(checkpoint, num_labels=2)
-
-def compute_metrics(eval_pred):
-    logits, labels = eval_pred
-    preds = np.argmax(logits, axis=-1)
-    return {"accuracy": (preds == labels).mean()}
-
-args = TrainingArguments(
-    output_dir="imdb-distilbert", learning_rate=2e-5, per_device_train_batch_size=16,
-    num_train_epochs=2, weight_decay=0.01, warmup_ratio=0.06, eval_strategy="epoch",
-    save_strategy="epoch", load_best_model_at_end=True, metric_for_best_model="accuracy",
-    bf16=True, logging_steps=100,
-)
-trainer = Trainer(model=model, args=args,
-                  train_dataset=tokenized["train"].shuffle(seed=0).select(range(5000)),
-                  eval_dataset=tokenized["test"].shuffle(seed=0).select(range(2000)),
-                  data_collator=DataCollatorWithPadding(tokenizer),   # pads each batch dynamically
-                  compute_metrics=compute_metrics)
-trainer.train()
-print(trainer.evaluate())
+torch.manual_seed(0)
+# Tiny random model and artificial labels: mechanics only.
+def tiny_classifier():
+    return BertForSequenceClassification(BertConfig(
+        vocab_size=12, hidden_size=16, num_hidden_layers=1,
+        num_attention_heads=2, intermediate_size=32, num_labels=2))
+ids = torch.tensor([[2,4,5],[3,4,6],[2,7,8],[3,8,9],
+                    [2,4,9],[3,5,7]])
+labels = torch.tensor([0,1,0,1,0,1])
+train_ids, train_y = ids[:4], labels[:4]
+val_ids, val_y = ids[4:], labels[4:]
+model = tiny_classifier()
+out = model(input_ids=train_ids, labels=train_y)
+assert out.logits.shape==(4,2) and torch.isfinite(out.loss)
+print("initial training loss", out.loss.item())
 ```
 
 (Remove `bf16=True` on hardware without BF16 support. Older library versions call the evaluation argument `evaluation_strategy`.)
@@ -82,38 +74,34 @@ print(trainer.evaluate())
 
 ```python
 import torch
-from torch.utils.data import DataLoader
-from transformers import get_linear_schedule_with_warmup
+from torch.utils.data import DataLoader, TensorDataset
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
-train_ds = tokenized["train"].shuffle(seed=0).select(range(5000)).remove_columns(["text"]).rename_column("label", "labels")
-loader = DataLoader(train_ds.with_format("torch"), batch_size=16, shuffle=True,
-                    collate_fn=DataCollatorWithPadding(tokenizer))
-
-model = AutoModelForSequenceClassification.from_pretrained(checkpoint, num_labels=2).to(device)
-opt = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
-epochs = 2
-total = epochs * len(loader)
-sched = get_linear_schedule_with_warmup(opt, num_warmup_steps=int(0.06 * total), num_training_steps=total)
-
+model = tiny_classifier()
+loader = DataLoader(TensorDataset(train_ids,train_y),batch_size=2,shuffle=False)
+optimizer = torch.optim.AdamW(model.parameters(),lr=1e-3)
 model.train()
-for epoch in range(epochs):
-    for batch in loader:
-        batch = {k: v.to(device) for k, v in batch.items()}
-        out = model(**batch)                       # passing "labels" makes the model return a loss
-        out.loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step(); sched.step(); opt.zero_grad()
-    print("epoch", epoch, "last loss", round(out.loss.item(), 4))
+for epoch in range(3):
+    for batch, y in loader:
+        optimizer.zero_grad()
+        loss = model(input_ids=batch,labels=y).loss
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(),1.0)
+        optimizer.step()
+model.eval()
+with torch.no_grad():
+    predictions=model(input_ids=val_ids).logits.argmax(-1)
+accuracy=(predictions==val_y).float().mean()
+assert torch.isfinite(loss) and 0 <= accuracy.item() <= 1
+print("synthetic validation accuracy", accuracy.item())
 ```
 
-Both approaches produce the same kind of model; save it with `model.save_pretrained("dir")` and `tokenizer.save_pretrained("dir")`.
+Both approaches use the same PyTorch-backed model API. For actual trained checkpoints, save model and matching tokenizer together in a chosen local directory; this exercise makes no permanent files.
 
-> 🎬 **Animation idea:** a pretrained network glows blue (general knowledge). Labelled examples flow in; a small orange head attaches on top; with each epoch, the blue body tints very slightly orange while the validation accuracy gauge climbs from ~50% to ~92%, then a "best checkpoint" badge appears.
-
-#### Example 2: Steps and warm-up
+### Example 2: Steps and warm-up
 
 You fine-tune on 8,000 examples with batch size 16 for 3 epochs, using 6% warm-up. How many optimizer steps in total, and how many are warm-up?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-2-fine-tuning-transformers-example-2.svg" alt="Warm-up: 6% of updates"}
 
 **Solution**
 
@@ -145,15 +133,17 @@ Good evaluation is as important as good training.
 - check for **bias**: performance across groups (e.g. dialects, names), especially for decisions affecting people;
 - make sure there's **no leakage**: near-duplicate texts across train and test inflate scores.
 
-#### Example 3: Accuracy can mislead
+### Example 3: Accuracy can mislead
 
 A fraud-message classifier is tested on 1,000 messages, of which 50 are fraud. It labels everything "not fraud". What are its accuracy and its recall for fraud? Which metric should you report?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-2-fine-tuning-transformers-example-3.svg" alt="All predictions say not fraud"}
 
 **Solution**
 
 Accuracy $= 950 / 1{,}000 = $ **95%**. Fraud recall $= 0 / 50 = $ **0%**: it catches no fraud at all. Report **precision, recall and F1 for the fraud class** (and macro-F1), not accuracy.
 
-> 💡 **Common mistake:** fine-tuning with a learning rate typical for training from scratch (like 1e-3). It destroys the pretrained knowledge within a few hundred steps ("catastrophic forgetting"), and accuracy collapses. Use 1e-5 to 5e-5 for full fine-tuning (LoRA usually tolerates around 1e-4 to 3e-4).
+> 💡 **Common mistake:** fine-tuning with a learning rate typical for training from scratch (like 1e-3). A large learning rate can damage pretrained knowledge ("catastrophic forgetting"), and may reduce accuracy depending on data and settings. Use 1e-5 to 5e-5 for full fine-tuning (LoRA usually tolerates around 1e-4 to 3e-4).
 
 > ✅ **Check yourself:** Why is a warm-up phase useful when fine-tuning a pretrained transformer?
 >

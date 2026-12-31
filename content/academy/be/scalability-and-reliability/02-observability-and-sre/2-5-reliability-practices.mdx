@@ -2,56 +2,85 @@
 title: "2.5 Reliability Practices"
 description: "Subtopics: Chaos Engineering, Reliability Patterns, Cost Optimization and Dependency Hell."
 order: 5
-reference: "Beyer et al., Site Reliability Engineering"
 subtopics: ["Chaos Engineering", "Reliability Patterns", "Cost Optimization", "Dependency Hell"]
 ---
 
-> **Book reference:** Beyer et al., *Site Reliability Engineering*. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+Reliable services anticipate failures instead of hoping nothing goes wrong. Use controlled tests, bounded retries and timeouts, measured capacity choices and reproducible dependencies. Each safeguard has trade-offs.
+
+![failure model → guardrails → safe test → measurement](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-5-reliability-practices.svg)
 
 ### 2.5.1 Chaos Engineering
 
-Inject failure to learn.
+Chaos engineering tests whether system resilience assumptions hold under deliberately introduced failure conditions. Start with a hypothesis, steady-state metrics, authorization, minimal blast radius, stop conditions and recovery. Prefer local simulation or an isolated staging system before any live experiment. Never take down a real dependency without explicit authority. The lesson simulates failure states only.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+If a downstream service is unavailable, what should an experiment test in a safe simulation?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-5-reliability-practices-example-1.svg" alt="downstream unavailable → timeout → fallback → verify"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Whether the caller times out, falls back or fails cleanly without endless retries or leaking private data.
 
 ### 2.5.2 Reliability Patterns
 
-Timeouts, retries, bulkheads, and more.
+Timeouts limit waiting; retries can help transient errors but amplify load or duplicate side effects. Use bounded retries with backoff, jitter, deadline and idempotency where needed. Circuit breakers pause calls to repeatedly failing dependencies and allow controlled recovery. Bulkheads isolate resource pools so one workload does not exhaust all capacity. A fallback must be accurate/safe for its context.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+A dependency returns the same error three times and a policy allows at most three attempts. Should the caller retry forever?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-5-reliability-practices-example-2.svg" alt="attempt 1 → attempt 2 → attempt 3 → stop"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+No. Stop after the configured attempts and apply the approved fallback/error path.
 
 ### 2.5.3 Cost Optimization
 
-Rightsizing, reserved/spot, egress, chatty APIs, forgotten disks, and debug logging at 10 TB/day.
+Optimize cost after measuring resource use and performance requirements. Remove idle or duplicated work through review, right-size workloads, cache where appropriate, and choose suitable storage retention. Include operational labor, data transfer, reliability and migration costs. Never remove backups or reduce security just to meet a cost target without evaluating risk/authority. Figures below are illustrative, not current prices.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Cloud bills grow silently. A 10× cache miss can be a finance incident.
+A cache reduces expensive calls by half but adds its own cost and stale-data risk. What should be compared?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-5-reliability-practices-example-3.svg" alt="before work → cache cost → after work → measure tradeoff"}
 
-Tag every resource. Weekly cost review. Budgets with alerts. Optimize after you have SLOs — cheap and down is not a win.
+**Solution**
+
+Total cost plus latency, hit rate, correctness and operational complexity, not only request-count savings.
 
 ### 2.5.4 Dependency Hell
 
-A needs lib v2, B needs v1. Or a transitive package ships malware. Lockfiles exist for this.
+Dependency hell occurs when packages have incompatible version requirements or unexpected transitive changes. Isolate environments, use lockfiles and version constraints, scan dependencies, test updates in CI and record compatible runtime versions. A lockfile improves repeatability but cannot guarantee security; refresh trusted packages intentionally. Avoid blind upgrading all libraries in production. The mock example compares requirements from two components.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-“Just upgrade” can break prod. Unpinned deps can change under you on the next CI run.
+One component requires library major version 1 and another requires major version 2 in the same process. What should be checked?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-5-reliability-practices-example-4.svg" alt="component A: v1 → component B: v2 → conflict → resolve/test"}
 
-Lockfiles committed. Dependabot/Renovate in small PRs. SBOM and audit for high-risk apps. Vendor less, pin more.
+**Solution**
+
+Whether compatible versions exist or whether isolation/adaptation is needed. Never force an incompatible dependency without tests.
+
+### Example 5: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def bounded_attempt(outcomes,limit):
+ for i,ok in enumerate(outcomes[:limit],1):
+  if ok:return True,i
+ return False,min(limit,len(outcomes))
+assert bounded_attempt([False,True,True],3)==(True,2)
+assert bounded_attempt([False]*5,3)==(False,3)
+assert {1}.isdisjoint({2})
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

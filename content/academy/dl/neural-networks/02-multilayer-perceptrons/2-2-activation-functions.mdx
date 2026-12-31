@@ -4,13 +4,12 @@ description: "Why neural networks need non-linear activation functions, how sigm
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Multilayer Perceptron and Backpropagation") and Ch. 11 ("Better Activation Functions"). Written in our own words.
 
 ## Introduction
 
-After each neuron computes its weighted sum, it passes the result through an **activation function**. This small step is what gives neural networks their power. Without it, a network of any depth would be no more capable than a single straight line.
+Imagine a switch with a smooth dimmer versus a switch that turns negative signals into zero. Activation functions change the neuron output; a nonlinear change lets networks model more than one straight-line relationship.
 
-Think of activation functions as the **bends in a pipe cleaner**. A straight pipe cleaner can only make a straight line. Add bends, and you can shape it into anything — a star, a letter, a spiral. Each activation adds a "bend", and many bends together can form any shape.
+![Visual explanation for 2.2](/images/ai-ml/dl-neural/2-2-concept.svg)
 
 ### 2.2.1 Why Non-Linearity
 
@@ -58,9 +57,11 @@ Both were the standard choices until around 2010; today they're mostly used in *
 :::sim{type="neuron-lab"}
 :::
 
-#### Example 1: Evaluate activations
+### Example 2.2.1: Evaluate activations
 
 Compute sigmoid, tanh and ReLU at z = 0 and z = 2 (σ(2) ≈ 0.881, tanh(2) ≈ 0.964).
+
+:::question-visual{src="/images/ai-ml/dl-neural/2-2-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -89,9 +90,11 @@ Its weakness: a neuron whose input is always negative outputs 0 and gets **zero 
 | **GELU** | z · Φ(z) (Φ = Gaussian CDF) | smooth; standard in Transformers (BERT, GPT) |
 | **SiLU / Swish** | z · σ(z) | smooth; used in many modern CNNs and LLMs |
 
-#### Example 2: Dead ReLU
+### Example 2.2.2: Dead ReLU
 
 A ReLU neuron's weighted sum is negative for every training example. What are its output and its gradient, and why is that a problem?
+
+:::question-visual{src="/images/ai-ml/dl-neural/2-2-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -112,13 +115,15 @@ Hidden layers use ReLU-family activations, but the **output layer's** activation
 
 In PyTorch, you usually **don't** put sigmoid/softmax in the model for classification: the losses `nn.BCEWithLogitsLoss` and `nn.CrossEntropyLoss` apply them internally, in a numerically safer way. The model outputs raw scores (**logits**).
 
-#### Example 3: Pick the output layer
+### Example 2.2.3: Pick the output layer
 
 Choose the output layer for: (a) predicting tomorrow's temperature; (b) predicting which of 5 crops a field contains; (c) tagging a photo with any of 20 possible labels.
 
+:::question-visual{src="/images/ai-ml/dl-neural/2-2-example-3.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-(a) 1 neuron, **no activation** (MSE). (b) 5 neurons, **softmax** (cross-entropy). (c) 20 neurons, **sigmoid** each (binary cross-entropy per label).
+(a) 1 neuron, **no activation** (MSE). (b) 5 logits, apply **softmax only for probabilities** at inference (CrossEntropyLoss consumes logits). (c) 20 logits, apply **sigmoid only for probabilities** at inference (BCEWithLogitsLoss consumes logits).
 
 ```python
 import torch

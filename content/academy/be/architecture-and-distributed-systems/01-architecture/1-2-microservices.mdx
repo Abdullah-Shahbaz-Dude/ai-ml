@@ -2,20 +2,44 @@
 title: "1.2 Microservices"
 description: "Subtopics: Microservices."
 order: 2
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Microservices"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A growing retailer considers deploying stock and order systems independently. This can allow separate releases and scaling, but introduces network failures and consistency problems that in-process calls did not have.
+
+![1.2 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-2-concept.svg)
 
 ### 1.2.1 Microservices
 
-Independently deployable services.
+Microservices organize a system around independently deployable services with explicit contracts and ownership. They can support separate scaling and teams, but network latency, partial failure, tracing, deployment coordination and data consistency add overhead. Boundaries should match business capabilities, not tiny functions. Avoid sharing mutable database tables across service owners; define contracts, idempotency and failure behavior. A local dependency interface illustrates communication without running a real service.
 
-#### Why it matters
+```python
+class StockService:
+    def available(self,item):return {"pen":3}.get(item,0)
+def can_order(stock,item,qty):
+    return qty>0 and stock.available(item)>=qty
+assert can_order(StockService(),"pen",2)
+assert not can_order(StockService(),"pen",4)
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 1.2.1: Apply what you learned
 
-#### How it is used
+One module is rarely changed, while another needs frequent independent updates and separate scaling. Does this automatically justify microservices?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-2-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Not automatically. Estimate release bottlenecks, scaling differences, failure costs and team maturity. If modular monolith boundaries already work, process separation may add needless complexity.
+
+```python
+independent_need=True;can_operate_distributed=False
+assert not (independent_need and can_operate_distributed)
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

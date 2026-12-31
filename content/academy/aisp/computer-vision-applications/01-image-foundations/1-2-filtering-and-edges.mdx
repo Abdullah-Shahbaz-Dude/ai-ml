@@ -2,6 +2,51 @@
 title: "1.2 Filtering & Edges"
 description: "Subtopics: Linear Filtering, Edge Detection and Image Pyramids."
 order: 2
-reference: "Szeliski, Computer Vision: Algorithms and Applications (2nd ed.), Ch. 3"
 subtopics: ["Linear Filtering", "Edge Detection", "Image Pyramids"]
 ---
+
+## Start with a familiar problem
+
+A page contains light paper and dark printed marks. Pixel values change sharply at the outline of a letter. A local filter can make that change visible without first identifying the letter.
+
+![cv02 concept illustration](/images/ai-ml/applied-vision-domain/cv02-intro.svg)
+
+### 1.2.1 Linear Filtering
+
+Move a small kernel over the image and combine neighboring pixels with weights. A normalized blur kernel averages local values; a sharpening kernel emphasizes differences. PyTorch Conv2d uses cross-correlation by default, so an asymmetric kernel is not flipped. Padding controls borders; stride controls output size.
+
+### 1.2.2 Edge Detection
+
+An edge is a local change of intensity, not automatically an object boundary. Derivative filters such as Sobel estimate horizontal and vertical gradients. Magnitude combines the two directions, while nonmaximum suppression and thresholding can give thinner edge maps. Blur before differentiation can reduce noise sensitivity.
+
+### 1.2.3 Image Pyramids
+
+A pyramid stores several resolutions. Smooth before downsampling to reduce aliasing; repeat to build a Gaussian pyramid. Differences between neighboring scales can highlight detail at different sizes. Lower resolution saves computation but can erase small features.
+
+### Example 1.2.1: Work through a small case
+
+A vertical brightness step has values 10 on the left and 200 on the right. Apply the displayed horizontal Sobel kernel to the central window.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv02-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+The positive gradient response is large because the right side is much brighter. The central column receives zero weight.
+
+```python
+import torch
+import torch.nn.functional as F
+image=torch.tensor([[[[10.,10.,200.],[10.,10.,200.],[10.,10.,200.]]]])
+kernel=torch.tensor([[[[-1.,0.,1.],[-2.,0.,2.],[-1.,0.,1.]]]])
+response=F.conv2d(image,kernel)
+assert response.shape==(1,1,1,1)
+assert response.item()==760
+```
+
+### Example 1.2.2: Check your understanding
+
+What if all nine pixels equal 50?
+
+**Solution**
+
+The positive and negative weights cancel, giving zero gradient response.

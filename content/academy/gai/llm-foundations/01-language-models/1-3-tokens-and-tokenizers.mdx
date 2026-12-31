@@ -2,6 +2,70 @@
 title: "1.3 Tokens & Tokenizers"
 description: "Subtopics: Tokenization, Subword Tokenizers and Token Counts & Costs."
 order: 3
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 2"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Tokenization", "Subword Tokenizers", "Token Counts & Costs"]
 ---
+
+## Start with a question
+
+A sentence is converted into IDs before the model can process it. The computer's pieces need not match words: a rare word may be split into smaller parts, and punctuation can be a token.
+
+![1.3 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-1-3-concept.svg)
+
+### 1.3.1 Tokenization
+
+A tokenizer maps text to integer token IDs and back using a defined vocabulary and processing rules. A word tokenizer is easy to demonstrate but handles novel words poorly. Character or byte tokenization can cover more inputs, at the cost of longer sequences. Real tokenizer behavior depends on the selected model, including special tokens, whitespace and Unicode handling.
+
+```python
+vocab={"sun":3,"light":8,"is":2,"bright":9,"!":4}
+pieces=["sun","light","is","bright","!"]
+ids=[vocab[p] for p in pieces]
+assert ids==[3,8,2,9,4]
+assert len(ids)==5
+```
+
+### 1.3.2 Subword Tokenizers
+
+Subword algorithms balance common longer pieces with reusable shorter units. Byte-pair encoding repeatedly merges adjacent pairs according to learned rules, so a common suffix may become a token. WordPiece and unigram models use different learning criteria. Production tokenizers may operate on bytes, with normalization and special token policies. This toy merge shows just one rule, not full tokenizer training.
+
+```python
+def merge_pair(parts,a,b):
+    result=[];i=0
+    while i<len(parts):
+        if i+1<len(parts) and parts[i]==a and parts[i+1]==b:
+            result.append(a+b);i+=2
+        else:
+            result.append(parts[i]);i+=1
+    return result
+assert merge_pair(list("sunsun"),"s","u")==["su","n","su","n"]
+```
+
+### 1.3.3 Token Counts & Costs
+
+Token counts vary across languages, scripts, formatting and tokenizers. A context budget includes the full serialized prompt plus generated output, with provider-specific accounting for tools and other tokens. Pricing often distinguishes input and output tokens, cached tokens and other operations. Never estimate exact costs with whitespace splitting alone; count using the actual tokenizer and check the provider's current pricing. The rate below is hypothetical.
+
+```python
+input_tokens,output_tokens=1500,400
+in_rate,out_rate=.50,2.00 # hypothetical USD per million
+cost=(input_tokens*in_rate+output_tokens*out_rate)/1_000_000
+assert abs(cost-.00155)<1e-12
+print(cost)
+```
+
+### Example 1.3.1: Apply what you learned
+
+A tokenizer produces 1,200 input tokens and the response 300. At fictional rates $1 per million input and $3 per million output tokens, estimate cost.
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-1-3-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Input costs 0.0012 dollars; output costs 0.0009 dollars. Total 0.0021 dollars, excluding any extra provider charges or cached-token policies.
+
+```python
+assert abs((1200+3*300)/1_000_000-.0021)<1e-12
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

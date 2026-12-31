@@ -4,19 +4,11 @@ description: "An alternative to attention for very long sequences: the continuou
 order: 3
 ---
 
-> **Book reference:** Beyond the book. Written in our own words. See also Sequences tab, topics 1.4 and 5.3.
-
 ## Introduction
 
-Transformers are brilliant, but their attention cost grows with the **square** of the sequence length (Sequences tab, topic 5.3). For a million-token DNA sequence, hours of audio, or a very long document, that becomes impractical. RNNs (Sequences tab, Chapter 01) scale **linearly** and need only a fixed-size memory, but they're slow to train (step by step) and forget long-range information.
+A reader keeps a running mental summary of a long passage instead of rereading every prior word. A state-space model keeps and updates a hidden state as inputs arrive. The state is compact, so exact recall is not automatic.
 
-**State space models (SSMs)** aim for the best of both:
-
-- like an **RNN**, they keep a fixed-size **state** that's updated at each step, so generation costs the same per token no matter how long the context is;
-- unlike a classic RNN, their update is **linear** in a special structured way, so the whole sequence can be computed **in parallel** during training (like a long convolution);
-- with careful design, they remember information over **very long** ranges.
-
-Think of a ship's navigator using dead reckoning. They keep a compact record of the ship's state (position, speed, heading) and update it with each new measurement, without re-reading the entire logbook. An SSM keeps a compact, well-designed state that summarizes the whole history.
+![A state passes down an input sequence](/images/ai-ml/dl-gen-frontier/rl-08-intro.svg)
 
 ### 2.3.1 Long-Sequence Modelling
 
@@ -41,9 +33,11 @@ Because this recurrence is **linear** (no non-linearity inside the loop), you ca
 - **training**: compute the whole sequence at once as a long convolution (fast and parallel, using FFTs) or with a parallel scan;
 - **inference / generation**: run the recurrence one step at a time with a fixed-size state (fast and memory-light, no growing KV cache).
 
-#### Example 1: Run the recurrence
+### Example 2.3.1: Run the recurrence
 
 A 1-D SSM has $\bar{A} = 0.5$, $\bar{B} = 1$, $C = 2$, and starts with $x_0 = 0$. The inputs are $u_1 = 4$, $u_2 = 0$, $u_3 = 0$. Compute $y_1, y_2, y_3$.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-08-ex1.svg" alt="Recurrence inputs"}
 
 **Solution**
 
@@ -99,11 +93,11 @@ print(torch.allclose(ssm_scan(u, A_bar, B_bar, C), ssm_conv(u, A_bar, B_bar, C),
 
 The check at the end confirms the key property: the recurrent view and the convolutional view give **identical** outputs, so the model can be trained in parallel and run as an RNN.
 
-> 🎬 **Animation idea:** two views of the same model side by side. Left: an RNN-style chain where a small state box is updated token by token. Right: a long convolution kernel sliding over the whole sequence at once. Both produce the same output line. Then a "selective" switch is flipped: the kernel disappears, and the state box's update gates open or close depending on each token's colour.
-
-#### Example 2: Memory with selectivity
+### Example 2.3.2: Memory with selectivity
 
 In a selective SSM, suppose the effective decay per step is $\bar{a} = e^{-\Delta}$ for some fixed positive rate. For a filler token the model chooses $\Delta = 0.01$; for an important token it chooses $\Delta = 3$. Roughly how much of the existing state is kept in each case? ($e^{-0.01} \approx 0.99$, $e^{-3} \approx 0.05$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-08-ex2.svg" alt="Given step-size choices"}
 
 **Solution**
 
@@ -125,13 +119,15 @@ Good fits for SSMs and hybrids: **very long sequences** (genomics, audio, long t
 
 The current consensus is roughly: pure attention is still the most versatile choice, pure SSMs are very efficient but weaker at precise recall, and **hybrid** architectures combining a few attention layers with many SSM-style layers are a strong middle ground.
 
-#### Example 3: Choose an architecture
+### Example 2.3.3: Choose an architecture
 
 (a) A model must read a 1-million-base-pair DNA sequence and predict gene activity. (b) A model must answer questions by quoting exact sentences from a 2,000-token contract. Which architecture family would you lean towards?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-08-ex3.svg" alt="Compare two long-sequence tasks"}
+
 **Solution**
 
-(a) An **SSM** (or SSM-based hybrid): the sequence is extremely long, and linear scaling makes it feasible where full attention would be far too costly. (b) A **transformer** (or hybrid with attention): the input is modest, and exact retrieval of specific earlier tokens is attention's strength.
+(a) An **SSM** (or SSM-based hybrid): the sequence is extremely long, and linear sequence-time scans can be useful where dense attention is costly, though practical feasibility depends on hardware, model size, state and task. (b) A **transformer** (or hybrid with attention): the input is modest, and exact retrieval of specific earlier tokens is attention's strength.
 
 > 💡 **Common mistake:** assuming "linear-time" models are automatically better for every long-context task. A fixed-size state must compress the whole history; tasks that need exact recall of arbitrary details from far back can suffer. Benchmark on the real task.
 

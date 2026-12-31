@@ -4,11 +4,12 @@ description: "Build networks in PyTorch with nn.Module, stack layers quickly wit
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Building Complex Models Using the Functional API", "Using the Subclassing API") and Ch. 12 ("Custom Layers", "Custom Models") — shown here with PyTorch. Written in our own words.
 
 ## Introduction
 
-In PyTorch, every building block of a network — a single layer, a group of layers, a whole model — is a **module**. Modules are like LEGO pieces: small ones (a linear layer, an activation) snap together into bigger ones (a block), which snap together into a full model. And every module keeps track of its own **parameters**, so the optimizer knows exactly what to train.
+Instead of coding every weighted sum yourself, you can use PyTorch layers and connect them into a network. Modules keep parameters organized so an optimizer can find them.
+
+![Visual explanation for 4.2](/images/ai-ml/dl-neural/4-2-concept.svg)
 
 ### 4.2.1 `nn.Module`
 
@@ -47,11 +48,12 @@ What `nn.Module` gives you for free:
 - **train/eval modes** — `model.train()` and `model.eval()` switch layers like dropout and batch norm (topic 4.3);
 - **saving and loading** — `model.state_dict()` (topic 4.5).
 
-> 🎬 **Animation idea:** LEGO-style blocks labelled `Linear`, `ReLU`, `Linear` snapping together into a bigger block labelled `MLP`; a parameter counter on each block adds up into the total.
 
-#### Example 1: Count parameters
+### Example 4.2.1: Count parameters
 
 How many parameters does `MLP(n_in=10, n_hidden=20, n_out=3)` from the code above have?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-2-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -62,6 +64,7 @@ hidden1: 10 × 20 + 20 = 220. hidden2: 20 × 20 + 20 = 420. output: 20 × 3 + 3 
 For simple "one layer after another" networks, **`nn.Sequential`** saves you writing a class:
 
 ```python
+from torch import nn
 model = nn.Sequential(
     nn.Linear(8, 50),
     nn.ReLU(),
@@ -97,6 +100,9 @@ Writing a class lets you build models that **aren't** a simple stack:
 - **custom layers** with their own learnable parameters (`nn.Parameter`).
 
 ```python
+import torch
+from torch import nn
+
 class ResidualBlock(nn.Module):
     """A small block whose input is added back to its output (a skip connection)."""
     def __init__(self, dim):
@@ -130,17 +136,21 @@ model = WideAndDeep(n_wide=5, n_deep=6)
 print(model(torch.randn(4, 5), torch.randn(4, 6)).shape)  # torch.Size([4, 1])
 ```
 
-#### Example 2: Sequential or a class?
+### Example 4.2.2: Sequential or a class?
 
 Which needs a custom `nn.Module` class? (a) Linear → ReLU → Linear → ReLU → Linear; (b) a model taking a product photo and a price, outputting a category and a quality score; (c) a block that adds its input to its output.
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-2-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
 (a) `nn.Sequential` is enough. (b) **Class** — two inputs and two outputs. (c) **Class** (or a small custom module) — the skip connection isn't a plain stack.
 
-#### Example 3: Forgotten registration
+### Example 4.2.3: Forgotten registration
 
 A student stores layers in a plain Python list: `self.layers = [nn.Linear(10, 10) for _ in range(3)]`. The model trains, but these layers never change. Why?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-2-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 

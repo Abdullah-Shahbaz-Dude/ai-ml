@@ -2,6 +2,51 @@
 title: "1.2 n-gram Language Models"
 description: "Subtopics: n-grams, Smoothing and Perplexity."
 order: 2
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 3"
 subtopics: ["n-grams", "Smoothing", "Perplexity"]
 ---
+
+## Start with a familiar problem
+
+Predict a missing word from its immediate neighbors: “hot ___”. In a simple language model, count what follows the previous word in a collection of sentences. This is an approachable baseline before neural language models.
+
+![Use local token context to score next words](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp02-intro.svg)
+
+### 1.2.1 n-grams
+
+An n-gram is a sequence of n tokens. A bigram model estimates the next-token distribution from the last token; a trigram uses the last two. Maximum likelihood uses count(context,next)/count(context). It does not understand longer context beyond its order.
+
+### 1.2.2 Smoothing
+
+Rare or unseen n-grams receive zero probability with raw counts. Additive smoothing adds a positive pseudo-count to every token in a fixed vocabulary. More advanced backoff and interpolation combine context lengths. Define special tokens for sentence boundaries and unknown words.
+
+### 1.2.3 Perplexity
+
+Perplexity is exp(mean negative log probability of observed tokens), with natural logs. Lower is better for the same evaluation data and tokenization. Zero probability produces infinite negative log likelihood. Comparing perplexity across incompatible tokenizations can be misleading.
+
+### Example 1.2.1: Work through a small case
+
+After “hot” a tiny training set observed tea three times and coffee once. For vocabulary {tea,coffee,soup}, compute add-one probabilities.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp02-setup.svg" alt="Observed next tokens and counts"}
+
+**Solution**
+
+Add one to each count: (4,2,1), denominator 7. All vocabulary tokens get positive probability.
+
+```python
+import math
+counts={"tea":3,"coffee":1,"soup":0}
+total=sum(counts.values())+len(counts)
+p={w:(n+1)/total for w,n in counts.items()}
+assert abs(sum(p.values())-1)<1e-12
+assert p["tea"]==4/7
+assert p["soup"]==1/7
+```
+
+### Example 1.2.2: Check your understanding
+
+Why might a trigram model fail on a new phrase?
+
+**Solution**
+
+The exact longer context may be rare or unseen; smoothing/backoff provides more robust probabilities.

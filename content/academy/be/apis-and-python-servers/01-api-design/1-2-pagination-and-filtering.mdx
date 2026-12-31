@@ -2,13 +2,33 @@
 title: "1.2 Pagination & Filtering"
 description: "Subtopics: Pagination, Filtering and Pagination."
 order: 2
-reference: "Xu, System Design Interview"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Pagination", "Filtering", "Pagination"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A library has 10,000 books. Sending every record at once would make pages slow. Retrieve a limited slice and allow the user to filter by category, title or other approved fields.
+
+![1.2 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-2-concept.svg)
 
 ### 1.2.1 Pagination
+
+Pagination limits response size and helps avoid memory, network and database overload. Specify a maximum page size, stable sort order, response metadata and boundary behavior. Offset pagination with limit/offset or page/page_size is simple and supports arbitrary page jumps, but concurrent changes can cause duplicate/missing records and deep offsets can be costly.
+
+```python
+items=list(range(1,11))
+def page(items,number,size):
+    if number<1 or not 1<=size<=100:raise ValueError
+    start=(number-1)*size
+    return items[start:start+size]
+assert page(items,2,3)==[4,5,6]
+assert page(items,4,3)==[10]
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 Page and cursor patterns for large lists.
 
@@ -22,6 +42,18 @@ Start with the simplest correct approach. Measure. Add complexity only when load
 
 ### 1.2.2 Filtering
 
+Filtering reduces records according to validated query fields before pagination. Define permitted filter operators, types, sort fields and authorization scope. Avoid concatenating unchecked text into database queries; use parameterized queries and allowlists for identifiers. Two users may not be authorized for the same matching set. Apply a deterministic order with a unique tie-breaker before slicing.
+
+```python
+records=[{"id":1,"kind":"book"},{"id":2,"kind":"notes"},{"id":3,"kind":"book"}]
+matching=sorted((r for r in records if r["kind"]=="book"),key=lambda r:r["id"])
+assert [r["id"] for r in matching]==[1,3]
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
+
 Query params and safe filter design.
 
 #### Why it matters
@@ -33,6 +65,23 @@ Production systems depend on this idea. Learn the vocabulary and the failure mod
 Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
 
 ### 1.2.3 Pagination
+
+Cursor/keyset pagination moves from the last sort key instead of counting through offsets. Cursor must represent a stable ordering, often timestamp plus unique ID. Use an opaque cursor and validate its scope and format (sign it when tampering matters). Keyset queries can avoid deep offset scans with appropriate indexes, but do not provide a snapshot under every concurrent edit; changes to sort keys can still affect results. The simple demonstration uses unique increasing IDs.
+
+```python
+a=[1,3,5,7,9]
+def cursor_page(last,limit):
+    if limit<1:raise ValueError
+    results=[v for v in a if v>last][:limit]
+    return results,results[-1] if results else None
+p,c=cursor_page(0,2)
+assert p==[1,3] and c==3
+assert cursor_page(c,2)==([5,7],7)
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 At its core, **pagination** is a strategy for managing large datasets by breaking them into smaller pages.
 
@@ -83,3 +132,21 @@ Benefits:
 #### Summary
 
 Pagination is the bridge between a huge database and limited devices/bandwidth.
+
+### Example 1.2.1: Apply what you learned
+
+A sorted collection has IDs [2,4,6,8,10]. A cursor points to last ID 4, page size 2. Which records come next?
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-2-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Select IDs strictly greater than 4 in the same order; first two are 6 and 8. The next cursor represents ID 8.
+
+```python
+assert [i for i in [2,4,6,8,10] if i>4][:2]==[6,8]
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

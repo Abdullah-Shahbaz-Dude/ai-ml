@@ -2,6 +2,50 @@
 title: "2.3 Question Answering"
 description: "Subtopics: Extractive QA, Retrieval-Based QA and Evaluation."
 order: 3
-reference: "Tunstall, von Werra & Wolf, Natural Language Processing with Transformers, Ch. 7"
 subtopics: ["Extractive QA", "Retrieval-Based QA", "Evaluation"]
 ---
+
+## Start with a familiar problem
+
+A reader asks a question about a short guide. If the answer is written in the guide, point to it. If it is missing, say so. Answering questions combines retrieval, reading and evidence checking.
+
+![Retrieve evidence before producing an answer](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp07-intro.svg)
+
+### 2.3.1 Extractive QA
+
+Extractive QA predicts a start and end position for an answer inside a passage. It can quote an evidence span, but the span may answer a different question. Include a no-answer option when the model cannot find supported evidence.
+
+### 2.3.2 Retrieval-Based QA
+
+Retrieval finds passages likely to address the question, then a reader or generator produces an answer. Keep passage identifiers and source links. If retrieval misses necessary evidence, the final model should not pretend to know. Retrieval and answer generation need separate tests.
+
+### 2.3.3 Evaluation
+
+Exact match and token F1 measure agreement with reference answers; multiple correct phrasings and tokenization choices complicate scores. Evaluate grounding, retrieval recall, abstention and hallucination too. Use independent queries and measure mismatches manually when stakes are high.
+
+### Example 2.3.1: Work through a small case
+
+A fictional guide says “Doors close at 6 pm”. Extract the exact time and retain the passage ID.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp07-setup.svg" alt="Two fictional retrieved passages"}
+
+**Solution**
+
+Use a simple matching rule for the known small template. If the phrase is missing, return no answer rather than guess.
+
+```python
+import re
+passages={"guide-1":"Doors close at 6 pm","guide-2":"Bring a notebook"}
+m=re.search(r"close at (\d+ pm)",passages["guide-1"])
+answer={"text":m.group(1),"source":"guide-1"} if m else None
+assert answer=={"text":"6 pm","source":"guide-1"}
+assert re.search(r"close at (\d+ pm)",passages["guide-2"]) is None
+```
+
+### Example 2.3.2: Check your understanding
+
+Can a fluent answer without evidence be treated as verified?
+
+**Solution**
+
+No. Check that the source actually supports the response; mark unanswered questions clearly.

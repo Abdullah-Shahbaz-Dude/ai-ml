@@ -4,20 +4,11 @@ description: "Two networks competing: a generator that creates fake data from ra
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Generative Adversarial Networks"). Written in our own words.
-
 ## Introduction
 
-In 2014, Ian Goodfellow proposed a strikingly simple idea for generating realistic data: set up a **competition** between two neural networks.
+A student draws a picture and a judge tries to tell drawings from real photographs. When the artist receives useful feedback, the drawings improve. Generative adversarial networks turn this idea into two networks that learn together.
 
-- The **generator** tries to create fake data (say, images of faces) that look real.
-- The **discriminator** tries to tell real data from the generator's fakes.
-
-Each improves by trying to beat the other. As the discriminator gets better at spotting fakes, the generator must produce more convincing ones; as the fakes improve, the discriminator must look more carefully. After enough rounds, the generator produces samples that are hard to distinguish from real data.
-
-Think of a counterfeiter and a detective. The counterfeiter prints fake banknotes; the detective inspects notes and learns to spot fakes. Each time the detective catches a flaw, the counterfeiter fixes it. Eventually the fakes are so good that the detective can only guess. That's a **generative adversarial network (GAN)**.
-
-GANs produced the first truly photorealistic generated faces (topic 2.3) and remain important for fast, sharp image generation, even though diffusion models (Chapter 03) now lead in many applications.
+![Two sources go to the same discriminator](/images/ai-ml/dl-gen-frontier/gen-05-intro.svg)
 
 ### 2.1.1 Generator vs Discriminator
 
@@ -53,16 +44,16 @@ In theory, this game has an **equilibrium** where the generator produces exactly
 
 **The non-saturating trick.** Early in training, the generator is bad, $D(G(\mathbf{z}))$ is near 0, and $\log(1 - D(G(\mathbf{z})))$ is almost flat, giving the generator tiny gradients. So in practice the generator **maximizes** $\log D(G(\mathbf{z}))$ instead, which has strong gradients exactly when the generator is losing. In code, this simply means training the generator with **"real" labels** for its fakes.
 
-> 🎬 **Animation idea:** a 1-D number line with the real data distribution as a green bump. The generator's distribution starts as a red bump far to the left. A discriminator curve (probability of "real") rises over the green bump and dips over the red. Each round, the red bump slides towards the green, the discriminator curve flattens, and finally the two bumps overlap with the curve flat at 0.5.
-
-#### Example 1: Read the discriminator
+### Example 2.1.1: Read the discriminator
 
 The discriminator outputs 0.9 for a real image and 0.2 for a fake. Compute its BCE loss on these two examples (labels: real = 1, fake = 0), and the generator's non-saturating loss for that fake. ($\ln 0.9 \approx -0.105$, $\ln 0.8 \approx -0.223$, $\ln 0.2 \approx -1.609$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-05-ex1.svg" alt="Two discriminator outputs"}
 
 **Solution**
 
 - Discriminator: real $-\ln 0.9 = 0.105$; fake $-\ln(1 - 0.2) = -\ln 0.8 = 0.223$. Average ≈ **0.164**: it's doing well.
-- Generator (wants the fake labelled 1): $-\ln 0.2 = $ **1.609**: a large loss and therefore a strong gradient pushing the generator to improve.
+- Generator (wants the fake labelled 1): $-\ln 0.2 = $ **1.609**: a relatively large loss. The non-saturating objective can improve gradient signal compared with the original minimax objective, but loss size alone does not prove a strong gradient through the full network.
 
 ### 2.1.3 Training Loop
 
@@ -80,6 +71,8 @@ Each training iteration has **two phases**:
 2. pass them through the discriminator, but label them as **real** (1);
 3. compute BCE and update **only the generator's** weights. The gradients flow **through** the discriminator into the generator, but the discriminator isn't updated in this phase.
 
+These small local CPU examples demonstrate the mechanics. Random synthetic tensors and short training runs do not demonstrate trained image quality.
+
 ```python
 import torch
 from torch import nn
@@ -92,7 +85,7 @@ opt_D = torch.optim.Adam(D.parameters(), lr=2e-4, betas=(0.5, 0.999))
 bce = nn.BCEWithLogitsLoss()
 
 real_data = torch.rand(1024, 784) * 2 - 1                    # stand-in for real images scaled to [-1, 1]
-for step in range(500):
+for step in range(20):
     real = real_data[torch.randint(0, 1024, (64,))]
     z = torch.randn(64, latent_dim)
     fake = G(z)
@@ -116,21 +109,25 @@ Notes on the details:
 
 **Reading GAN losses** is different from normal training. The losses don't steadily decrease; they **fluctuate** as the two networks compete. A discriminator loss that drops to almost zero usually means the discriminator has "won" and the generator gets no useful signal; a generator loss steadily falling while samples look worse can mean the generator has found a trick to fool the discriminator. Always **look at samples** regularly.
 
-#### Example 2: Why detach?
+### Example 2.1.2: Why detach?
 
 In phase 1, why is the batch of fakes passed through the discriminator as `fake.detach()`?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-05-ex2.svg" alt="During discriminator training"}
 
 **Solution**
 
 Phase 1 should update only the **discriminator**. Detaching stops gradients from flowing back into the generator, so `d_loss.backward()` doesn't compute (and accumulate) generator gradients that would be used incorrectly or waste computation. In phase 2, the fakes are **not** detached, because the gradient must reach the generator.
 
-#### Example 3: At equilibrium
+### Example 2.1.3: At equilibrium
 
 If the generator perfectly matches the real data distribution, what does the optimal discriminator output for any input, and what's its BCE loss per example? ($\ln 0.5 \approx -0.693$.)
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-05-ex3.svg" alt="When the two distributions match"}
+
 **Solution**
 
-Real and fake examples are indistinguishable, so the best it can do is output **0.5** for everything. Its loss on each example is $-\ln 0.5 \approx$ **0.693**, whether the example is real or fake.
+Real and fake examples are indistinguishable, so the best it can do is output **0.5** on the shared support when real and fake examples have equal sampling priors. Its loss on each example is $-\ln 0.5 \approx$ **0.693**, whether the example is real or fake.
 
 > 💡 **Common mistake:** forgetting `optimizer.zero_grad()` for the right network, or reusing a single optimizer for both networks. Each network needs its own optimizer, and each phase should zero and step only its own one.
 

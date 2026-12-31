@@ -4,20 +4,11 @@ description: "Running neural networks directly on phones, browsers, microcontrol
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Deploying a Model to a Mobile or Embedded Device", "Running a Model in a Web Page") — shown here with PyTorch-ecosystem tools. Written in our own words.
-
 ## Introduction
 
-Not every model should run in the cloud. Your phone unlocks with your face, transcribes voice messages, blurs your video-call background and suggests the next word as you type, often **without sending anything to a server**. A car's driver-assistance system can't wait for a network round trip. A sensor in a field may have no internet at all.
+An offline phone app cannot always contact a server, and its memory, battery and compute are limited. On-device learning systems use appropriately small models and efficient runtimes, then measure speed and quality on real devices.
 
-Running models **on the device** brings real benefits:
-
-- **privacy**: data (photos, voice, health readings) stays with the user;
-- **latency**: no network round trip, so responses are instant;
-- **offline** operation;
-- **cost**: no server compute bill for each prediction.
-
-The challenge is that devices have **tight budgets**: limited memory (sometimes kilobytes on a microcontroller), modest processors, battery life and heat limits. Think of packing for a long hike: you can't bring the whole kitchen, so you choose light, multi-purpose equipment and pack it efficiently. On-device deep learning is about choosing light models and packing them efficiently.
+![The phone runs the model locally](/images/ai-ml/dl-gen-frontier/rl-12-intro.svg)
 
 ### 3.3.1 Mobile & Edge Runtimes
 
@@ -58,11 +49,11 @@ print(f"{params/1e6:.1f}M parameters ≈ {params*4/1e6:.0f} MB in FP32, {params/
 
 **Federated learning** is a related idea: instead of sending user data to a server for training, devices train locally and send back only **model updates**, which a server averages into a better global model (used, for example, for keyboard next-word prediction).
 
-> 🎬 **Animation idea:** a large cloud model shrinks step by step as it moves towards a phone: an efficient architecture swap (big → small blocks), quantization (bars of numbers getting shorter), then conversion into a small app icon. A side panel shows the latency dropping and a "data stays on device" padlock.
-
-#### Example 1: Does it fit?
+### Example 3.3.1: Does it fit?
 
 A phone app has a budget of 20 MB for its model and must run at 30 frames per second. A ResNet-50 has 25.6 million parameters; MobileNetV3-Small has about 2.5 million. Which can meet the size budget, in FP32 and in INT8? What's the per-frame time budget?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-12-ex1.svg" alt="Two candidate models"}
 
 **Solution**
 
@@ -106,23 +97,27 @@ What to measure (and how it differs from the server world):
 | **energy per inference** | battery life and heat; a model running continuously must be extremely efficient |
 | **accuracy after compression** | quantization and pruning can hurt rare classes most |
 
-#### Example 2: Energy budget
+### Example 3.3.2: Energy budget
 
 A wake-word detector runs 10 times per second, all day. Each inference uses 0.5 millijoules. How much energy does it use in 24 hours? A typical phone battery (4,000 mAh at 3.85 V ≈ 15.4 Wh) stores about 55,000 joules. What fraction of the battery is that?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-12-ex2.svg" alt="Energy budget for detector"}
 
 **Solution**
 
 Inferences per day: $10 \times 86{,}400 = 864{,}000$. Energy: $864{,}000 \times 0.0005 \text{ J} = 432$ J.
 
-Fraction: $432 / 55{,}000 \approx$ **0.8%** of the battery per day. Acceptable, which is why always-on detectors use tiny, dedicated models (often on a low-power co-processor).
+Fraction: $432 / 55{,}000 \approx$ **0.8%** of the battery per day. That is the modeled inference energy alone; actual phone overhead can be larger. Always-on detectors often use tiny, dedicated models (often on a low-power co-processor).
 
-#### Example 3: Choose a deployment strategy
+### Example 3.3.3: Choose a deployment strategy
 
 A plant-disease app must work offline in fields with no signal, on mid-range Android phones, recognizing 40 diseases from leaf photos. What would you build?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-12-ex3.svg" alt="Offline field use"}
+
 **Solution**
 
-Fine-tune a pretrained **MobileNetV3** or **EfficientNet-Lite** on leaf images (with strong augmentation for lighting and backgrounds), apply **INT8 quantization** (quantization-aware fine-tuning if accuracy drops), export via ExecuTorch or TFLite/LiteRT with the phone's GPU/NPU delegate, and **benchmark on representative low- and mid-range phones**. Keep a confidence threshold to say "not sure" and suggest a retake when predictions are uncertain.
+Fine-tune a pretrained **MobileNetV3** or **EfficientNet-Lite** on leaf images (with strong augmentation for lighting and backgrounds), apply **INT8 quantization** (quantization-aware fine-tuning if accuracy drops), export via ExecuTorch or a compatible ONNX mobile runtime with the phone's GPU/NPU delegate, and **benchmark on representative low- and mid-range phones**. Keep a confidence threshold to say "not sure" and suggest a retake when predictions are uncertain.
 
 > 💡 **Common mistake:** benchmarking on a powerful development laptop or a flagship phone and assuming users will see the same speed. Latency can be several times worse on older or budget devices, and sustained use can cause thermal throttling. Test on the **actual range of target devices**, over several minutes.
 

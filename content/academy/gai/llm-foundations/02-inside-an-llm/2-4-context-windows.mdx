@@ -2,6 +2,65 @@
 title: "2.4 Context Windows"
 description: "Subtopics: Context Length, Positional Encoding and Long-Context Techniques."
 order: 4
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 3"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Context Length", "Positional Encoding", "Long-Context Techniques"]
 ---
+
+## Start with a question
+
+A model has room for a limited sequence. Existing instructions, conversation, retrieved documents and the next response all occupy pieces of that room. A long document may crowd out useful context.
+
+![2.4 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-2-4-concept.svg)
+
+### 2.4.1 Context Length
+
+The context window is the maximum token sequence the chosen model processes in a request or generation, subject to provider and architecture limits. Input and output reservations matter; chat templates, tools and other hidden serialization tokens can add overhead. A larger window is not equivalent to persistent memory or reliable recall. Budget important instructions and retrieved evidence before truncating less relevant content.
+
+```python
+budget=1000
+instruction,history,evidence,reserve=50,200,400,350
+assert instruction+history+evidence+reserve<=budget
+assert budget-(instruction+history+evidence)==350
+```
+
+### 2.4.2 Positional Encoding
+
+Without positional information, self-attention alone cannot distinguish token order in the desired way. Learned position embeddings add vectors by position; sinusoidal encodings use sine/cosine at different frequencies; rotary position encoding rotates query/key components so relationships depend on relative positions. Position methods have specific extrapolation limits. Here a small sinusoidal example distinguishes positions.
+
+```python
+import torch
+position=torch.arange(4).float()
+encoding=torch.stack([position.sin(),position.cos()],dim=1)
+assert encoding.shape==(4,2)
+assert not torch.equal(encoding[0],encoding[1])
+```
+
+### 2.4.3 Long-Context Techniques
+
+Long contexts increase compute and cache needs: standard full attention considers O(T²) position pairs during prefill. Optimized kernels can reduce memory overhead without changing that conceptual count. Local/windowed attention, sparse patterns, recurrence or retrieval can reduce cost or select relevant evidence; architecture changes carry trade-offs. Sliding window may discard old facts, retrieval may miss them, and summaries may omit details. Evaluate long-context tasks with evidence checks.
+
+```python
+T=100;w=10
+full_pairs=T*(T+1)//2
+local_pairs=sum(min(i+1,w) for i in range(T))
+assert local_pairs<full_pairs
+print(full_pairs,local_pairs)
+```
+
+### Example 2.4.1: Apply what you learned
+
+You have a 2048-token context limit, 200 instruction tokens, 600 history tokens and 400 retrieved tokens. Reserve 500 tokens for generation. How much remains?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-2-4-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Total reserved is 1700 tokens. Remaining 348 tokens can accommodate additional text or overhead; actual platform accounting must still be checked.
+
+```python
+assert 2048-(200+600+400+500)==348
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

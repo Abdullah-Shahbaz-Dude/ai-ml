@@ -4,15 +4,11 @@ description: "Deeper autoencoders with several hidden layers, tying encoder and 
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Stacked Autoencoders", "Tying Weights", "Training One Autoencoder at a Time", "Convolutional Autoencoders"). Written in our own words.
-
 ## Introduction
 
-The autoencoder in topic 1.1 had just one hidden layer on each side. Like any neural network, an autoencoder becomes more powerful with **depth**: more layers can learn more complex, hierarchical features. A deep autoencoder is called a **stacked autoencoder**.
+Instead of squeezing an image in one jump, imagine narrowing its description a little at a time, then expanding it. A stacked autoencoder uses layers for this process; convolutions keep spatial structure visible.
 
-For images, we can do better still by using **convolutional** layers (Computer Vision tab) instead of dense ones, so the autoencoder respects the 2-D structure of pictures.
-
-Think of describing a photo over the phone. A good describer works in layers: first the big picture ("a beach at sunset"), then the main objects ("two people, a dog"), then details. A deep encoder learns these levels of description; a deep decoder rebuilds the picture level by level in reverse.
+![Encoder narrows; decoder expands](/images/ai-ml/dl-gen-frontier/gen-02-intro.svg)
 
 ### 1.2.1 Deep Autoencoders
 
@@ -55,11 +51,11 @@ x = torch.rand(32, 784)
 print(decoder(encoder(x)).shape)                       # torch.Size([32, 784])
 ```
 
-> 🎬 **Animation idea:** a funnel of layers 784 → 256 → 64 → 16 drawn left to right, then mirrored 16 → 64 → 256 → 784. Hovering over the 16-unit code shows a tiny bar chart; dragging one bar changes the reconstructed digit on the right (thicker stroke, more slant).
-
-#### Example 1: Count parameters
+### Example 1.2.1: Count parameters
 
 Count the weights (ignore biases) of the stacked autoencoder 784 → 256 → 64 → 16 → 64 → 256 → 784.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-02-ex1.svg" alt="Count adjacent weight connections"}
 
 **Solution**
 
@@ -101,9 +97,11 @@ tied = TiedAutoencoder()
 print(tied(torch.rand(4, 784)).shape, sum(p.numel() for p in tied.parameters()))
 ```
 
-#### Example 2: Savings from tying
+### Example 1.2.2: Savings from tying
 
 How many weights does the autoencoder of Example 1 have with tied weights? (Ignore biases.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-02-ex2.svg" alt="Tying shares encoder weights with decoder"}
 
 **Solution**
 
@@ -146,13 +144,15 @@ Convolutional autoencoders reconstruct images much better than dense ones with t
 
 For **sequences**, the same idea uses recurrent or 1-D convolutional encoders and decoders (Sequences tab).
 
-#### Example 3: Transposed convolution output size
+### Example 1.2.3: Transposed convolution output size
 
 A transposed convolution with kernel 3, stride 2, padding 1 and output padding 1 takes a 7 × 7 input. What's the output size? The formula is $(H_{\text{in}} - 1) \times s - 2p + k + \text{output\_padding}$.
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-02-ex3.svg" alt="Transposed convolution given parameters"}
+
 **Solution**
 
-$(7 - 1) \times 2 - 2 \times 1 + 3 + 1 = 12 - 2 + 3 + 1 = $ **14**. So 7 × 7 → 14 × 14, exactly reversing a stride-2 convolution.
+$(7 - 1) \times 2 - 2 \times 1 + 3 + 1 = 12 - 2 + 3 + 1 = $ **14**. So 7 × 7 → 14 × 14, restoring the spatial size. A transposed convolution is not generally the inverse of a convolution and cannot recover information lost by the earlier operation.
 
 > 💡 **Common mistake:** ending the decoder with a ReLU or no activation when the loss is binary cross-entropy on pixels in [0, 1]. BCE needs outputs between 0 and 1, so use a **sigmoid** (or use `BCEWithLogitsLoss` on raw outputs). For standardized inputs with MSE, use no final activation.
 

@@ -2,32 +2,55 @@
 title: "5.3 CDN & Edge Caching"
 description: "Subtopics: CDN and Edge Caching."
 order: 3
-reference: "Xu, System Design Interview"
 subtopics: ["CDN", "Edge Caching"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Origin server; Nearby edge cache; Student browser](/images/ai-ml/be-databases-concurrency-caching/5-3-cdn-and-edge-caching-concept.svg)
+
+A student requests a public image from another continent. How can a nearby cache serve it without contacting the origin each time?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 5.3.1 CDN
 
-A content delivery network stores copies of assets at PoPs. The user hits the nearest edge instead of your origin.
-
-#### Why it matters
-
-Origin bandwidth and latency dominate global apps. A CDN cuts TTFB for images, JS, and cacheable APIs.
-
-#### How it is used
-
-Put the CDN in front of object storage or the app. Set `Cache-Control`. Purge on deploy when filenames are not hashed. Never cache authenticated HTML unless you know the keying rules.
+A content delivery network (CDN) uses geographically distributed edge services to cache or proxy requests. On a cache hit the edge may respond without fetching the origin; on miss it forwards or fetches according to policy. Cache keys commonly include URL and relevant headers/configuration. Use content-addressed filenames for static assets, validate cache controls and measure hit rate and latency. Routing to a nearby edge does not guarantee a cache hit or low latency.
 
 ### 5.3.2 Edge Caching
 
-Cache close to the user.
+Edge caching can cache public static assets and suitable public responses. HTTP Cache-Control public allows shared caching under applicable rules; private restricts shared caching, no-store requests no storage, and no-cache permits storage but requires revalidation before reuse. s-maxage specifies shared-cache freshness. Never cache personalized or sensitive responses publicly, even when their URLs look the same. Validate actual CDN configuration and use versioned asset paths or authorized invalidation when deploying. No CDN actions are executed here.
 
-#### Why it matters
+### Example 5.3.1: Choose caching policy
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+A public versioned icon and signed-in dashboard response have different cache requirements. Select toy policies.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-3-cdn-and-edge-caching-example-1.svg" alt="Public icon; Private dashboard; Shared edge cache"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Public immutable-style assets may be shared with long freshness; sensitive personalized HTML should not be publicly cached.
+
+```python
+def policy(kind): return {'icon':'public, max-age=31536000, immutable','dashboard':'private, no-store'}[kind]
+assert 'public' in policy('icon') and 'no-store' in policy('dashboard')
+```
+
+### Example 5.3.2: Measure hit rate
+
+Out of 10 requests, 8 are hits and 2 go to origin. Find the hit rate.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-3-cdn-and-edge-caching-example-2.svg" alt="8 hits; 2 misses; 10 requests"}
+
+**Solution**
+
+8/10 = 0.8, or 80%. Measure correctness and freshness as well as the ratio.
+
+```python
+hits=8; misses=2
+assert hits/(hits+misses)==.8
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

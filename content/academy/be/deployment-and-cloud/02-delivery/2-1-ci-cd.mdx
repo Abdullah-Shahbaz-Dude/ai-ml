@@ -2,20 +2,41 @@
 title: "2.1 CI/CD"
 description: "Subtopics: CI/CD."
 order: 1
-reference: "Beyond the books"
 subtopics: ["CI/CD"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A developer fixes a bug. Rather than manually copying files to a server, a repeatable sequence checks the commit, builds an artifact and makes a validated candidate available for a controlled release.
+
+![commit → test → build → release review](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-1-ci-cd.svg)
 
 ### 2.1.1 CI/CD
 
-Continuous Integration runs tests on each push. Continuous Delivery / Deployment pushes a passing build to an environment.
+Continuous integration runs automated checks for proposed code changes. Continuous delivery keeps validated artifacts ready for controlled deployment; continuous deployment publishes them automatically when explicit safeguards permit. A typical pipeline checks formatting, unit/integration tests, dependency security and build results. The same immutable artifact should progress between environments. Separate untrusted pull-request tasks from authorized publishing credentials and use least privilege. Track the commit, artifact hash, approvals and smoke-test result. A green build is not proof that production deployment succeeded.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Manual deploys are slow and easy to get wrong. A pipeline makes “green main” a shippable artifact.
+Tests and build passed, but a required production approval is absent. Should an automated job deploy?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-1-ci-cd-example-1.svg" alt="tests pass → build pass → approval missing → blocked"}
 
-On pull request: lint, unit tests, build the image. On main: deploy to staging, then prod with approval or an automatic canary. Keep the pipeline the only way to production.
+**Solution**
+
+No. Continuous delivery prepares the artifact; deployment remains blocked until the configured approval policy is satisfied.
+
+### Example 2: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def release_ready(tests,build,approval):
+    return all(x is True for x in (tests,build,approval))
+assert release_ready(True,True,True)
+assert not release_ready(True,True,False)
+assert not release_ready(False,True,True)
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

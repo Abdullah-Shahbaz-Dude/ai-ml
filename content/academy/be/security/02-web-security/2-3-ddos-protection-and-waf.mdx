@@ -2,32 +2,54 @@
 title: "2.3 DDoS Protection & WAF"
 description: "Subtopics: DDoS Protection and WAF."
 order: 3
-reference: "Beyond the books"
+reference: "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html"
 subtopics: ["DDoS Protection", "WAF"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A revision website slows down during a surge. How can it stay available without accepting unlimited work?
+
+![DDoS Protection illustration](/images/ai-ml/be-security/2-3-concept.svg)
 
 ### 2.3.1 DDoS Protection
 
-Volumetric floods fill pipes. Application floods exhaust workers. Cloud shields and CDNs soak the first; WAF and rate limits handle the second.
+Denial of Service (DoS) exhausts resources to make a service unavailable; distributed denial of service (DDoS) involves distributed sources. Defenses differ for bandwidth, connection state and expensive application requests. Upstream protection can help absorb large spikes, while application safeguards include bounded concurrency, request timeouts, appropriate caching and cost-aware rate limits.
 
-#### Why it matters
+Distinguish legitimate demand from unusual traffic using metrics. Limits can reject real users, so monitor false positives, document retries and choose policy based on observed capacity. Infrastructure protection alone cannot fix an expensive handler.
 
-Anyone can rent a botnet. A small origin dies in seconds without an edge.
+This pure function checks a fictional per-window count. It creates no traffic.
 
-#### How it is used
+```python
+def accept(current_count,limit):
+    return 0<=current_count<limit
+assert accept(2,3)
+assert not accept(3,3)
+```
 
-Hide origin IPs. Put a CDN/WAF in front. Rate-limit expensive routes. Have an “enable challenge / block country” runbook.
+Real distributed limiting needs atomic shared state, defined refill behavior and identity-aware policy.
+
 
 ### 2.3.2 WAF
 
-Cloudflare, AWS WAF, ModSecurity: signatures and rules for SQLi, XSS, bots.
+A Web Application Firewall (WAF) monitors or filters HTTP requests using rules and request properties. It can support known unwanted-traffic controls, request size limits and managed rate controls. But it cannot prove business validity or replace authorization, parameterized queries, patching and secure configuration.
 
-#### Why it matters
+Protect the internet entry point, restrict unauthorized direct origin access, and observe rule changes. Stage and test enforcement where appropriate, since broad rules may block legitimate users. Maintain response and rollback procedures with authorized operators.
 
-It buys time and blocks noisy scanners. It does not fix your code.
+```python
+def allowed_size(content_bytes,max_bytes=1024):
+    return isinstance(content_bytes,int) and 0<=content_bytes<=max_bytes
+assert allowed_size(800)
+assert not allowed_size(1025)
+```
 
-#### How it is used
+This offline check illustrates a size policy, not a WAF or network test.
 
-Start in count mode, then block. Tune false positives on real traffic. Keep the origin patched; WAF is defense in depth.
+
+### Example 2.3.1
+
+A fictional window admits at most three requests; three were already admitted. Should the next be admitted?
+
+:::question-visual{src="/images/ai-ml/be-security/2-3-setup.svg" alt="Input to the worked example"}
+
+**Solution**
+
+No. Return the documented limit response and admit work again according to the configured window or refill policy.

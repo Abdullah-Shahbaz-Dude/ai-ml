@@ -4,13 +4,13 @@ description: "Models that connect images and text: CLIP's shared embedding space
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 (multimodal transformers overview). Mostly beyond the book. Written in our own words. See also Generative tab, topic 4.2.
-
 ## Introduction
 
-A classic image classifier can only choose between the fixed list of classes it was trained on. To add a new class ("electric scooter"), you have to collect labelled images and retrain. Humans don't work like that: if someone describes an electric scooter to you in words, you can recognize one the first time you see it.
+A vision-language model learns how pictures and descriptions relate. One model can compare an image with candidate captions; another can generate words to describe the image. Similarity is not proof that a caption is correct.
 
-**Vision-language models** connect images and **natural language**. They're trained on huge numbers of images paired with the text that naturally accompanies them on the web (captions, alt text). The result: models that can match images to **any** text description, classify images into categories they were never explicitly trained on, and describe images in words.
+![Image-to-text similarity](/images/ai-ml/dl-vision/4-3-concept.svg)
+
+**Vision-language models** connect images and **natural language**. They're trained on huge numbers of images paired with the text that naturally accompanies them on the web (captions, alt text). The result: models that can compare images with candidate text descriptions, classify images into categories they were never explicitly trained on, and describe images in words.
 
 Think of a museum guide who has read millions of exhibit labels next to their pictures. Show them a new painting and a few possible descriptions, and they can tell you which description fits best, or write a new label themselves.
 
@@ -52,8 +52,6 @@ Uses of the shared space:
 
 Open versions: **OpenCLIP** (trained on the public LAION datasets), **SigLIP** (uses a simpler sigmoid loss that works well with smaller batches).
 
-> 🎬 **Animation idea:** a grid with 4 images down the side and 4 captions along the top; each cell shows a similarity colour. During training, the diagonal cells turn bright and the rest fade. Then a 2-D map shows images and captions as dots, with matching image–caption pairs drifting together.
-
 ### 4.3.2 Zero-Shot Classification
 
 Because CLIP can compare any image with any text, you can build a classifier **without any training examples**:
@@ -70,6 +68,8 @@ CLIP's zero-shot accuracy on ImageNet roughly matched the original supervised Re
 - "a photo of a {class}" works better than the bare class name;
 - **prompt ensembling** (averaging the text embeddings of several templates, like "a blurry photo of a {}", "a close-up photo of a {}") improves accuracy further;
 - adding context helps: "a satellite photo of {}", "a photo of {}, a type of pet".
+
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
 
 ```python
 from transformers import CLIPModel, CLIPProcessor           # pip install transformers
@@ -94,15 +94,17 @@ Limitations:
 - CLIP inherits **biases** from internet data, and can be fooled by text written in the image ("typographic attacks": a sign saying "iPod" stuck on an apple);
 - for best results on a specific task, **fine-tune** or train a **linear probe** on CLIP features.
 
-#### Example 1: Zero-shot by hand
+### Example 1: Zero-shot by hand
 
-An image embedding has cosine similarity 0.31 with "a photo of a cat", 0.24 with "a photo of a dog" and 0.18 with "a photo of a car". CLIP multiplies similarities by 100 (1/temperature) before the softmax. Which class wins, and roughly how confident is it? (Use $e^{-7} \approx 0.0009$ and $e^{-13} \approx 0.000002$.)
+An image embedding has cosine similarity 0.31 with "a photo of a cat", 0.24 with "a photo of a dog" and 0.18 with "a photo of a car". Assume this CLIP-style example multiplies similarities by 100 (1/temperature) before the softmax. Which class wins, and roughly what probability does this closed set of prompts receive? (Use $e^{-7} \approx 0.0009$ and $e^{-13} \approx 0.000002$.)
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-3-example-1.svg" alt="Cosine similarity before softmax"}
 
 **Solution**
 
 Scaled scores: 31, 24, 18. Subtract the top: 0, −7, −13. Softmax ∝ $1,\ e^{-7},\ e^{-13}$ = 1, 0.00091, 0.0000023.
 
-Probability of cat ≈ $1 / 1.0009 \approx$ **0.999**. Small differences in cosine similarity become large differences in probability after scaling by 100.
+Probability of cat ≈ $1 / 1.0009 \approx$ **0.999**. Small differences in cosine similarity become large differences in probability after scaling by 100. This is a probability over the supplied prompts, not a calibrated guarantee that the image contains a cat.
 
 ### 4.3.3 Image Captioning
 
@@ -120,17 +122,21 @@ Milestones:
 
 Captions are evaluated with metrics that compare generated text with human-written references (BLEU, METEOR, CIDEr, SPICE), plus human judgement.
 
-#### Example 2: Choose the tool
+### Example 2: Choose the tool
 
 Which approach would you use? (a) Sort 10,000 product photos into 15 categories with no labelled data. (b) Write alt-text descriptions for images on a website. (c) Find all photos in a collection matching "two people hiking in snow".
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-3-example-2.svg" alt="Which vision-language tool?"}
 
 **Solution**
 
 (a) **CLIP zero-shot classification** with a prompt per category (then perhaps label a few hundred examples to fine-tune if accuracy isn't enough). (b) An **image captioning** model (e.g. BLIP-2 or a multimodal LLM). (c) **CLIP text-to-image retrieval**: embed all photos once, embed the query, return the most similar.
 
-#### Example 3: Batch similarity matrix
+### Example 3: Batch similarity matrix
 
 In a CLIP training batch of 32 pairs, how many image–caption similarities are computed, and how many are positives?
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-3-example-3.svg" alt="Similarity matrix dimensions"}
 
 **Solution**
 
@@ -147,3 +153,15 @@ $32 \times 32 = $ **1,024** similarities; **32** of them (the diagonal) are posi
 > - **Zero-shot classification**: compare an image with text prompts for each class; prompt wording and ensembling matter; weaker on specialized domains.
 > - **Image captioning** uses a vision encoder and a language decoder with attention; BLIP-2 and multimodal LLMs connect vision encoders to language models.
 > - Uses include text-based image search, labelling without data, alt-text, and visual question answering.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+similarity=torch.tensor([.31,.24,.18])
+prob=(similarity*100).softmax(0)
+assert prob.argmax().item()==0 and prob[0]>.999
+```

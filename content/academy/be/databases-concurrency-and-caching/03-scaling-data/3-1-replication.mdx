@@ -2,32 +2,59 @@
 title: "3.1 Replication"
 description: "Subtopics: Replication and Read Replicas."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 5"
 subtopics: ["Replication", "Read Replicas"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 5. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Primary version 2; Log transport; Replica version 1](/images/ai-ml/be-databases-concurrency-caching/3-1-replication-concept.svg)
+
+A database has a primary and a standby. If we write a new value, will a read replica see it immediately?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 3.1.1 Replication
 
-Streaming replication keeps a standby almost in sync. Async is faster for the primary; sync waits for the standby (safer, slower).
-
-#### Why it matters
-
-A single disk is not a durability story. Replicas are also your HA and analytics source.
-
-#### How it is used
-
-Pick async vs sync from your RPO. Monitor replication slots and disk. Test failover; untested replicas are fiction.
+Replication copies database changes to another node, usually through a transaction log or equivalent mechanism. Asynchronous replication may acknowledge a primary commit before a standby receives or applies it; synchronous configurations wait for defined acknowledgments and have latency/availability tradeoffs. The exact durability guarantee depends on synchronization mode, storage and failover policy. Replication is not a substitute for backups, because accidental changes can replicate too.
 
 ### 3.1.2 Read Replicas
 
-The primary takes writes. Replicas apply the same WAL/binlog and answer SELECTs. Replication lag is the catch.
+Read replicas answer suitable read workloads while the primary accepts writes in a common single-leader architecture. Replication lag means results can be stale. Route reads that must reflect the user's latest commit to an appropriate consistency mechanism (primary, replay-position wait, version-aware fallback). Test failover and monitor lag and replication resources; don't assume replica promotion is safe without coordinated fencing.
 
-#### Why it matters
+### Example 3.1.1: Simulate lag
 
-Most apps are read-heavy. Replicas scale reads without sharding yet.
+Primary and replica initially contain version 1. Write version 2 on primary; inspect replica before and after replay.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-1-replication-example-1.svg" alt="Primary v1→v2; Replica v1; Replay pending"}
 
-Send reporting and cache-fill to replicas. Keep “read your writes” (checkout, settings) on the primary. Monitor lag; fail reads to primary if lag is too high.
+**Solution**
+
+The replica is stale until applying the recorded update. Replay then makes the versions equal.
+
+```python
+primary={'value':'old','version':1}; replica=primary.copy(); log=[]
+primary={'value':'new','version':2};log.append(primary.copy())
+assert replica['version']==1
+replica.update(log.pop(0))
+assert replica==primary
+```
+
+### Example 3.1.2: Read your writes
+
+A user needs version 4, but replica serves version 3. Choose a suitable read source.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-1-replication-example-2.svg" alt="Required version: 4; Replica: 3; Primary: 4"}
+
+**Solution**
+
+Use primary rather than returning an older value; a real system can also wait for confirmed replay.
+
+```python
+def choose(min_version,replica_version): return 'replica' if replica_version>=min_version else 'primary'
+assert choose(4,3)=='primary'
+assert choose(4,4)=='replica'
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

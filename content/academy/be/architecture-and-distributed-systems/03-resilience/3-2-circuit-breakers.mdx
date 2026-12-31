@@ -2,20 +2,54 @@
 title: "3.2 Circuit Breakers"
 description: "Subtopics: Circuit Breakers."
 order: 2
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Circuit Breakers"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+When a dependency fails again and again, sending more requests can worsen the outage. A circuit breaker stops calls for a cooldown and later probes recovery.
+
+![3.2 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-2-concept.svg)
 
 ### 3.2.1 Circuit Breakers
 
-When error rate or latency crosses a threshold, the breaker opens: calls fail immediately (or hit a fallback) instead of waiting on a timeout.
+A circuit breaker observes dependency failures. Closed allows calls and records outcomes; open rejects or uses fallback without calling the failing dependency; after cooldown, half-open allows limited probes, closing on sufficient success or opening again on failure. Use appropriate failure classification, time windows, concurrency control and monitoring. Breakers complement timeouts, rate limits and retries; they do not fix the dependency. The state machine below is single-threaded simulation.
 
-#### Why it matters
+```python
+class Breaker:
+    def __init__(self):
+        self.state="closed";self.failures=0
+    def allow(self):
+        return self.state!="open"
+    def record(self,success):
+        if success:self.state="closed";self.failures=0
+        else:
+            self.failures+=1
+            if self.state=="half-open" or self.failures>=2:self.state="open"
+    def cooldown_complete(self):
+        if self.state=="open":self.state="half-open"
+b=Breaker()
+b.record(False);b.record(False)
+assert not b.allow()
+b.cooldown_complete();assert b.allow()
+b.record(True);assert b.state=="closed"
+```
 
-Retrying a down service multiplies load. A breaker protects *your* threads and gives the dependency room to heal.
+### Example 3.2.1: Apply what you learned
 
-#### How it is used
+A breaker opens after two consecutive failures, then a cooldown elapses and a probe succeeds. Trace its state changes.
 
-Half-open after a cooldown: allow a probe request through. If it works, close the breaker. Tune on real SLOs, not guesswork.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-2-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Closed during first failure, open after the second, half-open for the probe, and closed after success under this toy policy. Real settings may require more successful probes.
+
+```python
+assert ["closed","closed","open","half-open","closed"][-1]=="closed"
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

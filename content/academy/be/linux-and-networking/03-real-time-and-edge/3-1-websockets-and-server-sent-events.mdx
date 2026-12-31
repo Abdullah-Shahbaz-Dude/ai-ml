@@ -2,32 +2,45 @@
 title: "3.1 WebSockets & Server-Sent Events"
 description: "Subtopics: WebSockets and Server-Sent Events."
 order: 1
-reference: "Xu, System Design Interview"
+reference: "https://html.spec.whatwg.org/multipage/server-sent-events.html"
 subtopics: ["WebSockets", "Server-Sent Events"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+A dashboard shows newly arriving events. Does the browser need to ask the server every second for updates?
+
+![WebSockets illustration](/images/ai-ml/be-linux-network/3-1-concept.svg)
 
 ### 3.1.1 WebSockets
 
-After an HTTP upgrade, both sides send frames until someone closes. Good for chat, presence, and live boards.
+Polling repeats requests at intervals. A WebSocket connection instead allows both client and server to send frames over an established channel. In the common HTTP/1.1 opening handshake, an upgrade changes the connection protocol; modern specifications also support WebSocket bootstrapping over certain HTTP/2 and HTTP/3 connections.
 
-#### Why it matters
+Messages can travel in both directions, making WebSockets useful for chat, collaborative interactions and live updates. It still needs authentication, authorization per message or operation, limits, timeouts, reconnect handling and heartbeats. Do not trust a client merely because it opened a connection. A lost connection may lose messages unless the application implements resumption.
 
-Polling every second is wasteful and laggy. WebSockets push in milliseconds.
+```python
+messages=[("client","subscribe"),("server","event"),("client","ack")]
+assert [side for side,_ in messages]==["client","server","client"]
+```
 
-#### How it is used
-
-Terminate at a sticky or pub/sub-aware layer (socket.io + Redis). Heartbeat so idle load balancers do not kill the socket. Fall back to SSE or polling on hostile networks.
+This list demonstrates message directions without creating a socket.
 
 ### 3.1.2 Server-Sent Events
 
-SSE is one-way (server → client) over HTTP. The browser `EventSource` API reconnects for you.
+Server-Sent Events (SSE) uses a long-lived HTTP response with content type text/event-stream. Servers send text fields such as data, event and id separated into event blocks. Browser EventSource receives them, with automatic reconnection behavior; the server can use Last-Event-ID when supporting replay. SSE is one-way server to client on that stream. Other client-to-server operations can use normal HTTP requests.
 
-#### Why it matters
+SSE is useful for progress indicators and live notifications when the client does not need to send messages on the same connection. Beware buffering by proxies, timeouts, client disconnects and slow consumers. Reconnection does not guarantee complete replay unless the application stores event history and implements it.
 
-Simpler than WebSockets when you only need pushes: feeds, progress bars, notifications.
+```python
+event="id: 7\ndata: ready\n\n"
+assert event.endswith("\n\n")
+assert event.splitlines()[1]=="data: ready"
+```
 
-#### How it is used
+### Example 3.1.1
 
-`Content-Type: text/event-stream`. Disable proxy buffering. Send comments as keepalives. Use WebSockets when the client must send high-rate data back.
+A server streams assignment-processing progress. The client only reads progress on that channel. Which choice is a natural starting point?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/3-1-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+SSE is a simple one-way event stream over HTTP. A WebSocket may fit if you also need interactive client messages on the same channel.

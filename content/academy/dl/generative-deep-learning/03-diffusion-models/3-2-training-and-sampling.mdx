@@ -4,17 +4,11 @@ description: "The DDPM training objective in a few lines, how sampling walks fro
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Diffusion Models": training, sampling, DDIM). Written in our own words.
-
 ## Introduction
 
-The previous topic explained the big idea: noise images in a fixed way, and learn to undo it. This topic makes it concrete:
+Training and generation are different jobs. During training, choose one noisy example and teach a model to predict noise. During generation, start with new noise and call the learned model repeatedly.
 
-- **training** turns out to be remarkably simple: add noise to an image, ask the network to guess the noise, and use mean squared error;
-- **sampling** starts from pure noise and repeatedly applies the network, removing a little noise each time;
-- **faster samplers** reduce the hundreds of steps to a few dozen or even fewer.
-
-Think of training as a series of "spot the difference" puzzles: we show the network a picture with static added and ask it exactly which speckles we added. Sampling is then doing that hundreds of times in a row, starting from a picture that's nothing but static.
+![Training one random step vs repeated sampling](/images/ai-ml/dl-gen-frontier/gen-10-intro.svg)
 
 ### 3.2.1 DDPM Objective
 
@@ -31,6 +25,8 @@ L = \big\|\boldsymbol\varepsilon - \boldsymbol\varepsilon_\theta(\mathbf{x}_t, t
 $$
 
 That's all: a plain **regression** loss. No adversary, no balancing act, which is why diffusion training is **stable**. Every image teaches the network about one random noise level per step; over many steps, it learns to denoise at all levels.
+
+These small local CPU examples demonstrate the mechanics. Random synthetic tensors and short training runs do not demonstrate trained image quality.
 
 ```python
 import math
@@ -64,7 +60,7 @@ model = TinyDenoiser()
 opt = torch.optim.AdamW(model.parameters(), lr=2e-4)
 data = torch.rand(512, 3, 32, 32) * 2 - 1                          # stand-in for images in [-1, 1]
 
-for step in range(200):
+for step in range(20):
     x0 = data[torch.randint(0, 512, (64,))]
     t = torch.randint(0, T, (64,))
     noise = torch.randn_like(x0)
@@ -77,9 +73,11 @@ print(round(loss.item(), 4))
 
 Real models use a large U-Net or transformer, train for hundreds of thousands of steps, and keep an **EMA** of the weights for sampling (Training tab, topic 3.5).
 
-#### Example 1: One training example
+### Example 3.2.1: One training example
 
 A pixel has $x_0 = -0.2$. The random step has $\bar\alpha_t = 0.25$, and the drawn noise is $\varepsilon = 0.8$. Compute $x_t$. If the network predicts $\hat\varepsilon = 0.5$, what's the squared error for this pixel?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-10-ex1.svg" alt="Given pixel training values"}
 
 **Solution**
 
@@ -123,8 +121,6 @@ samples = ddpm_sample(model, (4, 3, 32, 32))                             # 1,000
 print(samples.shape)
 ```
 
-> 🎬 **Animation idea:** a grid of four static-filled squares. A step counter runs from 1,000 down to 0; around step 800 vague colour blobs appear, around step 400 shapes become recognizable (a face, a car), and in the final 100 steps sharp details like eyelashes and reflections emerge.
-
 ### 3.2.3 Faster Samplers (DDIM)
 
 **DDIM** (Denoising Diffusion Implicit Models, Song, Meng and Ermon, 2020) showed that a model trained with the DDPM objective can be sampled with a **different, deterministic** process that **skips steps**. At each step it:
@@ -157,9 +153,11 @@ def ddim_sample(model, shape, n_steps=50):
 print(ddim_sample(model, (4, 3, 32, 32)).shape)                           # 50 network calls instead of 1,000
 ```
 
-#### Example 2: Speed-up
+### Example 3.2.2: Speed-up
 
 A U-Net pass takes 40 ms. How long does it take to generate one image with DDPM (1,000 steps), DDIM (50 steps) and a distilled 4-step model?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-10-ex2.svg" alt="Number of denoising calls"}
 
 **Solution**
 
@@ -167,9 +165,11 @@ A U-Net pass takes 40 ms. How long does it take to generate one image with DDPM 
 - DDIM: $50 \times 40$ ms = **2 seconds**.
 - 4-step: $4 \times 40$ ms = **0.16 seconds**.
 
-#### Example 3: Estimate the clean image
+### Example 3.2.3: Estimate the clean image
 
 At step $t$ with $\bar\alpha_t = 0.36$, a pixel of $\mathbf{x}_t$ is 0.9 and the predicted noise is 0.75. What's DDIM's estimate $\hat{x}_0$ for this pixel?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-10-ex3.svg" alt="Given values for clean-image estimate"}
 
 **Solution**
 

@@ -4,11 +4,11 @@ description: "Why simply stacking more layers made networks worse, how residual 
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("ResNet"). Written in our own words. See also Training tab, topic 1.5.
-
 ## Introduction
 
-By 2015, it seemed obvious that **deeper is better**: VGG and GoogLeNet beat AlexNet largely by adding layers. So why not 50 layers? 100? Researchers tried, and found something surprising: beyond about 20 layers, plain networks got **worse**, even on the **training** set.
+Adding many layers can make a plain network harder to optimise. A residual block supplies a shortcut: the block learns a change F(x), while the original x takes a direct path to the sum.
+
+![Residual shortcut and addition](/images/ai-ml/dl-vision/2-3-concept.svg)
 
 **ResNet** (Kaiming He et al., Microsoft Research, 2015) solved this with one small change: **skip connections** that add a block's input to its output. It won ImageNet 2015 with a 152-layer network and a top-5 error of about **3.6%**, better than the estimated human level. Residual connections are now in nearly every deep architecture, including transformers.
 
@@ -21,8 +21,6 @@ He and colleagues compared a 20-layer and a 56-layer **plain** network (no skip 
 That's strange. It's not overfitting (overfitting would show **lower** training error). And in principle, the deeper network could do at least as well: copy the 20 layers and make the extra 36 layers do nothing (pass their input through unchanged, the **identity function**). But gradient descent couldn't find that solution. Learning "do nothing" turned out to be **hard** for a stack of conv + ReLU layers, which start from random weights.
 
 This is the **degradation problem**: as depth grows, plain networks become harder to optimize, even with batch norm and good initialization (which already handled most vanishing gradients).
-
-> 🎬 **Animation idea:** two training-error curves: "20 layers" ends lower than "56 layers", with a puzzled question mark. Then the same chart for ResNet-20 and ResNet-56, where the deeper network's curve now ends lower.
 
 ### 2.3.2 Residual Blocks
 
@@ -69,9 +67,11 @@ print(BasicBlock(64, 64)(x).shape)              # torch.Size([2, 64, 56, 56])
 print(BasicBlock(64, 128, stride=2)(x).shape)   # torch.Size([2, 128, 28, 28])
 ```
 
-#### Example 1: A residual block's output
+### Example 1: A residual block's output
 
 A (tiny) residual block receives $\mathbf{x} = (2, -1, 3)$. Its layers compute $F(\mathbf{x}) = (0.5, 0.2, -0.4)$. What's the block's output (with a final ReLU)? What if the block's weights were all zero?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-3-example-1.svg" alt="Elementwise addition then ReLU"}
 
 **Solution**
 
@@ -108,6 +108,8 @@ Influential follow-ups:
 - **DenseNet**: connects each layer to **all** later layers in a block by concatenation instead of addition;
 - **SENet**: adds "squeeze-and-excitation", which re-weights channels using a small gating network.
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 from torchvision import models
 
@@ -116,9 +118,11 @@ print(f"{sum(p.numel() for p in resnet50.parameters())/1e6:.1f}M parameters")
 print(resnet50.layer1[0])                                           # a bottleneck block
 ```
 
-#### Example 2: Bottleneck vs basic
+### Example 2: Bottleneck vs basic
 
 Compare the weights (ignoring biases and batch norm) of (a) a basic block with two 3 × 3 convolutions at 256 channels, and (b) a bottleneck block 256 → 64 (1 × 1) → 64 (3 × 3) → 256 (1 × 1).
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-3-example-2.svg" alt="Bottleneck shapes"}
 
 **Solution**
 
@@ -127,9 +131,11 @@ Compare the weights (ignoring biases and batch norm) of (a) a basic block with t
 
 The bottleneck block uses about **17× fewer** weights, which is how ResNet-50 has about the same parameter count as ResNet-34 while being much deeper.
 
-#### Example 3: Spatial sizes
+### Example 3: Spatial sizes
 
 A 224 × 224 image enters ResNet-50. What are the feature-map sizes after the stem and after each of the four stages?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-3-example-3.svg" alt="ResNet spatial stages"}
 
 **Solution**
 
@@ -146,3 +152,15 @@ Stem: 7 × 7 conv stride 2 → 112; max pool stride 2 → **56**. Stage 1 keeps 
 > - **Residual blocks** compute $F(\mathbf{x}) + \mathbf{x}$: learning "do nothing" becomes easy and gradients flow directly.
 > - ResNet uses **basic blocks** (18/34) or **bottleneck blocks** (50/101/152), four stages, a projection shortcut when shapes change, and global average pooling.
 > - Follow-ups: pre-activation ResNet, ResNeXt, DenseNet, SENet; residual connections are now everywhere.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+x=torch.tensor([2.,-1,3])
+f=torch.tensor([.5,.2,-.4])
+assert torch.allclose((x+f).relu(),torch.tensor([2.5,0.,2.6]))
+```

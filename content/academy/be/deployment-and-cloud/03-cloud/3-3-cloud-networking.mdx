@@ -2,20 +2,40 @@
 title: "3.3 Cloud Networking"
 description: "Subtopics: VPC."
 order: 3
-reference: "Beyond the books"
 subtopics: ["VPC"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A public website accepts internet requests, but its database should be accessible only from the approved backend network. Cloud networking separates routes and permissions rather than treating a whole environment as public.
+
+![internet → public endpoint → private app → private DB](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-3-cloud-networking.svg)
 
 ### 3.3.1 VPC
 
-Private networks in the cloud.
+A virtual private cloud is a logically isolated network with IP address ranges, subnets and route tables. In AWS each subnet belongs to an Availability Zone. Public reachability needs appropriate routes and addresses; a subnet's name does not make it public by itself. Security groups and network ACLs restrict permitted traffic; gateways and endpoints connect networks or services. A common architecture exposes a controlled public load balancer while app/database resources remain private. Use least privilege, avoid broad inbound rules and verify encryption/authentication as well as connectivity. The following is a mock policy graph, not deployed infrastructure.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Should an internet browser connect directly to the private database, or pass through the public API?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-3-cloud-networking-example-1.svg" alt="browser → public API → private database → deny direct DB"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Through the authorized API. The database should accept only intended clients according to the network and identity policy.
+
+### Example 2: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+allowed={("browser","api"),("api","db")}
+assert ("browser","api") in allowed
+assert ("api","db") in allowed
+assert ("browser","db") not in allowed
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

@@ -2,20 +2,40 @@
 title: "2.2 DNS"
 description: "Subtopics: DNS."
 order: 2
-reference: "Xu, System Design Interview"
+reference: "https://www.rfc-editor.org/rfc/rfc1034.html"
 subtopics: ["DNS"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+When you type a website name, the browser needs an address to reach a server. How does it find that address?
+
+![DNS illustration](/images/ai-ml/be-linux-network/2-2-concept.svg)
 
 ### 2.2.1 DNS
 
-Resolvers cache A/AAAA records. Low TTL means faster failover and more lookup load.
+Domain Name System (DNS) distributes name-to-record information. A browser or operating-system stub resolver queries a recursive resolver. If an answer is cached and valid, it returns it. Otherwise, the resolver can follow referrals through root, top-level-domain, and authoritative nameservers to obtain the record.
 
-#### Why it matters
+An A record associates a name with an IPv4 address, AAAA with an IPv6 address, CNAME aliases one name to another, MX describes mail routing and TXT can contain textual metadata. DNS does not carry the HTTP page itself. Once an address is resolved, the browser establishes an appropriate connection and requests the content.
 
-A bad TTL or a deleted record takes the site down with a “healthy” cluster.
+Records have a time-to-live (TTL), a cache lifetime in seconds. A change at the authoritative server may not be visible to every cached resolver immediately. Lowering TTL can reduce future cache duration, but does not instantly invalidate previously cached records. NXDOMAIN indicates a nonexistent name; SERVFAIL indicates resolution failure, not necessarily a nonexistent name.
 
-#### How it is used
+The following code uses a fictional name and a reserved documentation IP. It illustrates expiry without performing any DNS query.
 
-Health-checked failover records. Do not rely on 30s TTL for instant DR — clients cache longer. Monitor resolution errors. Pin critical internal names in the mesh.
+```python
+record={"name":"course.example","address":"192.0.2.10","cached_at":100,"ttl":60}
+def valid(record,now):
+    return now < record["cached_at"]+record["ttl"]
+assert valid(record,159)
+assert not valid(record,160)
+```
+
+Conceptual diagnostic tools such as dig can inspect records when allowed, but this lesson issues no network queries. In a real outage compare the requested domain, expected record, authoritative answer, DNS cache and service health. DNS success is not the same as HTTPS or application success.
+
+### Example 2.2.1
+
+A DNS answer was cached at time 100 with TTL 60 seconds. At what elapsed time is that cached answer no longer valid?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/2-2-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+At time 160 (100 + 60), the cached answer expires in this simplified model. A new resolution may reveal an updated record.

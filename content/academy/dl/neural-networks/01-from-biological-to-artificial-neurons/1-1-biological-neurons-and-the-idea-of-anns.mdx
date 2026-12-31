@@ -4,15 +4,12 @@ description: "How real brain cells inspired artificial neural networks, a short 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("From Biological to Artificial Neurons"). Written in our own words.
 
 ## Introduction
 
-Birds inspired aeroplanes, burdock burrs inspired Velcro, and the brain inspired **artificial neural networks (ANNs)**. An ANN is a machine learning model made of many small, simple units — **artificial neurons** — connected together. Each unit does something very simple, but millions of them working together can recognise faces, translate languages, drive cars and write text.
+Imagine a brain cell receiving a signal from several other cells. It responds differently depending on how strong those signals are. Artificial neural networks take a very simplified version of this idea: combine numeric inputs, then produce an output.
 
-ANNs are the heart of **deep learning**: "deep" simply means networks with **many layers** of neurons.
-
-Just as aeroplanes don't flap their wings, modern ANNs aren't faithful copies of the brain. The brain was the **starting idea**; since then, the field has followed whatever works best mathematically. In this topic we look at that starting idea, the bumpy history of the field, and why deep learning exploded in the 2010s.
+![Visual explanation for 1.1](/images/ai-ml/dl-neural/1-1-concept.svg)
 
 ### 1.1.1 How Real Neurons Work
 
@@ -33,13 +30,14 @@ How it behaves, in simple words:
 
 A single neuron is simple. But the human brain has around **86 billion** of them, each connected to thousands of others. The power comes from the **network**: neurons are organised in layers and vast webs, and **learning** happens largely by **strengthening or weakening synapses** — connections that are used together get stronger.
 
-That last idea is the key inspiration for ANNs: **knowledge is stored in the strengths of the connections**. In an ANN, those strengths are numbers called **weights**, and learning means **adjusting the weights**.
+That last idea is the key inspiration for ANNs: **connection strengths are one important mechanism for learning**. In an ANN, those strengths are numbers called **weights**, and learning means **adjusting the weights**.
 
-> 🎬 **Animation idea:** a stylised neuron with dendrites receiving coloured pulses of different strengths; a fill meter in the cell body rises with each pulse, and when it crosses a dashed threshold line, a bright pulse travels down the axon to the next neuron.
 
-#### Example 1: Biological → artificial
+### Example 1.1.1: Biological → artificial
 
 Match each biological part with its counterpart in an artificial neuron: dendrites, synapse strength, cell body summing signals, firing above a threshold.
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-1-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -56,7 +54,7 @@ ANNs have had several **booms and winters**:
 |---|---|
 | **1943** | Warren McCulloch and Walter Pitts describe a simple mathematical model of a neuron and show networks of them can compute logic. |
 | **1957** | Frank Rosenblatt invents the **perceptron**, a neuron that can **learn** its weights from examples (topic 1.2). Huge excitement. |
-| **1969** | Marvin Minsky and Seymour Papert show single-layer perceptrons can't solve some simple problems (like XOR — topic 1.3). Funding dries up: the first **"AI winter"**. |
+| **1969** | Marvin Minsky and Seymour Papert show single-layer perceptrons can't solve some simple problems (like XOR — topic 1.3). Interest and funding declined for several reasons, including skepticism about these limitations. |
 | **1980s** | **Backpropagation** becomes widely known (Rumelhart, Hinton, Williams, 1986), making it possible to train networks with hidden layers. A revival. |
 | **1990s–2000s** | Other methods (SVMs, random forests) often work better with the data and computers of the time. ANNs fall out of fashion again. |
 | **2006 onwards** | New training tricks make **deep** networks trainable. |
@@ -72,20 +70,24 @@ Why did ANNs finally succeed in the 2010s after so many false starts? Several fa
 1. **Huge amounts of data.** The internet, smartphones and digital records produced the massive labelled datasets (like ImageNet's millions of images) that big networks need. With enough data, ANNs often **outperform** other ML methods on complex problems such as images, sound and language.
 2. **Much more computing power.** **GPUs** — chips designed for video games — turned out to be perfect for the matrix multiplications at the heart of neural networks. Cloud computing made them widely available.
 3. **Better training algorithms.** Small but important improvements — better activation functions, weight initialisation, normalisation, optimisers and regularisation (Training Deep Networks tab) — made deep networks train reliably.
-4. **Theory turned out to be less scary than feared.** People worried networks would get stuck in poor local minima. In practice, in high dimensions, most local minima are nearly as good as the best — training usually finds good solutions.
+4. **Theory turned out to be less scary than feared.** People worried networks would get stuck in poor local minima. In many practical settings gradient-based training finds useful solutions despite nonconvex objectives; there is no general guarantee that local minima are good.
 5. **A virtuous circle.** Impressive products (speech recognition, photo search, translation) attracted money and talent, which produced more progress and better tools (PyTorch, TensorFlow, Hugging Face).
 
-#### Example 2: Why now?
+### Example 1.1.2: Why now?
 
 A student asks: "Backpropagation was known in 1986. Why didn't deep learning take over in 1990?" Give two reasons.
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-1-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
 (1) There wasn't enough **data** — no internet-scale labelled datasets. (2) Computers were far too **slow** — no GPUs for fast matrix maths. (Also, several training tricks needed for deep networks hadn't been discovered yet.)
 
-#### Example 3: Where ANNs shine
+### Example 1.1.3: Where ANNs shine
 
 For which of these problems would a deep neural network most likely be the best choice? (a) predicting house prices from 10 numeric columns with 2,000 rows; (b) recognising spoken words from audio recordings with 100,000 examples; (c) translating sentences between languages with millions of example pairs.
+
+:::question-visual{src="/images/ai-ml/dl-neural/1-1-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 

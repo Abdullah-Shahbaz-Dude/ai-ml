@@ -4,24 +4,31 @@ description: "The five lines at the heart of every PyTorch training run, the dif
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Compiling the model", "Training and evaluating the model") and Ch. 12 ("Custom Training Loops") — shown here with PyTorch. Written in our own words.
 
 ## Introduction
 
-In scikit-learn you call `model.fit(X, y)` and training happens inside. In PyTorch you **write the training loop yourself**. It sounds like more work, but it's only a few lines — and it gives you complete control and a clear view of what training actually does.
+Learning happens in repeated small steps. A model predicts, the loss measures error, backward calculations produce gradients, and the optimizer changes parameters. Repeat this on examples and measure held-out performance.
 
-Think of it as a coach running practice sessions: show the player some examples, see how they do, explain the mistakes, let them adjust — and repeat, session after session, checking regularly on a separate test of skills.
+![Visual explanation for 4.3](/images/ai-ml/dl-neural/4-3-concept.svg)
 
 ### 4.3.1 Forward, Loss, Backward, Step
 
 Every training step does the same five things:
 
 ```python
-optimizer.zero_grad()          # 1. clear old gradients
-y_pred = model(X_batch)        # 2. forward pass
-loss = loss_fn(y_pred, y_batch)    # 3. compute the loss
-loss.backward()                # 4. backpropagation: compute gradients
-optimizer.step()               # 5. update the weights
+import torch
+from torch import nn
+model=nn.Linear(1,1)
+optimizer=torch.optim.SGD(model.parameters(),lr=.1)
+loss_fn=nn.MSELoss()
+X_batch=torch.tensor([[1.],[2.]])
+y_batch=torch.tensor([[2.],[4.]])
+optimizer.zero_grad()            # 1. clear old gradients
+y_pred=model(X_batch)            # 2. forward pass
+loss=loss_fn(y_pred,y_batch)      # 3. compute loss
+loss.backward()                  # 4. compute gradients
+optimizer.step()                 # 5. update weights
+assert torch.isfinite(loss)
 ```
 
 Around it, two loops:
@@ -38,11 +45,12 @@ The pieces you choose:
 | **batch size** | 32–256 |
 | **epochs** | until validation stops improving (early stopping) |
 
-> 🎬 **Animation idea:** a circular diagram with five stations — zero_grad → forward → loss → backward → step — and a token going round once per mini-batch; a loss curve beside it falls with each lap.
 
-#### Example 1: Count the steps
+### Example 4.3.1: Count the steps
 
 You train on 12,800 examples with batch size 64 for 20 epochs. How many times does `optimizer.step()` run?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-3-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -62,9 +70,11 @@ So switch modes explicitly:
 
 Forgetting `model.eval()` is one of the most common PyTorch bugs: predictions become noisy and slightly wrong, with no error message.
 
-#### Example 2: Diagnose noisy predictions
+### Example 4.3.2: Diagnose noisy predictions
 
 A model with dropout gives a **different** prediction each time you call it on the same input after training. What's wrong?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-3-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -88,64 +98,58 @@ Reading them (as in the ML track's learning curves):
 
 Keep the model with the **best validation score** (early stopping), not just the last one.
 
-A complete loop with validation and early stopping:
+A complete CPU-friendly loop using generated 2D data, validation loss as the selection criterion and early stopping:
 
 ```python
 import copy
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
-from sklearn.datasets import load_digits
-from sklearn.model_selection import train_test_split
-
-X, y = load_digits(return_X_y=True)
-X = torch.tensor(X / 16.0, dtype=torch.float32)
-y = torch.tensor(y)
-X_tr, X_va, y_tr, y_va = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
-train_dl = DataLoader(TensorDataset(X_tr, y_tr), batch_size=64, shuffle=True)
-
 torch.manual_seed(0)
-model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Dropout(0.2), nn.Linear(128, 10))
-loss_fn = nn.CrossEntropyLoss()
-optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
-
-best_acc, best_state, patience, bad_epochs = 0.0, None, 5, 0
-for epoch in range(100):
+X=torch.randn(144,2)
+y=(X[:,0]+X[:,1]>0).long()
+X_tr,X_va=X[:112],X[112:]
+y_tr,y_va=y[:112],y[112:]
+train_dl=DataLoader(TensorDataset(X_tr,y_tr),batch_size=16,shuffle=True)
+model=nn.Sequential(nn.Linear(2,12),nn.ReLU(),nn.Dropout(.1),nn.Linear(12,2))
+loss_fn=nn.CrossEntropyLoss()
+optimizer=torch.optim.AdamW(model.parameters(),lr=.02)
+best_loss=float("inf");best_state=None;bad_epochs=0;patience=4
+for epoch in range(20):
     model.train()
-    total = 0.0
-    for xb, yb in train_dl:
+    total=0.
+    for xb,yb in train_dl:
         optimizer.zero_grad()
-        loss = loss_fn(model(xb), yb)
+        loss=loss_fn(model(xb),yb)
         loss.backward()
         optimizer.step()
-        total += loss.item() * len(xb)
-
+        total+=loss.item()*len(xb)
     model.eval()
     with torch.no_grad():
-        val_logits = model(X_va)
-        val_loss = loss_fn(val_logits, y_va).item()
-        val_acc = (val_logits.argmax(1) == y_va).float().mean().item()
-    print(f"epoch {epoch:3d}  train {total / len(X_tr):.3f}  val {val_loss:.3f}  acc {val_acc:.3f}")
-
-    if val_acc > best_acc:
-        best_acc, best_state, bad_epochs = val_acc, copy.deepcopy(model.state_dict()), 0
+        logits=model(X_va)
+        val_loss=loss_fn(logits,y_va).item()
+        val_acc=(logits.argmax(1)==y_va).float().mean().item()
+    print(epoch+1,round(total/len(X_tr),3),round(val_loss,3),round(val_acc,3))
+    if val_loss<best_loss:
+        best_loss=val_loss;best_state=copy.deepcopy(model.state_dict());bad_epochs=0
     else:
-        bad_epochs += 1
-        if bad_epochs >= patience:
-            break                                           # early stopping
-
-model.load_state_dict(best_state)                           # keep the best epoch's weights
+        bad_epochs+=1
+        if bad_epochs>=patience:break
+assert best_state is not None
+model.load_state_dict(best_state)
 ```
 
 (Libraries like **PyTorch Lightning**, Hugging Face **Accelerate** and **skorch** wrap this loop for you once you understand it.)
 
-#### Example 3: Read the log
+### Example 4.3.3: Read the log
 
 Epoch logs (train loss / val loss): 1.20/1.10, 0.60/0.55, 0.35/0.40, 0.20/0.42, 0.12/0.48, 0.07/0.55. When did overfitting start, and which epoch's model should you keep?
 
+:::question-visual{src="/images/ai-ml/dl-neural/4-3-example-3.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-Validation loss is lowest at **epoch 3** (0.40) and rises afterwards while training loss keeps falling — overfitting starts after epoch 3. Keep **epoch 3's** weights.
+Validation loss is lowest at **epoch 3** (0.40) and rises afterwards while training loss keeps falling — the curves suggest overfitting after epoch 3. Keep **epoch 3's** weights.
 
 > 💡 **Common mistake:** computing the epoch's training loss with `loss` (a tensor that keeps the graph) instead of `loss.item()`. Accumulating graphs wastes memory; `.item()` gives a plain Python number.
 

@@ -4,13 +4,12 @@ description: "A practical decision table for output layers and loss functions, p
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 (regression and classification MLPs) and Ch. 12 ("Custom Loss Functions"). Written in our own words.
 
 ## Introduction
 
-Choosing the output layer and the loss is the **most important design decision** after picking the architecture. Get it wrong and the network optimises the wrong thing — sometimes without any error message, just mysteriously bad results.
+Two learners predict the same numbers but use different scoring rules. One punishes large errors strongly and the other emphasizes missed rare events. Choosing a loss defines which mistakes are penalized during training.
 
-The loss function is the network's **definition of success**. It's like the scoring rules of a game: change the rules and players change their strategy. Choose a loss that rewards exactly what you care about.
+![Visual explanation for 3.3](/images/ai-ml/dl-neural/3-3-concept.svg)
 
 ### 3.3.1 A Decision Table
 
@@ -33,19 +32,20 @@ A few principles behind the table:
 - **Optimise what you'll be judged on — or the closest smooth version.** Accuracy and F1 aren't differentiable, so we train with cross-entropy and **evaluate** with the metric we care about.
 - **Many tasks combine losses.** An object detector adds a classification loss (what object?) and a regression loss (where is the box?), with weights to balance them.
 
-> 🎬 **Animation idea:** an interactive flowchart: "Predicting a number or a category?" → "One category or several at once?" → … ending at the right output layer and loss, with a small diagram of the head.
 
-#### Example 1: Pick output and loss
+### Example 3.3.1: Pick output and loss
 
 Choose an output layer and loss for: (a) predicting the number of customers entering a shop each hour; (b) predicting a box (x, y, width, height) around a face; (c) predicting which genres (out of 15) a film belongs to.
 
+:::question-visual{src="/images/ai-ml/dl-neural/3-3-example-1.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-(a) 1 neuron with exp/softplus (non-negative count), **Poisson** loss (or MSE on log counts). (b) **4 neurons**, no activation (or sigmoid for normalised coordinates), **Huber/Smooth L1** loss. (c) **15 neurons**, `BCEWithLogitsLoss` (multilabel).
+(a) 1 neuron with exp/softplus (non-negative count), **Poisson** loss with log_input=False when the model output is a positive rate (or raw log-rate with log_input=True). (b) **4 neurons**, no activation (or sigmoid for normalised coordinates), **Huber/Smooth L1** loss. (c) **15 neurons**, `BCEWithLogitsLoss` (multilabel).
 
 ### 3.3.2 Class Imbalance & Weighted Losses
 
-Real classification data are often **imbalanced**: 1% fraud, 2% disease, 5% defects. A network trained with plain cross-entropy can get a low loss by mostly predicting the majority class — and miss the cases you actually care about (see ML track, Evaluating Classifiers).
+Real classification data are often **imbalanced**: 1% fraud, 2% disease, 5% defects. A network trained with plain cross-entropy can get a low loss by mostly predicting the majority class — and potentially miss rare cases (see ML track, Evaluating Classifiers).
 
 Fixes, from simplest to more involved:
 
@@ -55,25 +55,29 @@ Fixes, from simplest to more involved:
 | **resampling** | oversample rare classes (or undersample common ones) in each batch | `WeightedRandomSampler` in PyTorch |
 | **threshold tuning** | train normally, then choose a decision threshold for the precision/recall you need | often the simplest effective fix |
 | **focal loss** | down-weight easy, well-classified examples so training focuses on hard ones | popular in object detection |
-| **better metrics** | evaluate with precision, recall, F1, PR-AUC — not accuracy | always |
+| **better metrics** | evaluate with precision, recall, F1, PR-AUC — not accuracy alone | choose metrics for the decision |
 
 A common choice for class weights is **inversely proportional to class frequency**: if a class is 10 times rarer, its examples count about 10 times more. For binary problems, `pos_weight` = (number of negatives) / (number of positives).
 
-#### Example 2: Compute pos_weight
+### Example 3.3.2: Compute pos_weight
 
 A dataset has 9,800 normal transactions and 200 fraudulent ones. What `pos_weight` would you give `BCEWithLogitsLoss`?
+
+:::question-visual{src="/images/ai-ml/dl-neural/3-3-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
 pos_weight = 9,800 / 200 = **49**. Each fraud example's loss counts 49 times as much, balancing the two classes' total influence. (In practice you might also try smaller values, like 10–20, and check precision/recall on validation data.)
 
-#### Example 3: Weighted multiclass
+### Example 3.3.3: Weighted multiclass
 
 A 3-class dataset has 6,000 / 3,000 / 1,000 examples. Compute class weights inversely proportional to frequency, normalised so the most common class has weight 1.
 
+:::question-visual{src="/images/ai-ml/dl-neural/3-3-example-3.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-Inverse frequencies ∝ 1/6000 : 1/3000 : 1/1000. Dividing by 1/6000 gives **1 : 2 : 6**. The rarest class's errors cost six times as much.
+Inverse frequencies ∝ 1/6000 : 1/3000 : 1/1000. Dividing by 1/6000 gives **1 : 2 : 6**. The rarest class has loss weight six times the majority class before the reduction normalization.
 
 ```python
 import torch

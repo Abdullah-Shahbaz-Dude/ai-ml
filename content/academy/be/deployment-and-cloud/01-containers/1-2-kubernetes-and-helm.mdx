@@ -2,44 +2,69 @@
 title: "1.2 Kubernetes & Helm"
 description: "Subtopics: Kubernetes, Helm Charts and Service Discovery."
 order: 2
-reference: "Beyond the books"
 subtopics: ["Kubernetes", "Helm Charts", "Service Discovery"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A backend needs three replicas, but one can crash at any time. A controller keeps checking what exists against what we asked it to maintain. Helm helps package configuration, while a Service provides stable access to changing Pods.
+
+![desired replicas → controller → pods → service](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-2-kubernetes-and-helm.svg)
 
 ### 1.2.1 Kubernetes
 
-Kubernetes (k8s) runs containers on a pool of nodes. You declare a Deployment; the cluster keeps that many healthy Pods.
+Kubernetes manages containerized workloads via an API and controllers. A Pod is a scheduling unit containing one or more related containers. A Deployment manages replicating and updating suitable stateless Pods; desired replica count is reconciled rather than manually starting each container. Pods are replaceable; important state needs appropriate durable storage and data safeguards. Requests/limits affect placement and resource use. A cluster adds operational complexity; smaller apps may use simpler hosting.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-At more than a handful of hosts, SSH and systemd do not scale. k8s gives rolling updates, service DNS, and a common API.
+Desired count is three healthy replicas, observed two. What does reconciliation attempt?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-2-kubernetes-and-helm-example-1.svg" alt="desired 3 → observed 2 → reconcile → capacity"}
 
-Package the app as a container. Write a Deployment + Service. Use probes and resource requests. Start simple — managed GKE/EKS/AKS — before running your own control plane.
+**Solution**
+
+Create or replace capacity to approach the desired state, assuming resources and scheduling constraints allow it.
 
 ### 1.2.2 Helm Charts
 
-A chart is templates + `values.yaml`. `helm upgrade --install` renders and applies.
+A Helm chart packages templates, default values and metadata for Kubernetes resources. A release is an installed chart instance with a chosen configuration. Review rendered manifests, pin chart/image versions and protect values containing secrets. Upgrading a chart may change resource definitions or persistent data behavior; inspect changes before approval. No Helm or cluster operation is run here; rendering in an isolated allowed environment is the next step in real work.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Raw YAML copy-paste diverges. Charts let you reuse the same Deployment pattern with different values per env.
+Two environments use the same chart but replica counts 2 and 5. What should differ?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-2-kubernetes-and-helm-example-2.svg" alt="chart → values dev: 2 → values prod: 5 → render"}
 
-Keep values in git per environment. Pin chart versions. Avoid `latest`. Understand what the chart creates before you apply a third-party one.
+**Solution**
+
+The environment-specific values, not necessarily the chart templates. Review rendered manifests for each environment.
 
 ### 1.2.3 Service Discovery
 
-Instances come and go. Discovery (DNS, Consul, k8s Services, Eureka) maps a name like `billing` to healthy addresses.
+Pods can be replaced and change IP addresses. A Kubernetes Service selects eligible Pods and exposes a stable name/address; the cluster's DNS commonly resolves that service name. Readiness controls which endpoints should receive normal traffic. Service discovery finds reachable service endpoints; it does not guarantee every response succeeds. Use timeouts and authentication at the application layer.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Hardcoded IPs break on every deploy or autoscale event.
+A Pod is replaced and gets a new IP. Should clients hard-code the old address?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-2-kubernetes-and-helm-example-3.svg" alt="client → service DNS → old pod → new pod"}
 
-Call `http://billing` via cluster DNS. Clients should still load-balance and retry. Cache lookups briefly; do not cache forever.
+**Solution**
+
+No. Clients should use the stable Service identity so endpoint changes are handled by the platform.
+
+### Example 4: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+desired=3;observed=["p1","p2"]
+needed=max(0,desired-len(observed))
+endpoints={"service":["p1","p2"]}
+endpoints["service"].remove("p1");endpoints["service"].append("p3")
+assert needed==1 and endpoints["service"]==["p2","p3"]
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

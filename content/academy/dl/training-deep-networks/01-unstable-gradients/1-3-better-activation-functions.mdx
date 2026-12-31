@@ -4,13 +4,15 @@ description: "The dying ReLU problem and the family of activations designed to f
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Better Activation Functions"). Written in our own words. See also Neural Networks tab, topic 2.2.
-
 ## Introduction
+
+![What happens to a neuron whose input remains negative?](/images/ai-ml/dl-training-networks/1-3-better-activation-functions-concept.svg)
+
+What happens to a neuron whose input remains negative?
 
 ReLU, $\max(0, z)$, was a breakthrough. It doesn't saturate for positive inputs, it's cheap to compute, and it made deep networks trainable. But it has a weak spot: for negative inputs its output is 0 and its **slope is 0**. A neuron stuck there gets no gradient and can't learn its way out.
 
-Think of a light switch with a sticky spring. Push it down too far and it stays stuck off, and no amount of gentle pressure brings it back. The activations in this topic are switches with a "gentler spring": they let a little signal through even in the "off" position, so neurons can always recover.
+Think of a light switch with a sticky spring. Push it down too far and it stays stuck off, and no amount of gentle pressure brings it back. The activations in this topic are switches with a "gentler spring": they let a little signal through even in the "off" position, so gradients can still flow in some negative-input regions.
 
 ### 1.3.1 Dying ReLU
 
@@ -44,9 +46,11 @@ Remedies:
 - use **batch normalization** (topic 1.4), which keeps pre-activations centred around 0;
 - use an activation with a **non-zero slope for negative inputs** (next).
 
-#### Example 1: Is it dead?
+### Example 1.3.1: Is it dead?
 
 A ReLU neuron has weights $\mathbf{w} = (1, 1)$ and bias $b = -10$. All training inputs have both features between 0 and 3. Is it dead?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-3-better-activation-functions-example-1.svg" alt="w=(1,1); b=−10; inputs 0–3"}
 
 **Solution**
 
@@ -81,11 +85,11 @@ For large negative $z$ it smoothly approaches $-\alpha$ (usually $-1$). Benefits
 
 Because of these constraints, SELU is less common today, but it can work very well for deep MLPs.
 
-> 🎬 **Animation idea:** one plot with ReLU, Leaky ReLU, ELU and GELU overlaid. A slider moves a point along the x-axis; a second panel shows each function's slope at that point. On the negative side, ReLU's slope sits at 0 while the others stay above it.
-
-#### Example 2: Evaluate the functions
+### Example 1.3.2: Evaluate the functions
 
 Compute ReLU, Leaky ReLU ($\alpha = 0.1$) and ELU ($\alpha = 1$) at $z = -2$ and $z = 3$. Use $e^{-2} \approx 0.135$.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-3-better-activation-functions-example-2.svg" alt="Evaluate z=−2, 3; α=0.1 or 1"}
 
 **Solution**
 
@@ -143,9 +147,11 @@ for name, act in [("ReLU", nn.ReLU()), ("LeakyReLU", nn.LeakyReLU(0.1)),
 
 The differences between good activations are usually **small**: initialization, normalization and the learning rate matter more.
 
-#### Example 3: Swish by hand
+### Example 1.3.3: Swish by hand
 
 Compute Swish at $z = 0$, $z = 2$ and $z = -2$, using $\sigma(2) \approx 0.881$ and $\sigma(-2) \approx 0.119$.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-3-better-activation-functions-example-3.svg" alt="Swish at −2, 0, 2"}
 
 **Solution**
 
@@ -160,7 +166,7 @@ Compute Swish at $z = 0$, $z = 2$ and $z = -2$, using $\sigma(2) \approx 0.881$ 
 > *Answer:* For negative inputs, Leaky ReLU's slope is $\alpha > 0$ instead of 0. So the neuron still receives a (small) gradient and its weights can move back into the region where it's active.
 
 > **Key takeaways**
-> - **Dying ReLU**: a neuron whose input is always negative outputs 0 with zero gradient, and never recovers.
+> - **Dying ReLU**: a neuron whose input is always negative outputs 0 with zero gradient, and may stop learning unless its input region changes.
 > - **Leaky ReLU / PReLU / ELU** keep a non-zero slope for negative inputs; **SELU** can self-normalize deep MLPs under strict conditions.
 > - **GELU** and **Swish/SiLU** are smooth and slightly non-monotonic; GELU is the transformer default.
 > - ReLU is still a fine default; the activation choice usually matters less than initialization, normalization and learning rate.

@@ -2,6 +2,64 @@
 title: "2.3 Data Versioning"
 description: "Subtopics: Why Version Data, Tools (DVC, lakeFS) and Lineage."
 order: 3
-reference: "Treveil et al., Introducing MLOps"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Why Version Data", "Tools (DVC, lakeFS)", "Lineage"]
 ---
+
+## Start with a question
+
+A model trained yesterday cannot be reproduced if the training file was overwritten today. Data versioning makes the exact snapshot traceable without depending on a filename that may change.
+
+![2.3 system illustration](/images/ai-ml/aie-system-core/ml-systems-design-2-3-concept.svg)
+
+### 2.3.1 Why Version Data
+
+Version training, validation and test datasets along with collection dates, filtering rules, transformations and rights. A dataset path may point to different bytes over time; immutable snapshots or content hashes establish identity. Large datasets may use manifests referencing chunks. Do not retain sensitive records forever solely for reproducibility; comply with access, deletion and retention policies.
+
+```python
+import hashlib
+old=b"id,qty\nA,2\n"
+new=b"id,qty\nA,3\n"
+assert hashlib.sha256(old).digest()!=hashlib.sha256(new).digest()
+```
+
+### 2.3.2 Tools (DVC, lakeFS)
+
+DVC tracks data/pipeline dependencies through metadata and content hashes, often linking large artifacts through local caches or configured remotes; pipelines can be reproduced when inputs are available. lakeFS provides Git-like versions and branches for object storage datasets. Both need setup and access control; no remote is configured here. A small local manifest illustrates the underlying snapshot idea.
+
+```python
+import hashlib,json
+blob=b"toy dataset"
+manifest={"name":"train.csv","sha256":hashlib.sha256(blob).hexdigest(),"version":"v1"}
+assert json.loads(json.dumps(manifest))["sha256"]==hashlib.sha256(blob).hexdigest()
+```
+
+### 2.3.3 Lineage
+
+Lineage records the chain from source records and snapshot versions through transformations, code, run parameters and artifacts. It helps investigate metric changes, data quality and access concerns. Track IDs and metadata rather than copying sensitive rows into logs. Map dependencies as a directed graph with explicit inputs/outputs. Missing or unverifiable links should be surfaced.
+
+```python
+lineage={"model-v1":{"run":"r1","features":"f1"},"f1":{"data":"raw-v2","code":"transform-v3"}}
+assert lineage[lineage["model-v1"]["features"]]["data"]=="raw-v2"
+```
+
+### Example 2.3.1: Apply what you learned
+
+The same path train.csv produces two distinct digests on Monday and Tuesday. Which version should a reproduced Monday run use?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/ml-systems-design-2-3-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+Use the exact authorized Monday snapshot whose bytes match digest A and its transformation/split settings. The same filename does not prove identical content. If A is no longer available, document the limitation.
+
+```python
+import hashlib
+a=hashlib.sha256(b"Monday").hexdigest()
+b=hashlib.sha256(b"Tuesday").hexdigest()
+assert a!=b
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

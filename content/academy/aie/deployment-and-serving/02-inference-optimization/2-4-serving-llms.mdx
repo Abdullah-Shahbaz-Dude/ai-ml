@@ -2,6 +2,64 @@
 title: "2.4 Serving LLMs"
 description: "Subtopics: Continuous Batching, KV Cache & Paged Attention and Serving Frameworks."
 order: 4
-reference: "Huyen, AI Engineering, Ch. 9"
 subtopics: ["Continuous Batching", "KV Cache & Paged Attention", "Serving Frameworks"]
 ---
+
+## Start with a question
+
+![Active sequences; Token-by-token steps; New sequence enters](/images/ai-ml/aie-foundations-serving/serv-2-4-serving-llms-concept.svg)
+
+One user finishes a short generated answer, while another needs many tokens. Could an engine admit new work without waiting for the whole batch?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.4.1 Continuous Batching
+
+Continuous batching schedules active generation requests at token steps rather than waiting for a static batch to finish. New requests can enter as old ones finish, subject to memory and latency constraints. The scheduler must respect each request's limits, fairness, cancellation and streaming semantics. Prefill processes input tokens, while decode typically generates tokens sequentially; scheduling both workloads is important.
+
+### 2.4.2 KV Cache & Paged Attention
+
+Transformer inference often caches key and value tensors for prior tokens to avoid recomputing them at each decode step. Cache memory grows with retained sequence length, layers, heads, head dimension, datatype and active requests. Paged attention organizes cached blocks and their logical-to-physical mapping so variable sequence lengths can share memory more flexibly. It reduces some waste; it does not remove cache growth or privacy boundaries.
+
+### 2.4.3 Serving Frameworks
+
+Serving engines such as vLLM and other inference runtimes provide scheduling, optimized attention/kernels, token streaming and configurable memory limits. Support for hardware, architectures and quantization varies by installed version. Benchmark a representative workload locally or in an approved environment, verify output quality, apply authentication/limits and keep secrets in trusted infrastructure. This lesson uses a Python scheduling simulation only.
+
+### Example 2.4.1: Continuous batch timeline
+
+Two request slots: A needs 2 tokens, B needs 4, C needs 1. Start A and B, then admit C when A finishes.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-4-serving-llms-example-1.svg" alt="A:2 tokens; B:4 tokens; C:1 token"}
+
+**Solution**
+
+A finishes after step 2, allowing C to start in step 3 while B continues. No real inference is performed.
+
+```python
+waiting=[('A',2),('B',4),('C',1)]; active=[]; history=[]
+while waiting or active:
+    while waiting and len(active)<2: active.append(waiting.pop(0))
+    history.append([name for name,_ in active])
+    active=[(name,left-1) for name,left in active if left>1]
+assert history==[['A','B'],['A','B'],['B','C'],['B']]
+```
+
+### Example 2.4.2: Estimate KV-cache memory
+
+One model has 4 layers, 2 KV heads, head dimension 8, 100 retained tokens, 2 bytes per element. Estimate key+value bytes for one sequence.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-4-serving-llms-example-2.svg" alt="4 layers, 2 KV heads; 8 dimensions,100 tokens; 2 bytes, K and V"}
+
+**Solution**
+
+Multiply layers × heads × dimension × tokens × bytes ×2 for both key and value; ignore overhead.
+
+```python
+layers=4; heads=2; head_dim=8; tokens=100; bytes_per_element=2
+size=2*layers*heads*head_dim*tokens*bytes_per_element
+assert size==25600
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

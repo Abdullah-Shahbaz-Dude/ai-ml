@@ -4,9 +4,11 @@ description: "Keeping large deep learning projects under control: logging every 
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Using TensorBoard for Visualization"). Modern tooling beyond the book. Written in our own words. The basics of `state_dict`, checkpoints and seeds are in the Neural Networks tab, topic 4.5; this topic builds on them for long, many-run projects.
-
 ## Introduction
+
+![What must a checkpoint record so training can resume without losing the optimizer's history?](/images/ai-ml/dl-training-networks/6-4-experiment-tracking-and-checkpointing-at-scale-concept.svg)
+
+What must a checkpoint record so training can resume without losing the optimizer's history?
 
 A deep learning project quickly turns into **dozens or hundreds of runs**: different learning rates, architectures, augmentations, data versions, sometimes each taking days on several GPUs. A week later, someone asks "which settings gave that 91.3% result?" and nobody remembers. You rerun the "same" experiment and get 89.7%. A cloud machine is reclaimed halfway through a three-day run and everything is lost.
 
@@ -33,25 +35,20 @@ For every run, record:
 
 Popular tools:
 
-- **TensorBoard**: free, local, built into PyTorch via `torch.utils.tensorboard.SummaryWriter`;
+- **TensorBoard**: free and local, available through the optional TensorBoard package via `torch.utils.tensorboard.SummaryWriter`;
 - **Weights & Biases (W&B)**, **MLflow**, **Neptune**, **Comet**: hosted or self-hosted dashboards that compare many runs side by side, store configs and artifacts, and run hyperparameter sweeps (Neural Networks tab, topic 5.3);
 - configuration tools like **Hydra** or plain YAML files keep settings in one place instead of scattered through the code.
 
 ```python
-from torch import nn
-from torch.utils.tensorboard import SummaryWriter
-
-config = {"lr": 1e-3, "batch_size": 64, "hidden": 128, "dropout": 0.2, "seed": 42}
-writer = SummaryWriter(log_dir=f"runs/mlp_lr{config['lr']}_h{config['hidden']}_s{config['seed']}")
-
-model = nn.Sequential(nn.Linear(20, config["hidden"]), nn.ReLU(), nn.Dropout(config["dropout"]), nn.Linear(config["hidden"], 1))
+import torch
+# Local stand-in metrics: log explicit configuration and epoch values.
+config = {'lr': 1e-3, 'batch_size': 64, 'hidden': 128, 'dropout': 0.2, 'seed': 42}
+metrics = []
 for epoch in range(5):
-    train_loss, val_loss = 1.0 / (epoch + 1), 1.2 / (epoch + 1)      # stand-ins for real values
-    writer.add_scalar("loss/train", train_loss, epoch)
-    writer.add_scalar("loss/val", val_loss, epoch)
-writer.add_hparams(config, {"best_val_loss": val_loss})
-writer.close()
-print("view with: tensorboard --logdir runs")
+    metrics.append({'epoch': epoch, 'train_loss': 1.0/(epoch+1), 'val_loss': 1.2/(epoch+1)})
+assert len(metrics) == 5
+print(config, min(row['val_loss'] for row in metrics))
+# For actual runs, an optional TensorBoard SummaryWriter can record these scalars.
 ```
 
 With W&B, the equivalent is `wandb.init(project="my-project", config=config)` and `wandb.log({"loss/train": train_loss, "epoch": epoch})`.
@@ -63,11 +60,11 @@ Good habits:
 - in multi-GPU training, **log only from rank 0** (topic 6.3), or the dashboard fills with duplicates;
 - write down **why** you ran an experiment and what you concluded, not just the numbers.
 
-> 🎬 **Animation idea:** a dashboard with five colourful validation curves from different runs. Hovering over one highlights its full config card (lr, batch size, dropout, commit hash). A "compare" button lines up two configs and highlights the one setting that differs.
-
-#### Example 1: What's missing?
+### Example 6.4.1: What's missing?
 
 A team's notes say "ResNet-50, lr 0.1, 94.2% accuracy". Six months later, nobody can reproduce it. Name three pieces of information that should have been recorded.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/6-4-experiment-tracking-and-checkpointing-at-scale-example-1.svg" alt="ResNet-50; lr 0.1; accuracy 94.2%"}
 
 **Solution**
 
@@ -108,9 +105,11 @@ for name, accs in results.items():
     print(f"{name:9s} mean {a.mean():.2f}  std {a.std():.2f}")
 ```
 
-#### Example 2: Is the improvement real?
+### Example 6.4.2: Is the improvement real?
 
 Method A scores 90.1, 90.6 and 89.8 over three seeds. Method B scores 90.4, 89.9 and 90.2. Is B better than A?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/6-4-experiment-tracking-and-checkpointing-at-scale-example-2.svg" alt="A:90.1,90.6,89.8; B:90.4,89.9,90.2"}
 
 **Solution**
 
@@ -131,6 +130,7 @@ Long training jobs fail: a machine reboots, a cloud "spot" instance is pre-empte
 
 ```python
 import os
+import tempfile
 from torch import nn
 
 def save_checkpoint(path, model, opt, sched, step, best_val):
@@ -143,7 +143,7 @@ def save_checkpoint(path, model, opt, sched, step, best_val):
     os.replace(tmp, path)                       # atomic rename: a crash mid-save can't corrupt the old file
 
 def load_checkpoint(path, model, opt, sched):
-    ckpt = torch.load(path, map_location="cpu")
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["model"])
     opt.load_state_dict(ckpt["optimizer"])
     sched.load_state_dict(ckpt["scheduler"])
@@ -153,8 +153,10 @@ def load_checkpoint(path, model, opt, sched):
 model = nn.Linear(10, 1)
 opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
 sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=100)
-save_checkpoint("last.pt", model, opt, sched, step=1200, best_val=0.31)
-print(load_checkpoint("last.pt", model, opt, sched))
+with tempfile.TemporaryDirectory() as folder:
+    path = os.path.join(folder, 'last.pt')
+    save_checkpoint(path, model, opt, sched, step=1200, best_val=0.31)
+    assert load_checkpoint(path, model, opt, sched) == (1200, 0.31)
 ```
 
 Strategies for long and large jobs:
@@ -166,9 +168,11 @@ Strategies for long and large jobs:
 - with **DDP**, save only on **rank 0**; with **FSDP**, use its sharded or full-state-dict utilities (topic 6.3);
 - copy checkpoints to **durable storage** (e.g. cloud object storage) if the machine itself may disappear.
 
-#### Example 3: Resume correctly
+### Example 6.4.3: Resume correctly
 
 A run with a 100-epoch cosine schedule crashes at epoch 60. A student reloads the model weights and starts a **new** cosine schedule for the remaining 40 epochs. What goes wrong?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/6-4-experiment-tracking-and-checkpointing-at-scale-example-3.svg" alt="100 epochs; restart at epoch 60"}
 
 **Solution**
 

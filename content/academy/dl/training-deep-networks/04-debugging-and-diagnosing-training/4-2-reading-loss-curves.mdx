@@ -4,9 +4,11 @@ description: "How to read training and validation curves like a doctor reads a c
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Learning Curves") and Ch. 10 (plotting the training history). Written in our own words.
-
 ## Introduction
+
+![What do training and validation loss curves tell us about a model's behaviour?](/images/ai-ml/dl-training-networks/4-2-reading-loss-curves-concept.svg)
+
+What do training and validation loss curves tell us about a model's behaviour?
 
 Once the sanity checks pass (topic 4.1), you train for real. The most important tool you have while training is the **loss curve**: the training loss and the validation loss plotted over time, together with a validation metric like accuracy.
 
@@ -31,11 +33,11 @@ The **gap** between training and validation loss measures overfitting; the **lev
 
 Watch the **metric you care about**, not just the loss: validation loss can rise while validation accuracy still improves, when the model becomes over-confident on a few mistakes. If accuracy (or F1) is what matters, stop and select models based on it.
 
-> 🎬 **Animation idea:** a gallery of six small loss-curve plots (flat, slow, overfitting, healthy, exploding, noisy). Hovering over each flips the card to show the diagnosis and a one-line fix.
-
-#### Example 1: Diagnose the curve
+### Example 4.2.1: Diagnose the curve
 
 Training loss falls steadily from 2.0 to 0.1 over 50 epochs. Validation loss falls from 2.0 to 0.6 by epoch 12, then climbs to 1.1 by epoch 50. Validation accuracy peaked at epoch 15. What's happening, and what do you do?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-2-reading-loss-curves-example-1.svg" alt="Train 2→0.1; validation 2→0.6→1.1"}
 
 **Solution**
 
@@ -57,9 +59,11 @@ Some curve shapes point to **optimization** problems rather than generalization:
 
 A practical tip: training-loss curves are noisy because each point is one mini-batch. Plot a **moving average** (e.g. over 50–100 steps) to see the trend, and look at the raw values to spot spikes.
 
-#### Example 2: Smooth the noise
+### Example 4.2.2: Smooth the noise
 
 Five consecutive mini-batch losses are 0.90, 1.30, 0.70, 1.10, 0.80. What's their average? Is the model getting worse because the second value is higher than the first?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-2-reading-loss-curves-example-2.svg" alt="Mini-batch losses .90,1.30,.70,1.10,.80"}
 
 **Solution**
 
@@ -94,14 +98,16 @@ for step in range(3):
     loss.backward()
     grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=float("inf"))   # just measures the norm
     opt.step()
-    ratios = [((p.detach() - b).norm() / b.norm()).item() for p, b in zip(model.parameters(), before) if p.ndim > 1]
+    ratios = [((p.detach() - b).norm() / b.norm().clamp_min(1e-12)).item() for p, b in zip(model.parameters(), before) if p.ndim > 1]
     print(f"step {step}  loss {loss.item():.3f}  grad norm {grad_norm:.3f}  "
           f"lr {opt.param_groups[0]['lr']:.0e}  update/weight {[f'{r:.1e}' for r in ratios]}")
 ```
 
-#### Example 3: Read the extra plots
+### Example 4.2.3: Read the extra plots
 
 The loss has been flat for 20 epochs. The gradient-norm plot is healthy (around 0.5), but the learning-rate plot shows the rate fell from 1e-3 to 1e-8 by epoch 5. What's the problem?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/4-2-reading-loss-curves-example-3.svg" alt="Gradient norm .5; lr 1e−3→1e−8"}
 
 **Solution**
 

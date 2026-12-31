@@ -2,56 +2,82 @@
 title: "3.4 Disaster Recovery"
 description: "Subtopics: Backups, Disaster Recovery, Failover and Multi-Region Deployments."
 order: 4
-reference: "Beyond the books"
 subtopics: ["Backups", "Disaster Recovery", "Failover", "Multi-Region Deployments"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A database outage or entire site failure can happen even when a release was tested. Disaster recovery plans define how much data loss and downtime are acceptable, then make recovery measurable through controlled drills.
+
+![failure → restore point → verification → recovery](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-4-disaster-recovery.svg)
 
 ### 3.4.1 Backups
 
-A backup is a point-in-time copy: snapshots, logical dumps, or WAL archiving. It is useless until you have restored it once.
+Backups preserve recoverable copies of important data. Set retention, encryption, isolation and access controls according to policy. Snapshots, continuous log backups and export files offer different restoration options. Verify backup completeness, restore to a separate authorized test environment and verify data integrity and speed. Avoid relying solely on a success email or backup existence; retention and restore credentials matter.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Disks fail. Migrations go wrong. Ransomware happens. Uptime is not the same as durable data.
+A backup at 10:00 precedes a failure at 10:15. What potential time range may be lost if only that backup is usable?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-4-disaster-recovery-example-1.svg" alt="10:00 backup → 10:15 failure → 15 min gap?"}
 
-Automate daily (or continuous) backups. Store them in another account or region. Test restore on a schedule. Define RPO (how much data you can lose) and RTO (how fast you must be back).
+**Solution**
+
+Fifteen minutes of changes after the restore point, unless recoverable logs or other sources cover them.
 
 ### 3.4.2 Disaster Recovery
 
-RPO/RTO, backup locations, who declares a disaster, and the order of restore (IAM → data → apps → DNS).
+Recovery point objective (RPO) specifies the maximum acceptable data loss measured in time. Recovery time objective (RTO) specifies the target time to restore acceptable service. The plan should include dependency recovery sequence, key management, contacts, checks and rehearsals. Recovery may involve restoring infrastructure, application artifacts and data, then validating service behavior. A measured drill confirms whether the objectives can be met.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-HA handles instance death. DR handles “the region is gone” or “we dropped the table.”
+RPO is 10 minutes, actual recoverable point is 15 minutes before failure. Did the drill meet the RPO?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-4-disaster-recovery-example-2.svg" alt="RPO: 10 min → observed gap: 15 → target met?"}
 
-Backups in another account. Run a restore game day twice a year. The doc lives where on-call can open it at 3am.
+**Solution**
+
+No. The observed recovery point misses the target by five minutes.
 
 ### 3.4.3 Failover
 
-DNS, anycast, or a floating IP moves clients. For databases, a replica is promoted and the old primary is fenced.
+Failover directs work to a healthy standby or alternate environment when the primary is unavailable. Replication may be asynchronous, so standby state can lag. Ensure primary is fenced or otherwise prevented from conflicting writes, check compatibility and monitor data loss; DNS or connection caching may delay transition. Failback needs a separate reconciliation plan. Failover is not simply retrying requests indefinitely.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-HA is not “we have a replica.” HA is a rehearsed promotion with a known RTO.
+The primary database is unreachable and the standby is ready but lags. What needs checking before directing writes to standby?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-4-disaster-recovery-example-3.svg" alt="primary down → standby lag → fence → approved switch"}
 
-Health-check the primary. Automate promotion carefully (split-brain is worse than downtime). Document the human steps. Game-day it.
+**Solution**
+
+Health, replication lag against RPO, authority to switch and a mechanism preventing conflicting writes.
 
 ### 3.4.4 Multi-Region Deployments
 
-Active-passive: traffic fails over. Active-active: both regions serve, data syncs.
+Multiple geographic regions can reduce exposure to regional failures and improve locality, but replication, consistency, latency, data-residency constraints, routing and cost become more complex. Active-passive reserves another region for recovery; active-active serves work in multiple regions and may need conflict resolution. Avoid assuming region separation automatically guarantees independence. Test regional failures and shared dependency behavior under authorization.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-One region outage (or a law) should not zero the product.
+A multi-region app relies on one shared identity service that fails in both regions. Does a second app region fully protect the service?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-3-4-disaster-recovery-example-4.svg" alt="Region A → shared identity → Region B → common dependency"}
 
-Data gravity is the hard part. Pin a user's writes to a home region or use a globally consistent store. Practice failover; DNS TTLs lie.
+**Solution**
+
+No. The shared dependency remains a common failure point; recovery plans must consider the complete request path.
+
+### Example 5: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def met(failure,restore_point,recovery,rpo,rto):
+ return (failure-restore_point<=rpo,recovery-failure<=rto)
+assert met(100,85,120,10,30)==(False,True)
+assert met(100,95,145,10,30)==(True,False)
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

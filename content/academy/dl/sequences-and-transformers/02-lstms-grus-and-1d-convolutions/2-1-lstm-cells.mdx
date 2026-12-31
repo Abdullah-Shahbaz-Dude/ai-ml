@@ -4,9 +4,11 @@ description: "Long short-term memory cells explained gate by gate: how the forge
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("LSTM Cells"). Written in our own words.
-
 ## Introduction
+
+Think of a notebook where you cross out obsolete information, write new facts, and decide which page to show somebody. An LSTM uses gates to control how its numerical memory changes and how much of that memory it reveals.
+
+![Cell memory flows across time](/images/ai-ml/dl-sequences-transformers/2-1-lstm-cells.svg)
 
 A simple RNN rewrites its whole memory at every step (topic 1.4), so old information fades quickly. The **LSTM** cell (long short-term memory, Hochreiter and Schmidhuber, 1997) fixes this by giving the network a separate, protected memory, the **cell state**, and **gates** that decide what to **forget**, what to **write** and what to **read** at each step.
 
@@ -66,11 +68,11 @@ The key line is the first one. The new cell state is the old one, **scaled by th
 
 A useful trick: initialize the forget gate's **bias** to a positive value (e.g. 1), so that by default the cell **remembers** at the start of training.
 
-> 🎬 **Animation idea:** a horizontal "conveyor belt" (the cell state) runs across the top of an LSTM cell. At the forget gate, a valve dims some colours on the belt. At the input gate, new coloured blocks are dropped on. At the output gate, a window lets part of the belt's contents shine down as the hidden state. The belt continues unchanged to the next cell.
-
-#### Example 1: One LSTM step by hand
+### Example 1: One LSTM step by hand
 
 A one-unit LSTM has $c_{t-1} = 2.0$. At this step, the gates are $f_t = 0.9$, $i_t = 0.2$, $o_t = 0.5$, and the candidate is $g_t = 0.6$. Compute $c_t$ and $h_t$ (use $\tanh(1.92) \approx 0.958$).
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-1-lstm-cells-example-1.svg" alt="c previous=2; candidate=.6"}
 
 **Solution**
 
@@ -79,9 +81,11 @@ A one-unit LSTM has $c_{t-1} = 2.0$. At this step, the gates are $f_t = 0.9$, $i
 
 Most of the old memory is kept (forget gate 0.9), a little new information is added, and only half of the memory's content is exposed as output.
 
-#### Example 2: Remember for 100 steps
+### Example 2: Remember for 100 steps
 
 If the forget gate stays at 0.99 and nothing new is written, what fraction of an initial cell state value is left after 100 steps? Compare with a forget gate of 0.9.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-1-lstm-cells-example-2.svg" alt="Forget factor repeated 100 times"}
 
 **Solution**
 
@@ -109,7 +113,7 @@ for name, p in lstm.named_parameters():
     if "bias" in name:
         n = p.shape[0] // 4
         with torch.no_grad():
-            p[n:2 * n].fill_(1.0)                   # PyTorch's gate order is input, forget, cell, output
+            p[n:2 * n].fill_(1.0 if "bias_ih" in name else 0.0)                   # PyTorch's gate order is input, forget, cell, output
 ```
 
 Useful options:
@@ -137,9 +141,11 @@ print(LSTMClassifier(8, 32, 3)(torch.randn(4, 50, 8)).shape)   # torch.Size([4, 
 
 **Parameter count.** An LSTM layer has **4×** the parameters of a simple RNN layer of the same size, because it has four sets of weights (three gates plus the candidate).
 
-#### Example 3: Count LSTM parameters
+### Example 3: Count LSTM parameters
 
 How many parameters does `nn.LSTM(input_size=10, hidden_size=20)` (one layer) have? PyTorch uses two bias vectors per gate set.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-1-lstm-cells-example-3.svg" alt="LSTM has four gate/candidate parameter sets"}
 
 **Solution**
 

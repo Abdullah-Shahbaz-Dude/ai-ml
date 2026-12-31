@@ -2,32 +2,57 @@
 title: "3.2 Partitioning & Sharding"
 description: "Subtopics: Partitioning and Sharding."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 6"
 subtopics: ["Partitioning", "Sharding"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 6. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![January partition; February partition; Shard routing key](/images/ai-ml/be-databases-concurrency-caching/3-2-partitioning-and-sharding-concept.svg)
+
+A huge orders table holds many months of data. Should we divide it into smaller logical partitions or spread it across machines?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 3.2.1 Partitioning
 
-Postgres/MySQL can partition a table: `orders_2026_01`, `orders_2026_02`. Queries that filter on the partition key skip the rest.
-
-#### Why it matters
-
-Huge tables make vacuums, indexes, and deletes painful. Dropping an old partition is instant compared to `DELETE`.
-
-#### How it is used
-
-Partition time-series and logs by month. Always include the partition key in WHERE. This is not the same as sharding across machines.
+Partitioning splits a logical table into pieces according to a partition key (range, list or hash). Queries using compatible predicates may prune irrelevant partitions. It can simplify retention and maintenance, but inspect query plans and constraints; excessive partitions introduce overhead. Partitioning within one database does not necessarily distribute load across machines.
 
 ### 3.2.2 Sharding
 
-Shard 1 holds users 0–1M, shard 2 holds 1M–2M. Each shard is its own primary.
+Sharding distributes data across independent database nodes or partitions, using a routing key such as tenant or user ID. Choose keys that balance load and align with access patterns. Cross-shard joins, uniqueness, transactions, resharding and hot tenants become harder. Begin with measured bottlenecks, vertical capacity and simpler scaling methods before adopting sharding. Routing must enforce authorized scope independently of physical location.
 
-#### Why it matters
+### Example 3.2.1: Prune by month
 
-One database eventually cannot hold or write all rows. Sharding is how very large systems keep growing.
+Toy records have months Jan, Feb and Mar. A query requests Feb only.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-2-partitioning-and-sharding-example-1.svg" alt="Jan: 2 records; Feb: 1 record; Mar: 1 record"}
 
-Pick a key that matches access patterns. Cross-shard joins become application joins. Resharding is expensive — delay sharding until vertical + replicas are not enough.
+**Solution**
+
+A partition-aware lookup selects the February collection, not all records.
+
+```python
+partitions={'Jan':[1,2],'Feb':[3],'Mar':[4]}
+assert partitions.get('Feb',[])==[3]
+```
+
+### Example 3.2.2: Route by integer key
+
+Four toy shards use user_id modulo 4. Route IDs 7 and 12.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-2-partitioning-and-sharding-example-2.svg" alt="4 shards; User 7; User 12"}
+
+**Solution**
+
+Modulo routes 7 to shard 3 and 12 to shard 0. Changing the shard count requires deliberate redistribution.
+
+```python
+def shard(user_id,n):
+    if n<=0: raise ValueError('invalid shard count')
+    return user_id%n
+assert shard(7,4)==3 and shard(12,4)==0
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

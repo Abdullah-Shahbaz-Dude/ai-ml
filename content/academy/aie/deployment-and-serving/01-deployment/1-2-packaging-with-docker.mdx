@@ -2,6 +2,62 @@
 title: "1.2 Packaging with Docker"
 description: "Subtopics: Containerising a Model, Images & Dependencies and GPU Containers."
 order: 2
-reference: "Treveil et al., Introducing MLOps"
 subtopics: ["Containerising a Model", "Images & Dependencies", "GPU Containers"]
 ---
+
+## Start with a question
+
+![Base runtime; Pinned dependencies; App/model artifact](/images/ai-ml/aie-foundations-serving/serv-1-2-packaging-with-docker-concept.svg)
+
+A model works on your laptop but fails on another computer. How can its runtime travel together with the code?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.2.1 Containerising a Model
+
+A container image bundles files, application code, runtime and dependencies into layers; a running container uses that image with isolated process and filesystem state. Containerize serving code and preprocessing together or reference immutable model artifacts. Include a health/readiness contract; avoid baking credentials, local caches or private training data into an image.
+
+### 1.2.2 Images & Dependencies
+
+A Dockerfile describes image construction. Pin reviewed dependency versions and a trusted base image digest for reproducibility, separate build and runtime stages when helpful, and use a non-root user with minimal permissions. Scan dependencies, produce a software inventory, and rebuild for security updates. A tag can change; a digest identifies content. Our exercises inspect toy manifests without running Docker.
+
+### 1.2.3 GPU Containers
+
+GPU containers need a compatible host driver, container runtime support, model library and device configuration. Packaging libraries does not install or replace the host kernel driver. Test compatible versions on approved hardware and set memory/resource limits. Keep a CPU testing path where possible; actual container builds, registry pushes and GPU launches require an appropriate environment and user authorization.
+
+### Example 1.2.1: Check a release manifest
+
+A package should include model-v1, preprocessing-v1 and an exact dependency version. Which entry is missing from this manifest?
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-2-packaging-with-docker-example-1.svg" alt="Model: v1; Preprocessing: v1; Dependency: absent"}
+
+**Solution**
+
+The manifest lacks a pinned dependency version. A release should include all required artifact identifiers.
+
+```python
+manifest={'model':'v1','preprocessing':'v1'}
+required={'model','preprocessing','dependencies'}
+assert required-set(manifest)=={'dependencies'}
+```
+
+### Example 1.2.2: Stable artifact identity
+
+Represent an image manifest as deterministic bytes and calculate a digest. A version change should alter the digest.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-2-packaging-with-docker-example-2.svg" alt="Version 1; Version 2; Content identifier"}
+
+**Solution**
+
+A cryptographic digest changes with the bytes under normal collision-resistance assumptions. This is not a Docker image digest implementation.
+
+```python
+import json,hashlib
+def digest(manifest): return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
+assert digest({'version':'1','model':'v1'})==digest({'model':'v1','version':'1'})
+assert digest({'version':'1','model':'v1'})!=digest({'version':'2','model':'v1'})
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

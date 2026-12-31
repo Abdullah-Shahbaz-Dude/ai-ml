@@ -2,6 +2,66 @@
 title: "2.1 Offline Evaluation"
 description: "Subtopics: Baselines & Metrics, Slice-Based Evaluation and Robustness & Calibration."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 6"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Baselines & Metrics", "Slice-Based Evaluation", "Robustness & Calibration"]
 ---
+
+## Start with a question
+
+A model predicts defects in manufactured parts. Most parts are good, so high accuracy alone can hide missed defects. Offline evaluation should examine the errors that matter before the model affects real decisions.
+
+![2.1 system illustration](/images/ai-ml/aie-system-core/model-development-2-1-concept.svg)
+
+### 2.1.1 Baselines & Metrics
+
+Choose metrics based on the decision and error costs. Classification can use precision, recall, F1, PR-AUC, calibration and confusion matrices; regression often uses MAE or RMSE. Hold out data according to expected deployment (time, entity or group splits). Avoid repeatedly tuning on the test set. Compare against simple baselines on exactly the same examples.
+
+```python
+tp,fp,fn,tn=8,5,2,85
+precision=tp/(tp+fp)
+recall=tp/(tp+fn)
+accuracy=(tp+tn)/(tp+fp+fn+tn)
+assert abs(recall-.8)<1e-9 and abs(accuracy-.93)<1e-9
+assert precision<recall
+```
+
+### 2.1.2 Slice-Based Evaluation
+
+Overall metrics can conceal performance differences across segments, devices, regions or rare input conditions. Define meaningful slices in advance, measure sample counts and uncertainty, and investigate large gaps. Use only appropriately authorized data; aggregate results and avoid exposing identifiable or tiny groups. A low slice score is a clue, not automatically proof of its cause.
+
+```python
+rows=[("day",1,1),("day",0,0),("night",1,0),("night",0,0)]
+def acc(group):
+    a=[y==p for g,y,p in rows if g==group]
+    return sum(a)/len(a) if a else None
+assert acc("day")==1 and acc("night")==.5 and acc("missing") is None
+```
+
+### 2.1.3 Robustness & Calibration
+
+Robustness tests whether realistic perturbations, missing data or distribution changes harm the model. Calibration asks whether outcomes among predictions near probability p occur about p of the time. Measure Brier score, reliability diagrams or other appropriate diagnostics; calibrate on validation data, not test. Small bins have high uncertainty. A calibrated probability is not a guarantee for an individual case.
+
+```python
+p=[.2,.8,.6,.1]
+y=[0,1,1,0]
+brier=sum((a-b)**2 for a,b in zip(p,y))/len(y)
+assert abs(brier-.0625)<1e-9
+```
+
+### Example 2.1.1: Apply what you learned
+
+A test slice has 20 actual defects. The model detects 15; it misses 5. What is recall? If there are 10 false alarms, what is precision?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/model-development-2-1-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+Recall = 15/20 = 0.75. Precision = 15/(15+10)=0.60. Both are needed to understand the trade-off.
+
+```python
+assert 15/(15+5)==.75 and 15/(15+10)==.6
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

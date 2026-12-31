@@ -4,9 +4,11 @@ description: "How networks learn useful features from unlabelled data by inventi
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Unsupervised Pretraining", "Pretraining on an Auxiliary Task"). Modern methods beyond the book. Written in our own words.
-
 ## Introduction
+
+![Can a dataset generate its own training targets when labels are unavailable?](/images/ai-ml/dl-training-networks/5-2-self-supervised-pretraining-concept.svg)
+
+Can a dataset generate its own training targets when labels are unavailable?
 
 Labelled data is expensive: someone has to look at every image or sentence and write down the answer. **Unlabelled** data is everywhere: billions of photos, videos, web pages and audio recordings. What if a network could learn from those, without any human labels?
 
@@ -37,9 +39,11 @@ The two-stage process:
 
 Géron's book describes the classic version of this idea: if you have plenty of unlabelled data and few labels, first train a network on unlabelled data (historically an autoencoder or similar), then reuse its lower layers for the labelled task.
 
-#### Example 1: Generate labels automatically
+### Example 5.2.1: Generate labels automatically
 
 You have 1 million unlabelled photos. How many labelled training examples does the rotation pretext task give you?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-2-self-supervised-pretraining-example-1.svg" alt="1M photos; rotation task"}
 
 **Solution**
 
@@ -76,18 +80,18 @@ def info_nce(z1, z2, temperature=0.1):
     sim = z @ z.T / temperature                           # cosine similarities
     sim.fill_diagonal_(float("-inf"))                     # a view isn't its own positive
     n = z1.shape[0]
-    targets = torch.cat([torch.arange(n, 2 * n), torch.arange(0, n)])   # each view's partner index
+    targets = torch.cat([torch.arange(n, 2 * n, device=z.device), torch.arange(0, n, device=z.device)])   # each view's partner index
     return F.cross_entropy(sim, targets)
 
 z1, z2 = torch.randn(8, 128), torch.randn(8, 128)         # stand-ins for encoder outputs of two views
 print(info_nce(z1, z2).item())
 ```
 
-> 🎬 **Animation idea:** dots in a 2-D embedding space, each pair of same-image views in the same colour. At first the dots are scattered randomly. As training runs, each same-colour pair snaps together while different colours drift apart, forming tight, well-separated clusters.
-
-#### Example 2: The temperature
+### Example 5.2.2: The temperature
 
 Two views have cosine similarity 0.9 with their partner and 0.5 with a negative. Compute $\text{sim}/\tau$ for both with $\tau = 1$ and $\tau = 0.1$. What does the lower temperature do?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-2-self-supervised-pretraining-example-2.svg" alt="Similarity .9 and .5; τ=1 or .1"}
 
 **Solution**
 
@@ -115,9 +119,11 @@ Why mask so much in images but only 15% in text? Images are very **redundant**: 
 | autoregressive | GPT family | text generation; general-purpose language models |
 | self-distillation | DINO, DINOv2 | strong general image features |
 
-#### Example 3: Count the masked patches
+### Example 5.2.3: Count the masked patches
 
 A 224×224 image is split into 16×16 patches. MAE masks 75%. How many patches are visible to the encoder?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-2-self-supervised-pretraining-example-3.svg" alt="224×224 image; 16×16 patches; mask 75%"}
 
 **Solution**
 

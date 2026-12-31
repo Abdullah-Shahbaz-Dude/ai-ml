@@ -4,9 +4,11 @@ description: "Using thousands of pretrained models in a few lines: pipelines for
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Hugging Face's Transformers Library"). Written in our own words.
-
 ## Introduction
+
+A model library is like a toolbox: tokenizer, model and task-specific output interpretation work together. A pipeline bundles these steps, while a lower-level model interface lets you access the input tensors and logits directly.
+
+![Pipeline stages](/images/ai-ml/dl-sequences-transformers/5-1-hugging-face-transformers.svg)
 
 Pretraining a transformer takes huge datasets and a lot of compute. Fortunately, you rarely need to: companies, universities and individuals share **pretrained models** openly. The **Hugging Face** ecosystem has become the standard way to find, download and use them:
 
@@ -20,21 +22,32 @@ Think of the Hub as an enormous app store for AI models, and the `transformers` 
 
 A **pipeline** wraps everything (tokenizer, model, post-processing) behind a single call. It's the fastest way to try a task:
 
+This local exercise uses a handcrafted vocabulary and randomly initialized tiny BERT. Nothing is downloaded; its labels have no learned meaning. The pipeline accepts actual PyTorch model and tokenizer objects.
+
 ```python
-from transformers import pipeline           # pip install transformers torch
+import torch
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import Whitespace
+from transformers import (PreTrainedTokenizerFast, pipeline,
+                          BertConfig, BertForSequenceClassification)
 
-classifier = pipeline("sentiment-analysis")  # downloads a default fine-tuned model the first time
-print(classifier(["I loved this film!", "The plot was a total mess."]))
-
-ner = pipeline("ner", aggregation_strategy="simple")
-print(ner("Ada Lovelace worked with Charles Babbage in London."))
-
-summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
-generator = pipeline("text-generation", model="gpt2")
-print(generator("Deep learning is", max_new_tokens=20)[0]["generated_text"])
-
-zero_shot = pipeline("zero-shot-classification", model="facebook/bart-large-mnli")
-print(zero_shot("The battery dies after an hour.", candidate_labels=["battery", "screen", "shipping"]))
+torch.manual_seed(0)
+vocab = {"[PAD]":0, "[UNK]":1, "good":2, "bad":3, "film":4}
+raw = Tokenizer(WordLevel(vocab, unk_token="[UNK]"))
+raw.pre_tokenizer = Whitespace()
+tokenizer = PreTrainedTokenizerFast(tokenizer_object=raw,
+    unk_token="[UNK]", pad_token="[PAD]")
+config = BertConfig(vocab_size=len(vocab), hidden_size=16,
+    num_hidden_layers=1, num_attention_heads=2, intermediate_size=32,
+    id2label={0:"CLASS_A",1:"CLASS_B"})
+model = BertForSequenceClassification(config).eval()
+# A random model: labels illustrate API shape, not sentiment quality.
+classifier = pipeline("text-classification", model=model,
+                      tokenizer=tokenizer, device=-1)
+result = classifier(["good film", "bad film"])
+assert len(result)==2 and all("label" in row for row in result)
+print(result)
 ```
 
 Common pipeline tasks:
@@ -56,9 +69,11 @@ Tips:
 - pass `device=0` (or `device="cuda"`) to use a GPU, and lists of inputs to process batches;
 - pipelines are perfect for prototypes and simple scripts; for training and fine-grained control, use the classes below.
 
-#### Example 1: Pick the pipeline
+### Example 1: Pick the pipeline
 
 Which pipeline task fits each need? (a) Find the date of the meeting in an email. (b) Sort feedback into "price", "quality" or "delivery" with no training data. (c) Detect company names in news articles.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-1-hugging-face-transformers-example-1.svg" alt="Choose matching pipeline tasks"}
 
 **Solution**
 
@@ -69,23 +84,14 @@ Which pipeline task fits each need? (a) Find the date of the meeting in an email
 For full control, load the **tokenizer** and the **model** separately with the `Auto` classes. They read the checkpoint's configuration and build the right architecture automatically.
 
 ```python
-import torch
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
-
-checkpoint = "distilbert-base-uncased-finetuned-sst-2-english"
-tokenizer = AutoTokenizer.from_pretrained(checkpoint)
-model = AutoModelForSequenceClassification.from_pretrained(checkpoint).eval()
-
-batch = tokenizer(["What a wonderful day!", "This is the worst."],
-                  padding=True, truncation=True, max_length=128, return_tensors="pt")
-print(batch.keys())              # input_ids and attention_mask
-print(batch["input_ids"][0])     # token IDs, starting with [CLS] (101)
-
+batch = tokenizer(["good film", "bad"], padding=True, return_tensors="pt")
 with torch.no_grad():
     logits = model(**batch).logits
 probs = logits.softmax(dim=-1)
-for p in probs:
-    print({model.config.id2label[i]: round(v.item(), 3) for i, v in enumerate(p)})
+assert batch["attention_mask"].tolist() == [[1,1],[1,0]]
+assert logits.shape == (2,2)
+torch.testing.assert_close(probs.sum(dim=-1), torch.ones(2))
+print(batch["input_ids"], batch["attention_mask"], probs)
 ```
 
 What the tokenizer returns:
@@ -106,33 +112,38 @@ Model classes by task ("heads"):
 | `AutoModelForSeq2SeqLM` | encoder–decoder LM head | generated sequences (T5, BART) |
 | `AutoModelForMaskedLM` | masked-LM head | predictions for `[MASK]` tokens |
 
-Everything is a normal PyTorch `nn.Module`, so you can move it to a GPU, put it inside your own model, or train it with your own loop.
+In these PyTorch-backed examples, the model is a normal PyTorch `nn.Module`, so you can move it to a GPU, put it inside your own model, or train it with your own loop.
 
 For generation with decoder models, use **`model.generate()`**, which supports greedy, beam search and sampling (topic 3.4; Generative tab, topic 4.1):
 
 ```python
-from transformers import AutoModelForCausalLM
+import torch
+from transformers import GPT2Config, GPT2LMHeadModel
 
-tok = AutoTokenizer.from_pretrained("gpt2")
-lm = AutoModelForCausalLM.from_pretrained("gpt2").eval()
-ids = tok("The secret to learning quickly is", return_tensors="pt")
-out = lm.generate(**ids, max_new_tokens=30, do_sample=True, temperature=0.8, top_p=0.95,
-                  pad_token_id=tok.eos_token_id)
-print(tok.decode(out[0], skip_special_tokens=True))
+lm = GPT2LMHeadModel(GPT2Config(vocab_size=16, n_positions=16,
+    n_embd=16, n_layer=1, n_head=2, bos_token_id=1,
+    eos_token_id=2, pad_token_id=0)).eval()
+ids = torch.tensor([[1,3,4]])
+with torch.no_grad():
+    generated = lm.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
+                            max_new_tokens=3, do_sample=False)
+assert generated.shape[1] >= ids.shape[1]
+assert torch.equal(generated[:, :ids.shape[1]], ids)
+print(generated)  # random token IDs, not meaningful generated language
 ```
 
-> 🎬 **Animation idea:** a sentence enters a "tokenizer" machine and comes out as two rows of numbers (input IDs and a mask of 1s and 0s). They flow into a model box labelled "body"; different "heads" clip onto the top in turn (classification, token tagging, LM head), each producing a different kind of output.
-
-#### Example 2: Read the attention mask
+### Example 2: Read the attention mask
 
 A batch of two sentences is padded to 7 tokens. Sentence 1 has 7 real tokens; sentence 2 has 4. Write the attention masks.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-1-hugging-face-transformers-example-2.svg" alt="Second sentence: four real tokens in length 7"}
 
 **Solution**
 
 - Sentence 1: `[1, 1, 1, 1, 1, 1, 1]`.
 - Sentence 2: `[1, 1, 1, 1, 0, 0, 0]`.
 
-The model uses these masks so that no token attends to the three padding positions in sentence 2.
+The model uses these masks so that real query tokens cannot use padded positions as keys; discard padded query outputs too.
 
 ### 5.1.3 The Model Hub
 
@@ -153,15 +164,19 @@ Some practical notes:
 - **only load code you trust**: some repositories need `trust_remote_code=True` to run custom code from the Hub, which executes that code on your machine. Prefer the standard `safetensors` weight format.
 
 ```python
-from transformers import AutoConfig
-
-config = AutoConfig.from_pretrained("bert-base-uncased")
-print(config.num_hidden_layers, config.hidden_size, config.num_attention_heads, config.vocab_size)   # 12 768 12 30522
+from transformers import BertConfig
+config = BertConfig(vocab_size=32, hidden_size=16,
+                    num_hidden_layers=1, num_attention_heads=2)
+print(config.num_hidden_layers, config.hidden_size,
+      config.num_attention_heads, config.vocab_size)
+assert config.hidden_size % config.num_attention_heads == 0
 ```
 
-#### Example 3: Memory check
+### Example 3: Memory check
 
 You want to run a 3-billion-parameter decoder model for inference. Roughly how much GPU memory do the weights need in 32-bit, 16-bit (BF16) and 4-bit precision?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-1-hugging-face-transformers-example-3.svg" alt="3 billion parameters; compare 32/16/4-bit storage"}
 
 **Solution**
 

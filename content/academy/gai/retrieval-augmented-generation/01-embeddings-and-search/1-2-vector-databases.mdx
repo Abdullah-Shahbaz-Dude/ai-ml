@@ -2,6 +2,63 @@
 title: "1.2 Vector Databases"
 description: "Subtopics: Vector Search & Metadata Filtering, Indexes (HNSW, IVF) and Vector Database Options."
 order: 2
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 8"
 subtopics: ["Vector Search & Metadata Filtering", "Indexes (HNSW, IVF)", "Vector Database Options"]
 ---
+
+## Start with a question
+
+![School A notes; School B notes; Authorized query](/images/ai-ml/gai-rag-agents/rag-1-2-vector-databases-concept.svg)
+
+A school stores thousands of lesson notes. How can search find nearby vectors while excluding another school's private material?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.2.1 Vector Search & Metadata Filtering
+
+A vector database stores vectors, IDs, and metadata (e.g. subject, version, access scope). Search ranks candidates by similarity. Apply access restrictions from trusted application identity, not a model-generated school or user ID; enforce them in storage/retrieval and again before returning passages. Correctly handle nearest-neighbor filters so inaccessible records are never exposed. Our local example uses exact scanning, not a database.
+
+### 1.2.2 Indexes (HNSW, IVF)
+
+Exact search compares against every candidate, simple but expensive at scale. HNSW builds a layered neighborhood graph; search walks from coarse to finer neighbors, balancing recall, memory and latency. IVF groups vectors into clusters and searches selected clusters near the query. Both can approximate nearest neighbors, so test index recall against an exact baseline. Parameters and update/delete behavior vary between implementations.
+
+### 1.2.3 Vector Database Options
+
+Possible implementations include a PostgreSQL vector extension, dedicated vector search services, or an embedded local index. Choose according to metadata filtering, isolation, operations, backup, scale, model dimensions and verified performance, not marketing promises. Keep original text with stable IDs and update or remove stale vectors when source documents change. Build a small exact baseline before choosing a larger service.
+
+### Example 1.2.1: Filter before ranking
+
+User is permitted records of school A only. A1 has vector (1,0), A2=(0,1), B1=(1,0). Query is (1,0). Find results without revealing B1.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-2-vector-databases-example-1.svg" alt="A1 [1,0]; A2 [0,1]; B1 [1,0]"}
+
+**Solution**
+
+Filter by the trusted school scope before scoring. A1 ranks first and B1 never appears.
+
+```python
+docs=[('A1','A',(1,0)),('A2','A',(0,1)),('B1','B',(1,0))]
+allowed='A'; q=(1,0)
+ranked=sorted((r for r in docs if r[1]==allowed),key=lambda r:-sum(a*b for a,b in zip(q,r[2])))
+assert [r[0] for r in ranked]==['A1','A2']
+assert all(r[1]=='A' for r in ranked)
+```
+
+### Example 1.2.2: Compare an approximate index
+
+Exact top-3 IDs are a,b,c; an approximate search returns b,a,d. Calculate recall against exact top-3.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-2-vector-databases-example-2.svg" alt="Exact: a,b,c; Approx: b,a,d; k=3"}
+
+**Solution**
+
+Two of the exact three are found, giving 2/3 recall. This measures agreement with exact search, not necessarily human relevance.
+
+```python
+exact=['a','b','c']; approximate=['b','a','d']
+recall=len(set(exact)&set(approximate))/len(exact)
+assert abs(recall-2/3)<1e-12
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

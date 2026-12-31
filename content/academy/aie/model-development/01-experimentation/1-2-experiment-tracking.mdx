@@ -2,6 +2,67 @@
 title: "1.2 Experiment Tracking"
 description: "Subtopics: What to Track, Tools (MLflow, W&B) and Reproducibility."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 6"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["What to Track", "Tools (MLflow, W&B)", "Reproducibility"]
 ---
+
+## Start with a question
+
+A team trains two models on different data and forgets which settings produced the better result. An experiment record connects each score to its configuration, data version and artifacts.
+
+![1.2 system illustration](/images/ai-ml/aie-system-core/model-development-1-2-concept.svg)
+
+### 1.2.1 What to Track
+
+Track a unique run ID, dataset/split IDs, code revision, parameters, random seed, dependency/build versions, metrics, artifacts and evaluation protocol. Include time and resource usage. Save only authorized data; never log API keys, raw personal records or unnecessary prompts. A metric without context is not comparable across changed data or definitions.
+
+```python
+import json
+record={"run_id":"trial-01","data_version":"toy-v1","split":"v1-holdout","params":{"width":8},"metrics":{"mae":1.2},"seed":42}
+encoded=json.dumps(record,sort_keys=True)
+assert json.loads(encoded)["seed"]==42
+```
+
+### 1.2.2 Tools (MLflow, W&B)
+
+MLflow Tracking organizes experiments and runs with parameters, metrics and artifacts; a configured tracking store can be local or shared. Weights & Biases offers experiment tracking and analysis, with deployment and privacy settings depending on the account. Verify tool documentation and access permissions before connecting services. The local dictionary below mimics run logging without any account, package install or remote call.
+
+```python
+runs=[]
+for width,score in [(8,.82),(16,.86)]:
+    runs.append({"params":{"width":width},"metric":{"val_accuracy":score},"data":"toy-v1"})
+best=max(runs,key=lambda row:row["metric"]["val_accuracy"])
+assert best["params"]["width"]==16
+```
+
+### 1.2.3 Reproducibility
+
+Record random seeds and actual data split IDs, lock dependencies and preserve preprocessing code. A seed alone cannot guarantee bitwise identical results across hardware, library releases or parallel kernels. Save trained artifacts and compare repeated runs with tolerances. Keep the test set unused for repeated experimentation and capture enough lineage for another developer to repeat the procedure.
+
+```python
+import random
+a=list(range(10));b=a.copy()
+random.Random(42).shuffle(a)
+random.Random(42).shuffle(b)
+assert a==b
+assert sorted(a)==list(range(10))
+```
+
+### Example 1.2.1: Apply what you learned
+
+Run A and B use different training data versions. A has validation accuracy 0.91 and B 0.94. Does this prove B's architecture is better?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/model-development-1-2-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+No. Data or validation definitions may explain the change. Re-evaluate both on a common holdout and controlled data/configuration; retain both records and their provenance.
+
+```python
+a={"data":"v1","score":.91};b={"data":"v2","score":.94}
+assert a["data"]!=b["data"]
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

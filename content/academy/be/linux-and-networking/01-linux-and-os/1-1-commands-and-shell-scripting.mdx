@@ -2,32 +2,49 @@
 title: "1.1 Commands & Shell Scripting"
 description: "Subtopics: Linux Commands and Shell Scripting."
 order: 1
-reference: "Beyond the books"
+reference: "https://www.gnu.org/software/bash/manual/bash.html"
 subtopics: ["Linux Commands", "Shell Scripting"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A developer opens a terminal inside a project. How can they identify their current folder and inspect their files without changing them?
+
+![Linux Commands illustration](/images/ai-ml/be-linux-network/1-1-concept.svg)
 
 ### 1.1.1 Linux Commands
 
-Essential shell commands for servers.
+A shell accepts commands, expands their arguments and runs programs. The current working directory is the starting point for relative paths. In Linux, absolute paths start with /; a path like reports/marks.csv is relative to the current working directory. A folder can have many children, and .. refers to its parent.
 
-#### Why it matters
+Common read-only commands are pwd (show the working directory), ls (list entries), and cat (display a text file). cd changes only the current shell's directory. A pipe passes one program's standard output to the next program's standard input. grep selects matching lines, and wc -l counts lines. Avoid reading unknown or sensitive files simply because they are accessible.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+The following local toy pipeline does not read or modify files.
 
-#### How it is used
+```bash
+printf '%s\n' "math" "physics" "math" | grep '^math$' | wc -l
+```
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+The expected result is 2. If an argument contains spaces, quote it: a path named "lesson notes.txt" is one argument, not two.
 
 ### 1.1.2 Shell Scripting
 
-Automate ops with bash scripts.
+A shell script is a saved sequence of commands. Variables store text, conditionals branch based on command exit status, and loops repeat work. Exit status 0 generally means success; other values signal a condition or failure. A script should handle expected errors explicitly and avoid continuing with invalid input.
 
-#### Why it matters
+This example prints a pair of fictional lesson names. It never writes files or launches services.
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+```bash
+subject="math"
+for lesson in intro revision; do
+    printf '%s: %s\n' "$subject" "$lesson"
+done
+```
 
-#### How it is used
+Quoting variable expansions prevents accidental word splitting and wildcard expansion. Use explicit paths, check that inputs are correct, and test in a disposable environment before automating operations. Commands such as removal, permission changes or service restarts are deliberately outside this lab.
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+### Example 1.1.1
+
+Your current directory is /demo/course, which contains notes and tests. What would the relative path notes/intro.txt refer to?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/1-1-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+It resolves to /demo/course/notes/intro.txt, assuming normal path resolution. pwd would show the current path; listing files does not change them.

@@ -2,6 +2,64 @@
 title: "2.3 Batching, Caching & GPUs"
 description: "Subtopics: Dynamic Batching, Caching and GPU Utilisation."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 9"
 subtopics: ["Dynamic Batching", "Caching", "GPU Utilisation"]
 ---
+
+## Start with a question
+
+![Request queue; Shared batch; Individual responses](/images/ai-ml/aie-foundations-serving/serv-2-3-batching-caching-and-gpus-concept.svg)
+
+A server receives several prediction requests at nearly the same time. Can it combine work and avoid repeating it?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.3.1 Dynamic Batching
+
+Dynamic batching collects requests for a short time window or size limit, then runs a batch together. It may increase device throughput but adds waiting time; configure a maximum batch size, deadline and fair scheduling. Handle differing input lengths/padding deliberately and return each prediction to its own request ID. Load-test with realistic arrivals and latency targets.
+
+### 2.3.2 Caching
+
+Caching reuses an authorized prior computation when inputs and relevant configuration truly match. Examples include validated embeddings, deterministic feature results and allowed model responses. Key by model/data/prompt versions, tenant/scope, normalization and options; use policy-defined expiration and invalidation. Sensitive content may not be appropriate to cache, and model sampling can make responses nondeterministic.
+
+### 2.3.3 GPU Utilisation
+
+GPU utilization measures activity, not necessarily useful throughput. Monitor memory, batch sizes, kernel occupancy where appropriate, queue delay, time to first result and tokens/examples per second. Small batches, data transfers and long sequences can limit performance. Benchmark changes under representative workloads and account for quality and cost.
+
+### Example 2.3.1: Group four requests
+
+Requests A,B,C,D arrive at times 0,1,3,9 ms. A toy batching rule groups arrivals within 4 ms of first request, max batch 3.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-3-batching-caching-and-gpus-example-1.svg" alt="0,1,3,9 ms; Window: 4 ms; Max batch: 3"}
+
+**Solution**
+
+The first group contains A,B,C; D starts a new batch. This is a simplified offline arrival simulation.
+
+```python
+requests=[('A',0),('B',1),('C',3),('D',9)]
+groups=[]
+for item in requests:
+    if not groups or len(groups[-1])==3 or item[1]-groups[-1][0][1]>4: groups.append([item])
+    else: groups[-1].append(item)
+assert [[x[0] for x in g] for g in groups]==[['A','B','C'],['D']]
+```
+
+### Example 2.3.2: Keep caches isolated
+
+Two tenants ask identical text using the same model version; cache keys must be different.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-3-batching-caching-and-gpus-example-2.svg" alt="Scope A; Scope B; Prompt: same text"}
+
+**Solution**
+
+Include trusted scope with model version and prompt. Neither tenant can receive the other's cached content.
+
+```python
+def key(scope,version,prompt): return (scope,version,prompt)
+assert key('A','v1','same')!=key('B','v1','same')
+assert key('A','v1','same')!=key('A','v2','same')
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

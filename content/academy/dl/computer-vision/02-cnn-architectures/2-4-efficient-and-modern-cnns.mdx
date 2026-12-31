@@ -4,11 +4,11 @@ description: "CNNs built for speed and accuracy: depthwise separable convolution
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Xception", "SENet", "Other Noteworthy Architectures", "Choosing the Right CNN Architecture"). Written in our own words.
-
 ## Introduction
 
-After ResNet, the race shifted from "the most accurate network at any cost" to "**the best accuracy for a given budget**". A phone, a drone or a factory camera can't run a 60-million-parameter network in real time. Even in data centres, cheaper models mean lower costs and faster responses.
+A compact phone model has less memory and compute than a server model. Efficient CNN designs reduce expensive operations or choose a sensible balance of depth, width and image resolution.
+
+![Separable convolution](/images/ai-ml/dl-vision/2-4-concept.svg)
 
 This topic covers three big ideas:
 
@@ -52,11 +52,11 @@ x = torch.randn(1, c_in, 32, 32)
 print(normal(x).shape == separable(x).shape)                        # True
 ```
 
-> 🎬 **Animation idea:** a normal convolution shown as one heavy 3-D filter block sweeping across all channels. Then it splits: thin per-channel 3 × 3 filters slide across each channel slice separately (depthwise), followed by a column of 1 × 1 mixers (pointwise). A counter shows operations dropping by about 8×.
-
-#### Example 1: Count the savings
+### Example 1: Count the savings
 
 Compare the weights of a normal 3 × 3 convolution from 64 to 64 channels with a depthwise separable one.
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-4-example-1.svg" alt="Count weights"}
 
 **Solution**
 
@@ -86,9 +86,11 @@ The intuition: a higher-resolution image has more detail, so the network needs *
 
 Starting from a small baseline (**EfficientNet-B0**, found by architecture search, built from MobileNetV2-style blocks with squeeze-and-excitation and Swish), they produced B1 to B7. EfficientNet-B7 matched the best accuracy of the time with several times fewer parameters. **EfficientNetV2** improved training speed further.
 
-#### Example 2: Scale it up
+### Example 2: Scale it up
 
 With $\alpha = 1.2$, $\beta = 1.1$, $\gamma = 1.15$, what are the depth, width and resolution multipliers for $\phi = 2$? Starting from 224 × 224 images, what resolution is that?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-4-example-2.svg" alt="Compound scaling"}
 
 **Solution**
 
@@ -122,6 +124,8 @@ The result matched or beat similar-sized vision transformers on ImageNet, detect
 
 In practice you'll almost always start from **pretrained weights** (`torchvision.models` or the `timm` library) rather than training from scratch (topic 3.1).
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 from torchvision import models
 
@@ -130,9 +134,11 @@ for name in ["mobilenet_v3_small", "efficientnet_b0", "resnet50", "convnext_tiny
     print(f"{name:20s} {sum(p.numel() for p in m.parameters())/1e6:5.1f}M parameters")
 ```
 
-#### Example 3: Pick a model
+### Example 3: Pick a model
 
 A wildlife-camera company wants to classify animals on a small battery-powered device with no internet. Another team wants the most accurate possible model for a cloud API, with plenty of GPUs. What would you suggest for each?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-4-example-3.svg" alt="Choose based on measurement"}
 
 **Solution**
 
@@ -150,3 +156,17 @@ A wildlife-camera company wants to classify animals on a small battery-powered d
 > - **EfficientNet** uses **compound scaling** of depth, width and resolution together with one knob $\phi$.
 > - **ConvNeXt** modernized ResNet with transformer-era choices (big depthwise kernels, LayerNorm, GELU, modern training) and matched vision transformers.
 > - Choose by budget and measure latency on the real device; start from pretrained weights.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch import nn
+normal=nn.Conv2d(64,64,3,bias=False)
+sep=nn.Sequential(nn.Conv2d(64,64,3,groups=64,bias=False),nn.Conv2d(64,64,1,bias=False))
+assert sum(p.numel() for p in normal.parameters())==36864
+assert sum(p.numel() for p in sep.parameters())==4672
+```

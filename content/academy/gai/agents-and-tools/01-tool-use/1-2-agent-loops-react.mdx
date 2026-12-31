@@ -2,6 +2,68 @@
 title: "1.2 Agent Loops (ReAct)"
 description: "Subtopics: Reason + Act, Planning and Stopping & Failure Modes."
 order: 2
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 7"
 subtopics: ["Reason + Act", "Planning", "Stopping & Failure Modes"]
 ---
+
+## Start with a question
+
+![Goal; Tool proposal; Observation + stop condition](/images/ai-ml/gai-rag-agents/agents-1-2-agent-loops-react-concept.svg)
+
+An assistant needs to look up a value, then calculate from it. How can it take multiple steps but stop before looping forever?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.2.1 Reason + Act
+
+Reason-and-act is the pattern of choosing an action based on current state, observing the result and deciding what to do next. The application manages the loop; it does not need hidden reasoning or internal chain-of-thought. Record observable actions, arguments, statuses and evidence. Our demo uses deterministic scripted decisions rather than a real model.
+
+### 1.2.2 Planning
+
+A plan can split a goal into small tasks with inputs, allowed tools, expected outputs and a success condition. Use a deterministic workflow for known steps; model decisions can help when branching is needed. Treat a plan as a proposal, not a grant of permission. Revalidate each tool action and update the plan when evidence changes.
+
+### 1.2.3 Stopping & Failure Modes
+
+Stop on success, a step/time/cost limit, missing permission, repeated failures, or a condition that requires user input. Set maximum iterations and retry budgets. Validate outputs independently; do not let an agent declare success based only on its own confidence. Prevent repeated side effects with approval and idempotency. Preserve partial results instead of inventing completion.
+
+### Example 1.2.1: A bounded local lookup
+
+Given a fictional inventory with pen quantity 7 and notebook quantity 3, calculate pen quantity ×2 using at most two tool actions.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-2-agent-loops-react-example-1.svg" alt="Goal: pen ×2; Inventory: pen 7, notebook 3; Budget: 2 calls"}
+
+**Solution**
+
+First look up pen, then double the validated value. A fixed plan executes and stops within the budget.
+
+```python
+inventory={'pen':7,'notebook':3}
+state={}; budget=2
+for action in ['lookup','double'][:budget]:
+    if action=='lookup': state['qty']=inventory['pen']
+    elif action=='double' and 'qty' in state: state['answer']=2*state['qty']
+assert state['answer']==14
+```
+
+### Example 1.2.2: Repeated failure
+
+A mock lookup always returns an error. Stop after three attempts and report unfinished.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-2-agent-loops-react-example-2.svg" alt="Attempt limit: 3; Lookup: unavailable; No result"}
+
+**Solution**
+
+A finite loop records failures rather than retrying indefinitely.
+
+```python
+calls=0; result=None
+for _ in range(3):
+    calls+=1
+    reply={'error':'offline'}
+    if 'value' in reply: result=reply['value']; break
+status='complete' if result is not None else 'unfinished'
+assert calls==3 and status=='unfinished'
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

@@ -2,6 +2,84 @@
 title: "2.1 Feature Stores"
 description: "Subtopics: Offline vs Online Stores, Point-in-Time Correctness and Feature Store Tools."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 10"
 subtopics: ["Offline vs Online Stores", "Point-in-Time Correctness", "Feature Store Tools"]
 ---
+
+## Introduction
+
+A delivery model learns from historical trip counts and uses the current trip count when responding to an online request. We want training and serving to use the same feature definition, but their access patterns are very different.
+
+![Shared definitions, different retrieval needs](/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-1-feature-stores.svg)
+
+### 2.1.1 Offline vs Online Stores
+
+An offline feature store supports historical/batch retrieval for training and analysis. An online store provides low-latency lookup by entity key, usually for recent feature values. The same feature definition should be associated with both retrieval paths; materializing values from offline to online storage is one common arrangement. Track timestamp, freshness, null semantics and version. Online stores are not always necessary for batch prediction. The example keeps synthetic historical values and latest values in memory, not a real store.
+
+### Example 1: Work through the decision
+
+A courier has feature values 6 at time 10 and 9 at time 20. What can an online latest-value lookup return at time 25?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-1-feature-stores-example-1.svg" alt="Entity C1: historical and current values"}
+
+**Solution**
+
+Nine, the latest eligible materialized value. The offline history retains both observations for training.
+
+```python
+history={"C1":[(10,6),(20,9)]}
+online={k:max(rows,key=lambda x:x[0]) for k,rows in history.items()}
+assert online["C1"]==(20,9)
+assert history["C1"][0]==(10,6)
+```
+
+### 2.1.2 Point-in-Time Correctness
+
+Training examples must use only feature information available at their prediction timestamp. For an event-time join, retrieve the most recent observation at or before each label cutoff, respecting freshness limits. A late-arriving event can have an earlier event time yet become available only later, so when realistic availability matters also compare ingestion/availability timestamps. Never join historical labels to today's latest feature values. The toy function returns an eligible value only if both times are at or before the cutoff.
+
+### Example 2: Work through the decision
+
+A prediction occurs at time 15. A trip value 6 has event time 10 and availability 12; another value 9 has event time 14 but availability 20. Which value was available at prediction time?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-1-feature-stores-example-2.svg" alt="Require event AND availability times ≤ cutoff"}
+
+**Solution**
+
+Six. Although the second event happened earlier than the prediction, its value was not available until time 20.
+
+```python
+def asof(rows,cutoff,ttl):
+    eligible=[r for r in rows if r["event"]<=cutoff
+              and r["available"]<=cutoff and cutoff-r["event"]<=ttl]
+    return max(eligible,key=lambda r:(r["event"],r["available"]))["value"] if eligible else None
+rows=[dict(event=10,available=12,value=6),dict(event=14,available=20,value=9)]
+assert asof(rows,15,10)==6
+assert asof(rows,21,10)==9
+assert asof(rows,3,10) is None
+assert asof(rows,15,1) is None
+```
+
+### 2.1.3 Feature Store Tools
+
+Feast is an open-source feature store that provides feature definitions, historical retrieval and online serving through configured storage providers. Managed alternatives integrate with cloud ecosystems; capabilities differ by product/version. Evaluate requirements such as point-in-time joins, lineage, freshness, entity key consistency, ownership, access controls and backfills. The local feature contract below simulates validation, not any Feast service or deployment. A feature store does not by itself prevent leakage, incorrect labels, policy breaches, or costly stale data.
+
+### Example 3: Work through the decision
+
+A feature called trips_last_hour is defined as an integer count. The serving payload provides the value as text '7'. Should the consumer silently convert it?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-1-feature-stores-example-3.svg" alt="Schema consistency before prediction"}
+
+**Solution**
+
+Prefer an explicit schema check and documented coercion policy. Reject unexpected type in this example to avoid unnoticed contract drift.
+
+```python
+def validate_features(row):
+    return set(row)=={"trips_last_hour","schema"} and row["schema"]=="v1" and type(row["trips_last_hour"]) is int and row["trips_last_hour"]>=0
+assert validate_features({"trips_last_hour":7,"schema":"v1"})
+assert not validate_features({"trips_last_hour":"7","schema":"v1"})
+assert not validate_features({"trips_last_hour":-1,"schema":"v1"})
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

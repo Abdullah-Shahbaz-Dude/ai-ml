@@ -2,32 +2,61 @@
 title: "3.4 Distributed Transactions & Sagas"
 description: "Subtopics: Distributed Transactions and Saga Pattern."
 order: 4
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 9"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Distributed Transactions", "Saga Pattern"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 9. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+An order must reserve stock and register payment. These changes belong to different services. If one step fails after another succeeds, the system needs a documented consistency and recovery strategy.
+
+![3.4 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-4-concept.svg)
 
 ### 3.4.1 Distributed Transactions
 
-Work across services.
+A distributed transaction coordinates changes spanning resources. Two-phase commit uses a prepare then commit/abort protocol across participants and requires durable coordination; failures may block progress until resolution depending on protocol. It offers atomicity under model assumptions but adds latency and operational complexity. Do not simply wrap remote API calls in a local transaction and assume all commit together. Choose based on consistency and availability requirements.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+participants={"stock":"prepared","payment":"prepared"}
+decision="commit" if all(v=="prepared" for v in participants.values()) else "abort"
+assert decision=="commit"
+# Decision illustration only; real protocols persist decisions and handle crashes.
+```
 
 ### 3.4.2 Saga Pattern
 
-Order service reserves stock; payment charges; shipping books a label. If payment fails, a compensating event releases stock.
+A saga coordinates a sequence of local transactions with compensating actions if later steps fail. Choreography reacts to events; orchestration uses an explicit coordinator. Compensation is business-specific, may itself fail and is not always an exact inverse. Steps and compensations must be idempotent, persist progress, and support retries/manual reconciliation. Intermediate states may be visible; design invariants and user messaging accordingly. This example simulates a reservation and failure, not a real payment.
 
-#### Why it matters
+```python
+stock=5;state="pending"
+def reserve(n):
+    global stock
+    if stock<n:return False
+    stock-=n;return True
+if reserve(2):
+    payment_ok=False
+    if payment_ok:state="completed"
+    else:
+        stock+=2;state="cancelled"
+assert stock==5 and state=="cancelled"
+```
 
-Distributed systems cannot share one ACID transaction easily. Sagas keep data consistent enough without 2PC everywhere.
+### Example 3.4.1: Apply what you learned
 
-#### How it is used
+Stock reservation succeeds, but a later simulated payment fails. What can an order saga do?
 
-Choreography (events) or orchestration (a workflow engine). Compensations must be idempotent. You will have windows of “odd” state — design the UI for it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-4-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Run the documented compensating action to release stock, mark the order cancelled or awaiting reconciliation, and verify the outcome. If compensation fails, persist the unresolved state and alert for recovery rather than falsely reporting success.
+
+```python
+state="reserved";payment_ok=False
+if not payment_ok:state="compensation-needed"
+assert state=="compensation-needed"
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

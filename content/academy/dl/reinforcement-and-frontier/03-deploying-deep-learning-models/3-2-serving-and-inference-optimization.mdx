@@ -4,19 +4,11 @@ description: "Running models in production: inference servers and APIs, batching
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Serving a TensorFlow Model", "Using GPUs to Speed Up Computations") — shown here with PyTorch-ecosystem tools. Written in our own words. See also ML track → ML in Production.
-
 ## Introduction
 
-Training happens once (or occasionally); **inference** happens every time someone uses the model, possibly millions of times a day. For a popular service, inference is usually where most of the compute cost goes, and users notice every bit of delay.
+A deployed application handles requests, not just one prediction. Grouping inputs into a batch, reusing suitable results and storing weights efficiently can reduce cost. Measure the final latency and quality rather than assuming every optimization is free.
 
-**Serving** a model means running it behind an interface (like a web API) that other programs can call. Doing it well means balancing three things:
-
-- **latency**: how long one request takes (e.g. under 100 ms for an interactive feature);
-- **throughput**: how many requests per second the system handles;
-- **cost**: how many GPUs or CPUs that requires.
-
-Think of a coffee shop. Latency is how long one customer waits; throughput is customers served per hour; cost is the number of baristas and machines. Batching orders, preparing popular items in advance and using faster machines all help, as long as no one waits too long.
+![Requests become a batch before inference](/images/ai-ml/dl-gen-frontier/rl-11-intro.svg)
 
 ### 3.2.1 Inference Servers
 
@@ -70,9 +62,11 @@ GPUs are most efficient when they process **many inputs at once**: running one i
 - **KV caching** for transformers (Sequences tab, topic 5.3): reuse past keys and values during generation; **prefix caching** reuses the KV cache for shared prompt beginnings (e.g. the same long system prompt in every request);
 - **paged attention**: stores KV caches in fixed-size pages to reduce memory waste, allowing more concurrent requests.
 
-#### Example 1: Throughput from batching
+### Example 3.2.1: Throughput from batching
 
 A model takes 20 ms for a batch of 1 and 30 ms for a batch of 16 on a GPU. What's the throughput (requests per second) in each case?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-11-ex1.svg" alt="Two measured inference batches"}
 
 **Solution**
 
@@ -80,8 +74,6 @@ A model takes 20 ms for a batch of 1 and 30 ms for a batch of 16 on a GPU. What'
 - Batch 16: $16 / 0.030 \approx $ **533** requests per second.
 
 Batching gives more than **10×** the throughput, at the cost of 10 ms extra compute per request plus any time spent waiting for the batch to fill.
-
-> 🎬 **Animation idea:** requests arrive as dots on a timeline. Without batching, the GPU processes them one by one with idle gaps. With dynamic batching, dots gather in a 5 ms window and enter the GPU together. With continuous batching for an LLM, sequences of different lengths leave the batch as they finish and new ones slip into the free slots.
 
 ### 3.2.3 Quantization & Distillation for DL
 
@@ -116,39 +108,36 @@ Famous results: **DistilBERT** keeps about 97% of BERT's language-understanding 
 **Pruning** removes unimportant weights (unstructured pruning) or whole channels/heads/layers (structured pruning, which actually speeds up standard hardware). It's often combined with fine-tuning and quantization.
 
 ```python
-import torch.nn.functional as F
-
-quantized = torch.ao.quantization.quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)   # INT8 linear layers (CPU)
-x = torch.randn(4, 20)
-print((quantized(x) - model(x)).abs().max())                    # small difference
-
-def distillation_loss(student_logits, teacher_logits, labels, T=4.0, alpha=0.5):
-    soft = F.kl_div(F.log_softmax(student_logits / T, dim=1), F.softmax(teacher_logits / T, dim=1),
-                    reduction="batchmean") * T * T              # T^2 keeps the gradient scale comparable
-    hard = F.cross_entropy(student_logits, labels)
-    return alpha * soft + (1 - alpha) * hard
-
-teacher_logits, student_logits = torch.randn(8, 3), torch.randn(8, 3, requires_grad=True)
-print(distillation_loss(student_logits, teacher_logits, torch.randint(0, 3, (8,))).item())
+import torch
+x = torch.tensor([-0.517, 0.517, 1.2])
+scale = 0.02
+q = torch.round(x / scale).clamp(-128,127).to(torch.int8)
+restored = q.float() * scale
+assert q.tolist() == [-26,26,60]
+assert torch.allclose(restored, torch.tensor([-0.52,0.52,1.2]))
 ```
 
-#### Example 2: Quantize a value
+### Example 3.2.2: Quantize a value
 
 INT8 symmetric quantization uses scale $s = 0.02$ for a tensor. Quantize $x = 0.517$ and recover $\hat{x}$. What's the error?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-11-ex2.svg" alt="Quantization given scale and value"}
 
 **Solution**
 
 $q = \text{round}(0.517 / 0.02) = \text{round}(25.85) = 26$. $\hat{x} = 0.02 \times 26 = 0.52$. Error $= 0.517 - 0.52 = -0.003$, within the maximum of $s/2 = 0.01$.
 
-#### Example 3: Model size
+### Example 3.2.3: Model size
 
 A 7-billion-parameter model is stored in FP16, INT8 and 4-bit formats. Roughly how much memory do the weights take in each?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-11-ex3.svg" alt="7B parameters stored at different precisions"}
 
 **Solution**
 
 - FP16: $7 \times 10^9 \times 2$ bytes ≈ **14 GB**.
 - INT8: × 1 byte ≈ **7 GB**.
-- 4-bit: × 0.5 byte ≈ **3.5 GB** (plus a little for scales).
+- 4-bit: × 0.5 byte ≈ **3.5 GB** (plus potentially significant metadata, scales, activations, caches and runtime overhead).
 
 > 💡 **Common mistake:** quantizing a model and only checking that it "still runs". Always measure accuracy (and per-class or per-task metrics) on a validation set before and after quantization or distillation. Some layers, like the first and last, or outlier-heavy activations in LLMs, may need to stay at higher precision.
 

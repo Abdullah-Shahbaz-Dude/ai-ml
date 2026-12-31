@@ -2,32 +2,56 @@
 title: "1.5 GraphQL & Webhooks"
 description: "Subtopics: GraphQL and Webhooks."
 order: 5
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["GraphQL", "Webhooks"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A frontend needs a book title and author, not every record field. Later it needs to know when a book has been returned. A query language and event callback serve different purposes.
+
+![1.5 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-5-concept.svg)
 
 ### 1.5.1 GraphQL
 
-Query language for flexible client APIs.
+GraphQL defines a typed schema with query and mutation operations. Clients describe selected fields and nested relationships; resolvers fetch data. This can reduce over-fetching, but query complexity, N+1 data access, caching, authorization on each field, pagination and schema evolution need care. The toy projection below is not a GraphQL parser or server.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+book={"title":"Algorithms","author":"Demo","copies":3}
+def select(record,fields):
+    if not set(fields)<=record.keys():raise KeyError
+    return {k:record[k] for k in fields}
+assert select(book,["title","author"])=={"title":"Algorithms","author":"Demo"}
+```
 
 ### 1.5.2 Webhooks
 
-A webhook is an HTTP POST you send to a URL the customer registered — payment succeeded, build finished, file uploaded.
+A webhook is an HTTP callback delivering an event to a registered receiver, often after an operational action. Validate sender authenticity, use a signature over the exact raw payload and timestamp according to the provider specification, enforce a replay window, acknowledge after durable receipt and process idempotently with event IDs. Retries and ordering vary; do not assume one delivery. This local simulation models deduplication only, not signature verification or network I/O.
 
-#### Why it matters
+```python
+seen=set();processed=[]
+def receive(event_id,action):
+    if event_id in seen:return "duplicate"
+    seen.add(event_id);processed.append(action);return "accepted"
+assert receive("evt-1","book-returned")=="accepted"
+assert receive("evt-1","book-returned")=="duplicate"
+assert len(processed)==1
+```
 
-Polling wastes requests and is slow. Push notifies the other system in seconds.
+### Example 1.5.1: Apply what you learned
 
-#### How it is used
+An application needs to retrieve just title/author now, and receive an update when a book returns tomorrow. Which pattern fits each need?
 
-Sign the body with a shared secret (HMAC). Retry with backoff if they return 5xx. Make handlers idempotent — the same event may be delivered twice. Let users rotate the endpoint URL.
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-5-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+GraphQL is suitable for selective request/response when that API exists. A webhook can deliver a callback for the later event. Both require authorization and independent error handling.
+
+```python
+assert {"read":"GraphQL","event":"Webhook"}["event"]=="Webhook"
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

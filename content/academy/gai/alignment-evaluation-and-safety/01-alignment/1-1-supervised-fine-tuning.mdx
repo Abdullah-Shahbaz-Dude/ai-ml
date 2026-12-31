@@ -2,6 +2,69 @@
 title: "1.1 Supervised Fine-Tuning"
 description: "Subtopics: Instruction Data, Chat Templates and SFT Training."
 order: 1
-reference: "Huyen, AI Engineering, Ch. 7"
+reference: "https://huggingface.co/docs/trl/sft_trainer"
 subtopics: ["Instruction Data", "Chat Templates", "SFT Training"]
 ---
+
+A language model can continue a sentence, but that does not mean it knows how to respond to a question. How can we show it the kind of answer we expect?
+
+![Illustration of Instruction Data](/images/ai-ml/gai-alignment/1-1-concept.svg)
+
+### 1.1.1 Instruction Data
+
+A pretrained language model learns to predict tokens from a large text collection. Supervised fine-tuning (SFT) shows it examples of desired behavior. Each demonstration pairs an instruction or conversation with a good answer. The model is trained to make those answer tokens more likely.
+
+For example, the instruction is "Explain why a shadow moves." A useful response explains how changing the light's direction changes where the object blocks light. A collection of clear and varied demonstrations helps a model learn the expected style and task.
+
+Data quality matters more than blindly increasing the count. Verify answers, permission to use content, and coverage of difficult cases. Keep evaluation examples separate, including paraphrases and near-duplicates of training cases. Avoid personal information and secrets. A demonstration is a preference about behavior, not a guarantee the model will always be correct.
+
+```python
+examples = [
+    {"instruction":"What is 2 + 3?", "answer":"5"},
+    {"instruction":"Name Earth's natural satellite.", "answer":"The Moon"},
+]
+assert all(record["instruction"] and record["answer"] for record in examples)
+assert len({record["instruction"] for record in examples}) == len(examples)
+```
+
+### 1.1.2 Chat Templates
+
+A chat model receives a single sequence of tokens, not separate Python dictionaries. A chat template serializes roles, content and separators into the format the particular model was trained to understand. A training conversation should contain both the prompt and the actual assistant answer. At inference, append the assistant-start marker only if the model's template requires it.
+
+The next example uses an intentionally fictional serialization format, not real model control tokens. In a real workflow use the selected tokenizer's apply_chat_template method rather than inventing role markers, and verify handling of special tokens and the final assistant response. Avoid concatenating arbitrary strings into privileged roles.
+
+```python
+messages = [("user","What is 2 + 3?"),("assistant","5")]
+tokens = [f"[{role}] {text}" for role,text in messages]
+assert tokens[-1] == "[assistant] 5"
+```
+
+### 1.1.3 SFT Training
+
+SFT is usually next-token cross-entropy minimisation. For a causal language model, the prediction at one position is compared to the following token. In assistant-only training, positions not intended to contribute to the objective are masked, often with label -100. Padding should also be excluded. Depending on the training format, the objective may include more than the assistant part.
+
+The following miniature PyTorch lab uses three already aligned token predictions, not a text tokenizer or actual model. Two prompt positions are ignored. Only the response token affects the objective.
+
+```python
+import torch
+import torch.nn.functional as F
+logits = torch.tensor([[2.,0.,0.],[0.,2.,0.],[0.,0.,3.]], requires_grad=True)
+labels = torch.tensor([-100,-100,2])
+loss = F.cross_entropy(logits, labels, ignore_index=-100)
+manual = -logits[2].log_softmax(0)[2]
+assert torch.allclose(loss,manual)
+loss.backward()
+assert torch.count_nonzero(logits.grad[:2]) == 0
+```
+
+Use an independent validation set to monitor instruction-following quality and loss; watch for memorisation, loss of general capabilities and overfitting. Compare the tuned model to an unchanged baseline before release.
+
+### Example 1.1.1
+
+What should contribute to an assistant-only loss when the sequence contains two prompt tokens and one response token?
+
+:::question-visual{src="/images/ai-ml/gai-alignment/1-1-setup.svg" alt="Given inputs for the worked example"}
+
+**Solution**
+
+Only the response target contributes. The other target positions use an ignore label; attention can still use the prompt context.

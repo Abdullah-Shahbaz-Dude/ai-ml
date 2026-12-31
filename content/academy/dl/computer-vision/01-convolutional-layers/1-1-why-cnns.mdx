@@ -4,11 +4,11 @@ description: "What the visual cortex taught us about seeing, why ordinary dense 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("The Architecture of the Visual Cortex"). Written in our own words.
-
 ## Introduction
 
-You recognise a friend's face in a fraction of a second, whether they're near or far, on the left or the right of a photo. For a computer, an image is just a big grid of numbers, and teaching it to "see" turned out to be very hard. **Convolutional neural networks (CNNs)** were the breakthrough that made computer vision work, from phone cameras that find faces to medical scans and self-driving cars.
+A photo is a grid of pixel values. A small pattern can appear at many positions, so instead of learning a separate detector for every position, a CNN reuses the same detector across the image.
+
+![A filter sees only a local patch](/images/ai-ml/dl-vision/1-1-concept.svg)
 
 CNNs are built on a simple observation about images: **nearby pixels belong together**, and the **same pattern** (an edge, an eye, a wheel) can appear **anywhere** in the picture. A CNN looks at small patches of the image at a time and uses the **same detector everywhere**.
 
@@ -25,8 +25,6 @@ In the 1950s and 60s, David Hubel and Torsten Wiesel studied how neurons in the 
 
 These ideas inspired Kunihiko Fukushima's **neocognitron** (1980), and then Yann LeCun's **LeNet** (1990s), which read handwritten digits on bank cheques. LeNet introduced the two key building blocks you'll learn in this chapter: **convolutional layers** and **pooling layers**.
 
-> 🎬 **Animation idea:** a photo of a cat. Layer 1 shows small glowing squares responding to edges at different angles. Layer 2 lights up for corners and curves. Layer 3 responds to eyes and ears. Layer 4 lights up a single "cat" neuron. Each layer's squares are bigger than the one before.
-
 ### 1.1.2 Problems with Dense Layers on Images
 
 Why not just flatten an image into a long vector and feed it to an MLP (Neural Networks tab)? Three big problems.
@@ -37,9 +35,11 @@ Why not just flatten an image into a long vector and feed it to an MLP (Neural N
 
 **3. No translation invariance.** If a dense network learns to recognise a cat in the top-left corner, that knowledge doesn't transfer to a cat in the bottom-right: different input positions use completely different weights. It would need examples of cats in **every** position.
 
-#### Example 1: Count the weights
+### Example 1: Count the weights
 
 How many weights does a dense layer with 500 neurons need for a 100 × 100 greyscale image? For a 1,000 × 1,000 colour image?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-1-example-1.svg" alt="Count input weights"}
 
 **Solution**
 
@@ -74,20 +74,22 @@ These ideas are useful beyond photos: any data on a **grid** with local patterns
 import torch
 from torch import nn
 
-dense = nn.Linear(224 * 224 * 3, 1000)
+dense_count = (224 * 224 * 3 + 1) * 1000
 conv = nn.Conv2d(in_channels=3, out_channels=64, kernel_size=3, padding=1)
 
 count = lambda m: sum(p.numel() for p in m.parameters())
-print(f"dense: {count(dense):,} parameters")      # about 150 million
+print(f"dense: {dense_count:,} parameters")      # about 150 million
 print(f"conv:  {count(conv):,} parameters")       # 64 filters * (3*3*3 weights + 1 bias) = 1,792
 
 x = torch.randn(1, 3, 224, 224)
 print(conv(x).shape)                              # torch.Size([1, 64, 224, 224]): 64 feature maps
 ```
 
-#### Example 2: Parameters of a conv layer
+### Example 2: Parameters of a conv layer
 
 A convolutional layer takes a 3-channel image and applies 32 filters of size 5 × 5. How many parameters does it have? Does the number change if the image is 64 × 64 or 1,024 × 1,024?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-1-example-2.svg" alt="Conv parameters"}
 
 **Solution**
 
@@ -95,9 +97,11 @@ Each filter has $5 \times 5 \times 3 = 75$ weights + 1 bias = 76. With 32 filter
 
 It **doesn't change** with the image size: the same filters slide over any size of image. (The amount of **computation** grows with the image size, but the number of parameters doesn't.)
 
-#### Example 3: Translation
+### Example 3: Translation
 
 A trained CNN has a filter that responds strongly to a cat's eye. The cat moves 50 pixels to the right in the next photo. What happens to the filter's output?
+
+:::question-visual{src="/images/ai-ml/dl-vision/1-1-example-3.svg" alt="A pattern moves across the image"}
 
 **Solution**
 
@@ -114,3 +118,16 @@ The same filter is applied at every position, so it still detects the eye, now *
 > - Dense layers on images need huge numbers of weights, ignore 2-D structure and don't transfer knowledge across positions.
 > - Convolution uses **local connectivity** and **weight sharing**: a small filter slides over the whole image, so parameters don't depend on image size.
 > - Stacked conv layers learn edges → textures → parts → objects; convolution is shift-equivariant.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch import nn
+conv = nn.Conv2d(3, 4, 3)
+assert sum(p.numel() for p in conv.parameters()) == 112
+assert conv(torch.zeros(1,3,8,8)).shape == (1,4,6,6)
+```

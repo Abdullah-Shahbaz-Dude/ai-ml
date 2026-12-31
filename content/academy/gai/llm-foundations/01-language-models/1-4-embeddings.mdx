@@ -2,6 +2,74 @@
 title: "1.4 Embeddings"
 description: "Subtopics: Token Embeddings, Sentence Embeddings and Similarity."
 order: 4
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 2"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Token Embeddings", "Sentence Embeddings", "Similarity"]
 ---
+
+## Start with a question
+
+Imagine placing product names on a map where similar products often appear near each other. Embeddings turn tokens or text into vectors so we can compare or transform them mathematically.
+
+![1.4 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-1-4-concept.svg)
+
+### 1.4.1 Token Embeddings
+
+A token embedding layer looks up a trainable vector for each token ID. Its weight matrix has shape vocabulary size × embedding dimension. Static lookup vectors are the first representation; later Transformer blocks create context-dependent vectors for each token occurrence. The same token ID starts with the same lookup vector but can end up differently depending on context.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(0)
+lookup=nn.Embedding(8,3)
+ids=torch.tensor([[1,2,1]])
+z=lookup(ids)
+assert z.shape==(1,3,3)
+assert torch.equal(z[0,0],z[0,2])
+```
+
+### 1.4.2 Sentence Embeddings
+
+To represent a whole sentence, an embedding model returns a vector intended for comparison. Simple mean pooling averages token states (excluding padding); specialized models train to produce useful semantic vectors and may use different pooling. A random embedding layer plus mean pooling is only a shape demonstration, not a semantic retrieval system.
+
+```python
+import torch
+states=torch.tensor([[[1.,0.],[0.,1.],[9.,9.]]])
+mask=torch.tensor([[True,True,False]])
+pooled=(states*mask.unsqueeze(-1)).sum(1)/mask.sum(1,keepdim=True)
+assert torch.allclose(pooled,torch.tensor([[.5,.5]]))
+```
+
+### 1.4.3 Similarity
+
+Cosine similarity is the dot product divided by vector lengths, giving -1 to 1 for nonzero vectors. Unit normalization makes cosine similarity equal to dot product. A zero vector has undefined mathematical cosine; libraries use numerical safeguards rather than meaning. Similarity depends on the training objective, and close vectors need not prove factual equivalence.
+
+```python
+import torch
+from torch.nn.functional import cosine_similarity
+q=torch.tensor([[1.,0.]])
+docs=torch.tensor([[.9,.1],[0.,1.]])
+scores=cosine_similarity(q,docs,dim=1)
+assert scores.argmax().item()==0
+assert abs(scores[1].item())<1e-6
+```
+
+### Example 1.4.1: Apply what you learned
+
+Query vector (1,0) is compared with A=(3,0) and B=(1,1). Which has larger cosine similarity?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-1-4-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+A is in exactly the same direction, so similarity 1. B makes a 45-degree angle: 1/√2 ≈ 0.707. A's larger length does not increase its cosine beyond 1.
+
+```python
+import torch
+from torch.nn.functional import cosine_similarity
+a=cosine_similarity(torch.tensor([[1.,0.]]),torch.tensor([[3.,0.],[1.,1.]]),dim=1)
+assert torch.allclose(a,torch.tensor([1.,2**-.5]))
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

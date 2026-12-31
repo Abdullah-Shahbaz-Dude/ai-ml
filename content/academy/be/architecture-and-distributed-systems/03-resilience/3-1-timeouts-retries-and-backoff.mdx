@@ -2,44 +2,64 @@
 title: "3.1 Timeouts, Retries & Backoff"
 description: "Subtopics: Timeouts, Retries and Exponential Backoff."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Timeouts", "Retries", "Exponential Backoff"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+An application requests a stock check. If the server never responds, waiting forever ties up resources. A timeout makes waiting finite, while controlled retries can recover from temporary failures.
+
+![3.1 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-1-concept.svg)
 
 ### 3.1.1 Timeouts
 
-A timeout is the longest you wait for a connect, a write, or a full response. Every outbound call needs one.
+A timeout bounds waiting for an operation, and a deadline bounds overall work across dependencies. Network clients may distinguish connection, read and total timeouts. A timeout does not prove the remote operation failed; the response may have been lost after success. Propagate budgets so retries do not exceed the user's acceptable latency; cancel where supported.
 
-#### Why it matters
-
-If service B hangs, threads or async slots in A fill up. Then A hangs for its callers. Timeouts stop the pile-up.
-
-#### How it is used
-
-Set connect timeout short (hundreds of ms) and request timeout based on the SLA (for example 2s). Timeouts must be *shorter* than the caller's own deadline, or the caller gives up first.
+```python
+deadline_ms=200
+spent_ms=140
+remaining=deadline_ms-spent_ms
+assert remaining==60
+assert remaining<100
+```
 
 ### 3.1.2 Retries
 
-Retries re-issue a request after a timeout, 502, or connection reset. They help when a single instance blipped.
+Retry only transient failures and only when semantics permit. Retry safe/idempotent operations carefully and use idempotency keys for appropriate non-idempotent commands. Authentication, validation or permanent failures should not be blindly retried. A retry can amplify load and duplicate side effects, particularly if multiple layers independently retry. Limit attempts and account for total deadline.
 
-#### Why it matters
-
-Networks and restarts are normal. Blind retries, though, can turn a small outage into a retry storm that knocks the system over again.
-
-#### How it is used
-
-Retry only idempotent calls (GET, PUT with an idempotency key). Cap attempts (for example 3). Add jittered backoff. Do not retry 400 or 401 — those will fail the same way.
+```python
+def retry(status,attempt,max_attempts=3):
+    return status in {408,429,500,502,503,504} and attempt<max_attempts
+assert retry(503,1)
+assert not retry(401,1) and not retry(503,3)
+```
 
 ### 3.1.3 Exponential Backoff
 
-After failure *n*, wait about `base * 2^n` plus random jitter before the next try. Example: 200ms, 400ms, 800ms.
+Exponential backoff increases waiting time after failures, often min(cap, base×2^attempt). Jitter spreads retries to avoid synchronized bursts. Honor server Retry-After hints if compatible with total budget. Choose base/cap from workload and failure data rather than a universal constant. The code computes a local retry schedule without waiting or calling services.
 
-#### Why it matters
+```python
+import random
+rng=random.Random(42)
+delays=[rng.uniform(0,min(8,2**i)) for i in range(5)]
+assert all(0<=d<=min(8,2**i) for i,d in enumerate(delays))
+```
 
-If every client retries at the same instant, the recovering service dies again. Jitter spreads the load.
+### Example 3.1.1: Apply what you learned
 
-#### How it is used
+Three retry waits use base 1 second, capped at 4 seconds, without jitter. What are the waits for attempts numbered 0,1,2?
 
-Pair with a max wait and a max attempt count. Use full jitter (pick a random delay up to the cap) rather than a fixed schedule.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-1-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+1,2,4 seconds, total 7 seconds of waiting, not including request time. A deadline may stop earlier and jitter usually changes exact waits.
+
+```python
+assert [min(4,2**i) for i in range(3)]==[1,2,4]
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

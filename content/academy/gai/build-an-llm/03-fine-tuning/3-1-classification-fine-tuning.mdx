@@ -2,6 +2,96 @@
 title: "3.1 Classification Fine-Tuning"
 description: "Subtopics: Adding a Classification Head, Training and Evaluation."
 order: 1
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 6"
 subtopics: ["Adding a Classification Head", "Training", "Evaluation"]
 ---
+
+## Introduction
+
+A next-token model returns a vocabulary distribution, but a support desk may need one of two labels such as billing or technical. We can reuse the representation body and add a smaller classification layer for the labels.
+
+![Sequence classification](/images/ai-ml/gai-build-llm/3-1-classification-fine-tuning.svg)
+
+### 3.1.1 Adding a Classification Head
+
+A classification head converts a sequence representation of width d into C class logits. For a causal decoder, the last real token can summarize what came before it; select by actual length when right-padded, not the padded final position. A bidirectional model may pool or use a designated classification token instead. A linear layer has C×d weights and C biases. Freeze the body temporarily to train only the head, or fine-tune all weights using suitable learning rates; use attention masks where supported. The local example uses synthetic representation tensors, not trained language features.
+
+### Example 1: Work out the next step
+
+Two examples have right-padded lengths 3 and 2, width 8, and three output labels. Which positions should feed the head?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-1-classification-fine-tuning-example-1.svg" alt="Padded batch; lengths 3 and 2; 3 classes"}
+
+**Solution**
+
+Use token indices 2 and 1 respectively, giving shape (2,8), then a linear head gives (2,3).
+
+```python
+import torch
+from torch import nn
+h=torch.randn(2,4,8)
+lengths=torch.tensor([3,2])
+pooled=h[torch.arange(2),lengths-1]
+head=nn.Linear(8,3)
+assert pooled.shape==(2,8)
+assert head(pooled).shape==(2,3)
+assert sum(p.numel() for p in head.parameters())==27
+```
+
+### 3.1.2 Training
+
+Classification training uses labeled examples and cross-entropy over class logits rather than vocabulary logits. Gradients update parameters whose requires_grad is true; frozen parameters receive no gradients. Keep validation separate, and report training settings. In production compare full fine-tuning and head-only training under identical data splits. This tiny CPU head learns a separable synthetic representation so we can verify gradient updates without pretending to have trained a language model.
+
+### Example 2: Work out the next step
+
+Why can a frozen body be kept in no_grad during head-only training?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-1-classification-fine-tuning-example-2.svg" alt="Only head parameters are updated"}
+
+**Solution**
+
+Its output features are not being updated through that computation, so storing a body computation graph is unnecessary. The head still requires gradients.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(6)
+features=torch.tensor([[-2.,0.],[-1.,1.],[1.,0.],[2.,1.]])
+labels=torch.tensor([0,0,1,1])
+head=nn.Linear(2,2)
+opt=torch.optim.SGD(head.parameters(),lr=.2)
+for _ in range(12):
+    opt.zero_grad()
+    loss=nn.functional.cross_entropy(head(features),labels)
+    loss.backward();opt.step()
+assert (head(features).argmax(-1)==labels).all()
+```
+
+### 3.1.3 Evaluation
+
+Evaluation measures behavior on held-out labels after the training procedure has been chosen. Accuracy is the fraction correct, precision is true positives divided by predicted positives, recall is true positives divided by actual positives, and F1 is their harmonic mean. Use task-specific thresholds and inspect errors; rare classes cannot be judged by accuracy alone. When a denominator is zero report the metric as undefined or explicitly use a convention. Keep model evaluation in eval mode with no gradients.
+
+### Example 3: Work out the next step
+
+A binary classifier makes predictions [1,0,0,0] on labels [1,1,0,0]. What are precision, recall and F1 for class 1?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-1-classification-fine-tuning-example-3.svg" alt="Only one true positive was predicted"}
+
+**Solution**
+
+TP=1, FP=0, FN=1. Precision=1, recall=0.5, F1=2/3. Accuracy is 3/4.
+
+```python
+import torch
+p=torch.tensor([1,0,0,0]);y=torch.tensor([1,1,0,0])
+tp=((p==1)&(y==1)).sum().item()
+fp=((p==1)&(y==0)).sum().item()
+fn=((p==0)&(y==1)).sum().item()
+precision=tp/(tp+fp);recall=tp/(tp+fn)
+assert precision==1 and recall==.5
+assert abs(2*precision*recall/(precision+recall)-2/3)<1e-9
+assert (p==y).float().mean().item()==.75
+```
+
+## Key idea
+
+A task head changes the output space; evaluate on independent data and examine minority-class metrics.

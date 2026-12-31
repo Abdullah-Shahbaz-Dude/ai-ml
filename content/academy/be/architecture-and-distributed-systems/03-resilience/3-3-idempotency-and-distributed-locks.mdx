@@ -2,32 +2,62 @@
 title: "3.3 Idempotency & Distributed Locks"
 description: "Subtopics: Idempotency and Distributed Locks."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8–9"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Idempotency", "Distributed Locks"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8–9. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+Two workers receive the same command, and another process is trying to modify the same resource. Idempotency prevents duplicate effects; a lock coordinates access. They solve related but distinct problems.
+
+![3.3 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-3-concept.svg)
 
 ### 3.3.1 Idempotency
 
-GET is naturally idempotent. POST often is not — a double-click can charge twice. An idempotency key lets the server return the first result again.
+An idempotent operation has the same intended effect when repeated, while deduplication detects repeated messages/commands. Use a unique event or request identity and atomic durable record with the business update; a process-local set is not enough across workers or crashes. If identity is reused with changed payload, reject it or apply an explicitly defined contract. A timeout can leave the effect unknown.
 
-#### Why it matters
-
-Retries and duplicate webhooks are normal. Without idempotency you create double orders.
-
-#### How it is used
-
-Client sends `Idempotency-Key`. Server stores the response by key for 24h. Unique constraints in the DB are the last line of defense.
+```python
+processed={}
+def apply(event_id,amount):
+    if event_id in processed:
+        if processed[event_id]!=amount:raise ValueError("conflict")
+        return
+    processed[event_id]=amount
+apply("E",10);apply("E",10)
+assert sum(processed.values())==10
+```
 
 ### 3.3.2 Distributed Locks
 
-You set a key with a TTL. Only the holder runs the critical section. Redlock and friends try to make this safer.
+Distributed locks coordinate access across processes or machines. Leases can expire while an old holder is paused, so ownership tokens and conditional release are required, and fencing tokens at the protected resource can reject stale holders. Clock assumptions, quorum, partitions and crash behavior matter; use a proven service/algorithm and test failure modes rather than constructing a production lock from a shared dictionary. The simple guard below illustrates fencing only, not a distributed lock implementation.
 
-#### Why it matters
+```python
+highest=0
+writes=[]
+def guarded_write(token,value):
+    global highest
+    if token<highest:return False
+    highest=token;writes.append(value);return True
+assert guarded_write(2,"new")
+assert not guarded_write(1,"stale")
+assert writes==["new"]
+```
 
-In-process mutexes do not work across pods.
+### Example 3.3.1: Apply what you learned
 
-#### How it is used
+Worker A's lease expires. Worker B receives fencing token 12 and writes. Worker A resumes with old token 11. Should the resource accept it?
 
-Always TTL so a dead holder cannot lock forever. Use fencing tokens for correctness. If you need a lock for money, prefer the database transaction.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-3-3-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+No. The protected resource should enforce monotonic fencing tokens and reject stale writes. A lock by itself cannot stop a paused old owner that still believes it holds the lease.
+
+```python
+current=12
+assert 11<current
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

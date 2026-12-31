@@ -4,9 +4,11 @@ description: "Two modern regularizers: label smoothing, which stops a classifier
 order: 5
 ---
 
-> **Book reference:** Beyond the book (Géron covers the foundations in Ch. 11); these techniques are standard in modern training recipes. Written in our own words.
-
 ## Introduction
+
+![What changes if a model is trained with targets slightly less certain than one-hot labels?](/images/ai-ml/dl-training-networks/3-5-label-smoothing-and-stochastic-depth-concept.svg)
+
+What changes if a model is trained with targets slightly less certain than one-hot labels?
 
 The regularizers so far act on the **weights** (weight decay, max-norm), the **neurons** (dropout) or the **data** (augmentation). This topic adds two that act in less obvious places:
 
@@ -32,13 +34,13 @@ $$
 
 In words: take $\varepsilon$ of the probability mass away from the correct class and **spread it evenly** over all $K$ classes. The correct class's target becomes $1 - \varepsilon + \varepsilon/K$, and every other class gets $\varepsilon/K$.
 
-Think of a teacher grading with "you're right, but don't be smug": the answer is still marked correct, but a little credit is reserved for humility. Now the loss is **minimized at a finite logit**, so the network stops pushing to extremes.
+Think of a teacher grading with "you're right, but don't be smug": the answer is still marked correct, but a little credit is reserved for humility. Now the per-example loss has a finite optimal logit gap, so the network stops pushing to extremes.
 
 Effects:
 
-- better **calibration** (probabilities closer to real accuracy);
+- potentially better **calibration** (probabilities closer to real accuracy);
 - often a small **accuracy gain**, especially for image classification and translation;
-- more robustness to **label noise**.
+- sometimes more robustness to **label noise**.
 
 A caveat: label smoothing can hurt when you later use the model's features or probabilities for other purposes, such as **knowledge distillation** (Frontier tab, topic 3.2), because it erases some information about which wrong classes are "close".
 
@@ -55,11 +57,11 @@ smooth = nn.CrossEntropyLoss(label_smoothing=0.1)(logits, target)
 print(f"plain {plain:.3f}  smoothed {smooth:.3f}")
 ```
 
-> 🎬 **Animation idea:** a bar chart of the target distribution for 5 classes. The one-hot target is one bar at 1.0. A slider for ε lowers that bar and raises the other four evenly. Next to it, the network's predicted bars stop climbing to the ceiling and settle just below the smoothed target.
-
-#### Example 1: Smooth the targets
+### Example 3.5.1: Smooth the targets
 
 A 4-class problem uses label smoothing with $\varepsilon = 0.1$. The true class is class 2. What's the smoothed target vector?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-5-label-smoothing-and-stochastic-depth-example-1.svg" alt="4 classes; true class 2; ε=0.1"}
 
 **Solution**
 
@@ -67,9 +69,11 @@ Each class gets $\varepsilon/K = 0.1/4 = 0.025$. The true class gets $1 - 0.1 + 
 
 Target: **(0.025, 0.925, 0.025, 0.025)** for classes 1–4. It still adds up to 1.
 
-#### Example 2: Why the logits stop growing
+### Example 3.5.2: Why the logits stop growing
 
 With hard targets, why does the loss keep decreasing as the correct logit grows from 10 to 20 to 30? Why doesn't that happen with smoothing?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-5-label-smoothing-and-stochastic-depth-example-2.svg" alt="Correct logits 10, 20, 30"}
 
 **Solution**
 
@@ -88,7 +92,7 @@ At test time, every block is used, with no scaling.
 
 Why does this help?
 
-- each training step trains a randomly **shorter** network, which is faster and has shorter gradient paths;
+- each training step trains a randomly **shorter** network, which can have shorter effective gradient paths; speedup requires actually skipping computations;
 - the network can't rely on any single block, so each block learns to make a useful, independent refinement;
 - the full network at test time acts like an **ensemble** of networks of many depths.
 
@@ -98,6 +102,8 @@ The drop rate usually **increases linearly with depth**: the first block is almo
 class DropPath(nn.Module):
     def __init__(self, p=0.1):
         super().__init__()
+        if not 0 <= p < 1:
+            raise ValueError('drop rate must be in [0, 1)')
         self.p = p
 
     def forward(self, x):
@@ -126,13 +132,15 @@ Other tricks in the same family you may meet in training recipes:
 - **gradient noise**, **shake-shake** and **ShakeDrop**: other ways to inject randomness into deep residual networks;
 - **R-Drop** and **consistency regularization**: encourage two dropout-perturbed predictions of the same input to agree.
 
-#### Example 3: Expected depth
+### Example 3.5.3: Expected depth
 
 A network has 12 residual blocks, with drop rates increasing linearly from 0 (block 1) to 0.22 (block 12), i.e. 0, 0.02, 0.04, …, 0.22. How many blocks are active on average during training?
 
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-5-label-smoothing-and-stochastic-depth-example-3.svg" alt="12 blocks; p=0,0.02,…,0.22"}
+
 **Solution**
 
-The average drop rate is $(0 + 0.22)/2 = 0.11$. Expected dropped blocks $= 12 \times 0.11 = 1.32$. On average about **10.7 of 12** blocks are active per example, so training is roughly 11% cheaper in those blocks, and each example sees a slightly different, shorter network.
+The average drop rate is $(0 + 0.22)/2 = 0.11$. Expected dropped blocks $= 12 \times 0.11 = 1.32$. On average about **10.7 of 12** blocks are active per example, but masking already-computed branches does not reduce FLOPs by 11%, and each example sees a slightly different, shorter network.
 
 > 💡 **Common mistake:** combining strong label smoothing with Mixup/CutMix and a high dropout rate and then wondering why the model underfits. These regularizers stack. If training accuracy stays low, reduce some of them.
 

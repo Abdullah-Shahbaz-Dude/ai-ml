@@ -4,9 +4,11 @@ description: "Why gradients can shrink to nothing or blow up as they travel back
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("The Vanishing/Exploding Gradients Problems"). Written in our own words.
-
 ## Introduction
+
+![What happens to a signal as it passes through many multiplication steps?](/images/ai-ml/dl-training-networks/1-1-vanishing-and-exploding-gradients-concept.svg)
+
+What happens to a signal as it passes through many multiplication steps?
 
 Imagine a game of "telephone" with 50 people in a line. The last person hears the message and whispers a correction back down the line. If each person whispers a little more quietly than they heard it, the correction fades to silence long before it reaches the front. If each person shouts a little louder, it turns into a deafening, garbled roar.
 
@@ -33,11 +35,11 @@ If the factors are typically around **1.5**, then after 20 layers the gradient i
 
 The sigmoid activation makes vanishing especially bad. Its slope is **at most 0.25** (at input 0), and close to **0** when the input is large in either direction (the function is "saturated", flat). So even with well-sized weights, each sigmoid layer shrinks the gradient by at least 4×.
 
-> 🎬 **Animation idea:** a 20-layer network drawn left to right. A bright pulse (the gradient) starts at the output and travels left. With sigmoid layers it dims at each layer until it's invisible by layer 5. Switch to a "×1.5" setting and the pulse grows and turns red, overflowing the screen.
-
-#### Example 1: Multiply it out
+### Example 1.1.1: Multiply it out
 
 A network has 10 sigmoid layers. Suppose at each layer the activation's slope is 0.25 (its best case) and the weights contribute a factor of 1. By how much is the gradient reaching layer 1 scaled, compared with the gradient at the output?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-1-vanishing-and-exploding-gradients-example-1.svg" alt="10 layers; each factor 0.25"}
 
 **Solution**
 
@@ -82,9 +84,11 @@ With sigmoid you'll see the gradient norm shrink steadily from the last layer to
 
 Tools like TensorBoard or Weights & Biases can plot these per-layer gradient norms over time, which is the easiest way to spot trouble in a real project.
 
-#### Example 2: Diagnose the run
+### Example 1.1.2: Diagnose the run
 
 A 12-layer MLP trains for 20 epochs. The loss falls from 2.30 to 2.29 and stays there. The gradient norm is 0.4 in the last layer and 3 × 10⁻⁸ in the first. What's happening?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-1-vanishing-and-exploding-gradients-example-2.svg" alt="Layer 1: 3×10⁻⁸; final: 0.4"}
 
 **Solution**
 
@@ -111,9 +115,11 @@ Their key insight: for a signal to flow well, **each layer's outputs should have
 
 Modern deep networks (ResNets with 150 layers, transformers with 100+ layers) use **several of these together**.
 
-#### Example 3: Balance the variance
+### Example 1.1.3: Balance the variance
 
 A neuron adds up 100 inputs, each multiplied by a random weight. Inputs and weights are independent, have mean 0, and each input has variance 1. If each weight has variance 1, what's the variance of the sum? What weight variance would keep the output variance at 1?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-1-vanishing-and-exploding-gradients-example-3.svg" alt="100 independent inputs; variance 1"}
 
 **Solution**
 

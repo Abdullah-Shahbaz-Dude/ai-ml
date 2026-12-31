@@ -4,9 +4,11 @@ description: "How recurrent networks learn: backpropagation through time on the 
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Training RNNs"). Written in our own words.
-
 ## Introduction
+
+A model reads a long sequence and eventually makes a mistake. Learning must assign responsibility for that mistake to earlier steps, even though the same recurrent weights were reused. We can think of unrolling the sequence into a chain.
+
+![Same recurrent parameters at each step](/images/ai-ml/dl-sequences-transformers/1-2-training-rnns.svg)
 
 An RNN unrolled over $T$ time steps looks like a deep network with $T$ layers that all share the same weights (topic 1.1). Training it uses the same idea as for any network: compute a loss, then use backpropagation to find how each weight should change. The twist is that each weight is used **at every time step**, so its gradient must collect contributions from **all** of them.
 
@@ -29,11 +31,11 @@ Two practical consequences:
 - **memory grows with sequence length**: all hidden states must be stored for the backward pass;
 - **gradients pass through many steps**: the gradient reaching step 1 has been multiplied by $W_h$ (and the tanh slope) once for every step in between. Over long sequences this makes it **vanish** or **explode** (topic 1.4), just like in very deep feedforward networks (Training tab, topic 1.1). **Gradient clipping** is therefore standard for RNNs.
 
-> 🎬 **Animation idea:** an unrolled RNN with 6 copies. The forward pass lights up left to right. The loss appears at the right end. A red gradient pulse travels right to left; at each copy, a small arrow peels off into a shared "weight" box above, where the arrows stack up into one combined gradient.
-
-#### Example 1: Summed gradients
+### Example 1: Summed gradients
 
 A one-neuron RNN is unrolled over 3 steps. The gradient of the loss with respect to $w_h$ contributed at steps 1, 2 and 3 is 0.02, −0.10 and 0.30 respectively. What's the total gradient for $w_h$, and the update with learning rate 0.1?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-2-training-rnns-example-1.svg" alt="Gradient contributions; η=.1"}
 
 **Solution**
 
@@ -59,10 +61,10 @@ rnn = nn.RNN(1, 32, batch_first=True)
 head = nn.Linear(32, 1)
 opt = torch.optim.Adam(list(rnn.parameters()) + list(head.parameters()), lr=1e-3)
 
-long_series = torch.sin(torch.linspace(0, 200, 10_001)).reshape(1, -1, 1)   # one very long sequence
+long_series = torch.sin(torch.linspace(0, 20, 1001)).reshape(1, -1, 1)   # one very long sequence
 chunk = 100
 h = None
-for start in range(0, long_series.shape[1] - 1 - chunk, chunk):
+for start in range(0, long_series.shape[1] - 1, chunk):
     x = long_series[:, start:start + chunk]
     y = long_series[:, start + 1:start + chunk + 1]             # target: the next value at every step
     if h is not None:
@@ -73,6 +75,7 @@ for start in range(0, long_series.shape[1] - 1 - chunk, chunk):
     loss.backward()
     torch.nn.utils.clip_grad_norm_(rnn.parameters(), 1.0)
     opt.step()
+assert torch.isfinite(loss)
 print("last chunk loss:", round(loss.item(), 5))
 ```
 
@@ -80,17 +83,21 @@ The two lines that make this truncated BPTT are passing `h` into the next call (
 
 **Stateful vs stateless training.** The code above is **stateful**: the hidden state carries across consecutive chunks of the same long sequence, so chunks must be processed **in order**. Most tasks instead use **stateless** training: many independent, shuffled windows, each starting from a zero state (as in the next topic). Stateless is simpler and usually works well.
 
-#### Example 2: Memory and gradient reach
+### Example 2: Memory and gradient reach
 
 A sequence has 50,000 steps. With truncated BPTT in chunks of 200 steps, how many backward passes per epoch, and what's the longest distance a gradient travels back?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-2-training-rnns-example-2.svg" alt="Detach at each chunk boundary"}
 
 **Solution**
 
 $50{,}000 / 200 = $ **250** backward passes per epoch. Gradients travel back at most **200** steps (within one chunk). Memory is needed for only 200 hidden states at a time instead of 50,000.
 
-#### Example 3: Spot the bug
+### Example 3: Spot the bug
 
 A student implements truncated BPTT but forgets `h = h.detach()`. What happens?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-2-training-rnns-example-3.svg" alt="Which boundary must be detached?"}
 
 **Solution**
 

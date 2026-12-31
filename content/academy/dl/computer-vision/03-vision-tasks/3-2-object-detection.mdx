@@ -4,11 +4,11 @@ description: "Finding and labelling every object in an image: bounding boxes and
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Classification and Localization", "Object Detection", "Fully Convolutional Networks", "You Only Look Once"). Written in our own words.
-
 ## Introduction
 
-Classification answers "**what** is in this image?" with one label. Real scenes contain many things: a street photo has cars, people, bicycles, traffic lights. **Object detection** answers "**what** objects are here, and **where** is each one?" For every object it outputs a **class** and a **bounding box** (a rectangle around it), usually with a confidence score.
+A detector locates objects as well as naming them. Each prediction has a bounding rectangle, a class and a score. Comparing rectangles involves both overlapping area and total covered area.
+
+![Overlapping bounding boxes](/images/ai-ml/dl-vision/3-2-concept.svg)
 
 Think of a security guard looking at a camera feed and drawing a box around every person and every car, writing a label next to each. A detector does this for thousands of frames per minute. It powers self-driving cars, face detection in phone cameras, shelf monitoring in shops, and counting cells in microscope images.
 
@@ -36,6 +36,8 @@ A detector usually proposes **many overlapping boxes** for the same object. **No
 3. remove other boxes of the same class that overlap it with IoU above a threshold (e.g. 0.5);
 4. repeat with the next remaining box.
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 import torch
 from torchvision.ops import box_iou, nms
@@ -47,9 +49,11 @@ print(box_iou(pred, truth))                         # IoU of each prediction wit
 print(nms(pred, scores, iou_threshold=0.5))         # indices kept: the duplicate box 1 is removed
 ```
 
-#### Example 1: Compute IoU
+### Example 1: Compute IoU
 
 Box A = (0, 0, 4, 4) and box B = (2, 2, 6, 6), in $(x_{\min}, y_{\min}, x_{\max}, y_{\max})$ format. What's their IoU?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-2-example-1.svg" alt="Given boxes A and B"}
 
 **Solution**
 
@@ -71,6 +75,8 @@ Later additions: **Feature Pyramid Networks (FPN)** combine feature maps at seve
 
 Two-stage detectors tend to be **accurate**, especially for small objects, but slower than one-stage ones.
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 from torchvision.models import detection
 
@@ -83,8 +89,6 @@ keep = out["scores"] > 0.7
 labels = [weights.meta["categories"][i] for i in out["labels"][keep]]
 print(out["boxes"][keep].shape, labels)
 ```
-
-> 🎬 **Animation idea:** a street photo. Stage 1: hundreds of faint anchor boxes flicker; the RPN keeps a few dozen glowing proposals. Stage 2: each proposal snaps tighter around its object and gets a label ("car 0.97", "person 0.91"). NMS then fades out duplicate boxes.
 
 ### 3.2.3 YOLO & One-Stage Detectors
 
@@ -126,9 +130,11 @@ You'll see:
 - **mAP@0.5**: IoU threshold 0.5 (the PASCAL VOC style);
 - **mAP@[.5:.95]**: averaged over IoU thresholds 0.5, 0.55, …, 0.95 (the COCO style), which rewards precise boxes.
 
-#### Example 2: Precision and recall
+### Example 2: Precision and recall
 
 An image has 4 true cats. A detector outputs 5 cat boxes; 3 of them match different true cats with IoU ≥ 0.5, one is a duplicate of an already matched cat, and one is on a dog. What are precision and recall?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-2-example-2.svg" alt="Precision and recall inputs"}
 
 **Solution**
 
@@ -136,9 +142,11 @@ True positives = 3. False positives = 2 (the duplicate and the dog box). Missed 
 
 Precision $= 3/5 = 0.6$. Recall $= 3/4 = 0.75$.
 
-#### Example 3: Choose a detector
+### Example 3: Choose a detector
 
-(a) A drone must detect people in live video on an onboard computer. (b) A pathology lab analyses slide scans overnight and needs to find small cell clusters as accurately as possible. Which type of detector would you start with?
+(a) A fixed shop camera must count products on a conveyor in real time. (b) A pathology lab analyses slide scans overnight and needs to find small cell clusters as accurately as possible. Which type of detector would you start with?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-2-example-3.svg" alt="Deployment tradeoffs"}
 
 **Solution**
 
@@ -151,7 +159,20 @@ Precision $= 3/5 = 0.6$. Recall $= 3/4 = 0.75$.
 > *Answer:* It removes duplicate detections: it keeps the most confident box and deletes other boxes of the same class that overlap it heavily (IoU above a threshold), then repeats.
 
 > **Key takeaways**
-> - Detection outputs a **class and box** for every object; boxes are compared with **IoU** (≥ 0.5 typically counts as correct), and **NMS** removes duplicates.
+> - Detection outputs a **class and box** for predicted objects; boxes are compared with **IoU** (a correct match also requires the class and one-to-one matching at the evaluation threshold), and **NMS** removes duplicates.
 > - **Two-stage** detectors (R-CNN → Fast → Faster R-CNN, with RPN, anchors, FPN) are accurate; **one-stage** detectors (YOLO, SSD, RetinaNet) are fast.
 > - Anchor-free detectors and transformer-based **DETR** are modern alternatives.
 > - Measure with **mAP**: average precision per class, averaged over classes (and over IoU thresholds in COCO-style mAP).
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+a=torch.tensor([0.,0,4,4]); b=torch.tensor([2.,2,6,6])
+inter=(torch.minimum(a[2:],b[2:])-torch.maximum(a[:2],b[:2])).clamp(min=0).prod()
+union=(a[2:]-a[:2]).prod()+(b[2:]-b[:2]).prod()-inter
+assert torch.isclose(inter/union,torch.tensor(1/7))
+```

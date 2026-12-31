@@ -4,9 +4,11 @@ description: "Why simple RNNs struggle with long sequences: unstable gradients t
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Handling Long Sequences", "Fighting the Unstable Gradients Problem", "Tackling the Short-Term Memory Problem"). Written in our own words.
-
 ## Introduction
+
+A person hears a long story. If the final question depends on a detail near the beginning, remembering only the last few sentences is not enough. Recurrent training can face a similar difficulty because gradients pass through many repeated transformations.
+
+![Long path from early input to final loss](/images/ai-ml/dl-sequences-transformers/1-4-handling-long-sequences.svg)
 
 Simple RNNs work well for short patterns, like the weekly cycle in the last topic. But ask one to remember something from 100 steps ago, like the subject of a long sentence or a spike in a sensor reading two days earlier, and it usually fails.
 
@@ -55,11 +57,11 @@ print(f"gradient at last step {grad_per_step[-1]:.2e}, at step 100 {grad_per_ste
 
 You'll typically see the gradient with respect to early inputs being many orders of magnitude smaller than for recent inputs: the network barely "feels" what happened long ago.
 
-> 🎬 **Animation idea:** an unrolled RNN of 50 steps. The gradient flows back as a coloured bar whose height is shown at each step. With factors of 0.9 it shrinks to nothing by step 20; with 1.1 it towers off the screen; with an LSTM, a separate "cell state highway" carries a nearly constant bar all the way back.
-
-#### Example 1: How fast does it vanish?
+### Example 1: How fast does it vanish?
 
 Suppose each step back through time multiplies the gradient by 0.8. After how many steps has it dropped below 1% of its original size? ($0.8^{20} \approx 0.0115$, $0.8^{21} \approx 0.0092$.)
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-4-handling-long-sequences-example-1.svg" alt="Each backward step multiplies by 0.8"}
 
 **Solution**
 
@@ -90,17 +92,21 @@ Ways to cope:
 | 1-D CNN + RNN / WaveNet | 1,000s of steps (via dilations) | fast, parallel |
 | attention / transformer | the whole context window | costs grow with the square of length |
 
-#### Example 2: Downsample to shorten
+### Example 2: Downsample to shorten
 
 You want an RNN to use the last 30 days of sensor data, recorded every minute. How many steps is that? How many if you first average into hourly values?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-4-handling-long-sequences-example-2.svg" alt="How many observations at each frequency?"}
 
 **Solution**
 
 Per minute: $30 \times 24 \times 60 = 43{,}200$ steps, far too many for any simple RNN. Hourly: $30 \times 24 = $ **720** steps, which is manageable for an LSTM or GRU, or for a CNN front end that shortens it further.
 
-#### Example 3: Diagnose the failure
+### Example 3: Diagnose the failure
 
 An RNN must classify a sequence of 200 tokens based on whether a special token appears in the **first** 5 positions. It achieves only chance-level accuracy. Another model with the special token in the **last** 5 positions gets 99%. Explain.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-4-handling-long-sequences-example-3.svg" alt="Which clue is harder to retain?"}
 
 **Solution**
 

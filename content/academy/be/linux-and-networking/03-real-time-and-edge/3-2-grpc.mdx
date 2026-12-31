@@ -2,20 +2,53 @@
 title: "3.2 gRPC"
 description: "Subtopics: gRPC."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 4"
+reference: "https://grpc.io/docs/what-is-grpc/core-concepts/"
 subtopics: ["gRPC"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 4. Original notes kept below; rewrite them in your own words.
+Two backend services need to exchange structured requests. How can they agree on the shape of messages and callable methods?
+
+![gRPC illustration](/images/ai-ml/be-linux-network/3-2-concept.svg)
 
 ### 3.2.1 gRPC
 
-You define a `.proto` service. Codegen produces clients and servers. HTTP/2 multiplexes streams.
+gRPC is a remote procedure call framework. A service definition describes the methods and request/response types, often with Protocol Buffers. Code generation provides typed stubs for clients and server interfaces in supported languages. The call looks like invoking a method locally, but it crosses a network and therefore has latency, failures and trust boundaries.
 
-#### Why it matters
+gRPC commonly uses HTTP/2, and supports unary calls, server streaming, client streaming and bidirectional streaming. Protocol Buffers encodes typed messages efficiently, but exact performance depends on payload, implementation and workload. JSON HTTP APIs may remain a better choice for simpler browser clients or public integrations.
 
-JSON REST is chatty for internal fan-out. gRPC is smaller and has deadlines and streaming built in.
+A conceptual .proto contract defines a message with numbered fields and a service with a request and response. Field numbers are part of the wire contract; do not reuse removed field numbers for unrelated meanings. Add fields compatibly and verify old clients when making schema changes.
 
-#### How it is used
+A deadline limits the time a client waits; cancellation and status codes help handle failures. Retry only operations whose semantics and configuration permit it, and never assume exactly-once remote execution. Authentication, encryption and authorization are separate duties.
 
-Keep gRPC inside the mesh. Expose REST/JSON at the edge if browsers must call you (or use grpc-web). Version protobuf carefully.
+```python
+import struct
+# Local analogy: fixed-width encoding of a number, not a Protobuf codec.
+payload=struct.pack(">I",42)
+assert len(payload)==4
+assert struct.unpack(">I",payload)[0]==42
+```
+
+The next exercise simulates a typed request handler without a network or external API.
+
+```python
+from dataclasses import dataclass
+@dataclass
+class LessonRequest:
+    lesson_id: int
+def get_lesson(request):
+    if request.lesson_id < 1: raise ValueError("invalid ID")
+    return {"lesson_id":request.lesson_id}
+assert get_lesson(LessonRequest(2))=={"lesson_id":2}
+```
+
+Actual implementations use generated code and the official gRPC libraries. Do not substitute this local exercise for a production protocol.
+
+### Example 3.2.1
+
+A service needs to return a single lesson for a supplied ID. Is unary RPC or bidirectional streaming necessary?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/3-2-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+Unary RPC fits one request followed by one response. Streaming is useful for multiple incremental messages, not required for this lookup.

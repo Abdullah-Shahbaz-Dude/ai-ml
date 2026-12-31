@@ -4,15 +4,11 @@ description: "Letting algorithms design networks: defining a search space of pos
 order: 4
 ---
 
-> **Book reference:** Beyond the book (Géron mentions AutoML and architecture search briefly in Ch. 10 and 14). Written in our own words. See also ML track → AutoML.
-
 ## Introduction
 
-Every architecture in this course, from ResNet to the transformer, was designed by people: trying ideas, running experiments, keeping what worked. **Neural architecture search (NAS)** automates part of this: an algorithm explores many possible architectures and finds ones that perform well, sometimes better than human designs.
+Designing a network involves choices: which operations, how many layers and which connections. Neural architecture search tries to make those choices systematically while using a realistic compute budget.
 
-Several well-known models were found or refined this way: **NASNet**, **AmoebaNet**, **EfficientNet's** baseline (B0) and **MobileNetV3** (Computer Vision tab, topic 2.4).
-
-Think of designing a new recipe. A chef can taste and adjust by intuition. Alternatively, a kitchen robot could systematically try thousands of ingredient combinations and cooking times, keeping the best-rated dishes. NAS is the robot. The challenges are the same: what combinations are allowed (the search space), how to choose what to try next (the search strategy), and how to rate each dish quickly (performance estimation).
+![Try several candidate operations and compare them](/images/ai-ml/dl-gen-frontier/rl-09-intro.svg)
 
 ### 2.4.1 Search Spaces
 
@@ -30,9 +26,11 @@ Two common styles:
 
 A good search space is a balance: too narrow and nothing new can be found; too broad and the search becomes hopelessly expensive. In practice, much of NAS's success comes from a **well-designed search space** built on human knowledge (e.g. MobileNet-style inverted residual blocks).
 
-#### Example 1: Size of a search space
+### Example 2.4.1: Size of a search space
 
 A cell has 5 layers. Each layer chooses one of 6 operations and takes its input from one of the previous layers (the first layer must take the cell input; layer $k$ can choose among $k$ earlier sources: the cell input or any previous layer). How many different cells are possible?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-09-ex1.svg" alt="Five-layer cell search choices"}
 
 **Solution**
 
@@ -83,17 +81,17 @@ print(edge(torch.randn(2, 16, 8, 8)).shape)
 print("chosen op after search:", int(edge.alpha.argmax()))       # keep the strongest operation
 ```
 
-> 🎬 **Animation idea:** a cell drawn as a small graph whose edges are each a bundle of four coloured lines (conv 3×3, conv 5×5, pool, skip). During search, each bundle's lines thicken or fade according to α; at the end, only the thickest line on each edge remains, revealing the discovered cell.
-
 **Limitations and practical advice.** NAS results can be hard to reproduce and are sensitive to the search space and training details; some studies found that carefully tuned random search, or well-tuned human-designed models, perform about as well. DARTS can collapse towards **skip connections** (they make training easy but give weak final models), which later variants address. For most practitioners, the practical lessons are:
 
 - you'll mostly **use** NAS-found architectures (EfficientNet, MobileNetV3) rather than run NAS yourself;
 - **hyperparameter search** (learning rate, width, depth) often gives more value for the compute;
 - if you deploy to specific hardware, **hardware-aware** search or picking from a family like Once-for-All can find good accuracy–latency trade-offs.
 
-#### Example 2: DARTS weights
+### Example 2.4.2: DARTS weights
 
 On one edge, the architecture parameters are $\alpha = (2.0, 0.0, -1.0, 1.0)$ for (3 × 3 conv, 5 × 5 conv, pool, skip). What are the mixing weights, and which operation is kept? ($e^2 \approx 7.39$, $e^1 \approx 2.72$, $e^{-1} \approx 0.37$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-09-ex2.svg" alt="DARTS logits for four operations"}
 
 **Solution**
 
@@ -101,9 +99,11 @@ Exponentials: 7.39, 1, 0.37, 2.72; sum ≈ 11.48. Weights ≈ **(0.64, 0.09, 0.0
 
 The **3 × 3 convolution** has the largest weight and is kept.
 
-#### Example 3: Hardware-aware objective
+### Example 2.4.3: Hardware-aware objective
 
 Two candidate models for a phone: A has 76% accuracy and 120 ms latency; B has 74.5% accuracy and 60 ms latency. The target is 80 ms or less. Which would hardware-aware NAS prefer, and why?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-09-ex3.svg" alt="Candidate accuracy and latency"}
 
 **Solution**
 

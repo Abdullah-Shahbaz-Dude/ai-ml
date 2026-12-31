@@ -2,6 +2,64 @@
 title: "2.1 LLM Evaluation & Benchmarks"
 description: "Subtopics: Benchmarks, Human & AI Judges and Building an Eval Set."
 order: 1
-reference: "Huyen, AI Engineering, Ch. 3–4"
+reference: "https://platform.openai.com/docs/guides/evaluation-best-practices"
 subtopics: ["Benchmarks", "Human & AI Judges", "Building an Eval Set"]
 ---
+
+A new assistant sounds impressive in a few demonstrations. Does that mean it has genuinely improved across real student questions?
+
+![Illustration of Benchmarks](/images/ai-ml/gai-alignment/2-1-concept.svg)
+
+### 2.1.1 Benchmarks
+
+An evaluation benchmark is a set of test cases and scoring rules. Different tests measure different things: factual correctness, reasoning, instruction following, output format, latency or safe handling of unsupported requests. A public benchmark can help compare models but may contain tasks unlike the actual product, or examples seen during training.
+
+For a simple task with one correct answer, exact match can work after transparent normalization. For a free explanation, exact word matching would penalize correct paraphrases. Choose a metric matching the task, report how it is computed, and record the evaluation set version.
+
+```python
+expected=["5","Moon","blue"]
+predicted=["5","moon","green"]
+def normalize(x): return x.strip().casefold()
+matches=[normalize(a)==normalize(b) for a,b in zip(predicted,expected)]
+assert sum(matches)/len(matches)==2/3
+```
+
+### 2.1.2 Human & AI Judges
+
+Humans can assess clarity, relevance, factual support and nuance using an explicit rubric. AI judges can speed up repeated comparisons, but their scores can be inconsistent or biased toward longer answers, positions, style, or their own model family. They must be calibrated against human-labeled cases and treated as another imperfect measurement, not the source of truth.
+
+Blind the reviewer to model identity when practical, alternate response order, and compare both rating distributions and disagreement cases. For high-stakes or ambiguous cases, obtain expert human review. A deterministic format checker should be preferred for simple machine-verifiable requirements.
+
+```python
+human = [True,True,False,False]
+judge = [True,False,False,False]
+agreement=sum(a==b for a,b in zip(human,judge))/len(human)
+assert agreement==.75
+```
+
+Agreement alone is not sufficient for validity: a judge may agree mostly because one label is common. Inspect false passes and false failures separately.
+
+### 2.1.3 Building an Eval Set
+
+Start from the real job the model should perform. Build representative cases including standard, difficult, ambiguous and failure cases. Use synthetic or properly authorized examples; do not export private user records merely to create an eval. Each row needs a prompt, expected criteria, category and version. Keep a held-out test set untouched until comparing candidate models.
+
+Measure each category and inspect failures. A candidate that improves easy questions may become worse on uncertainty handling. Run the baseline and candidate on the same cases, report sample counts and variability, and set pass criteria before evaluating. Do not tune directly on the final test set.
+
+```python
+cases=[("math",True),("math",True),("source",False),("source",True)]
+overall=sum(ok for _,ok in cases)/len(cases)
+source=[ok for category,ok in cases if category=="source"]
+assert overall==.75 and sum(source)/len(source)==.5
+```
+
+A small sample is useful for debugging but not a reliable universal performance estimate. Add cases discovered from failures to a development set and retain a distinct held-out group; track regression and release decisions.
+
+### Example 2.1.1
+
+An evaluation has four cases: two maths passes and one pass/one failure for source use. What does overall accuracy hide?
+
+:::question-visual{src="/images/ai-ml/gai-alignment/2-1-setup.svg" alt="Given inputs for the worked example"}
+
+**Solution**
+
+Overall gives 3/4 = 75%, but source-use gives only 1/2 = 50%. Report category counts and investigate the source-use failure.

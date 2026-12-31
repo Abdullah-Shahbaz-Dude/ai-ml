@@ -2,14 +2,64 @@
 title: "1.1 ML Systems Overview"
 description: "Subtopics: What AI Engineering Covers, ML in Production vs Research and The ML Lifecycle."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 1"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["What AI Engineering Covers", "ML in Production vs Research", "The ML Lifecycle"]
 ---
 
-> **Book reference:** Huyen, *Designing Machine Learning Systems*, Ch. 1. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A factory wants to detect a defective product before packing. Training a classifier is only one part: the system must collect consistent inputs, serve reliable predictions, monitor errors and recover if something goes wrong.
+
+![1.1 system illustration](/images/ai-ml/aie-system-core/ml-systems-design-1-1-concept.svg)
 
 ### 1.1.1 What AI Engineering Covers
 
-#### AI Engineering Overview
+AI engineering connects data, models, serving software, evaluation, monitoring and operational decisions. A model is a component, not the entire product. Define the input contract, expected output, failure modes, privacy boundaries and human review before automating decisions. Reliable systems also include version control, tests, documentation and rollback options.
 
-Add your MDX content here. This topic is listed from `content/learn/ai-engineering/`.
+```python
+def inspect(probability,threshold=.7):
+    if not isinstance(probability,(int,float)) or not 0<=probability<=1:
+        return "review"
+    return "inspect" if probability>=threshold else "pass"
+assert inspect(.8)=="inspect" and inspect(None)=="review"
+```
+
+### 1.1.2 ML in Production vs Research
+
+Research investigates hypotheses and compares methods under controlled experiments. Production additionally handles real inputs, latency, availability, changes in data distribution, versioned releases, cost and accountability. A published benchmark score does not automatically transfer to the deploying environment. Use a simple baseline and representative testing with operational metrics before release.
+
+```python
+bench={"accuracy":.96,"p99_ms":180}
+requirements={"min_accuracy":.9,"max_p99_ms":100}
+assert bench["accuracy"]>=requirements["min_accuracy"]
+assert bench["p99_ms"]>requirements["max_p99_ms"]
+```
+
+### 1.1.3 The ML Lifecycle
+
+Typical stages are framing, data collection/validation, training, evaluation, packaging, controlled deployment, monitoring and iteration. The lifecycle is not strictly linear: feedback may reveal incorrect labels, changing distributions or a poor objective. Keep test data independent of tuning and record stage evidence. Failures should trigger review or rollback, not unchecked automatic retraining.
+
+```python
+stages={"data_valid":True,"offline_eval":True,"release_approved":False}
+can_release=all(stages.values())
+assert not can_release
+```
+
+### Example 1.1.1: Apply what you learned
+
+A defect detector passes offline accuracy but its input validation and rollback checks are not complete. Is it ready to serve real decisions?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/ml-systems-design-1-1-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+No. Offline accuracy is one stage. Complete the input contract, operational checks, approval and monitored release process before making the model affect decisions.
+
+```python
+checks=[True,False,False]
+assert not all(checks)
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

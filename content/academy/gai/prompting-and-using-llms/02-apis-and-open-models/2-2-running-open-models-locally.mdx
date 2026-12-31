@@ -2,6 +2,71 @@
 title: "2.2 Running Open Models Locally"
 description: "Subtopics: Hugging Face Models, Quantized Local Models and Hardware Needs."
 order: 2
-reference: "Alammar & Grootendorst, Hands-On Large Language Models"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Hugging Face Models", "Quantized Local Models", "Hardware Needs"]
 ---
+
+## Start with a question
+
+Running a model on your own machine gives control over where inputs go, but it requires model files and enough memory. Before trying to download anything, estimate the resources and examine the license.
+
+![2.2 visual explanation](/images/ai-ml/gai-llm-core/prompting-and-using-llms-2-2-concept.svg)
+
+### 2.2.1 Hugging Face Models
+
+A model repository can contain configuration, weights, tokenizer and model card. Open-weight models expose weights but may have license restrictions; open source requires more than accessible weights. Check the license, architecture, tokenizer compatibility, provenance and model card. Prefer trusted weight formats and avoid executing remote code by default. A real local setup requires approved model files; this example uses a tiny initialized PyTorch model instead.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(0)
+model=nn.Sequential(nn.Embedding(10,4),nn.Linear(4,10)).eval()
+with torch.no_grad():
+    logits=model(torch.tensor([[1,2,3]]))
+assert logits.shape==(1,3,10)
+# Random weights: demonstration only, not a language-capable open model.
+```
+
+### 2.2.2 Quantized Local Models
+
+Quantization reduces weight precision (for example 16 bits to 8 or 4 bits), usually shrinking weight memory. It may change accuracy, throughput or runtime memory depending on kernels and hardware. Formats and quantization methods differ: GGUF is a common local inference container, not a particular quantization algorithm. Some workflows keep activations or caches at higher precision. The toy symmetric quantization below shows approximate reconstruction, not production model quantization.
+
+```python
+import torch
+w=torch.tensor([-1.,-.2,0.,.4,1.])
+scale=w.abs().max()/127
+q=(w/scale).round().clamp(-127,127).to(torch.int8)
+restored=q.float()*scale
+assert q.element_size()==1 and torch.max(torch.abs(w-restored))<=scale
+print(restored)
+```
+
+### 2.2.3 Hardware Needs
+
+Raw weight storage is approximately parameters × bytes per parameter, plus quantization metadata, KV cache, activations, workspace and framework overhead. Decimal GB and binary GiB differ. CPU inference may be possible but slow; GPU capabilities and available VRAM matter. Quantized models need compatible runtimes. Benchmark local hardware with approved files and representative prompts rather than promising a speed from parameter count.
+
+```python
+def raw_gb(params,bits):return params*bits/8/1e9
+assert raw_gb(3_000_000_000,16)==6
+assert raw_gb(3_000_000_000,4)==1.5
+# This excludes runtime overhead and quantization metadata.
+```
+
+### Example 2.2.1: Apply what you learned
+
+Estimate raw weight memory for a hypothetical 7-billion-parameter model at 16 bits and 4 bits per parameter. Could a 4 GB system necessarily run it?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/prompting-and-using-llms-2-2-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Raw weights: 14 decimal GB at 16-bit, 3.5 GB at 4-bit. A 4 GB machine is not guaranteed sufficient because runtime, metadata, activations, cache and OS require additional memory.
+
+```python
+assert 7e9*16/8/1e9==14
+assert 7e9*4/8/1e9==3.5
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

@@ -4,9 +4,11 @@ description: "Changing the learning rate during training — step and exponentia
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Learning Rate Scheduling"). Written in our own words.
-
 ## Introduction
+
+![Why might tiny steps be useful late in training, but not at the beginning?](/images/ai-ml/dl-training-networks/2-3-learning-rate-scheduling-concept.svg)
+
+Why might tiny steps be useful late in training, but not at the beginning?
 
 A constant learning rate is a compromise. **Early** in training you're far from a good solution, and big steps make fast progress. **Late** in training you're close, and big steps make you bounce around the minimum instead of settling into it. A **learning-rate schedule** changes the learning rate over time to get the best of both.
 
@@ -45,9 +47,11 @@ step_sched = torch.optim.lr_scheduler.StepLR(opt, step_size=30, gamma=0.1)
 
 (`ExponentialLR(opt, gamma=0.95)` and `MultiStepLR(opt, milestones=[30, 60, 90], gamma=0.1)` are the other common ones.)
 
-#### Example 1: Compute a step schedule
+### Example 2.3.1: Compute a step schedule
 
 Initial learning rate 0.1, step decay with $\gamma = 0.1$ every 30 epochs. What's the learning rate at epochs 10, 45 and 75?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-3-learning-rate-scheduling-example-1.svg" alt="Start 0.1; γ=0.1; every 30 epochs"}
 
 **Solution**
 
@@ -79,7 +83,7 @@ from torch import nn
 
 model = nn.Linear(10, 1)
 opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
-total_steps, warmup_steps = 10_000, 500
+total_steps, warmup_steps = 20, 4
 
 def lr_lambda(step):
     if step < warmup_steps:
@@ -90,19 +94,22 @@ def lr_lambda(step):
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)        # multiplies the base lr by lr_lambda(step)
 
 for step in range(total_steps):
-    opt.step()                                                   # (forward, loss and backward go before this)
+    opt.zero_grad()
+    loss = model(torch.ones(2, 10)).square().mean()
+    loss.backward()
+    opt.step()
     sched.step()                                                 # update the learning rate every step
-    if step in (0, 499, 5000, 9999):
+    if step in (0, 3, 10, 19):
         print(step, f"{sched.get_last_lr()[0]:.2e}")
 ```
 
 **Warm restarts** (SGDR): run several cosine cycles, jumping back to a high learning rate at the start of each. The jump can help escape a poor region, and each cycle's end gives a good model snapshot.
 
-> 🎬 **Animation idea:** a plot of learning rate vs training step for four schedules drawn one after another: constant (flat line), step (staircase), exponential (smooth curve) and warm-up + cosine (a short ramp, then a smooth hill down). A ball on a loss surface next to it moves with step sizes matching the selected schedule.
-
-#### Example 2: Cosine half-way
+### Example 2.3.2: Cosine half-way
 
 Cosine schedule with $\eta_{\max} = 0.001$, $\eta_{\min} = 0$, $T = 1{,}000$ steps. What's the learning rate at $t = 500$ and $t = 250$? Use $\cos(\pi/4) \approx 0.707$.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-3-learning-rate-scheduling-example-2.svg" alt="Max 0.001; min 0; 1000 steps"}
 
 **Solution**
 
@@ -136,9 +143,11 @@ Choosing a schedule:
 | unknown training length | reduce-on-plateau |
 | fine-tuning a pretrained model | short warm-up + linear or cosine decay to 0 |
 
-#### Example 3: Call order
+### Example 2.3.3: Call order
 
 A student calls `scheduler.step()` once per **batch** with `StepLR(step_size=30)`, intending to drop the learning rate every 30 **epochs**. There are 500 batches per epoch. What actually happens?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-3-learning-rate-scheduling-example-3.svg" alt="StepLR step_size=30; 500 batches/epoch"}
 
 **Solution**
 

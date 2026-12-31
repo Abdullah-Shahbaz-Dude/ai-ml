@@ -2,20 +2,58 @@
 title: "2.2 Connection Pooling"
 description: "Subtopics: Connection Pooling."
 order: 2
-reference: "Beyond the books"
 subtopics: ["Connection Pooling"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Requests waiting; Bounded pool; Database](/images/ai-ml/be-databases-concurrency-caching/2-2-connection-pooling-concept.svg)
+
+An app receives many simultaneous requests. Why not open a new database connection for each query?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 2.2.1 Connection Pooling
 
-Opening a TCP + TLS + auth handshake to Postgres on every query is slow. A pool keeps N ready connections and lends them out.
+Opening a remote database connection can require TCP, TLS, authentication and session setup. A connection pool reuses a bounded set of established connections: acquire, work within a short transaction, commit or rollback, then release. A pool is not a thread-safe session-sharing mechanism; use per-request sessions and respect driver concurrency rules. Add acquisition timeouts, reset/rollback leaked state and handle dead connections. Size the total pool across instances, worker processes, overflow and maintenance headroom against the actual database limit. Measure waits and transaction duration rather than increasing blindly. External poolers may change session semantics (e.g. transaction pooling), so verify prepared statement and session-state compatibility.
 
-#### Why it matters
+### Example 2.2.1: Estimate connection budget
 
-Databases cap connections (often a few hundred). A thousand app workers without a pool will exhaust that limit.
+Four processes each allow six connections plus two overflow. How many at peak? A database allows 40 connections, reserving 8.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/2-2-connection-pooling-example-1.svg" alt="4 processes; 6 + 2 connections; 40 limit; 8 reserved"}
 
-Size the pool per instance so `instances × pool` stays under the DB max. Use a pooler (PgBouncer) in front of Postgres at scale. Return connections promptly — do not hold one across a slow HTTP call.
+**Solution**
+
+4×8=32 maximum app connections, equal to available budget; leave additional headroom for real operation.
+
+```python
+instances=4; pool=6; overflow=2; limit=40; reserved=8
+assert instances*(pool+overflow)==32
+assert instances*(pool+overflow)<=limit-reserved
+```
+
+### Example 2.2.2: Release a simulated lease
+
+A toy pool has two slots. Acquire one, then release even after a simulated exception.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/2-2-connection-pooling-example-2.svg" alt="Pool slots: 2; One request; Exception"}
+
+**Solution**
+
+Use finally to guarantee release; this simulates ownership, not a real database connection.
+
+```python
+from queue import Queue
+pool=Queue(); pool.put('slot1');pool.put('slot2')
+try:
+    slot=pool.get_nowait()
+    try: raise ValueError('simulated failure')
+    finally: pool.put(slot)
+except ValueError: pass
+assert pool.qsize()==2
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

@@ -2,6 +2,84 @@
 title: "3.3 Evaluating Your LLM"
 description: "Subtopics: Held-Out Loss, Benchmarks and LLM-as-a-Judge."
 order: 3
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 7"
 subtopics: ["Held-Out Loss", "Benchmarks", "LLM-as-a-Judge"]
 ---
+
+## Introduction
+
+A language model may fit its training text well but still make incorrect statements or fail unfamiliar tasks. We need more than one evaluation: held-out token loss, task-specific tests and carefully reviewed judgments.
+
+![Multiple dimensions of model quality](/images/ai-ml/gai-build-llm/3-3-evaluating-your-llm.svg)
+
+### 3.3.1 Held-Out Loss
+
+Compute cross-entropy on unseen documents or conversations using the same tokenizer and context protocol. Accumulate the sum of losses over valid target tokens and divide by the total token count, not the unweighted average of batch means when batch lengths differ. Perplexity is exp(mean loss); comparisons between different tokenizers are generally not directly meaningful. Use eval mode and no_grad; avoid training or updating weights in evaluation. A held-out loss evaluates next-token prediction, not factual truth or instruction following by itself.
+
+### Example 1: Work out the next step
+
+Two held-out batches contain 2 and 6 scored tokens, with summed losses 4 and 6. What is average token loss and perplexity?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-3-evaluating-your-llm-example-1.svg" alt="Scored tokens: summed losses 4 and 6"}
+
+**Solution**
+
+Total loss 10 over eight tokens is 1.25. Perplexity is exp(1.25)≈3.49, not exp(the unweighted mean of batch means).
+
+```python
+import math
+loss_sums=[4.,6.]
+valid_tokens=[2,6]
+mean=sum(loss_sums)/sum(valid_tokens)
+assert mean==1.25 and abs(math.exp(mean)-3.49034)<1e-5
+```
+
+### 3.3.2 Benchmarks
+
+A benchmark is a fixed set of tasks with a defined scoring method. Choose metrics that measure the behavior you need: exact match for short-answer tasks, code test results for programming, task-specific accuracy or rubric ratings for open responses. Record prompts, generation parameters, software/model version and evaluation splits. Check training contamination and report sample size plus uncertainty. Public benchmark scores are not guarantees of real-world usefulness. Use small original tasks locally, not copied benchmark questions or external evaluation services.
+
+### Example 2: Work out the next step
+
+A toy arithmetic benchmark has target answers 5, 8 and 9; model outputs 5, 7 and 9. What is exact-match score?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-3-evaluating-your-llm-example-2.svg" alt="Score exact matches"}
+
+**Solution**
+
+Two out of three answers match, so exact-match accuracy is 2/3. The sample is too small to justify a broad quality claim.
+
+```python
+targets=["5","8","9"]
+outputs=["5","7","9"]
+assert len(targets)==len(outputs)
+score=sum(a==b for a,b in zip(targets,outputs))/len(targets)
+assert score==2/3
+print("Toy exact match:",score)
+```
+
+### 3.3.3 LLM-as-a-Judge
+
+A judge model may apply a written rubric to open responses when exact-match scoring is too narrow. Separate correctness, evidence, relevance and safety rather than relying on vague overall preference. Judge outputs can be biased by order, verbosity, style or model family, and adversarial answer text can try to influence the judge. Treat responses as untrusted data, blind model names, randomize comparison order, calibrate against human-reviewed examples and quantify agreement. Never treat an automated score as unquestionable ground truth. The example is a deterministic toy rubric, not an actual LLM judge and makes no API calls.
+
+### Example 3: Work out the next step
+
+Two reviewed answers receive rubric scores 4/5 and 3/5. What is their mean score? Does it prove that a judge model is reliable?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-3-evaluating-your-llm-example-3.svg" alt="Human rubric scores out of five"}
+
+**Solution**
+
+Mean 3.5/5. No; reliability requires agreement checks against independent human judgments across representative examples.
+
+```python
+reviews=[
+    {"correctness":2,"relevance":1,"evidence":1},
+    {"correctness":1,"relevance":1,"evidence":1}
+]
+scores=[sum(row.values()) for row in reviews]
+assert scores==[4,3]
+assert sum(scores)/len(scores)==3.5
+```
+
+## Key idea
+
+Combine held-out token loss, task tests and calibrated human judgments; no single metric proves general intelligence.

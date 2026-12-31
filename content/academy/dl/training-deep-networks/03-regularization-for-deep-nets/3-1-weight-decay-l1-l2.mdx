@@ -4,9 +4,11 @@ description: "Keeping weights small to fight overfitting: L2 regularization vers
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("ℓ1 and ℓ2 Regularization"). Written in our own words. See also ML track → Ridge, Lasso and Elastic Net.
-
 ## Introduction
+
+![What happens to weights when training includes a penalty for their size?](/images/ai-ml/dl-training-networks/3-1-weight-decay-l1-l2-concept.svg)
+
+What happens to weights when training includes a penalty for their size?
 
 Deep networks have millions of parameters: more than enough to **memorize** the training set, noise and all. That's overfitting: great training accuracy, disappointing validation accuracy. **Regularization** is any technique that makes it harder for the network to memorize and nudges it towards simpler, more general solutions.
 
@@ -62,11 +64,11 @@ print(len(decay), "decayed tensors,", len(no_decay), "not decayed")
 
 Typical values: weight decay **1e-4 to 5e-4** for SGD on CNNs; **0.01 to 0.1** for AdamW (the scale differs because of how the two are defined).
 
-> 🎬 **Animation idea:** a histogram of a layer's weights over training, with and without weight decay. Without it, the histogram spreads wider and develops long tails; with it, the weights stay in a compact bell shape around zero. A small inset shows the fitted function: wiggly without decay, smooth with it.
-
-#### Example 1: Decay per step
+### Example 3.1.1: Decay per step
 
 With SGD, learning rate $\eta = 0.1$ and $\lambda = 0.01$, by what factor is each weight multiplied at each step by the decay alone? After 1,000 steps (ignoring data gradients), what's left of a weight that started at 1?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-1-weight-decay-l1-l2-example-1.svg" alt="η=0.1; λ=0.01; start 1; 1000 steps"}
 
 **Solution**
 
@@ -74,9 +76,11 @@ Factor: $1 - \eta\lambda = 1 - 0.001 = 0.999$ per step.
 
 After 1,000 steps: $0.999^{1000} \approx e^{-1} \approx 0.37$. Without any data gradient pushing back, the weight would shrink to about **37%** of its size. In real training, the data gradients balance this shrinkage for weights that are genuinely useful.
 
-#### Example 2: L2 penalty value
+### Example 3.1.2: L2 penalty value
 
 A tiny network has weights $(3, -1, 2)$, data loss 0.40 and $\lambda = 0.1$. What's the total loss with the $\frac{\lambda}{2}\sum w^2$ penalty?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-1-weight-decay-l1-l2-example-2.svg" alt="w=(3,−1,2); loss 0.40; λ=0.1"}
 
 **Solution**
 
@@ -117,9 +121,11 @@ You can combine both (**Elastic Net**), with L1 for sparsity and L2 for stabilit
 | effect | many small weights | many weights **exactly 0** (sparse) |
 | common use | almost every deep network | compression, feature selection |
 
-#### Example 3: Compare the pushes
+### Example 3.1.3: Compare the pushes
 
 A weight has value 0.01. With $\lambda = 0.1$, compare the size of the gradient from the L2 term ($\lambda w$) and the L1 term ($\lambda$ sign($w$)).
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-1-weight-decay-l1-l2-example-3.svg" alt="w=0.01; λ=0.1"}
 
 **Solution**
 

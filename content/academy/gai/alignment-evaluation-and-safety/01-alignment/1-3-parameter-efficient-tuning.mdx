@@ -2,6 +2,75 @@
 title: "1.3 Parameter-Efficient Tuning"
 description: "Subtopics: LoRA, QLoRA and Adapters & Merging."
 order: 3
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 12"
+reference: "https://huggingface.co/docs/trl/peft_integration"
 subtopics: ["LoRA", "QLoRA", "Adapters & Merging"]
 ---
+
+An existing model already has millions of weights. If a new task only needs a small adjustment, could we train fewer weights instead of changing the whole model?
+
+![Illustration of LoRA](/images/ai-ml/gai-alignment/1-3-concept.svg)
+
+### 1.3.1 LoRA
+
+Low-Rank Adaptation (LoRA) freezes an existing weight matrix W and learns a small update. If W maps d input features to m outputs, its shape is m × d. LoRA represents the adjustment as B × A, where A has shape r × d and B has shape m × r. Rank r is smaller than d and m. The update is scaled by a factor commonly alpha/r.
+
+A full m × d matrix has md parameters. The two matrices have r(d+m), often much less. This reduces trainable parameters, but activation memory and the original model's storage still matter.
+
+```python
+import torch
+W = torch.zeros(4,6)
+A = torch.ones(2,6)
+B = torch.eye(4,2)
+delta = B @ A
+assert delta.shape == W.shape
+assert A.numel()+B.numel() == 20
+assert W.numel() == 24
+```
+
+The tiny example shows only matrix shape, not actual learning. In practical LoRA, one adapter matrix is commonly initialized to zero so the initial update does not change base behavior.
+
+### 1.3.2 QLoRA
+
+QLoRA is parameter-efficient tuning of a quantized frozen base model, originally demonstrated with 4-bit quantization and low-rank adapters. Quantized values approximate the base model's weights with less storage; adapters are trained using suitable higher-precision computation. Gradients pass through the relevant operations to update adapters, without learning new values for the quantized base weights.
+
+A 4-bit representation conceptually uses half a byte per quantized value, so 1,000,000 such values have a raw payload of 500,000 bytes rather than 2,000,000 bytes for 16-bit values. Actual memory also includes scales, quantization metadata, adapters, optimizer state, activations, and device-specific implementation overhead.
+
+```python
+n = 1_000_000
+raw_16 = n*16//8
+raw_4 = n*4//8
+assert raw_16 == 2_000_000
+assert raw_4 == 500_000
+```
+
+QLoRA is not simply loading a model in 4-bit and training everything. Library, supported hardware, target modules and compute dtype must be chosen compatibly. This lesson deliberately does not download a model or run quantization.
+
+### 1.3.3 Adapters & Merging
+
+An adapter is a trainable extension attached to selected model layers. LoRA is one adapter technique; bottleneck adapters and prompt tuning work differently. Save the adapter weights and configuration alongside the exact base model revision and tokenizer. The small adapter alone does not contain all original model knowledge.
+
+For a compatible floating-point LoRA layer, its effective matrix is W plus the scaled B × A update. Merging can fold that update into the base weight for inference. Keep an unmerged checkpoint if you need to switch adapters. Do not assume every quantized or non-LoRA adapter can be merged losslessly; use the library's supported merge path and verify predictions.
+
+```python
+import torch
+W=torch.arange(12,dtype=torch.float32).reshape(3,4)
+A=torch.ones(2,4)
+B=torch.tensor([[1.,0],[0,1],[1,1]])
+x=torch.tensor([1.,2,3,4])
+scale=.5
+unmerged=W@x+scale*(B@(A@x))
+merged=(W+scale*(B@A))@x
+assert torch.allclose(unmerged,merged)
+```
+
+Compare validation accuracy, latency and memory before and after merging; numerical differences may occur from finite precision.
+
+### Example 1.3.1
+
+A layer has 6 input features and 4 output features. Rank 2 LoRA uses which matrix dimensions and parameter count?
+
+:::question-visual{src="/images/ai-ml/gai-alignment/1-3-setup.svg" alt="Given inputs for the worked example"}
+
+**Solution**
+
+A is 2 × 6 and B is 4 × 2. Together they contain 12 + 8 = 20 trainable numbers, versus 24 in the full matrix.

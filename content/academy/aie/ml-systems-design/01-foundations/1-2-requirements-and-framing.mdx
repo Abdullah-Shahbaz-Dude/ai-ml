@@ -2,6 +2,64 @@
 title: "1.2 Requirements & Framing"
 description: "Subtopics: Business Objectives, Reliability, Scalability & Maintainability and Framing ML Problems."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 2"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Business Objectives", "Reliability, Scalability & Maintainability", "Framing ML Problems"]
 ---
+
+## Start with a question
+
+A customer support application wants to reduce unnecessary waiting. A model might classify tickets, but the real goal is timely, accurate routing. Start with the operational objective, not a favorite algorithm.
+
+![1.2 system illustration](/images/ai-ml/aie-system-core/ml-systems-design-1-2-concept.svg)
+
+### 1.2.1 Business Objectives
+
+Translate the desired outcome into a measurable objective and explicit costs. A business KPI can differ from the ML metric: for ticket routing, resolution time and user satisfaction may matter more than generic accuracy. Define baselines, bounds on harm, and measurable success before training. Do not assume correlation between an offline metric and the business objective.
+
+```python
+baseline_minutes=12
+candidate_minutes=9
+reduction=(baseline_minutes-candidate_minutes)/baseline_minutes
+assert reduction==.25
+# Toy averages; real experiments require adequate randomized/controlled evaluation.
+```
+
+### 1.2.2 Reliability, Scalability & Maintainability
+
+Reliability means correct service under expected conditions, including safe handling of errors; scalability means meeting demand under increasing workloads; maintainability means changes can be understood, tested and made safely. Specify service-level objectives and monitor latency percentiles, availability and error handling. Load tests and capacity estimates must reflect representative data. If a model fails, use an appropriate fallback or human review.
+
+```python
+requests=1000;successful=995
+availability=successful/requests
+assert availability==.995
+assert availability<.999
+# Mock success ratio, not evidence of service availability beyond this sample.
+```
+
+### 1.2.3 Framing ML Problems
+
+Define input, prediction target, horizon and action. A prediction should be available before the decision deadline, using features available then. Decide whether supervised classification, regression, ranking, rules or not using ML best fits the task. Define a holdout that reflects deployment. Identify costly false positives and false negatives and include human review for uncertain or consequential cases.
+
+```python
+record={"prediction_time":10,"measurement_time":8,"label_time":12}
+assert record["measurement_time"]<=record["prediction_time"]<record["label_time"]
+```
+
+### Example 1.2.1: Apply what you learned
+
+A delivery app wants to predict whether a package arrives late. A feature called actual delivery time is recorded only after arrival. Should the model use it at prediction time?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/ml-systems-design-1-2-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+No. This is future information unavailable at the point of action. Use information known at prediction time, such as route estimates if authorized and available.
+
+```python
+prediction_time=5;actual_delivery_record_time=9
+assert actual_delivery_record_time>prediction_time
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

@@ -4,9 +4,11 @@ description: "Processing sequences with convolutions: 1-D convolutional layers f
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Using 1D Convolutional Layers to Process Sequences", "WaveNet"). Written in our own words.
-
 ## Introduction
+
+Imagine sliding a small magnifying glass over consecutive audio samples. Each position sees only a local patch. By skipping positions in the window, a model can inspect a much longer history without a large filter.
+
+![Slide a 4-sample filter, stride 2](/images/ai-ml/dl-sequences-transformers/2-3-1d-convolutions-and-wavenet.svg)
 
 Recurrent cells process a sequence **one step at a time**: step 50 must wait for step 49. That makes them slow to train on modern hardware, which is built for doing many things **in parallel**. And even LSTMs and GRUs struggle with sequences of thousands of steps.
 
@@ -37,7 +39,7 @@ from torch import nn
 class ConvGRU(nn.Module):
     def __init__(self, n_features=1, horizon=14):
         super().__init__()
-        self.conv = nn.Conv1d(n_features, 32, kernel_size=4, stride=2)    # halves the sequence length
+        self.conv = nn.Conv1d(n_features, 32, kernel_size=4, stride=2)    # reduces sequence length (112 → 55)
         self.gru = nn.GRU(32, 64, batch_first=True)
         self.head = nn.Linear(64, horizon)
 
@@ -50,9 +52,11 @@ x = torch.randn(8, 112, 1)
 print(ConvGRU()(x).shape)        # torch.Size([8, 14])
 ```
 
-#### Example 1: Output length
+### Example 1: Output length
 
 A sequence of 112 steps goes through a Conv1d with kernel size 4, stride 2 and no padding. How many steps come out?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-3-1d-convolutions-and-wavenet-example-1.svg" alt="112 inputs · kernel 4 · stride 2 · no padding"}
 
 **Solution**
 
@@ -111,24 +115,27 @@ class TinyWaveNet(nn.Module):
 
 net = TinyWaveNet()
 y = net(torch.randn(2, 1, 500))
+assert y.shape == (2,1,500)
 print(y.shape, "receptive field:", 1 + sum(2 ** i for i in range(8)))   # (2, 1, 500), 256
 ```
 
 Because every output depends only on the past, the model can be trained **sequence-to-sequence** on all positions at once (each predicting the next value), and then generate new values one at a time. Related **temporal convolutional networks (TCNs)** use the same ideas for forecasting and other sequence tasks.
 
-> 🎬 **Animation idea:** a long row of input dots. Layer 1 connects each output to its neighbour; layer 2's connections skip one dot; layer 3's skip three; layer 4's skip seven. A single top output lights up a triangle of all the inputs it depends on, widening with each layer and never reaching to the right (the future).
-
-#### Example 2: Receptive field
+### Example 2: Receptive field
 
 A WaveNet-style stack uses kernel size 2 and dilations 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, repeated twice (20 layers). What's the receptive field?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-3-1d-convolutions-and-wavenet-example-2.svg" alt="Kernel 2; dilations 1 to 512 repeated twice"}
 
 **Solution**
 
 One block: $\sum d = 1 + 2 + \dots + 512 = 1{,}023$. Two blocks: $2{,}046$. $R = 1 + (2 - 1) \times 2{,}046 = $ **2,047** steps, with only 20 layers of size-2 filters.
 
-#### Example 3: Causal or not?
+### Example 3: Causal or not?
 
 A student uses `nn.Conv1d(..., kernel_size=3, padding=1)` for a next-step forecaster trained sequence-to-sequence. Validation error is suspiciously close to zero. What's wrong?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/2-3-1d-convolutions-and-wavenet-example-3.svg" alt="Centered length-3 filter can access a future value"}
 
 **Solution**
 

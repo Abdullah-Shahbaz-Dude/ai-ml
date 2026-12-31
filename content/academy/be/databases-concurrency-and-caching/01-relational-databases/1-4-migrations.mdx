@@ -2,32 +2,63 @@
 title: "1.4 Migrations"
 description: "Subtopics: Database Migrations and Schema Versioning."
 order: 4
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 4"
 subtopics: ["Database Migrations", "Schema Versioning"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 4. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![v1: existing column; v2: additive column; Backfill + verification](/images/ai-ml/be-databases-concurrency-caching/1-4-migrations-concept.svg)
+
+The app needs a new field, but its old version is still running. How can the schema change safely?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 1.4.1 Database Migrations
 
-A migration is a named change: add column, new index, backfill. Tools (Alembic, Flyway, Prisma) apply them in order and record what ran.
-
-#### Why it matters
-
-App code and schema must move together. Ad-hoc `ALTER TABLE` on prod is how you lose a weekend.
-
-#### How it is used
-
-Expand/contract: add a nullable column, deploy code that writes both old and new, backfill, then drop the old column in a later release. Never rename a live column in one step.
+A database migration is a versioned, reviewed schema or data change. For compatible releases use expand-and-contract: first add a compatible nullable column or new table, deploy readers/writers that tolerate both, backfill and verify, then remove obsolete structures only in a later approved release. Test on a disposable database, inspect locks and expected duration, and prepare a verified recovery plan. Never apply production changes casually.
 
 ### 1.4.2 Schema Versioning
 
-A `schema_migrations` table lists applied versions. The app refuses to start if it is behind (or too far ahead).
+Migration tools record which revisions were applied and enforce dependency order. Use preflight checks, tested backups, and post-migration invariants; compare application compatibility with actual schema revision. Transactional DDL and locking differ by engine. Existing applied migrations should generally not be edited; add a new corrective revision instead. Do not assume every migration is safely reversible: rollback plans may involve forward fixes or restoration.
 
-#### Why it matters
+### Example 1.4.1: Add a compatible column
 
-Staging at v47 and prod at v45 is how “works in staging” dies.
+A local table has one row (1,'Ali'). Add nullable username and verify existing row remains.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-4-migrations-example-1.svg" alt="v1: id,name; Add username; Existing row: Ali"}
 
-CI applies migrations to a throwaway DB. Deploy migrates before or with the new binary, using expand/contract. Never edit an already-applied migration.
+**Solution**
+
+Use an additive migration on an in-memory database. The existing row remains with NULL for the new field.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT)');c.execute('INSERT INTO users VALUES (?,?)',(1,'Ali'));c.commit()
+c.execute('ALTER TABLE users ADD COLUMN username TEXT')
+assert c.execute('SELECT id,name,username FROM users').fetchall()==[(1,'Ali',None)]
+c.close()
+```
+
+### Example 1.4.2: Record revision once
+
+Record migration 001 in a toy revision table; a repeat must not create another record.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-4-migrations-example-2.svg" alt="Revision 001; Version table; Repeat check"}
+
+**Solution**
+
+A unique revision key prevents duplicate tracking. Production tools manage locking and failed-step recovery.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE revisions(version TEXT PRIMARY KEY)')
+c.execute('INSERT INTO revisions VALUES (?)',('001',));c.commit()
+assert c.execute('SELECT COUNT(*) FROM revisions WHERE version=?',('001',)).fetchone()[0]==1
+try: c.execute('INSERT INTO revisions VALUES (?)',('001',)); raise AssertionError('duplicate')
+except sqlite3.IntegrityError: pass
+c.close()
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

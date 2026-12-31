@@ -2,6 +2,68 @@
 title: "2.3 Pretraining & Scaling Laws"
 description: "Subtopics: Next-Token Prediction, Pretraining Data and Scaling Laws."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 2"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Next-Token Prediction", "Pretraining Data", "Scaling Laws"]
 ---
+
+## Start with a question
+
+A student practices predicting missing words from many sentences. Every correct next token becomes a training target. Training adjusts billions or fewer weights depending on the model size and budget.
+
+![2.3 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-2-3-concept.svg)
+
+### 2.3.1 Next-Token Prediction
+
+For token sequence t₁…t_T, feed each prefix and predict the following token. Shift inputs and targets by one; cross-entropy is negative log-probability of the correct token averaged over selected positions. Teacher forcing uses true earlier tokens during training, unlike autoregressive generation. Mask padding and any irrelevant labels. This small model checks the loss shape without pretraining a real model.
+
+```python
+import torch
+from torch import nn
+ids=torch.tensor([[1,2,3,4]])
+x,y=ids[:,:-1],ids[:,1:]
+logits=nn.Sequential(nn.Embedding(8,4),nn.Linear(4,8))(x)
+loss=nn.functional.cross_entropy(logits.reshape(-1,8),y.reshape(-1))
+assert torch.isfinite(loss) and y.tolist()==[[2,3,4]]
+```
+
+### 2.3.2 Pretraining Data
+
+Language model training may use mixtures of text, code and other licensed or otherwise authorized material. Data cleaning checks duplication, formatting, source suitability and privacy; filtering can also remove valuable minority-language examples if done carelessly. Keep evaluation content out of training where possible, track provenance and rights, and document quality limits. A genuine dataset is not just a count of tokens.
+
+```python
+docs=["tea is hot","tea is hot","water is cold"]
+unique=list(dict.fromkeys(docs))
+assert len(unique)==2
+# Toy exact duplicate removal; near-duplicate matching needs other techniques.
+```
+
+### 2.3.3 Scaling Laws
+
+Empirical scaling laws describe observed loss trends as parameter count, data volume and compute increase within a studied regime. A typical illustrative form is L(N)=L∞+aN^(-α). The 2022 Chinchilla study showed compute allocation between data and model size mattered for its training regime; it is not a universal optimum for every architecture or inference budget. Quality, latency, memory and data rights influence real choices; measure rather than extrapolating blindly.
+
+```python
+def toy_loss(N):
+    return 1+4*N**(-.5)
+assert toy_loss(100)<toy_loss(25)
+assert toy_loss(10_000)>1
+# Illustrative formula, not a fitted real-model law.
+```
+
+### Example 2.3.1: Apply what you learned
+
+For a toy sequence [A,B,C,D], prepare next-token training pairs. How many targets are there?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-2-3-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Inputs A,B,C correspond to B,C,D. There are three target positions per four-token sequence, excluding any additional special-token policy.
+
+```python
+seq=list("ABCD")
+assert list(zip(seq[:-1],seq[1:]))==[("A","B"),("B","C"),("C","D")]
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

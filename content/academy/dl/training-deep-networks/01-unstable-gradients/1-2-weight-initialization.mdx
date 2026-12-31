@@ -4,9 +4,11 @@ description: "Why the starting values of the weights matter so much, and how Glo
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Glorot and He Initialization"). Written in our own words.
-
 ## Introduction
+
+![If every neuron starts with the same weights, can it learn a different feature?](/images/ai-ml/dl-training-networks/1-2-weight-initialization-concept.svg)
+
+If every neuron starts with the same weights, can it learn a different feature?
 
 Before training starts, every weight in the network needs a starting value. It's tempting to think this hardly matters, since training will move the weights anyway. In a deep network it matters enormously. Bad starting weights can make the signal fade away or blow up before training even gets going (topic 1.1), and then training never recovers.
 
@@ -28,9 +30,11 @@ Some useful vocabulary:
 
 Biases are usually initialized to **zero**: they don't cause symmetry problems because the weights are already random.
 
-#### Example 1: The all-zeros trap
+### Example 1.2.1: The all-zeros trap
 
 A student initializes every weight of a 3-layer MLP to 0. After 100 epochs, the network performs like a much tinier model. Why?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-2-weight-initialization-example-1.svg" alt="3 layers; all weights 0"}
 
 **Solution**
 
@@ -51,11 +55,11 @@ This is **Glorot initialization** (also called **Xavier initialization**, after 
 
 Glorot initialization is designed for activations that behave roughly linearly near zero and are symmetric: **tanh**, **sigmoid** (with a small adjustment), or **no activation**. It's the default in Keras for dense layers.
 
-> 🎬 **Animation idea:** histograms of activations at layers 1, 5, 10 and 20 for three initializations side by side. "std = 1": the histograms spread wider and wider, then pile up at ±1 (saturated). "std = 0.01": they shrink to a spike at 0. "Glorot": they stay the same shape at every layer.
-
-#### Example 2: Compute a Glorot range
+### Example 1.2.2: Compute a Glorot range
 
 A layer `nn.Linear(300, 100)` uses Glorot uniform initialization. What's the range $[-r, r]$?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-2-weight-initialization-example-2.svg" alt="300 inputs; 100 outputs"}
 
 **Solution**
 
@@ -90,7 +94,8 @@ from torch import nn
 def init_he(module):
     if isinstance(module, (nn.Linear, nn.Conv2d)):
         nn.init.kaiming_normal_(module.weight, nonlinearity="relu")
-        nn.init.zeros_(module.bias)
+        if module.bias is not None:
+            nn.init.zeros_(module.bias)
 
 model = nn.Sequential(
     nn.Linear(784, 256), nn.ReLU(),
@@ -109,9 +114,11 @@ Two more notes:
 - With **batch normalization** (topic 1.4) or **residual connections** (topic 1.5), networks become much less sensitive to initialization, but a good start still helps.
 - Transformers often use a small normal initialization (e.g. std 0.02) plus extra scaling of residual branches; their normalization layers keep things stable.
 
-#### Example 3: He standard deviation
+### Example 1.2.3: He standard deviation
 
 A ReLU layer has 512 inputs. What standard deviation should He-normal initialization use?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/1-2-weight-initialization-example-3.svg" alt="512 inputs; ReLU"}
 
 **Solution**
 

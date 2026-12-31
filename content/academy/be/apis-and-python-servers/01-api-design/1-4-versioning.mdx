@@ -2,32 +2,60 @@
 title: "1.4 Versioning"
 description: "Subtopics: API Versioning and Semantic Versioning."
 order: 4
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["API Versioning", "Semantic Versioning"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+An API originally returns a book title. Later the developer wants to renumber or rename fields. Existing clients depend on the old shape, so choose how to evolve without breaking them.
+
+![1.4 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-4-concept.svg)
 
 ### 1.4.1 API Versioning
 
-Versioning is how you evolve `/v1/orders` to `/v2/orders` or add fields without surprising old apps.
+API versioning communicates contract changes. Versions may use URL prefix, header, media type or another documented mechanism. Adding optional fields is often backward-compatible, but removing fields, changing meaning, required inputs or response types can break consumers. Use deprecation periods, migration guides, contract tests and explicit support policies. Avoid duplicating implementations when adapters can preserve old contracts.
 
-#### Why it matters
-
-Mobile apps and partner integrations cannot deploy the same day you do. A breaking change without a version strands them.
-
-#### How it is used
-
-Prefer additive changes (new optional fields) over a new version. When you must break, keep v1 running with a sunset date. Put the version in the path or a header — pick one and document it.
+```python
+def response(version):
+    data={"title":"Algorithms","authors":["Example"]}
+    if version=="v1":return {"title":data["title"]}
+    if version=="v2":return data
+    raise ValueError("unsupported version")
+assert response("v1")=={"title":"Algorithms"}
+assert "authors" in response("v2")
+```
 
 ### 1.4.2 Semantic Versioning
 
-SemVer: increment PATCH for fixes, MINOR for compatible features, MAJOR when you break the API.
+Semantic Versioning uses MAJOR.MINOR.PATCH for a software package with a defined public API: major for breaking changes, minor for backward-compatible functionality, patch for backward-compatible fixes. Pre-release and build metadata have specified ordering/meaning. SemVer is not automatically the same as HTTP API path versions; a backend release can fix internal code without changing its public API contract.
 
-#### Why it matters
+```python
+def bump(version,kind):
+    a,b,c=map(int,version.split("."))
+    if kind=="major":return f"{a+1}.0.0"
+    if kind=="minor":return f"{a}.{b+1}.0"
+    if kind=="patch":return f"{a}.{b}.{c+1}"
+    raise ValueError
+assert bump("2.4.1","minor")=="2.5.0"
+assert bump("2.4.1","major")=="3.0.0"
+```
 
-Package and API consumers decide whether to upgrade automatically. Lying about the number causes outages.
+### Example 1.4.1: Apply what you learned
 
-#### How it is used
+A service adds an optional JSON field without breaking existing clients, then later renames a required field. Which change warrants a breaking-version migration?
 
-Tag releases `1.4.2`. Changelog the MAJOR reasons. For HTTP APIs, SemVer of the library and the URL version (`/v1`) are related but not the same — document both.
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-4-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+A can normally be compatible if clients are tolerant; verify it with contract tests. B is breaking and needs a versioned transition or compatible alias/deprecation design.
+
+```python
+changes={"optional_field":False,"rename_required":True}
+assert changes["rename_required"]
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

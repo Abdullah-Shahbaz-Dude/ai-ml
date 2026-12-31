@@ -4,9 +4,11 @@ description: "Building a text classifier end to end: an embedding + RNN sentimen
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Sentiment Analysis", "Masking", "Reusing Pretrained Embeddings and Language Models"). Written in our own words.
-
 ## Introduction
+
+A classifier reads a customer review and predicts a category. Reviews can be long or short, so padded positions must not distort the information the classifier uses.
+
+![Real tokens vs padding](/images/ai-ml/dl-sequences-transformers/3-3-text-classification-and-sentiment-analysis.svg)
 
 **Text classification** assigns a label to a piece of text: is this email spam? Is this review positive or negative? Which department should handle this support ticket? Which topic is this news article about? **Sentiment analysis** (positive vs negative, or a 1–5 star rating) is the classic example and a great way to see all the pieces of an NLP model work together.
 
@@ -36,7 +38,7 @@ class SentimentRNN(nn.Module):
     def forward(self, ids, lengths):
         x = self.emb(ids)                                                     # (batch, time, emb_dim)
         packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True, enforce_sorted=False)
-        _, h_n = self.gru(packed)                                             # padding is skipped
+        _, h_n = self.gru(packed)                                             # padding is skipped (lengths must be positive)
         h = torch.cat([h_n[-2], h_n[-1]], dim=1)                              # forward + backward final states
         return self.head(self.drop(h))
 
@@ -52,9 +54,11 @@ For **multi-label** classification (a ticket can be about "billing" **and** "log
 
 **Simple baselines are worth trying first.** A bag-of-words or TF-IDF representation with logistic regression often gets surprisingly close on short texts, trains in seconds, and is easy to explain.
 
-#### Example 1: Follow the shapes
+### Example 1: Follow the shapes
 
 A batch of 32 reviews, each padded to 200 tokens, goes through `nn.Embedding(20000, 128)` and a **bidirectional** `nn.GRU(128, 64, batch_first=True)`. What are the shapes of the embeddings, of the GRU's output sequence, and of the concatenated final states fed to the head?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-3-text-classification-and-sentiment-analysis-example-1.svg" alt="Batch 32 × 200 tokens → embedding → bidirectional GRU"}
 
 **Solution**
 
@@ -87,11 +91,11 @@ print(masked_mean(outputs, mask).shape)                     # torch.Size([2, 128
 
 Padding side matters too: some models expect **right** padding (pad at the end), and decoder-only language models are often given **left** padding for generation. Pretrained tokenizers set this for you.
 
-> 🎬 **Animation idea:** three sentences of different lengths stack into a rectangle; grey "PAD" blocks fill the gaps. A mask row appears under each (green for real tokens, grey for padding). The RNN's arrow stops at the last green block for each sentence instead of running through the grey ones.
-
-#### Example 2: Masked average
+### Example 2: Masked average
 
 A sequence has 3 real tokens and 2 padding tokens. The (1-D) outputs at the 5 steps are 0.6, 0.9, 0.3, 0.0, 0.0. What's the plain average and the masked average?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-3-text-classification-and-sentiment-analysis-example-2.svg" alt="Compare plain and masked mean"}
 
 **Solution**
 
@@ -134,9 +138,11 @@ Freeze them at first if you have very little data; allow fine-tuning (`freeze=Fa
 | thousands+ | fine-tune a pretrained transformer (DistilBERT, RoBERTa, DeBERTa) |
 | millions, special domain | continue pretraining on your domain text, then fine-tune |
 
-#### Example 3: Choose an approach
+### Example 3: Choose an approach
 
 A small company has 600 labelled customer emails in 4 categories and wants an accurate classifier that runs cheaply on a CPU. What would you try first?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-3-text-classification-and-sentiment-analysis-example-3.svg" alt="Pick a cost-conscious starting approach"}
 
 **Solution**
 

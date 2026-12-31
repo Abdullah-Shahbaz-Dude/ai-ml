@@ -4,13 +4,11 @@ description: "The mathematical framework behind RL: states, actions, transition 
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Markov Decision Processes"). Written in our own words.
-
 ## Introduction
 
-Policy gradients (topic 1.2) improve a policy directly. Another family of methods takes a different route: first work out **how good** each situation and each action is, then simply pick the best action. To do that, we need a precise description of the problem. That's a **Markov decision process (MDP)**.
+A board game state changes after each move. Sometimes the next state is uncertain, but the possible transitions and rewards can still be described. A Markov decision process is a mathematical model of that decision problem.
 
-Think of planning a road trip with a map that shows, for every city, which roads you can take, where each road might lead (sometimes a road is closed and you end up somewhere else), and how pleasant or costly each trip is. If you know all that, you can work out the best route from every city. An MDP is that map; the Bellman equations are the rules for working out the best routes.
+![States, actions and rewards](/images/ai-ml/dl-gen-frontier/rl-03-intro.svg)
 
 ### 1.3.1 States, Actions & Transitions
 
@@ -26,9 +24,11 @@ The word **Markov** refers to the **Markov property**: the future depends only o
 
 Andrey Markov studied **Markov chains** (states and random transitions, with no actions) in the early 1900s; Richard Bellman added actions and rewards in the 1950s.
 
-#### Example 1: Read an MDP
+### Example 1.3.1: Read an MDP
 
 In state A, action "go" leads to state B with probability 0.8 (reward +5) and stays in A with probability 0.2 (reward −1). What's the **expected immediate reward** of taking "go" in A?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-03-ex1.svg" alt="The given go-action transition options"}
 
 **Solution**
 
@@ -58,8 +58,6 @@ $$
 Once you know $Q^*$, the optimal policy is simply: in each state, choose the action with the highest Q-value, $\pi^*(s) = \arg\max_a Q^*(s, a)$.
 
 This recursive structure, "a problem's solution is built from the solutions of smaller sub-problems", is called **dynamic programming**.
-
-> 🎬 **Animation idea:** a small grid world with a treasure (+10) in one corner and a pit (−10) in another. Values start at zero; with each iteration, numbers spread outwards from the treasure (high values) and the pit (low values), and arrows in each cell rotate to point along the best path to the treasure.
 
 ### 1.3.3 Value Iteration
 
@@ -104,9 +102,11 @@ Value iteration is exact and elegant, but it has two big requirements that real 
 
 The next topic removes both requirements: **Q-learning** learns from experience without knowing $T$, and **deep Q-networks** use a neural network to approximate Q-values for huge state spaces.
 
-#### Example 2: One Bellman update
+### Example 1.3.2: One Bellman update
 
 A state $s$ has two actions. Action 1 leads to $s'_1$ with certainty and reward 2; action 2 leads to $s'_2$ with certainty and reward 0. Currently $V(s'_1) = 5$ and $V(s'_2) = 10$, and $\gamma = 0.9$. What's the updated $V(s)$, and which action is best?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-03-ex2.svg" alt="Two actions lead to different successor values"}
 
 **Solution**
 
@@ -115,9 +115,11 @@ A state $s$ has two actions. Action 1 leads to $s'_1$ with certainty and reward 
 
 $V(s) = \max(6.5, 9.0) = $ **9.0**, and **action 2** is best: a smaller immediate reward, but it leads to a much better state.
 
-#### Example 3: Value of a simple loop
+### Example 1.3.3: Value of a simple loop
 
 A state gives reward 1 every step forever (one action, always returns to itself). With $\gamma = 0.9$, what's its value? With $\gamma = 0.99$?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-03-ex3.svg" alt="Repeated state gives a reward each step"}
 
 **Solution**
 

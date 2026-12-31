@@ -4,9 +4,11 @@ description: "Reusing a network trained on a big dataset for your own task: free
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Reusing Pretrained Layers", "Transfer Learning") and Ch. 14 ("Pretrained Models for Transfer Learning"). Written in our own words.
-
 ## Introduction
+
+![Can a model reuse features from one task instead of learning everything again?](/images/ai-ml/dl-training-networks/5-1-transfer-learning-and-fine-tuning-concept.svg)
+
+Can a model reuse features from one task instead of learning everything again?
 
 Training a large network from scratch needs **huge datasets** and lots of compute. Most real projects have neither: maybe a few thousand labelled images or sentences. **Transfer learning** solves this by starting from a network that has **already been trained** on a large, general dataset (like ImageNet's 1.2 million images, or billions of words of text), and adapting it to your task.
 
@@ -33,21 +35,27 @@ In PyTorch, freezing means setting `requires_grad = False`:
 ```python
 import torch
 from torch import nn
-from torchvision import models
-
-model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)   # pretrained on ImageNet
-for p in model.parameters():
-    p.requires_grad = False                                          # freeze everything
-
-model.fc = nn.Linear(model.fc.in_features, 5)                        # new head for 5 classes (trainable)
-opt = torch.optim.AdamW(model.fc.parameters(), lr=1e-3)              # stage 1: train only the head
-
-trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
-print(f"trainable parameters: {trainable:,}")                       # just the head: 512*5 + 5 = 2,565
-
-for p in model.layer4.parameters():                                  # stage 2: unfreeze the top block
-    p.requires_grad = True
-opt = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=1e-4)
+# Small simulated backbone: train on an auxiliary task locally.
+torch.manual_seed(0)
+backbone = nn.Sequential(nn.Linear(16, 64), nn.ReLU(), nn.Linear(64, 512), nn.ReLU())
+aux = nn.Linear(512, 2)
+pretrain = torch.optim.SGD(list(backbone.parameters()) + list(aux.parameters()), lr=0.01)
+X = torch.randn(8, 16)
+pretrain.zero_grad()
+nn.functional.cross_entropy(aux(backbone(X)), torch.arange(8) % 2).backward()
+pretrain.step()
+for p in backbone.parameters():
+    p.requires_grad = False
+    p.grad = None
+head = nn.Linear(512, 5)
+model = nn.Sequential(backbone, head)
+opt = torch.optim.AdamW(head.parameters(), lr=1e-3)
+assert sum(p.numel() for p in model.parameters() if p.requires_grad) == 2565
+opt.zero_grad()
+nn.functional.cross_entropy(model(X), torch.arange(8) % 5).backward()
+assert all(p.grad is None for p in backbone.parameters())
+opt.step()
+# Real transfer replaces auxiliary training with a validated pretrained checkpoint.
 ```
 
 Two important details:
@@ -55,11 +63,11 @@ Two important details:
 - use the **same preprocessing** as the original training (input size, normalization mean/std); torchvision weights come with `weights.transforms()` for this;
 - **batch norm layers** in a frozen body should usually stay in **eval mode**, so their running statistics aren't overwritten by your small batches.
 
-> 🎬 **Animation idea:** a pretrained network drawn as a tower of blocks, coloured blue (general) at the bottom to orange (specific) at the top, with a "1,000 classes" head. The head is removed and a new "5 classes" head slides in. Blue padlocks appear on the body; only the head glows while training. Then padlocks on the top blocks open one by one.
-
-#### Example 1: Count trainable parameters
+### Example 5.1.1: Count trainable parameters
 
 A pretrained backbone outputs 2,048 features. You replace the head with `nn.Linear(2048, 10)` and freeze everything else. How many parameters are trained in stage 1?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-1-transfer-learning-and-fine-tuning-example-1.svg" alt="2048 features; new 10-class head"}
 
 **Solution**
 
@@ -76,17 +84,13 @@ When you unfreeze the body, should every layer learn at the same speed? Usually 
 **Discriminative learning rates** (popularized by fast.ai's ULMFiT, 2018) assign each group of layers its own learning rate, typically increasing from bottom to top (e.g. each group 2–10× larger than the one below). In PyTorch, use **parameter groups**:
 
 ```python
-for p in model.parameters():
-    p.requires_grad = True
-
+for p in backbone.parameters(): p.requires_grad = True
 opt = torch.optim.AdamW([
-    {"params": list(model.conv1.parameters()) + list(model.bn1.parameters())
-               + list(model.layer1.parameters()) + list(model.layer2.parameters()), "lr": 1e-5},
-    {"params": model.layer3.parameters(), "lr": 3e-5},
-    {"params": model.layer4.parameters(), "lr": 1e-4},
-    {"params": model.fc.parameters(), "lr": 1e-3},
+    {'params': backbone[0].parameters(), 'lr': 1e-5},
+    {'params': backbone[2].parameters(), 'lr': 1e-4},
+    {'params': head.parameters(), 'lr': 1e-3},
 ], weight_decay=0.01)
-print([g["lr"] for g in opt.param_groups])
+assert [g['lr'] for g in opt.param_groups] == [1e-5, 1e-4, 1e-3]
 ```
 
 Related ideas:
@@ -95,9 +99,11 @@ Related ideas:
 - **layer-wise learning-rate decay (LLRD)**: used when fine-tuning transformers like BERT; each layer's rate is the one above times a factor like 0.9;
 - a short **warm-up** and decaying schedule (topic 2.3) help fine-tuning stay stable.
 
-#### Example 2: Layer-wise decay
+### Example 5.1.2: Layer-wise decay
 
 A 12-layer transformer is fine-tuned with LLRD: the top layer (12) uses 2e-5 and each lower layer uses 0.9× the rate of the layer above. What's the learning rate of layer 1?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-1-transfer-learning-and-fine-tuning-example-2.svg" alt="12 layers; top lr 2e−5; factor .9"}
 
 **Solution**
 
@@ -120,9 +126,11 @@ Examples:
 
 When transfer learning **doesn't** help much: when the input type is completely different (e.g. an image model for tabular data), or when you have truly enormous amounts of your own data.
 
-#### Example 3: Choose a strategy
+### Example 5.1.3: Choose a strategy
 
 You have 800 labelled photos of 4 kinds of manufacturing defects on metal surfaces. You have an ImageNet-pretrained ResNet-50. What would you do?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-1-transfer-learning-and-fine-tuning-example-3.svg" alt="800 defect photos; pretrained ResNet-50"}
 
 **Solution**
 

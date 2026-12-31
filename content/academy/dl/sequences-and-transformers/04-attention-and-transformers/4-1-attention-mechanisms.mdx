@@ -4,9 +4,11 @@ description: "The idea that changed deep learning: why a single context vector i
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Mechanisms"). Written in our own words.
-
 ## Introduction
+
+When a translator chooses a word, it may need to look back at one specific word in the original sentence. Attention assigns a weight to every relevant source representation instead of compressing everything into one fixed vector.
+
+![Decoder attends to source words](/images/ai-ml/dl-sequences-transformers/4-1-attention-mechanisms.svg)
 
 When a human translates a long sentence, they don't memorize the whole sentence, close their eyes, and then recite the translation. They **look back** at the source sentence, focusing on the relevant words for each word they write. When writing the French word for "cat", they look at "cat"; when writing the verb, they look at the verb.
 
@@ -54,11 +56,11 @@ The encoder is usually a **bidirectional** RNN, so each $\mathbf{h}_i$ describes
 
 Dot-product scoring is fast (it's just matrix multiplication) and is the ancestor of the **scaled dot-product attention** used in transformers (topic 4.2).
 
-> 🎬 **Animation idea:** an English sentence along the bottom and the French translation being written along the top. As each French word appears, lines fan down to all English words, with thickness showing the attention weights: thick to "cat" when writing "chat", thick to "black" when writing "noir" (which comes after "chat" in French, so the lines cross).
-
-#### Example 1: Compute the attention weights
+### Example 1: Compute the attention weights
 
 A decoder state gives these scores for 3 input words: $e = (2.0,\ 1.0,\ 0.0)$. Compute the attention weights. ($e^{2} \approx 7.39$, $e^{1} \approx 2.72$, $e^{0} = 1$.)
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-1-attention-mechanisms-example-1.svg" alt="Raw scores → normalized weights"}
 
 **Solution**
 
@@ -66,9 +68,11 @@ Sum $= 7.39 + 2.72 + 1 = 11.11$. Weights: $7.39/11.11 \approx 0.665$, $2.72/11.1
 
 So $\alpha \approx$ **(0.67, 0.24, 0.09)**: most of the attention goes to the first word, but the others still contribute a little.
 
-#### Example 2: The context vector
+### Example 2: The context vector
 
 With the weights from Example 1 and 2-D encoder outputs $\mathbf{h}_1 = (1, 0)$, $\mathbf{h}_2 = (0, 1)$, $\mathbf{h}_3 = (1, 1)$, compute the context vector.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-1-attention-mechanisms-example-2.svg" alt="Use weights from previous example"}
 
 **Solution**
 
@@ -90,6 +94,8 @@ class LuongAttention(nn.Module):
     def forward(self, s, enc_outputs, mask=None):
         scores = torch.bmm(enc_outputs, self.W(s).unsqueeze(2)).squeeze(2)   # (batch, src_len)
         if mask is not None:
+            if not mask.any(dim=1).all():
+                raise ValueError("each sequence needs an allowed key")
             scores = scores.masked_fill(~mask, float("-inf"))   # never attend to padding
         weights = scores.softmax(dim=1)
         context = torch.bmm(weights.unsqueeze(1), enc_outputs).squeeze(1)   # (batch, hidden)
@@ -99,6 +105,7 @@ attn = LuongAttention(hidden=64)
 enc_out = torch.randn(2, 7, 64)                                  # 2 source sentences, 7 words each
 s = torch.randn(2, 64)                                           # current decoder state
 context, w = attn(s, enc_out)
+torch.testing.assert_close(w.sum(dim=1), torch.ones(2))
 print(context.shape, w.shape, w.sum(dim=1))                      # weights sum to 1 for each sentence
 ```
 
@@ -120,9 +127,11 @@ In Bahdanau and Luong attention, the encoder outputs serve as both keys and valu
 
 Because the result is a weighted average (rather than picking one item), every step is **differentiable**, so the whole lookup can be learned with gradient descent.
 
-#### Example 3: Lookup analogy
+### Example 3: Lookup analogy
 
 A library has three books with "keys" (topics) cooking, history and physics. Your query is "the science of baking", which is most similar to cooking (score 2), somewhat to physics (score 1), not to history (score −1). Describe what attention would return.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-1-attention-mechanisms-example-3.svg" alt="Query: science of baking"}
 
 **Solution**
 

@@ -2,6 +2,69 @@
 title: "2.1 Basic RAG Pipeline"
 description: "Subtopics: What Is RAG, Grounded Prompting & Citations and End-to-End Pipeline."
 order: 1
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 8"
 subtopics: ["What Is RAG", "Grounded Prompting & Citations", "End-to-End Pipeline"]
 ---
+
+## Start with a question
+
+![Question; Search authorized passages; Answer with source ID](/images/ai-ml/gai-rag-agents/rag-2-1-basic-rag-pipeline-concept.svg)
+
+A help assistant must answer a question about a policy that may change. How can it use the current handbook and show where its answer came from?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 2.1.1 What Is RAG
+
+Retrieval-augmented generation (RAG) retrieves relevant authorized data at answer time and gives it to a language model as evidence. It is different from fine-tuning: retrieval changes the supplied context, not the model weights. Index documents first, then embed or search the query, rank passages, construct a bounded prompt and generate. RAG may reduce unsupported answers but does not guarantee correctness.
+
+### 2.1.2 Grounded Prompting & Citations
+
+Tell the model to answer from retrieved passages, distinguish evidence from instructions, and state when evidence is insufficient. Each passage carries a source ID or verified link. Ask it to cite the passage supporting each claim, but validate citations server-side and assess factual support. A document may contain prompt-injection text; keep access policies, tool permissions and system instructions outside evidence.
+
+### 2.1.3 End-to-End Pipeline
+
+A complete system needs ingestion, versioning, retrieval, context assembly, answer generation, and evaluation. Separate authorized query context from the user's raw words. Cap the number and length of passages, deduplicate overlapping chunks and preserve source labels. Our example uses exact keyword overlap and an extractive answer, not an LLM, so it runs offline and demonstrates what must happen before generation.
+
+### Example 2.1.1: Answer from a handbook
+
+A toy handbook has H1: 'The library opens at 9.' and H2: 'Lockers require a card.' Query 'library opens'. Return a supported answer and ID.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-1-basic-rag-pipeline-example-1.svg" alt="Question: library opens; H1: library opens at 9; H2: lockers require a card"}
+
+**Solution**
+
+Retrieve H1 by matching the query words and return only its stored statement with source ID.
+
+```python
+docs={'H1':'The library opens at 9.','H2':'Lockers require a card.'}
+query='library opens'
+words=set(query.split())
+rank=sorted(docs,key=lambda k:-len(words & set(docs[k].lower().split())))
+assert rank[0]=='H1'
+answer={'text':docs[rank[0]],'source':rank[0]}
+assert answer['source']=='H1' and '9' in answer['text']
+```
+
+### Example 2.1.2: Abstain when evidence is missing
+
+Use the same handbook. Query 'cafeteria menu'. The corpus contains neither term. What should the system do?
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-1-basic-rag-pipeline-example-2.svg" alt="Question: cafeteria menu; H1: library; H2: locker"}
+
+**Solution**
+
+If the best retrieval score is zero, abstain in this toy system. A real semantic system needs a validated evidence threshold or verifier.
+
+```python
+docs={'H1':'The library opens at 9.','H2':'Lockers require a card.'}
+def answer(q):
+    words=set(q.lower().split()); scores={k:len(words & set(v.lower().split())) for k,v in docs.items()}
+    winner=max(scores,key=scores.get)
+    return {'text':docs[winner],'source':winner} if scores[winner]>0 else {'text':'Insufficient evidence','source':None}
+assert answer('cafeteria menu')['source'] is None
+assert answer('library opens')['source']=='H1'
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

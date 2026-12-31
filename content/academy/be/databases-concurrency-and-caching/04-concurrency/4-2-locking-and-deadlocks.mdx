@@ -2,44 +2,66 @@
 title: "4.2 Locking & Deadlocks"
 description: "Subtopics: Optimistic Locking, Pessimistic Locking and Deadlocks."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
 subtopics: ["Optimistic Locking", "Pessimistic Locking", "Deadlocks"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Record v3; Editor A; Editor B](/images/ai-ml/be-databases-concurrency-caching/4-2-locking-and-deadlocks-concept.svg)
+
+Two edits start from the same record version. How can the application detect their conflict, or prevent them from overlapping?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 4.2.1 Optimistic Locking
 
-Row has `version`. `UPDATE ... WHERE version = 3` returns 0 rows if someone else won. You reload and try again.
-
-#### Why it matters
-
-No long locks. Works well when conflicts are rare.
-
-#### How it is used
-
-Expose the version to the client (ETag). On conflict return 409. Bad for hot counters — use atomic increments or a queue instead.
+Optimistic locking uses a version check at update time. For example update the row only when id and expected version match; increment version atomically. Zero affected rows signals a conflict or missing record, so reload and reconcile safely. It works well when conflicts are relatively rare and avoids holding a database row lock across user edits. API preconditions such as If-Match may use appropriate HTTP status semantics.
 
 ### 4.2.2 Pessimistic Locking
 
-`SELECT ... FOR UPDATE` holds a row lock in a transaction.
-
-#### Why it matters
-
-When two writers must not interleave (inventory 1 left), waiting is safer than lost updates.
-
-#### How it is used
-
-Keep the transaction tiny. Locks plus slow HTTP inside the transaction = deadlock city. Timeouts on lock wait.
+Pessimistic locking obtains a lock before modifying shared state; PostgreSQL/MySQL support row-locking statements in appropriate transactions, but syntax and isolation semantics vary. SQLite has different locking behavior, so it is not a direct simulator for SELECT FOR UPDATE. Keep transactions short and lock only needed rows. For lost-update prevention, a conditional atomic update may be simpler than taking locks explicitly.
 
 ### 4.2.3 Deadlocks
 
-A waits for B's row; B waits for A's. Postgres aborts one with an error you must retry.
+A deadlock occurs if transactions form a circular wait. Databases can detect the cycle and abort a participant; retry the whole aborted transaction only when safe and bounded. Acquire shared resources in consistent order, use lock/statement timeouts, and avoid slow external work inside transactions. A lock wait without a cycle is not necessarily a deadlock.
 
-#### Why it matters
+### Example 4.2.1: Detect conflicting edit
 
-They show up under load and look like random 500s.
+A toy row is version 3. First update increments it to 4; a second edit still expects version 3. Count affected rows.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-2-locking-and-deadlocks-example-1.svg" alt="Current: v3; A expects v3; B expects v3"}
 
-Lock rows in a consistent order. Short transactions. Retry the aborted one. Log the deadlock detail — it names the two queries.
+**Solution**
+
+The first update matches and increments; the second matches zero rows, so it cannot overwrite the first.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE notes(id INTEGER PRIMARY KEY, version INTEGER, text TEXT)');c.execute('INSERT INTO notes VALUES (1,3,?)',('old',));c.commit()
+q='UPDATE notes SET text=?, version=version+1 WHERE id=? AND version=?'
+a=c.execute(q,('A',1,3)).rowcount;b=c.execute(q,('B',1,3)).rowcount;c.commit()
+assert (a,b)==(1,0) and c.execute('SELECT text,version FROM notes').fetchone()==('A',4)
+c.close()
+```
+
+### Example 4.2.2: Find a circular wait
+
+A holds lock X and waits for Y; B holds Y and waits for X. Detect the cycle in an in-memory wait graph; do not start a real deadlock.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-2-locking-and-deadlocks-example-2.svg" alt="A waits for B; B waits for A; Two resources"}
+
+**Solution**
+
+The wait graph has a directed cycle A→B→A. A database may abort one participant.
+
+```python
+waits={'A':'B','B':'A'}
+seen=set(); node='A'
+while node in waits and node not in seen:
+    seen.add(node); node=waits[node]
+assert node in seen
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

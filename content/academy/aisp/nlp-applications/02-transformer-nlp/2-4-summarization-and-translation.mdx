@@ -2,6 +2,49 @@
 title: "2.4 Summarization & Translation"
 description: "Subtopics: Abstractive Summarization, Machine Translation and Evaluation Metrics."
 order: 4
-reference: "Tunstall, von Werra & Wolf, Natural Language Processing with Transformers, Ch. 6"
 subtopics: ["Abstractive Summarization", "Machine Translation", "Evaluation Metrics"]
 ---
+
+## Start with a familiar problem
+
+Summarizing a notice or translating it into another language should preserve meaning while changing the words. A short fluent sentence can still drop a deadline or change a number, so evaluate factual content as well as text overlap.
+
+![Transform wording while keeping meaning](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp08-intro.svg)
+
+### 2.4.1 Abstractive Summarization
+
+An abstractive model generates new wording from source content; extractive summarization selects existing passages. Abstraction can compress information but may introduce unsupported statements. Require important facts, citations or evidence checks where appropriate.
+
+### 2.4.2 Machine Translation
+
+Translation maps a source sentence to a target language while preserving meaning, tone and constraints. Encoder-decoder transformers learn from bilingual examples. Names, numbers, idioms and negation need careful treatment, and more than one translation may be valid.
+
+### 2.4.3 Evaluation Metrics
+
+ROUGE-style overlap can evaluate summaries; BLEU measures n-gram precision with a brevity penalty for translation; learned metrics may correlate with human judgments. Scores depend on reference and tokenization. Assess factual errors, completeness and human preference alongside automated measures.
+
+### Example 2.4.1: Work through a small case
+
+A summary says “Meeting Monday at 9”; the source says “Meeting Monday at 10”. Compute token overlap and identify the error.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp08-setup.svg" alt="Notice vs generated summary"}
+
+**Solution**
+
+Three shared words can yield a deceptively good overlap despite an important incorrect time. Check numbers and factual constraints explicitly.
+
+```python
+source="Meeting Monday at 10".split()
+summary="Meeting Monday at 9".split()
+common=len(set(source)&set(summary))
+assert common/len(source)==.75
+assert source[-1]!=summary[-1]
+```
+
+### Example 2.4.2: Check your understanding
+
+Can an overlap metric reliably detect a changed deadline?
+
+**Solution**
+
+Not by itself. Add factual checks, important-field comparisons and human evaluation.

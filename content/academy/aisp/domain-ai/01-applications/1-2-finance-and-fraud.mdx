@@ -2,6 +2,49 @@
 title: "1.2 Finance & Fraud"
 description: "Subtopics: Fraud Detection, Credit Risk and Explainability Requirements."
 order: 2
-reference: "Beyond the book"
 subtopics: ["Fraud Detection", "Credit Risk", "Explainability Requirements"]
 ---
+
+## Start with a familiar problem
+
+A payment provider receives thousands of transactions a day. Fraud is relatively rare, so a model that labels everything normal could achieve high accuracy yet miss all suspicious transactions. Consider the human cost of mistakes too.
+
+![domain02 concept illustration](/images/ai-ml/applied-vision-domain/domain02-intro.svg)
+
+### 1.2.1 Fraud Detection
+
+A classifier may estimate unusual transaction risk from historical features. Fraud labels may arrive late, and behavior changes over time. Use time-aware splits and evaluate precision, recall, false flags and cost-sensitive performance. A flag should lead to an appropriate review rather than automatic accusation.
+
+### 1.2.2 Credit Risk
+
+Credit risk modeling estimates repayment-related risk, not personal worth. Lending decisions have significant consequences and are subject to local rules, explainability and fairness requirements. This educational lesson uses only aggregate fictional counts; it does not advise on individuals or build a credit eligibility decision system.
+
+### 1.2.3 Explainability Requirements
+
+Risk scores need suitable documentation about training data, limits, errors and feature behavior. Explainability methods can identify influential factors but cannot prove causation or fairness. Applicable regulation depends on jurisdiction and intended use. Provide human oversight, appeal, audit trails, appropriate data minimization and ongoing subgroup checks.
+
+### Example 1.2.1: Work through a small case
+
+In a fictional 1,000-transaction test, eight of ten frauds are flagged and eighteen ordinary transactions are falsely flagged. Calculate recall and precision.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/domain02-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Recall is 8/10=80%; precision is 8/(8+18)≈30.8%. The number of false alerts helps estimate the review workload.
+
+```python
+tp,fn,fp,tn=8,2,18,972
+precision=tp/(tp+fp);recall=tp/(tp+fn)
+assert abs(precision-8/26)<1e-12
+assert recall==.8
+assert tp+fn+fp+tn==1000
+```
+
+### Example 1.2.2: Check your understanding
+
+Why is overall accuracy misleading here?
+
+**Solution**
+
+It is dominated by ordinary transactions. Examine how well rare events are detected and how many incorrect alerts need review.

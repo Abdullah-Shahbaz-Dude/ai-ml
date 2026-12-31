@@ -2,6 +2,63 @@
 title: "1.3 Prompt vs RAG vs Fine-Tune"
 description: "Subtopics: When to Prompt, When to Retrieve and When to Fine-Tune."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 5–7"
 subtopics: ["When to Prompt", "When to Retrieve", "When to Fine-Tune"]
 ---
+
+## Start with a question
+
+![Current instruction; Retrievable fact; Learned behavior](/images/ai-ml/aie-foundations-serving/fme-1-3-prompt-vs-rag-vs-fine-tune-concept.svg)
+
+A model fails a task. Should we improve the instructions, find current documents, or adapt model weights?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.3.1 When to Prompt
+
+Start with prompting when the task can be achieved using information already in context and a clear instruction. Describe the desired format, examples and constraints. Prompt changes are fast and reversible; they cannot reliably supply unseen private facts or guarantee factual accuracy. Test multiple prompts against the same held-out examples.
+
+### 1.3.2 When to Retrieve
+
+Use retrieval-augmented generation when answers depend on current, private or domain-specific knowledge that is available in authorized documents. Retrieve relevant passages, preserve source IDs, and ask for evidence-backed answers with abstention. Retrieval changes the supplied context, not model weights; stale indexes or weak retrieval can still cause errors.
+
+### 1.3.3 When to Fine-Tune
+
+Fine-tuning updates model weights using examples to adapt style, task behavior or performance on a consistent distribution. It requires training data, evaluation and deployment controls, and is not a reliable database for constantly changing facts. Compare with prompting and RAG first; use parameter-efficient adaptation when appropriate. These methods can be combined.
+
+### Example 1.3.1: Route by task need
+
+Choose a method for formatting answers, current handbook facts, and persistent classification behavior after prompt evaluation.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-3-prompt-vs-rag-vs-fine-tune-example-1.svg" alt="Format; Current handbook; Persistent behavior"}
+
+**Solution**
+
+Prompt for format, retrieve current evidence, and consider fine-tuning only after cheaper baselines fall short.
+
+```python
+def choose(need):
+    return {'format':'prompt','current_fact':'retrieve','persistent_behavior':'evaluate_fine_tuning'}[need]
+assert choose('format')=='prompt'
+assert choose('current_fact')=='retrieve'
+assert choose('persistent_behavior')=='evaluate_fine_tuning'
+```
+
+### Example 1.3.2: Update a changing fact
+
+A fictional handbook changes opening time from 9 to 10. A retrieval system must return only the newest authorized record.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-3-prompt-vs-rag-vs-fine-tune-example-2.svg" alt="v1 opens 9; v2 opens 10; Allowed handbook"}
+
+**Solution**
+
+Select the newest verified version before composing a response; no model weights need to change.
+
+```python
+versions=[{'v':1,'time':9,'scope':'school'},{'v':2,'time':10,'scope':'school'}]
+latest=max((x for x in versions if x['scope']=='school'),key=lambda x:x['v'])
+assert latest['time']==10
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

@@ -2,6 +2,65 @@
 title: "1.1 Baselines & Model Selection"
 description: "Subtopics: Baselines, Choosing a Model and Ensembles in Production."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 6"
+reference: "Original TOI curriculum; official ML system documentation"
 subtopics: ["Baselines", "Choosing a Model", "Ensembles in Production"]
 ---
+
+## Start with a question
+
+A shop wants to predict tomorrow's demand. Before building a complicated neural network, try a simple rule: use yesterday's demand. A new model should beat that rule on the same future records.
+
+![1.1 system illustration](/images/ai-ml/aie-system-core/model-development-1-1-concept.svg)
+
+### 1.1.1 Baselines
+
+A baseline is a simple, inexpensive reference that sets the minimum useful performance. For regression, compare a mean/median or seasonal naive forecast; for classification, a majority class or rules may be useful. Fit baselines using only training data, evaluate the same held-out examples and metric as candidates, and record operational cost. Weak baselines can exaggerate gains.
+
+```python
+def mae(actual,pred):
+    return sum(abs(y-p) for y,p in zip(actual,pred))/len(actual)
+actual=[15,10,13]
+baseline=[12,15,10]
+candidate=[14,11,13]
+assert mae(actual,baseline)==11/3
+assert mae(actual,candidate)==2/3
+```
+
+### 1.1.2 Choosing a Model
+
+Model selection combines validation quality with constraints: latency, memory, throughput, calibration, maintainability and fairness where relevant. Choose the metric and split before inspecting the test set. Start with a plausible simple candidate, compare more complex models and verify robustness. Use reproducible configuration and avoid selecting from test results. Synthetic examples below exercise a decision rule, not real evidence.
+
+```python
+candidates=[{"name":"simple","accuracy":.90,"latency":20},{"name":"large","accuracy":.93,"latency":85},{"name":"medium","accuracy":.92,"latency":40}]
+eligible=[m for m in candidates if m["latency"]<=50]
+best=max(eligible,key=lambda m:m["accuracy"])
+assert best["name"]=="medium"
+```
+
+### 1.1.3 Ensembles in Production
+
+An ensemble combines multiple models, often averaging regression outputs or aggregating calibrated class probabilities. Diversity can improve performance, but correlated errors reduce benefit. Serving more models adds memory, compute and operational dependencies. Evaluate the combined system and latency; ensure the same feature definitions and label order. Provide tested fallback behavior if an ensemble member fails.
+
+```python
+preds=[[9.,12.,15.],[11.,14.,13.]]
+combined=[sum(values)/len(values) for values in zip(*preds)]
+assert combined==[10.,13.,14.]
+```
+
+### Example 1.1.1: Apply what you learned
+
+Two candidate classifiers reach validation accuracy 94% at 80 ms and 92% at 25 ms. The product requires at most 50 ms prediction latency. Which is eligible?
+
+:::question-visual{src="/images/ai-ml/aie-system-core/model-development-1-1-example.svg" alt="Given scenario and measurements for the example."}
+
+**Solution**
+
+Only B meets this stated latency constraint. Check percentile latency under real load and other acceptance criteria before deployment.
+
+```python
+assert 80>50 and 25<=50
+```
+
+## Try it yourself
+
+Change one input value or operational constraint, predict the result, then verify it with a local assertion. Describe what extra evidence or approval a real system would need before release.

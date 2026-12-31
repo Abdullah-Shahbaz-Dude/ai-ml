@@ -2,6 +2,64 @@
 title: "2.2 Distillation & Pruning"
 description: "Subtopics: Knowledge Distillation, Pruning and Speculative Decoding."
 order: 2
-reference: "Huyen, AI Engineering, Ch. 9"
 subtopics: ["Knowledge Distillation", "Pruning", "Speculative Decoding"]
 ---
+
+## Start with a question
+
+![Teacher probabilities; Student prediction; Verified result](/images/ai-ml/aie-foundations-serving/serv-2-2-distillation-and-pruning-concept.svg)
+
+How can a smaller model imitate a larger one, remove unneeded weights or draft tokens faster?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.2.1 Knowledge Distillation
+
+Knowledge distillation trains a student model to imitate information from a teacher. For classifiers, teacher soft targets reveal relative probabilities among classes. A common objective combines supervised loss with a KL-divergence or cross-entropy term on softened teacher/student logits; temperature and scaling choices matter. Use a representative dataset and compare student quality with ordinary supervised training.
+
+### 2.2.2 Pruning
+
+Pruning removes some weights or structures that appear less useful, often followed by fine-tuning. Unstructured pruning sets individual weights to zero but may not speed up dense kernels. Structured pruning removes channels, heads or blocks, potentially reducing dense computation. Hardware-supported sparsity, model architecture and real benchmarks determine actual benefits. Avoid claiming speedups from zero counts alone.
+
+### 2.2.3 Speculative Decoding
+
+Speculative decoding uses a cheaper draft model to propose several candidate tokens and a target model to verify them. Exact sampling variants accept/reject according to target/draft probabilities and sample corrections to preserve the target distribution. The simple greedy example below verifies matching token IDs only; it does not implement distribution-preserving stochastic sampling. Speedup depends on acceptance rate and verification cost.
+
+### Example 2.2.1: Compare teacher and student
+
+Teacher probabilities [0.8,0.2]; student [0.6,0.4]. Calculate cross-entropy with soft targets.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-2-distillation-and-pruning-example-1.svg" alt="Teacher: .8,.2; Student: .6,.4; Cross-entropy"}
+
+**Solution**
+
+Weight negative log student probabilities by the teacher distribution. It is a soft-target training objective.
+
+```python
+import math
+t=[.8,.2]; s=[.6,.4]
+loss=-sum(a*math.log(b) for a,b in zip(t,s))
+assert abs(loss-0.5919186453876236)<1e-12
+```
+
+### Example 2.2.2: Verify a greedy token draft
+
+Draft token IDs [3,4,8]; target verified IDs [3,4,9] under the accepted prefix. Count matching prefix.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-2-2-distillation-and-pruning-example-2.svg" alt="Draft: 3,4,8; Target: 3,4,9; Greedy comparison"}
+
+**Solution**
+
+Accept the first two matching tokens, stop at the mismatch. Actual exact sampling uses more than a prefix check.
+
+```python
+draft=[3,4,8]; verified=[3,4,9]; accepted=[]
+for d,t in zip(draft,verified):
+    if d!=t: break
+    accepted.append(d)
+assert accepted==[3,4]
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

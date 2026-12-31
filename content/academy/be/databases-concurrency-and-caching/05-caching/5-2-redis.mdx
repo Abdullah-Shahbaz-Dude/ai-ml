@@ -2,20 +2,59 @@
 title: "5.2 Redis"
 description: "Subtopics: Redis."
 order: 2
-reference: "Xu, System Design Interview"
 subtopics: ["Redis"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Key/value data; Expiry time; Memory limit](/images/ai-ml/be-databases-concurrency-caching/5-2-redis-concept.svg)
+
+A backend wants a quick shared cache and temporary rate counters. How does Redis fit, and what happens if memory fills?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 5.2.1 Redis
 
-In-memory store for caches and queues.
+Redis is a networked data-store system commonly used for in-memory caching and data structures such as strings, hashes, lists, sets and streams. Expiration (TTL) removes expired keys; eviction policies decide what to remove under configured memory pressure. Redis operations have defined atomicity but multi-command read-modify-write sequences are not automatically atomic. Persistence (RDB snapshots/AOF), replication and failover depend on configuration and have tradeoffs; Redis cache use does not turn it automatically into a durable queue or source of truth. Use scoped authentication, TLS where needed, tenant-safe key design, timeouts and bounded retries. These exercises simulate local cache behavior only; no Redis service or credentials are used.
 
-#### Why it matters
+### Example 5.2.1: Simulate TTL
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+A toy key stores 25 at time 10 and expires at 15. Test lookups at times 14 and 15.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-2-redis-example-1.svg" alt="Set time 10; TTL 5; Get at 14 and 15"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+The value is returned before expiry and missing at expiry. This deterministic model is not a Redis server.
+
+```python
+store={'catalogue':(25,15)}
+def get(key,now):
+    if key not in store:return None
+    v,expiry=store[key]
+    if now>=expiry: store.pop(key);return None
+    return v
+assert get('catalogue',14)==25
+assert get('catalogue',15) is None
+```
+
+### Example 5.2.2: Use scoped keys
+
+Two schools share the same object ID 1. Build distinct keys for a fictional authorized cache namespace.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-2-redis-example-2.svg" alt="School A: item 1; School B: item 1; Scoped keys"}
+
+**Solution**
+
+Use scope in a structured key; actual access must be enforced separately from key construction.
+
+```python
+def key(scope,id): return (scope,'item',id)
+cache={key('A',1):'A item',key('B',1):'B item'}
+assert cache[key('A',1)]=='A item'
+assert key('A',1)!=key('B',1)
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

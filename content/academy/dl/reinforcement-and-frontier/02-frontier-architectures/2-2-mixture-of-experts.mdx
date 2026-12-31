@@ -4,17 +4,11 @@ description: "Making models much bigger without making them much slower: sparse 
 order: 2
 ---
 
-> **Book reference:** Beyond the book. Written in our own words.
-
 ## Introduction
 
-Bigger models generally perform better, but in a normal ("**dense**") network, every parameter is used for every input. Doubling the parameters doubles the computation for every token. That gets very expensive.
+Think of a large workshop with several specialist teams. A router chooses which teams handle each task instead of using every team. Mixture-of-experts networks apply this idea to neural model computation.
 
-A **mixture of experts (MoE)** breaks this link. The model contains many **expert** sub-networks, but for each input, a small **router** picks only a **few** of them to run. The model can have a huge total number of parameters (lots of knowledge), while each token only pays for the few experts it uses.
-
-Think of a large hospital. It employs hundreds of specialists, but each patient sees only one or two of them, chosen by a triage nurse at the entrance. The hospital as a whole knows a lot; each visit is still quick. The specialists are the experts, the triage nurse is the router.
-
-MoE layers are used in several of the largest language models (e.g. Mixtral, DeepSeek-V3, and reportedly some proprietary frontier models), and also in vision and multimodal models.
+![Router selects a few expert paths](/images/ai-ml/dl-gen-frontier/rl-07-intro.svg)
 
 ### 2.2.1 Sparse Experts
 
@@ -32,9 +26,11 @@ So we distinguish:
 
 For example, Mixtral 8×7B has about **47 billion** total parameters but only about **13 billion** active per token (2 of 8 experts per layer, plus shared attention layers), so it runs at roughly the cost of a 13B dense model while performing much better than one.
 
-#### Example 1: Total vs active parameters
+### Example 2.2.1: Total vs active parameters
 
 A model has 32 MoE layers, each with 8 experts of 100 million parameters, and uses top-2 routing. Other (shared) parameters total 2 billion. What are the total and active parameter counts?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-07-ex1.svg" alt="Model and routing configuration"}
 
 **Solution**
 
@@ -99,11 +95,11 @@ y, load = moe(torch.randn(100, 64))
 print(y.shape, [round(v, 2) for v in load.tolist()])           # ideally close to 1/8 each
 ```
 
-> 🎬 **Animation idea:** a stream of coloured token blocks arrives at a router. Each token sprouts two arrows to two of eight expert boxes, which light up as they process it. A bar chart below shows how many tokens each expert received; turning on the balancing loss evens out the bars.
-
-#### Example 2: Combine expert outputs
+### Example 2.2.2: Combine expert outputs
 
 For one token, the router's softmax probabilities over 4 experts are (0.5, 0.3, 0.15, 0.05). With top-2 routing and renormalized weights, which experts run and with what weights? If their (1-D) outputs are 2.0 and −1.0, what's the layer output?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-07-ex2.svg" alt="Router probabilities over experts"}
 
 **Solution**
 
@@ -130,16 +126,17 @@ When dense models are simpler and better:
 
 - small models, limited GPU memory, on-device deployment (Chapter 03), or small-batch serving.
 
-#### Example 3: Memory vs compute
+### Example 2.2.3: Memory vs compute
 
 A dense 13B model and an MoE with 47B total / 13B active parameters are both stored in 16-bit precision. Roughly how much memory do their weights need, and how does their compute per token compare?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-07-ex3.svg" alt="Two model sizes"}
 
 **Solution**
 
 - Dense: $13 \times 10^9 \times 2$ bytes ≈ **26 GB**. MoE: $47 \times 10^9 \times 2$ ≈ **94 GB**.
-- Compute per token: about the **same** (both use ~13B parameters per token).
+- Active parameter counts are similar, so weight-multiplication cost may be comparable. Routing, attention, batch utilization and memory movement also matter; measured cost and quality need not match. The MoE stores about 3.6 times as many weight bytes.
 
-The MoE needs about 3.6× the memory for similar per-token compute, in exchange for better quality.
 
 > 💡 **Common mistake:** describing an MoE model's speed by its **total** parameter count, or its memory needs by its **active** count. Compute per token follows the **active** parameters; memory follows the **total** parameters.
 

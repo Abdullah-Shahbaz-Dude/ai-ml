@@ -2,20 +2,64 @@
 title: "2.3 Transactions"
 description: "Subtopics: Transactions."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
 subtopics: ["Transactions"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![A: 100; B: 20; Move 30 atomically](/images/ai-ml/be-databases-concurrency-caching/2-3-transactions-concept.svg)
+
+When transferring a value from one account to another, what happens if only half the operation succeeds?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 2.3.1 Transactions
 
-ACID units of work.
+A transaction groups operations into one logical unit. ACID means atomicity (all or none), consistency (constraints/invariants preserved by correct operations), isolation (concurrent transactions have controlled visibility), and durability (committed data survives according to actual storage/replication durability guarantees). Begin a transaction, validate conditions, update, then commit; roll back on errors. Isolation levels trade concurrency for anomaly prevention and differ by engine. Use database constraints and atomic conditional updates to enforce invariants; avoid slow external calls under locks. Serialization failures and deadlocks may require retry of the whole transaction, with idempotency for external effects. The examples use local simulated account values only.
 
-#### Why it matters
+### Example 2.3.1: Atomic transfer
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Move 30 from toy account A (100) to B (20). Total must remain 120.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/2-3-transactions-example-1.svg" alt="A: 100; B: 20; Transfer: 30"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Update both within a transaction and verify the conservation invariant.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE balances(id TEXT PRIMARY KEY, amount INTEGER CHECK(amount>=0))');c.executemany('INSERT INTO balances VALUES (?,?)',[('A',100),('B',20)]);c.commit()
+with c:
+    assert c.execute('UPDATE balances SET amount=amount-? WHERE id=? AND amount>=?',(30,'A',30)).rowcount==1
+    assert c.execute('UPDATE balances SET amount=amount+? WHERE id=?',(30,'B')).rowcount==1
+assert dict(c.execute('SELECT id,amount FROM balances'))=={'A':70,'B':50}
+assert c.execute('SELECT SUM(amount) FROM balances').fetchone()[0]==120
+c.close()
+```
+
+### Example 2.3.2: Roll back on error
+
+After a toy debit, simulate a failure before credit; verify the old values return.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/2-3-transactions-example-2.svg" alt="A: 100; B: 20; Failure after debit"}
+
+**Solution**
+
+The transaction context rolls back when an exception escapes, preserving both original balances.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE balances(id TEXT PRIMARY KEY, amount INTEGER)');c.executemany('INSERT INTO balances VALUES (?,?)',[('A',100),('B',20)]);c.commit()
+try:
+    with c:
+        c.execute('UPDATE balances SET amount=amount-30 WHERE id=?',('A',))
+        raise RuntimeError('simulated failure')
+except RuntimeError: pass
+assert dict(c.execute('SELECT id,amount FROM balances'))=={'A':100,'B':20}
+c.close()
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

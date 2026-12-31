@@ -2,80 +2,100 @@
 title: "2.4 Incidents & On-Call"
 description: "Subtopics: Production Incidents, On-Call, Postmortems and Client-Side Crash."
 order: 4
-reference: "Beyer et al., Site Reliability Engineering, Ch. 11–15"
 subtopics: ["Production Incidents", "On-Call", "Postmortems", "Client-Side Crash"]
 ---
 
-> **Book reference:** Beyer et al., *Site Reliability Engineering*, Ch. 11–15. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A production issue may interrupt users while the team is asleep. Good on-call workflows prioritize user safety, coordinate mitigation and learn from incidents, rather than applying random changes under pressure.
+
+![alert → triage → mitigate → review](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-4-incidents-and-on-call.svg)
 
 ### 2.4.1 Production Incidents
 
-Severity from SEV-1 (site down) to SEV-3 (workaround exists). The first job is mitigate, not root-cause.
+An incident is a significant unplanned degradation or risk to a service. Assess severity based on user impact, affected scope, data risk and available mitigation. Preserve evidence, avoid unapproved destructive commands, identify the incident lead and follow an existing communication policy. Restore safe behavior before deep root-cause analysis when possible. A rollback or failover may be appropriate only after verifying target compatibility and approval.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Uncoordinated Slack is slower than a bridge and a scribe.
+A release caused errors for many users and the old version is available. Is rollback always safe?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-4-incidents-and-on-call-example-1.svg" alt="release → errors → verify rollback → approval"}
 
-Incident commander, comms, ops. Status page for users. Timeline in the channel. Handoff when people are tired.
+**Solution**
+
+No. Check schema/dependencies and recovery procedure, then use authorized mitigation and verify affected user flows.
 
 ### 2.4.2 On-Call
 
-Primary + backup. A schedule. A laptop and a runbook. Compensation and limits so people do not burn out.
+An on-call rotation assigns responsibility for detecting and coordinating response to incidents. Provide alert routes, primary/backup roles, escalation, runbooks, handoff context and sustainable load. Escalate when severity or uncertainty exceeds the responder's authority. Use incident channels and status updates according to policy; protect private data and credentials.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Systems fail at night. If nobody owns the pager, the customer does.
+An alert concerns a service whose on-call responder cannot access the required approved environment. What should they do?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-4-incidents-and-on-call-example-2.svg" alt="alert → primary → backup → service owner"}
 
-Page only actionable alerts. Follow-the-sun if you can. Review pages weekly and delete the noisy ones.
+**Solution**
+
+Escalate through the defined backup or service owner, share only relevant evidence and avoid improvising privileged access.
 
 ### 2.4.3 Postmortems
 
-Timeline, impact, detection gap, contributing factors, action items with owners.
+A blameless postmortem records verified timeline and impact, detection/response, contributing causes, recovery evidence and concrete prevention actions with owners and verification. Distinguish hypotheses from established facts. Follow up on corrective work; a report alone does not prevent recurrence.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Without a write-up, the same page returns in six weeks. Blame makes people hide facts.
+A report blames a developer but has no recovery timeline or actionable tests. What is missing?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-4-incidents-and-on-call-example-3.svg" alt="timeline → impact → cause evidence → actions"}
 
-Write within a week. Track actions in the same tracker as features. “Be more careful” is not an action.
+**Solution**
+
+A factual incident timeline, contributing conditions, recovery evidence and owned corrective actions with measurable verification.
 
 ### 2.4.4 Client-Side Crash
 
-A **Client-Side Crash** is the final point of failure when you send too much data to a user.
-
-Common outcomes:
-
-- frozen tab
-- mobile app killed by OS
-- Chrome "Aw, Snap!"
-
----
+A backend can be healthy while a browser crashes or freezes from excessive rendering and memory pressure. Reproduce on representative devices, measure actual screen behavior and inspect payload size and heap growth.
 
 #### 1) DOM overload
 
-Rendering thousands of elements triggers heavy layout/reflow/repaint work.
-
----
+Very large numbers of rendered elements increase layout/paint work.
 
 #### 2) RAM exhaustion
 
-Huge JSON payloads fill memory; garbage collection thrashes until the tab dies.
-
----
+Large responses, images, retained state or object graphs can pressure memory.
 
 #### 3) Mobile constraint
 
-Phones have aggressive resource limits and will kill heavy apps.
-
----
+Mobile browsers may have less available memory and slower rendering or data connections.
 
 #### Cure: pagination + virtualization
 
-Pagination reduces data size.
+Pagination limits transferred/loaded records, and virtualization renders a bounded visible subset of a long list. Test accessibility, scrolling, focus and loading/error states rather than assuming either always fixes crashes.
 
-For long lists, **virtual scrolling/windowing** renders only visible rows.
+### Example 4: Reason about the system
+
+An app displays 10,000 records but only 30 are visible. What can virtualization change?
+
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-4-incidents-and-on-call-example-4.svg" alt="10,000 records → 30 visible → virtualized rows → bounded rendering"}
+
+**Solution**
+
+It can limit rendered rows to a small visible window plus buffer; pagination separately limits fetched data volume.
+
+### Example 5: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def visible_window(total,start,page=30,buffer=5):
+ lo=max(0,start-buffer);hi=min(total,start+page+buffer)
+ return list(range(lo,hi))
+assert len(visible_window(10000,500))==40
+assert len(visible_window(10000,0))==35
+assert max(visible_window(10000,9990))==9999
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

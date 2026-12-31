@@ -2,44 +2,62 @@
 title: "3.3 Load Balancers, Proxies & Gateways"
 description: "Subtopics: Load Balancing, Reverse Proxies and API Gateways."
 order: 3
-reference: "Xu, System Design Interview"
+reference: "https://nginx.org/en/docs/http/load_balancing.html"
 subtopics: ["Load Balancing", "Reverse Proxies", "API Gateways"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+A busy site needs more than one application server. Where should client requests go, and how can the system keep unhealthy instances out of the pool?
+
+![Load Balancing illustration](/images/ai-ml/be-linux-network/3-3-concept.svg)
 
 ### 3.3.1 Load Balancing
 
-A load balancer sits in front of a pool of app instances and picks one for each request. Algorithms include round-robin, least connections, and consistent hashing.
+A load balancer distributes traffic across eligible backend instances. Its job is to choose a destination. Round robin rotates through instances, least connections uses active connection counts, and hashing can help route related requests consistently. Health checks and draining prevent sending new requests to unhealthy or retiring instances after the balancer recognises their state.
 
-#### Why it matters
+A load balancer reduces reliance on one backend, but does not guarantee zero downtime; it can become a bottleneck, and shared dependencies can fail. Keep application instances stateless where practical, or handle sessions and shared state explicitly.
 
-One process cannot serve all users. Balancing lets you add machines and survive a single instance dying.
-
-#### How it is used
-
-Health checks remove bad instances from the pool. Sticky sessions are a last resort — prefer stateless apps and shared stores (Redis, DB) so any instance can handle any user.
+```python
+servers=["app-a","app-b","app-c"]
+assigned=[servers[i%len(servers)] for i in range(5)]
+assert assigned==["app-a","app-b","app-c","app-a","app-b"]
+```
 
 ### 3.3.2 Reverse Proxies
 
-A reverse proxy accepts traffic from the internet and forwards it to origin servers. nginx, Caddy, Envoy, and cloud load balancers all play this role.
+A forward proxy acts for clients; a reverse proxy sits in front of servers and accepts requests on their behalf. A reverse proxy can terminate TLS, route paths, compress responses, cache appropriate content and enforce limits. It may also act as a load balancer.
 
-#### Why it matters
+A proxy is not a replacement for the application's authorization checks. Configure forwarded headers and trust only known upstream proxies; otherwise client-supplied identity or protocol metadata may be misleading. Do not expose internal origins merely to bypass a routing error.
 
-Clients never talk to app processes directly. The proxy can terminate TLS, compress responses, cache static files, and apply rate limits in one place.
-
-#### How it is used
-
-Point DNS at the proxy. The proxy routes by host or path to the right service. Internal services stay on a private network.
+```python
+routes={"/notes":"notes-service","/marks":"marks-service"}
+assert routes.get("/notes")=="notes-service"
+assert routes.get("/unknown") is None
+```
 
 ### 3.3.3 API Gateways
 
-An API gateway is a reverse proxy with product features: authentication, rate limits, request transformation, and routing to microservices.
+An API gateway is an entry point that routes API calls to services and may enforce cross-cutting requirements such as authentication, quota limits, request validation, versioning and observability. A gateway is often implemented with a reverse proxy plus additional policy. Product terminology and feature boundaries vary.
 
-#### Why it matters
+Authentication identifies the caller; authorization determines what that caller may do. Validate permissions at the service handling the resource, not solely at the entrance. Limit request sizes, apply timeouts, avoid logging secrets and propagate an appropriate request identifier.
 
-Without a gateway, every service reimplements auth and CORS. Clients would need to know dozens of internal URLs.
+This fictional in-memory gate illustrates routing after a permission decision. It performs no network calls.
 
-#### How it is used
+```python
+def route(path, permitted):
+    if not permitted: return "denied"
+    return {"/lessons":"lesson-api"}.get(path,"not found")
+assert route("/lessons",True)=="lesson-api"
+assert route("/lessons",False)=="denied"
+```
 
-The client calls one hostname. The gateway checks the token, applies a plan limit, then forwards to `users`, `orders`, or `billing`. Keep business logic in the services, not in the gateway.
+The three roles can overlap in one deployed component, but understanding each responsibility helps diagnose failures accurately.
+
+### Example 3.3.1
+
+Five requests use round-robin routing over A, B, C with all instances healthy. What order is chosen?
+
+:::question-visual{src="/images/ai-ml/be-linux-network/3-3-setup.svg" alt="Input for the worked example"}
+
+**Solution**
+
+A, B, C, A, B. This balances request counts in the example, but does not guarantee equal work because requests vary in cost.

@@ -2,13 +2,39 @@
 title: "1.1 REST APIs"
 description: "Subtopics: REST APIs and cURL."
 order: 1
-reference: "Xu, System Design Interview"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["REST APIs", "cURL"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+You press a button to view books in a library app. The frontend sends a request to the backend; the response may contain book records or an error. An API is the agreement between these two pieces.
+
+![1.1 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-1-concept.svg)
 
 ### 1.1.1 REST APIs
+
+REST is an architectural style based on resources identified by URLs, a uniform interface, cacheability where applicable, layered systems and stateless communication. A resource is a concept such as a book; JSON is one possible representation, not a requirement for REST. Stateless means the request contains what is needed to process it, rather than relying on a hidden prior conversation. Servers still store application data. HTTP methods express the requested operation: GET is safe/read-only, POST submits work or creates resources, PUT replaces a resource representation at a known URI, PATCH applies a partial update, and DELETE requests deletion. GET, PUT and DELETE have idempotent intended semantics; PATCH and POST do not necessarily. Status codes communicate outcomes: 200 OK, 201 Created with a Location if appropriate, 204 No Content, 400 malformed request, 401 authentication required, 403 permission denied, 404 missing resource, 409 conflict, 422 validation error where used, 429 rate-limited, 5xx server failures. Use HTTPS for confidentiality in transit and validate requester authorization for every resource. The following is an in-memory simulation, not a server.
+
+```python
+import json
+books={7:{"id":7,"title":"Data notes"}}
+def request(method,path,body=None):
+    if path!="/books/7":return 404,{}
+    if method=="GET":return 200,books[7].copy()
+    if method=="PUT":
+        if not isinstance(body,dict) or not isinstance(body.get("title"),str):return 422,{}
+        books[7]={"id":7,"title":body["title"]}
+        return 200,books[7].copy()
+    return 405,{}
+assert request("GET","/books/7")[0]==200
+assert request("GET","/books/8")[0]==404
+assert request("PUT","/books/7",{"title":"Algorithms"})[1]["title"]=="Algorithms"
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 REST over HTTP uses URLs for resources (`/orders/42`) and methods for actions (GET, POST, PUT, PATCH, DELETE). Status codes tell the client what happened.
 
@@ -21,6 +47,19 @@ Almost every backend talks HTTP. Consistent APIs are easier to cache, document, 
 Return JSON. Use 201 on create, 204 on empty success, 400 for bad input, 404 when missing, 409 on conflict. Version only when you must. Keep payloads boring and explicit.
 
 ### 1.1.2 cURL
+
+curl is a command-line HTTP client. It helps inspect the request and response independently of the browser UI. A command consists of method, URL, headers and optional body. These examples are intentionally fictional and do not contact a real host. GET: curl -i 'https://api.example.invalid/books/7'. POST JSON: curl -i -X POST -H 'Content-Type: application/json' -d '{"title":"Algorithms"}' 'https://api.example.invalid/books'. PUT and DELETE use -X PUT or -X DELETE; PATCH uses -X PATCH and a patch body appropriate to the contract. curl -H sets request headers; for bearer auth use Authorization: Bearer TOKEN_PLACEHOLDER (replace securely; never share actual keys). For troubleshooting, -i includes response headers, -v gives detailed transfer logs that may expose secrets, -L follows redirects (review destination), --max-time caps elapsed time, -o saves a response, -F sends multipart form data. Cookies can be stored or sent using cookie options, but keep them private. Use certificate validation; do not disable TLS checks. Browsers enforce CORS rules; curl does not, so curl success does not prove browser integration. curl is useful for verifying FastAPI/other endpoints before frontend work; login tokens and uploads require authorized test environments. No curl command is executed here. Use urllib.parse to demonstrate encoding query values safely.
+
+```python
+from urllib.parse import urlencode,urlsplit,parse_qs
+url="https://api.example.invalid/books?"+urlencode({"title":"Data science","page":2})
+assert parse_qs(urlsplit(url).query)=={"title":["Data science"],"page":["2"]}
+print(url)
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 #### 1. Introduction — What is cURL?
 
@@ -361,7 +400,7 @@ Show:
 
 ```bash
 curl https://api.example.com/users/me \
-  -H "Authorization: Bearer YOUR_TOKEN"
+  -H "Authorization: Bearer TOKEN_PLACEHOLDER"
 ```
 
 Explain the structure:
@@ -376,7 +415,9 @@ Authorization:
 
 Then connect it to FastAPI:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="auth/token"
 )
@@ -385,7 +426,7 @@ oauth2_scheme = OAuth2PasswordBearer(
 The client sends:
 
 ```http
-Authorization: Bearer eyJhbGciOi...
+Authorization: Bearer TOKEN_PLACEHOLDER
 ```
 
 The backend extracts the token and validates it.
@@ -398,7 +439,7 @@ Example:
 
 ```bash
 curl https://api.example.com/data \
-  -H "X-API-Key: YOUR_API_KEY"
+  -H "X-API-Key: API_KEY_PLACEHOLDER"
 ```
 
 Explain:
@@ -425,7 +466,7 @@ We can send:
 curl -X POST \
   "http://localhost:8000/api/v1/auth/token" \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=ali@example.com&password=123456"
+  -d "username=ali@example.com&password=PASSWORD_PLACEHOLDER"
 ```
 
 Explain:
@@ -435,10 +476,10 @@ Explain:
 The body is:
 
 ```text
-username=ali@example.com&password=123456
+username=ali@example.com&password=PASSWORD_PLACEHOLDER
 ```
 
-This is commonly used with OAuth2 password flows.
+Some legacy OAuth2 password-flow examples use form data; the current OAuth security best practice prohibits the Resource Owner Password Credentials grant for new designs.
 
 ---
 
@@ -756,7 +797,7 @@ Then authenticated endpoint:
 
 ```bash
 curl http://localhost:8000/api/v1/me \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+  -H "Authorization: Bearer TOKEN_PLACEHOLDER"
 ```
 
 ---
@@ -792,7 +833,7 @@ For example:
 curl -X POST \
   http://localhost:8000/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"123456"}'
+  -d '{"email":"test@example.com","password":"PASSWORD_PLACEHOLDER"}'
 ```
 
 If cURL works but React doesn't, investigate the frontend, CORS, request construction, environment variables, etc.
@@ -927,7 +968,9 @@ Explain:
 
 This connects directly to FastAPI's:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 UploadFile
 ```
 
@@ -981,7 +1024,7 @@ Request:
 ```bash
 curl -X POST \
   "https://api.example.com/api/v1/integration/users/assign-modules" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Authorization: Bearer TOKEN_PLACEHOLDER" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "student@example.com",
@@ -1309,7 +1352,9 @@ curl -d '{"name":"Ali","email":"ali@example.com"}' https://api.example.com/users
 
 Equivalent FastAPI endpoint:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 
 @app.post("/users")
 
@@ -1353,7 +1398,7 @@ Very common in FastAPI.
 
 curl http://localhost:8000/api/v1/me \
 
--H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+-H "Authorization: Bearer TOKEN_PLACEHOLDER"
 
 ```
 
@@ -1361,7 +1406,7 @@ Equivalent browser request:
 
 ```http
 
-Authorization: Bearer eyJhbGc...
+Authorization: Bearer TOKEN_PLACEHOLDER
 
 ```
 
@@ -1369,7 +1414,7 @@ Authorization: Bearer eyJhbGc...
 
 #### 6. Login Request
 
-For OAuth2PasswordBearer:
+For a legacy illustrative password-flow example (not a recommended modern login architecture):
 
 ```bash
 
@@ -1377,7 +1422,7 @@ curl -X POST http://localhost:8000/api/v1/auth/token \
 
 -H "Content-Type: application/x-www-form-urlencoded" \
 
--d "username=test@example.com&password=secret123"
+-d "username=test@example.com&password=PASSWORD_PLACEHOLDER"
 
 ```
 
@@ -1395,7 +1440,9 @@ curl -X POST http://localhost:8000/upload \
 
 FastAPI:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 
 @app.post("/upload")
 
@@ -1465,7 +1512,7 @@ When building a FastAPI project:
 
 curl -X POST http://localhost:8000/api/v1/auth/token \
 
--d "username=admin@example.com&password=123456"
+-d "username=admin@example.com&password=PASSWORD_PLACEHOLDER"
 
 
 
@@ -1512,3 +1559,22 @@ As a backend engineer, you'll use `curl` constantly for:
 - Checking production endpoints without a browser
 
 For your FastAPI practice project, getting comfortable with `curl`, `jq`, and browser DevTools Network tab is one of the most valuable skills you can develop.
+
+### Example 1.1.1: Apply what you learned
+
+What should a client send to retrieve book 7, and what status should the server use if no such book exists?
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-1-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+GET /books/7 requests the book; 404 indicates the resource is unavailable when the API exposes that distinction. Auth checks still apply; some systems intentionally hide existence for access control.
+
+```python
+books={8:"Physics"}
+assert (200 if 7 in books else 404)==404
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

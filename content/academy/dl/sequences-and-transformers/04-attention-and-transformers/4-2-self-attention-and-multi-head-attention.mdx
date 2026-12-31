@@ -4,9 +4,11 @@ description: "The engine of the transformer: queries, keys and values, scaled do
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Is All You Need: The Original Transformer Architecture", "Multi-head attention"). Written in our own words.
-
 ## Introduction
+
+In a sentence, each word can ask which other words help interpret it. It computes similarities between a query and every possible key, then mixes their values. Different heads can learn different comparison patterns.
+
+![Each query compares all permitted keys](/images/ai-ml/dl-sequences-transformers/4-2-self-attention-and-multi-head-attention.svg)
 
 In the previous topic, a **decoder** attended to an **encoder's** outputs. **Self-attention** applies the same idea **within a single sequence**: every token attends to **every other token** in the same sentence, to work out what it means in context.
 
@@ -43,13 +45,15 @@ Step by step:
 
 Every output row is a new, **context-aware** representation of that token. Because the whole thing is matrix multiplication, all tokens are processed **in parallel**, unlike an RNN's step-by-step loop. The cost is that the score matrix has $n^2$ entries, so attention's time and memory grow with the **square** of the sequence length (topic 5.3).
 
-#### Example 1: Attention by hand
+### Example 1: Attention by hand
 
 Two tokens, $d_k = 2$:
 
 $Q = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, $K = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, $V = \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix}$.
 
 Compute the output for **token 1**. Use $1/\sqrt{2} \approx 0.707$, and softmax(0.707, 0.707) = (0.5, 0.5).
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-2-self-attention-and-multi-head-attention-example-1.svg" alt="Q, K, V givens in question; compute token 1"}
 
 **Solution**
 
@@ -68,6 +72,8 @@ import torch
 def scaled_dot_product_attention(Q, K, V, mask=None):
     scores = Q @ K.transpose(-2, -1) / math.sqrt(K.shape[-1])    # (..., n, n)
     if mask is not None:
+        if not mask.any(dim=-1).all():
+            raise ValueError("each query needs an allowed key")
         scores = scores.masked_fill(~mask, float("-inf"))
     weights = scores.softmax(dim=-1)
     return weights @ V, weights
@@ -78,6 +84,7 @@ V = torch.tensor([[10., 0], [0, 10]])
 out, w = scaled_dot_product_attention(Q, K, V)
 print(w)      # row 1: [0.5, 0.5]
 print(out)    # row 1: [5., 5.]
+torch.testing.assert_close(out[0], torch.tensor([5.,5.]))
 ```
 
 PyTorch also provides an optimized version: `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=...)`, which can use fast kernels like FlashAttention (topic 5.3).
@@ -107,9 +114,11 @@ print(out.shape, weights.shape)                   # (2, 10, 512) and (2, 10, 10)
 print(sum(p.numel() for p in mha.parameters()))   # 4 * 512 * 512 + 4 * 512 = 1,050,624
 ```
 
-#### Example 2: Head sizes and parameters
+### Example 2: Head sizes and parameters
 
 A model has $d_{\text{model}} = 768$ and 12 heads. What's the size of each head's queries? How many weights do $W_Q$, $W_K$, $W_V$ and $W_O$ have together (ignore biases)?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-2-self-attention-and-multi-head-attention-example-2.svg" alt="Model width 768; 12 heads"}
 
 **Solution**
 
@@ -139,14 +148,15 @@ n = 4
 causal = torch.tril(torch.ones(n, n, dtype=torch.bool))       # lower-triangular: True = allowed
 X = torch.randn(n, 8)
 _, w = scaled_dot_product_attention(X, X, X, mask=causal)
+assert torch.all(w[~causal] == 0)
 print(w)                                                      # zeros above the diagonal
 ```
 
-> 🎬 **Animation idea:** a 6 × 6 grid of attention weights for the sentence "the cat sat on the mat". With no mask, every cell is coloured. Then a dark triangle slides over the upper-right half (the causal mask), and each row's remaining cells re-normalize to sum to 1.
-
-#### Example 3: Causal weights
+### Example 3: Causal weights
 
 With a causal mask, a 3-token sequence has raw scores for token 2 of (1.0, 1.0, 5.0) against tokens 1, 2, 3. What are its attention weights?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/4-2-self-attention-and-multi-head-attention-example-3.svg" alt="Raw scores: causal mask excludes future key"}
 
 **Solution**
 

@@ -4,19 +4,11 @@ description: "How to tell whether a generative model is any good: FID and Incept
 order: 3
 ---
 
-> **Book reference:** Beyond the book (Géron discusses judging generated samples informally in Ch. 17). Written in our own words.
-
 ## Introduction
 
-Evaluating a classifier is easy: compare its predictions with the true labels. Evaluating a **generative** model is much harder. There's no single "right answer" for "draw a cat" or "write a poem about rain". We want samples that are:
+Which generated picture is better? A single score may measure resemblance but not factual accuracy, diversity or usefulness. Evaluate a model with multiple metrics and with people reviewing meaningful tasks.
 
-- **high quality**: realistic, sharp, fluent, coherent;
-- **diverse**: covering the full variety of the data, not the same few outputs (topic 2.2);
-- **faithful** to the condition: matching the prompt or class;
-- **novel**: not just copies of training examples;
-- **safe**: not harmful, biased or deceptive.
-
-No single number captures all of this. Think of judging a cooking competition: you taste each dish (quality), check that the chef can cook different cuisines (diversity), that they made what was ordered (faithfulness), and that they didn't just buy it from a shop (novelty). Practitioners combine **automatic metrics** with **human judgement**.
+![Compare several signals, not one number](/images/ai-ml/dl-gen-frontier/gen-14-intro.svg)
 
 ### 4.3.1 FID & Inception Score
 
@@ -73,11 +65,11 @@ print(f"good: {fid_from_features(real, good):.2f}   collapsed: {fid_from_feature
 
 (In practice, use a library such as `torchmetrics` or `clean-fid`, which handle the Inception features and preprocessing consistently.)
 
-> 🎬 **Animation idea:** two clouds of points in feature space: blue (real images) and orange (generated). A healthy model's orange cloud overlaps the blue one, and the FID meter reads low. A collapsed model's orange cloud shrinks into a tight clump inside the blue one; the FID meter jumps up even though each orange point looks "realistic".
-
-#### Example 1: FID in one dimension
+### Example 4.3.1: FID in one dimension
 
 Suppose features were 1-D. Real features have mean 0 and variance 1. Model A's have mean 0.5 and variance 1. Model B's have mean 0 and variance 0.25. Compute the FID of each. (In 1-D, $\text{FID} = (\mu_r - \mu_g)^2 + \sigma_r^2 + \sigma_g^2 - 2\sigma_r\sigma_g$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-14-ex1.svg" alt="One-dimensional feature distributions"}
 
 **Solution**
 
@@ -112,9 +104,11 @@ Cautions:
 
 For specific generation tasks, reference-based metrics compare outputs with human-written references: **BLEU** and **chrF** (translation), **ROUGE** (summarization), **CIDEr** (captioning), and learned metrics like **BERTScore** and **COMET**. For code, **pass@k** measures how often at least one of $k$ generated programs passes the unit tests.
 
-#### Example 2: Compute perplexity
+### Example 4.3.2: Compute perplexity
 
 A model predicts a 4-token test sentence, assigning probabilities 0.5, 0.25, 0.5 and 0.125 to the actual tokens. What's its perplexity? ($\ln 2 \approx 0.693$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-14-ex2.svg" alt="Assigned probabilities for actual tokens"}
 
 **Solution**
 
@@ -150,9 +144,11 @@ Good practice: clear instructions, several raters per item, randomizing order an
 | preference | human pairwise tests | human pairwise tests, arena rankings, LLM-as-a-judge |
 | safety | red-teaming, bias audits, memorization checks | red-teaming, toxicity and bias tests, factuality checks |
 
-#### Example 3: Interpret the evidence
+### Example 4.3.3: Interpret the evidence
 
 Model X has a better FID than model Y on a face dataset (5.1 vs 7.8). In a blind human study, raters prefer Y's faces 62% of the time. A bias audit shows X produces mostly light-skinned faces even though the dataset is diverse. Which model would you consider better, and what would you report?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-14-ex3.svg" alt="Evidence points in different directions"}
 
 **Solution**
 

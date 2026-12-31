@@ -4,15 +4,11 @@ description: "Learning by trial and error: agents, actions, rewards and policies
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Learning to Optimize Rewards", "Policy Search", "Introduction to OpenAI Gym", "Neural Network Policies"). Written in our own words.
-
 ## Introduction
 
-How do you teach a dog to sit? You don't show it thousands of labelled examples of "sitting". You let it try things, and when it sits, you give it a treat. Over time it learns which actions lead to treats.
+Imagine teaching a program to find its way across a small grid. It chooses an action, observes the new position and receives a reward. Reinforcement learning studies how to choose actions that lead to better long-term outcomes.
 
-**Reinforcement learning (RL)** works the same way. An **agent** interacts with an **environment**, takes **actions**, and receives **rewards**. Nobody tells it the correct action; it must discover by **trial and error** which behaviour earns the most reward **over time**.
-
-RL has produced some of AI's most famous results: programs that beat world champions at Go and complex video games, robots that learn to walk, systems that cool data centres more efficiently, and the fine-tuning step that makes language models more helpful (topic 1.5). **Deep** reinforcement learning uses neural networks to handle complex inputs like images.
+![The action changes the environment and returns a reward](/images/ai-ml/dl-gen-frontier/rl-01-intro.svg)
 
 ### 1.1.1 Agents, Rewards & Policies
 
@@ -43,9 +39,11 @@ What makes RL hard compared with supervised learning:
 - the agent's actions **change the data** it sees, so the training data isn't fixed or independent;
 - rewards can be **sparse** (only at the end) or easy to "game" with unintended behaviour if designed carelessly.
 
-#### Example 1: Compute a return
+### Example 1.1.1: Compute a return
 
 An agent receives rewards 1, 0, 0, 10 over the next four steps, then the episode ends. Compute the return with $\gamma = 0.9$ and with $\gamma = 0.5$.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-01-ex1.svg" alt="Rewards over four actions"}
 
 **Solution**
 
@@ -94,8 +92,6 @@ A random policy typically lasts only about 10–40 steps. The next step is to ma
 
 **Simple policy search.** Before deep RL, you can try a hand-written policy: "if the pole leans right, push right". It's better than random but still falls fairly soon. You could also **search** over policy parameters (random search, genetic algorithms) and keep the best. Gradient-based methods (topic 1.2) are far more efficient for neural network policies.
 
-> 🎬 **Animation idea:** a CartPole simulation. A random policy makes the cart jitter and the pole topples after a second. A "lean-right → push-right" policy wobbles for a few seconds. A trained neural policy keeps the pole steady for the full 500 steps, with a reward counter ticking up.
-
 ### 1.1.3 Neural Network Policies
 
 A **neural network policy** takes the observation as input and outputs **action probabilities**. For CartPole:
@@ -130,17 +126,21 @@ print(action, logp.item())
 
 The untrained network acts almost randomly. How do we train it when nobody tells us the right action? That's the subject of the rest of this chapter: **policy gradients** (topic 1.2) adjust the policy directly; **value-based** methods (topics 1.3–1.4) learn how good states and actions are; **actor-critic** methods (topic 1.5) combine both.
 
-#### Example 2: Exploration
+### Example 1.1.2: Exploration
 
 A policy outputs probabilities (0.9, 0.1) for (left, right) in some state. If it always picked the most likely action, what would it never learn? What happens with sampling?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-01-ex2.svg" alt="Given action probabilities"}
 
 **Solution**
 
 Always picking "left" means the agent would **never try "right"** in that state, so it could never discover if "right" is actually better. With sampling, it picks "right" about 10% of the time; if that leads to higher returns, learning increases its probability.
 
-#### Example 3: Spaces
+### Example 1.1.3: Spaces
 
 For each environment, is the action space discrete or continuous, and what would the policy network output? (a) A game controller with 6 buttons, one pressed at a time. (b) A robot arm with 3 motors, each taking a torque between −1 and 1.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-01-ex3.svg" alt="Two different action spaces"}
 
 **Solution**
 

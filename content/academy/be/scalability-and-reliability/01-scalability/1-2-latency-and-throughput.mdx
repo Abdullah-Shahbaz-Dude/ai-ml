@@ -2,100 +2,119 @@
 title: "1.2 Latency & Throughput"
 description: "Subtopics: Latency, P99 Latency, Tail Latency, Throughput and Network Bottleneck."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 1"
 subtopics: ["Latency", "P99 Latency", "Tail Latency", "Throughput", "Network Bottleneck"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 1. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+Two sites process the same number of requests, but one makes visitors wait much longer. A useful performance investigation measures response time, tail behavior, completed work and transfer limits separately.
+
+![browser → network → queue → handler](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput.svg)
 
 ### 1.2.1 Latency
 
-Breakdown: DNS + TCP + TLS + TTFB + download. On the server: queue time vs handler time.
+Latency is elapsed time for a chosen operation. Browser latency may include DNS, connection setup, TLS, queueing, server processing, time to first byte and response download; reused connections skip some stages. Server latency usually measures a different boundary. Break down traces to isolate waiting from work and compare within a defined time window.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Users and SLOs care about time, not your CPU graph.
+A request waits 30 ms in a queue and takes 70 ms to process. What is server-side latency in this simplified model?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput-example-1.svg" alt="queue 30ms → handler 70ms → server time?"}
 
-Measure at the edge. Separate waiting vs running. Fix the largest slice first (usually the database or a missing timeout).
+**Solution**
+
+100 ms at that measurement boundary; network and browser rendering would add more.
 
 ### 1.2.2 P99 Latency
 
-If p50 is 40ms and p99 is 2s, averages lie. The tail is GC, lock wait, cold cache, noisy neighbor.
+A percentile characterizes the distribution: a p99 value is a threshold at or below which approximately 99% of observed latencies lie, depending on quantile definition. Use histogram or distribution aggregation rather than averaging instance percentiles; different request volumes distort averages. Examine sample count, time window and slow cohorts. A small sample makes p99 unstable.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-People remember the slow page. SLOs are usually written on a high percentile.
+A nearest-rank p99 uses 100 sorted latencies, 99 at 20 ms and one at 1,000 ms. What is p99?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput-example-2.svg" alt="99 × 20ms → 1 × 1000ms → nearest-rank p99?"}
 
-Histogram latencies. Fix the tail (timeouts, hedged requests, better indexes), not only the mean. Never average averages across instances.
+**Solution**
+
+20 ms for this chosen convention, while max is 1,000 ms. A p99 is not the maximum; examine the distribution and higher percentiles too.
 
 ### 1.2.3 Tail Latency
 
-A request that fans out to 20 shards waits for the slowest. The more hops, the worse the tail.
+When a request depends on multiple concurrent downstream services and must wait for all, the slowest leg determines its completion time. Under independence, the probability that all are below a threshold is the product of their individual probabilities; real failures can be correlated. Reduce avoidable fan-out and set bounded deadlines. Hedging can add load and is only appropriate after reviewing duplicate side effects/idempotency and extra capacity.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-This is why microservices feel slower than a monolith even when each hop is “fast.”
+Three parallel queries take 10, 30 and 100 ms. The request waits for all; ignoring overhead, when can it complete?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput-example-3.svg" alt="10ms → 30ms → 100ms → wait for all"}
 
-Hedge requests, cancel losers, cache, and reduce fan-out. Timeouts per hop. Isolate slow tenants.
+**Solution**
+
+At 100 ms, not the average or sum. A sequential pipeline would instead sum non-overlapping durations.
 
 ### 1.2.4 Throughput
 
-Capacity. Distinct from latency: you can have high RPS and bad p99, or low RPS and excellent latency.
+Throughput is completed work per unit time, often successful requests per second. High throughput can coexist with poor tail latency. Count successes/error rates, not just attempted requests. Load tests use realistic workload and bounded traffic in an approved environment; increase load gradually, inspect CPU, memory, locks, database or network bottlenecks and retest. This offline calculation uses toy counts only.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-Launches and batch jobs are throughput problems. Autoscale and shard from measured max RPS.
+In 10 seconds 800 requests succeed and 200 fail. What is successful throughput?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput-example-4.svg" alt="800 success → 200 failure → 10 seconds → goodput?"}
 
-Load-test with a realistic mix. Find the bottleneck (CPU, DB, lock). Tune that, then re-measure. Throughput without an error budget is vanity.
+**Solution**
+
+80 successful requests per second; total attempted throughput is 100/s and error fraction is 20%.
 
 ### 1.2.5 Network Bottleneck
 
-A **Network Bottleneck** is the "straw" your data must travel through.
-
-If you try to send a 50MB JSON response to a user on slow mobile internet, it will feel broken.
-
-![Network bottleneck diagram](/obsidian/Pasted%20image%2020260407150521.png)
-
----
+A large response can overwhelm a narrow connection, even if computation is fast. Distinguish bandwidth (link capacity) from achieved throughput and payload size. The theoretical transfer time in seconds is bytes multiplied by eight divided by bits per second, before overhead, contention and retransmissions.
 
 #### 1) Throughput & bandwidth
 
-Every network has a maximum bandwidth (Mbps/Gbps). If the payload is big, transfer time becomes seconds to minutes.
-
----
+A 50 MB response is expensive for slow mobile networks. Pagination or selected fields can reduce bytes.
 
 #### 2) Serialization & parsing
 
-Even after transfer:
-
-- server must serialize rows into JSON
-- browser must parse JSON back into objects
-
-Large payloads cost CPU.
-
----
+Encoding and decoding JSON and allocating objects cost CPU and memory. Compression reduces transmitted bytes at a CPU cost.
 
 #### 3) Packet loss
 
-Big downloads are more sensitive to packet loss and retransmits, especially on unstable connections.
-
----
+Loss, retransmission and congestion can reduce goodput.
 
 #### 4) Cost and data caps
 
-- cloud providers charge for egress
-- users pay for data
-
----
+Data transfer can consume user data plans and provider egress budgets; check current rates.
 
 #### Summary
 
-Pagination keeps payload sizes consistent, which keeps apps reliable.
+Choose bounded payloads and measure end-to-end latency on realistic devices.
+
+### Example 5: Reason about the system
+
+A 10 MB decimal payload crosses a 5 Mbit/s ideal link. What is the theoretical minimum transfer time?
+
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-2-latency-and-throughput-example-5.svg" alt="10 MB payload → 5 Mbit/s link → transfer time?"}
+
+**Solution**
+
+10 MB × 8 / 5 Mbit/s = 16 seconds, ignoring protocol overhead and congestion.
+
+### Example 6: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+import math
+def p_rank(values,q):
+ return sorted(values)[math.ceil(q*len(values))-1]
+assert p_rank([20]*99+[1000],.99)==20
+assert max([10,30,100])==100
+assert 800/10==80
+assert 10*8/5==16
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

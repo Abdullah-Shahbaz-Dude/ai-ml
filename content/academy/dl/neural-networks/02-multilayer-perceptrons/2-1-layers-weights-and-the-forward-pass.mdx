@@ -4,13 +4,12 @@ description: "The structure of a multilayer perceptron, why a dense layer is jus
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Multilayer Perceptron and Backpropagation"). Written in our own words.
 
 ## Introduction
 
-In the last chapter we saw that a single neuron can only draw straight lines, and that adding a **hidden layer** solves problems like XOR. A **multilayer perceptron (MLP)** is exactly that: layers of neurons stacked one after another. It's the classic "plain" neural network, and every other architecture — CNNs, RNNs, Transformers — contains MLP-style layers inside it.
+An image contains many pixel values. A network can combine them into a smaller set of useful signals, then combine those signals again to produce a prediction. Each connection carries a weight.
 
-Think of a factory assembly line. Raw materials (the inputs) enter at one end. Each station (layer) transforms what it receives a little and passes it on. At the end, a finished product (the prediction) comes out. Each station's machinery has settings (weights) that training will tune.
+![Visual explanation for 2.1](/images/ai-ml/dl-neural/2-1-concept.svg)
 
 ### 2.1.1 Input, Hidden & Output Layers
 
@@ -52,9 +51,11 @@ This is why GPUs matter so much: they're extremely good at matrix multiplication
 
 > 📖 **Concept Library Link:** For a complete visual and algebraic guide to dense layer transformations, deep network functional compositions, and the bridge to Transformer FFNs, see [The Structure of a Neural Network: From Neuron to Network](/concepts/ai-ml/structure-of-a-neural-network).
 
-#### Example 1: Count parameters
+### Example 2.1.1: Count parameters
 
 An MLP has 784 inputs (a 28×28 image), a hidden layer of 300 neurons, a hidden layer of 100 neurons and an output layer of 10 neurons. How many parameters does it have?
+
+:::question-visual{src="/images/ai-ml/dl-neural/2-1-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -76,12 +77,14 @@ $$
 
 Each hidden layer creates **new features** from the previous layer's features. Early layers tend to learn simple patterns; later layers combine them into more abstract ones.
 
-#### Example 2: A forward pass by hand
+### Example 2.1.2: A forward pass by hand
 
 A tiny network: 2 inputs → 2 hidden neurons (ReLU: $\max(0, z)$) → 1 output (no activation).
 Hidden weights $\mathbf{W}^{(1)} = \begin{bmatrix}1 & -1\\ 2 & 1\end{bmatrix}$ (rows = inputs, columns = neurons), biases $\mathbf{b}^{(1)} = [0, 1]$.
 Output weights $\mathbf{w}^{(2)} = [0.5, 2]$, bias $b^{(2)} = -1$.
 Compute the output for $\mathbf{x} = [1, 2]$.
+
+:::question-visual{src="/images/ai-ml/dl-neural/2-1-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -89,13 +92,15 @@ Hidden pre-activations: neuron 1 = 1·1 + 2·2 + 0 = **5**; neuron 2 = 1·(−1)
 ReLU: [5, 2] (both positive, unchanged).
 Output: 0.5·5 + 2·2 − 1 = 2.5 + 4 − 1 = **5.5**.
 
-#### Example 3: Why activations matter
+### Example 2.1.3: Why activations matter
 
-What would the network in Example 2 compute if it had **no** activation function in the hidden layer?
+What would the network in Example 2.1.2 compute if it had **no** activation function in the hidden layer?
+
+:::question-visual{src="/images/ai-ml/dl-neural/2-1-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
-Then output = (xW⁽¹⁾ + b⁽¹⁾)w⁽²⁾ + b⁽²⁾ = x(W⁽¹⁾w⁽²⁾) + (b⁽¹⁾w⁽²⁾ + b⁽²⁾) — just **one linear function** of x. Stacking linear layers without activations gives nothing more than a single linear layer, so it couldn't solve XOR. That's why every hidden layer needs a **non-linear activation** (next topic).
+Then output = (xW⁽¹⁾ + b⁽¹⁾)w⁽²⁾ + b⁽²⁾ = x(W⁽¹⁾w⁽²⁾) + (b⁽¹⁾w⁽²⁾ + b⁽²⁾) — just **one affine function** of x. Stacking affine layers without nonlinear activations gives nothing more than a single affine layer, so it couldn't solve XOR. That's why a model needs some **non-linear activations** (next topic).
 
 ```python
 import torch

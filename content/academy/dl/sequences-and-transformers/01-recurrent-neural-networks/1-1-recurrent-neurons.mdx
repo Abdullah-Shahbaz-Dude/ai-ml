@@ -4,9 +4,11 @@ description: "Networks with memory: how a recurrent neuron feeds its output back
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Recurrent Neurons and Layers", "Memory Cells", "Input and Output Sequences"). Written in our own words.
-
 ## Introduction
+
+Imagine listening to a sentence one word at a time. The current word is not enough to understand it; you also remember what came before. A recurrent network passes a numerical memory from one step to the next.
+
+![Previous state → next state](/images/ai-ml/dl-sequences-transformers/1-1-recurrent-neurons.svg)
 
 Many kinds of data come as **sequences**, where order matters: the words in a sentence, the notes in a melody, daily temperatures, stock prices, sensor readings from a machine. "The dog bit the man" and "the man bit the dog" contain the same words but mean very different things.
 
@@ -36,9 +38,11 @@ Crucially, the **same weights** $W_x$, $W_h$, $\mathbf{b}$ are used at **every**
 
 Because $\mathbf{h}_t$ depends on $\mathbf{h}_{t-1}$, which depends on $\mathbf{h}_{t-2}$, and so on, the hidden state is a function of **all the inputs so far**. The part of the network that keeps this state is called a **memory cell**. A simple recurrent neuron has a **short** memory in practice (topic 1.4); LSTM and GRU cells (Chapter 02) remember much longer.
 
-#### Example 1: Two steps by hand
+### Example 1: Two steps by hand
 
 A recurrent layer with **one** neuron has $w_x = 0.5$, $w_h = 0.8$, $b = 0$, and $h_0 = 0$. The inputs are $x_1 = 1$, $x_2 = 2$. Compute $h_1$ and $h_2$ (use $\tanh(0.5) \approx 0.462$, $\tanh(1.370) \approx 0.879$).
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-1-recurrent-neurons-example-1.svg" alt="wₓ=.5; wₕ=.8; h₀=0"}
 
 **Solution**
 
@@ -82,11 +86,11 @@ Notes:
 - `outputs` contains the hidden state at **every** step; `h_last` only the last one;
 - you can **stack** recurrent layers (`num_layers=2`): the first layer's outputs become the second layer's inputs.
 
-> 🎬 **Animation idea:** a single RNN box with a loop arrow. The loop "unrolls" into five boxes in a row. Words of a sentence ("the", "cat", "sat", "on", "mat") drop in one by one; a coloured memory bar passes from box to box, changing colour slightly with each new word.
-
-#### Example 2: Count the parameters
+### Example 2: Count the parameters
 
 An `nn.RNN(input_size=10, hidden_size=20)` layer: how many parameters does it have? Does it depend on the sequence length? (PyTorch uses two bias vectors, one for each of $W_x$ and $W_h$.)
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-1-recurrent-neurons-example-2.svg" alt="RNN input width 10 · hidden width 20"}
 
 **Solution**
 
@@ -124,9 +128,11 @@ model = SequenceClassifier(n_features=3, n_hidden=16, n_classes=4)
 print(model(torch.randn(8, 50, 3)).shape)        # torch.Size([8, 4])
 ```
 
-#### Example 3: Pick the type
+### Example 3: Pick the type
 
 Which input/output type fits each task? (a) Detecting whether a 10-second audio clip contains a dog bark. (b) Predicting tomorrow's temperature at every day of a year-long series. (c) Translating an English sentence into Urdu.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/1-1-recurrent-neurons-example-3.svg" alt="Choose the input/output sequence structure"}
 
 **Solution**
 

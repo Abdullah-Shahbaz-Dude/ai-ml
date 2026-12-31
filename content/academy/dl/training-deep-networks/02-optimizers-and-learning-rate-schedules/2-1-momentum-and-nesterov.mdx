@@ -4,13 +4,15 @@ description: "How adding 'velocity' to gradient descent speeds up training and s
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Momentum", "Nesterov Accelerated Gradient"). Written in our own words. See also Math for AI → Optimization tab.
-
 ## Introduction
+
+![Why can memory of past gradients make progress steadier along a narrow valley?](/images/ai-ml/dl-training-networks/2-1-momentum-and-nesterov-concept.svg)
+
+Why can memory of past gradients make progress steadier along a narrow valley?
 
 Plain gradient descent is like a careful hiker in thick fog. At every step they feel the slope under their feet and take one step downhill. They have **no memory**: each step depends only on the ground right now. On a long, gentle slope they plod slowly; in a narrow valley they bounce from one wall to the other.
 
-**Momentum** turns the hiker into a **ball rolling downhill**. The ball builds up speed in directions where the slope keeps pointing the same way, and the back-and-forth pushes from the valley walls partly cancel out. It gets to the bottom much faster.
+**Momentum** turns the hiker into a **ball rolling downhill**. The ball builds up speed in directions where the slope keeps pointing the same way, and the back-and-forth pushes from the valley walls partly cancel out. It often gets there faster, depending on learning rate and curvature.
 
 ### 2.1.1 Momentum
 
@@ -61,11 +63,11 @@ opt_plain = torch.optim.SGD(model.parameters(), lr=0.01)
 opt_momentum = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 ```
 
-> 🎬 **Animation idea:** a long, narrow elliptical valley drawn with contour lines. Plain gradient descent zig-zags between the walls and crawls forward. Momentum, shown as a rolling ball, swings a little at first, then picks up speed along the valley floor and reaches the minimum in a third of the steps.
-
-#### Example 1: Velocity builds up
+### Example 2.1.1: Velocity builds up
 
 Use one weight, $\eta = 0.1$, $\beta = 0.9$, starting velocity $m = 0$. Suppose the gradient is a constant 1 for three steps. Compute $m$ after each step.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-1-momentum-and-nesterov-example-1.svg" alt="g=1,1,1; η=0.1; β=0.9"}
 
 **Solution**
 
@@ -75,9 +77,11 @@ Use one weight, $\eta = 0.1$, $\beta = 0.9$, starting velocity $m = 0$. Suppose 
 
 The steps grow: 0.1, 0.19, 0.271, … heading towards the terminal step $0.1/(1-0.9) = 1.0$, ten times the plain step of 0.1.
 
-#### Example 2: Oscillations cancel
+### Example 2.1.2: Oscillations cancel
 
 In a narrow valley the gradient's sideways component alternates: +1, −1, +1, −1. With $\eta = 0.1$ and $\beta = 0.9$, compare the sideways step sizes of plain gradient descent and momentum after 4 steps.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-1-momentum-and-nesterov-example-2.svg" alt="g=+1,−1,+1,−1; η=0.1; β=0.9"}
 
 **Solution**
 
@@ -121,9 +125,11 @@ When is SGD with (Nesterov) momentum used today?
 
 For most other problems, and especially transformers, **AdamW** (topic 2.2) is the usual default.
 
-#### Example 3: Pick the setting
+### Example 2.1.3: Pick the setting
 
 A colleague trains a ResNet with `SGD(lr=0.1)` and no momentum. Training is slow and the loss curve is jagged. What single change would you suggest first?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-1-momentum-and-nesterov-example-3.svg" alt="SGD lr=0.1; no momentum"}
 
 **Solution**
 

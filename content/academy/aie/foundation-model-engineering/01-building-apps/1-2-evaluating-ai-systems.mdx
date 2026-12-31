@@ -2,6 +2,63 @@
 title: "1.2 Evaluating AI Systems"
 description: "Subtopics: Evaluation Criteria, Evaluation Pipelines and AI as a Judge."
 order: 2
-reference: "Huyen, AI Engineering, Ch. 3–4"
 subtopics: ["Evaluation Criteria", "Evaluation Pipelines", "AI as a Judge"]
 ---
+
+## Start with a question
+
+![Test input; Expected outcome; Observed result](/images/ai-ml/aie-foundations-serving/fme-1-2-evaluating-ai-systems-concept.svg)
+
+An answer sounds confident and fluent. How can we measure whether it actually solves the task?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.2.1 Evaluation Criteria
+
+Evaluation criteria should follow the application goal. Measure correctness, task completion, grounding, format compliance, safety, fairness, latency and cost as relevant. Accuracy alone can hide failure on rare but important cases; define acceptance criteria before looking at results. Use representative test data with difficult, ordinary and unanswerable cases.
+
+### 1.2.2 Evaluation Pipelines
+
+An evaluation pipeline runs a fixed, versioned dataset through a defined configuration, records outputs, scores deterministic checks or human-reviewed rubrics, and summarizes results by case type. Keep a separate held-out test set. Compare against a baseline with the same inputs and settings. Log failure examples and uncertainty, not only an aggregate score.
+
+### 1.2.3 AI as a Judge
+
+An AI judge may help score open-ended outputs with a clear rubric and evidence, but can be biased by answer length, ordering, style, or familiarity. Calibrate against human labels, test consistency, blind model identity where practical, and use deterministic checks for objective claims. A judge does not replace human review of consequential decisions.
+
+### Example 1.2.1: Score exact answers
+
+Three expected strings are 4,7,9; candidate returns 4,8,9. Calculate accuracy.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-2-evaluating-ai-systems-example-1.svg" alt="Expected: 4,7,9; Actual: 4,8,9; 3 cases"}
+
+**Solution**
+
+Two answers match, so exact-match accuracy is 2/3.
+
+```python
+expected=['4','7','9']; actual=['4','8','9']
+assert len(expected)==len(actual)
+accuracy=sum(a==b for a,b in zip(expected,actual))/len(expected)
+assert abs(accuracy-2/3)<1e-12
+```
+
+### Example 1.2.2: Check evaluator agreement
+
+A human labels three responses pass,fail,pass; a toy judge labels pass,pass,pass. Compute agreement.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-2-evaluating-ai-systems-example-2.svg" alt="Human: P,F,P; Judge: P,P,P; 3 cases"}
+
+**Solution**
+
+Two of three judgments agree. Inspect the differing case before trusting automatic evaluation.
+
+```python
+human=[True,False,True]; judge=[True,True,True]
+assert len(human)==len(judge)
+assert sum(a==b for a,b in zip(human,judge))==2
+assert [i for i,(a,b) in enumerate(zip(human,judge)) if a!=b]==[1]
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

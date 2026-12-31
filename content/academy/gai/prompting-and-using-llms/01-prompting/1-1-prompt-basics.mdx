@@ -2,6 +2,69 @@
 title: "1.1 Prompt Basics"
 description: "Subtopics: Instructions & Context, Roles & System Prompts and Iterating on Prompts."
 order: 1
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 6"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Instructions & Context", "Roles & System Prompts", "Iterating on Prompts"]
 ---
+
+## Start with a question
+
+Imagine asking a classmate to summarize a page. 'Help me with this' is vague; giving the audience, source and format makes the requested work easier to understand.
+
+![1.1 visual explanation](/images/ai-ml/gai-llm-core/prompting-and-using-llms-1-1-concept.svg)
+
+### 1.1.1 Instructions & Context
+
+A prompt includes the task, relevant context, format and useful constraints. Distinguish data to read from instructions to follow; for example, delimit an untrusted document and ask for facts supported by it. Clear examples and acceptance checks reduce ambiguity but cannot guarantee correctness. Keep sensitive data out unless its use is authorized.
+
+```python
+task="Extract event date"
+document="School event: 12 May"
+prompt=f"Task: {task}\nDocument:\n{document}\nReturn date only."
+assert "12 May" in prompt
+# Construct a prompt locally. No model is called.
+```
+
+### 1.1.2 Roles & System Prompts
+
+Chat APIs often distinguish higher-priority application instructions, user requests, assistant messages and tool records. Exact roles and precedence differ by platform. Put application behavior and safety boundaries in the appropriate developer/system configuration, not in untrusted user text. Do not let a quoted document or web page overwrite trusted instructions. A role field is metadata, not a security guarantee by itself.
+
+```python
+messages=[
+ {"role":"system","content":"Answer using supplied evidence."},
+ {"role":"user","content":"Document: Event is on 12 May. Extract date."}]
+assert messages[0]["role"]=="system"
+# Illustrative local message schema, not a specific API request.
+```
+
+### 1.1.3 Iterating on Prompts
+
+Start with a small representative evaluation dataset, define what good means, then change one prompt element at a time. Compare accuracy, format adherence, failure modes, latency and cost; test on held-out examples to avoid tailoring only to the same cases. When uncertain, allow abstention and validation rather than coercing an unsupported answer.
+
+```python
+expected=["12 May","unknown","3 June"]
+outputs_v1=["12 May","9 May","3 June"]
+outputs_v2=["12 May","unknown","3 June"]
+def score(out):return sum(a==b for a,b in zip(expected,out))/len(expected)
+assert score(outputs_v2)>score(outputs_v1)
+# Hand-written mock responses, not model benchmark results.
+```
+
+### Example 1.1.1: Apply what you learned
+
+Write an instruction for extracting the event date and place from a notice, returning unknown for missing values. The notice says 'Workshop: 4 June' only.
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/prompting-and-using-llms-1-1-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Separate task from notice; require only supported facts and unknown for missing fields. A valid mock output contains the date and an unknown place. Check the actual response against the source.
+
+```python
+import json
+out=json.loads('{"date":"4 June","place":"unknown"}')
+assert out["date"]=="4 June" and out["place"]=="unknown"
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

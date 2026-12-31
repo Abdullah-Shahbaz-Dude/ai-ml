@@ -2,6 +2,74 @@
 title: "2.2 Attention in LLMs"
 description: "Subtopics: Causal Self-Attention, Multi-Head & Grouped-Query Attention and KV Cache."
 order: 2
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 3"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Causal Self-Attention", "Multi-Head & Grouped-Query Attention", "KV Cache"]
 ---
+
+## Start with a question
+
+When reading a sentence, a token can use earlier words to decide what it means. Causal attention computes which earlier positions contribute, and blocks access to future positions during generation.
+
+![2.2 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-2-2-concept.svg)
+
+### 2.2.1 Causal Self-Attention
+
+Queries, keys and values are learned projections of hidden states. Scaled attention computes softmax(QKᵀ/√d_k + M)V; a causal mask M assigns −infinity to prohibited future positions before softmax. Each attention row sums to one over allowed keys. The result is a weighted mix of value vectors, not a guaranteed explanation of model reasoning. PyTorch's scaled_dot_product_attention can do this efficiently.
+
+```python
+import torch
+q=k=torch.tensor([[1.,0.],[0.,1.]])
+v=torch.tensor([[2.,0.],[0.,4.]])
+scores=q@k.T/(2**.5)
+mask=torch.ones(2,2,dtype=torch.bool).tril()
+weights=scores.masked_fill(~mask,float("-inf")).softmax(-1)
+out=weights@v
+assert weights[0,1]==0 and torch.allclose(out[0],v[0])
+```
+
+### 2.2.2 Multi-Head & Grouped-Query Attention
+
+Multi-head attention uses several query, key and value projections so the model can learn different relationships. Concatenate head outputs and project back to the hidden dimension. Grouped-query attention uses more query heads than key/value heads, with groups of queries sharing K/V; it reduces stored K/V states and often improves decode efficiency. Multi-query attention is the one-KV-head extreme. Head counts and head dimensions must be compatible.
+
+```python
+import torch
+from torch.nn.functional import scaled_dot_product_attention
+q=torch.randn(1,4,3,2)
+k=torch.randn(1,2,3,2)
+v=torch.randn(1,2,3,2)
+# Explicit K/V replication illustrates two query heads per group.
+out=scaled_dot_product_attention(q,k.repeat_interleave(2,dim=1),v.repeat_interleave(2,dim=1),is_causal=True)
+assert out.shape==(1,4,3,2)
+```
+
+### 2.2.3 KV Cache
+
+In autoregressive decoding, cached keys and values from previous tokens can be reused because causal earlier hidden states do not depend on future tokens. The new query attends to stored K/V plus the current token's K/V. This avoids recomputing past projections but cache memory grows with sequence length, layers, KV heads, head dimension, batch size and dtype. Approximate bytes = 2×B×L×T×Hkv×D×bytes. Cache position and masks must handle past tokens correctly.
+
+```python
+B,L,T,Hkv,D,b=1,4,128,2,16,2
+cache_bytes=2*B*L*T*Hkv*D*b
+assert cache_bytes==65536
+# This counts keys and values only, not allocator or other model memory.
+```
+
+### Example 2.2.1: Apply what you learned
+
+In a 3-token causal attention mask, can position 2 read positions 1, 2 and 3? Draw allowed entries for all rows.
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-2-2-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Position 2 can read 1 and 2, but not 3. The lower-triangular boolean matrix expresses this for every row.
+
+```python
+import torch
+mask=torch.ones(3,3,dtype=torch.bool).tril()
+assert mask[1].tolist()==[True,True,False]
+assert mask.sum()==6
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

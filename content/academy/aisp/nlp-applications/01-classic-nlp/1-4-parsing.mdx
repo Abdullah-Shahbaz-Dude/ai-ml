@@ -2,6 +2,50 @@
 title: "1.4 Parsing"
 description: "Subtopics: Constituency Parsing, Dependency Parsing and Uses of Parsing."
 order: 4
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 18–19"
 subtopics: ["Constituency Parsing", "Dependency Parsing", "Uses of Parsing"]
 ---
+
+## Start with a familiar problem
+
+A sentence is more than a list of words. “The little bird sings” contains a phrase describing a bird and an action. Parsing makes these relationships explicit.
+
+![A sentence has internal structure](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp04-intro.svg)
+
+### 1.4.1 Constituency Parsing
+
+A constituency tree groups words into phrases (noun phrase, verb phrase and so on). A parent groups its children; grammar productions define allowed structure. A sentence may have several plausible trees. Statistical or neural parsers score alternatives rather than asserting a unique truth.
+
+### 1.4.2 Dependency Parsing
+
+A dependency graph connects a head word with dependent words such as its subject, object or modifiers. Many schemes represent a directed rooted tree, with one head per non-root word. Some enhanced dependency schemes allow extra edges. Distinguish grammatical relations from semantic roles.
+
+### 1.4.3 Uses of Parsing
+
+Parsing can help relation extraction, question generation, grammar analysis and precise search. Errors propagate into later tasks, so evaluate using annotated examples and preserve uncertainty. Some modern end-to-end models perform tasks without explicit parse trees but still benefit from structured evaluation.
+
+### Example 1.4.1: Work through a small case
+
+For “The bird sings”, represent sings as root, bird as its subject and The as the determiner attached to bird.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp04-setup.svg" alt="Given syntactic relations"}
+
+**Solution**
+
+The dependency representation uses zero-based token indices and a special root marker -1. This is one conventional analysis.
+
+```python
+words=["The","bird","sings"]
+heads=[1,2,-1]
+labels=["det","nsubj","root"]
+assert words[heads[0]]=="bird"
+assert words[heads[1]]=="sings"
+assert heads.count(-1)==1
+```
+
+### Example 1.4.2: Check your understanding
+
+Why is a parse tree not always unique?
+
+**Solution**
+
+Different grammatical analyses can fit an ambiguous sentence; context helps select the intended interpretation.

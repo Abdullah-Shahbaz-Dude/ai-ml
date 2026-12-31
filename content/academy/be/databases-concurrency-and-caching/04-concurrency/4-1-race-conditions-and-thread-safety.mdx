@@ -2,32 +2,65 @@
 title: "4.1 Race Conditions & Thread Safety"
 description: "Subtopics: Race Conditions and Thread Safety."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
 subtopics: ["Race Conditions", "Thread Safety"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Counter = 0; Worker A reads 0; Worker B reads 0](/images/ai-ml/be-databases-concurrency-caching/4-1-race-conditions-and-thread-safety-concept.svg)
+
+Two requests read the same counter before either writes. Why might two increments become just one?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 4.1.1 Race Conditions
 
-Shared mutable state without sync.
-
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+A race condition occurs when a result depends on relative timing of concurrent operations. A read-modify-write sequence can lose updates when another actor changes the value between read and write. A race can happen across threads, async tasks, processes or distributed requests. Python's runtime implementation is not a guarantee that an entire compound operation is atomic.
 
 ### 4.1.2 Thread Safety
 
-Two threads increment a counter: you can lose an update. Maps, lists, and “simple” caches are usual suspects.
+Thread-safe design preserves invariants when threads interact. Prefer immutable or per-request data; synchronize shared state with suitable locks or concurrent data structures. In async code, await points can interleave operations; use asyncio synchronization only within its event-loop context. Process-local locks do not protect a distributed database: use transactions, atomic statements and constraints at the actual shared resource. Avoid holding locks over slow operations.
 
-#### Why it matters
+### Example 4.1.1: Reproduce a lost update
 
-Races pass tests and fail in prod. They corrupt money and sessions.
+Two workers both read zero and then each writes the read value plus one. Simulate the interleaving deterministically.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-1-race-conditions-and-thread-safety-example-1.svg" alt="Read A=0; Read B=0; Both increment"}
 
-Prefer immutability and per-request state. Use concurrent structures or a single-threaded event loop carefully. Do not share a DB connection across threads.
+**Solution**
+
+Both writes produce 1; one increment is lost. This is a deterministic schedule rather than a probabilistic threading test.
+
+```python
+counter=0
+a=counter; b=counter
+counter=a+1; counter=b+1
+assert counter==1
+```
+
+### Example 4.1.2: Protect a local counter
+
+Two threads increment a local counter 100 times each under a lock.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-1-race-conditions-and-thread-safety-example-2.svg" alt="Thread A: 100; Thread B: 100; Shared counter"}
+
+**Solution**
+
+Place the read-modify-write operation under one lock. The final counter is 200.
+
+```python
+from threading import Thread,Lock
+lock=Lock(); counter=0
+def work():
+    global counter
+    for _ in range(100):
+        with lock: counter+=1
+threads=[Thread(target=work) for _ in range(2)]
+for t in threads:t.start()
+for t in threads:t.join()
+assert counter==200
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

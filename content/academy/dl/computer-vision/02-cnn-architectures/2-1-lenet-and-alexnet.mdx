@@ -4,11 +4,11 @@ description: "The two networks that started it all: LeNet-5, which read handwrit
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("CNN Architectures": LeNet-5, AlexNet). Written in our own words.
-
 ## Introduction
 
-Every modern vision network is built from the same pieces you met in Chapter 01: convolutions, activations, pooling and a classifier at the end. **Architectures** differ in how they **arrange** those pieces. Studying the famous ones is like studying classic buildings in architecture school: each solved a real problem, and their ideas are reused everywhere.
+Early CNNs learned to recognise handwritten digits. Later CNNs scaled the same basic ingredients to larger images and more classes. Trace how convolution and pooling change the size of a representation.
+
+![LeNet-style chain](/images/ai-ml/dl-vision/2-1-concept.svg)
 
 This topic covers the two pioneers. **LeNet-5** showed that a CNN trained with backpropagation could read handwriting reliably. **AlexNet**, twenty years later, showed that a much bigger CNN, trained on a GPU with lots of data, could beat every other method at recognizing everyday objects by a huge margin.
 
@@ -53,11 +53,11 @@ print(lenet(x).shape, sum(p.numel() for p in lenet.parameters()))       # torch.
 
 On MNIST, a LeNet-style network reaches about **99%** accuracy.
 
-> 🎬 **Animation idea:** a handwritten "7" enters LeNet. Six small feature maps light up with its strokes, then shrink after pooling; sixteen smaller maps follow, then flatten into a column of dots that funnels into ten output bars, with the "7" bar rising highest.
-
-#### Example 1: Follow the shapes
+### Example 1: Follow the shapes
 
 Starting from a 1 × 28 × 28 image with LeNet's layers above (first conv with padding 2), verify that the flattened size before the first dense layer is 400.
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-1-example-1.svg" alt="LeNet shapes"}
 
 **Solution**
 
@@ -97,21 +97,27 @@ What made it work, and what it introduced or popularized:
 
 The lesson of AlexNet was bigger than its specific design: with **enough data, enough compute and a few training tricks**, learned features beat decades of hand-engineered ones. In the following years, every winner of the competition was a deeper CNN (topics 2.2–2.3), and by 2015 the error had dropped below the estimated human error of about 5%.
 
-#### Example 2: First-layer parameters
+### Example 2: First-layer parameters
 
 AlexNet's first layer applies 96 filters of size 11 × 11 to 3-channel input. How many parameters does it have?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-1-example-2.svg" alt="AlexNet first layer"}
 
 **Solution**
 
 Per filter: $11 \times 11 \times 3 = 363$ weights + 1 bias = 364. Total: $96 \times 364 = $ **34,944** parameters.
 
-#### Example 3: Where are the parameters?
+### Example 3: Where are the parameters?
 
 AlexNet's first dense layer takes $256 \times 6 \times 6 = 9{,}216$ inputs and has 4,096 neurons. How many weights is that, and what does it tell you?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-1-example-3.svg" alt="Dense layer weights"}
 
 **Solution**
 
 $9{,}216 \times 4{,}096 \approx 37.7$ million weights, more than half of AlexNet's ~60 million parameters in **one** layer. The convolutional layers, which do most of the visual "work", have only a few million. This is why later architectures replaced big dense heads with **global average pooling** (topic 1.4).
+
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
 
 ```python
 from torchvision import models
@@ -133,3 +139,15 @@ print(f"total {total/1e6:.1f}M, dense head {dense/1e6:.1f}M")
 > - **AlexNet** (2012) won ImageNet by a huge margin with ReLU, GPUs, dropout, augmentation and lots of data; ~60M parameters.
 > - Most of AlexNet's parameters sit in its dense layers, a weakness later fixed by global average pooling.
 > - The "ImageNet moment" showed that learned features beat hand-engineered ones given enough data and compute.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch import nn
+net=nn.Sequential(nn.Conv2d(1,6,5,padding=2),nn.AvgPool2d(2),nn.Conv2d(6,16,5),nn.AvgPool2d(2),nn.Flatten())
+assert net(torch.zeros(1,1,28,28)).shape==(1,400)
+```

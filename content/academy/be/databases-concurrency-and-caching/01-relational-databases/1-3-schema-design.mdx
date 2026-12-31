@@ -2,77 +2,67 @@
 title: "1.3 Schema Design"
 description: "Subtopics: ERD, Normalization and Normalization."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 2"
 subtopics: ["ERD", "Normalization", "Normalization"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 2. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Student(id); Enrollment(student_id, course_id); Course(id)](/images/ai-ml/be-databases-concurrency-caching/1-3-schema-design-concept.svg)
+
+A student can take multiple courses, and a course has many students. How should the database represent this relationship?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 1.3.1 ERD
 
-Entity-relationship diagrams for design.
-
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+An entity-relationship diagram (ERD) represents tables, their key fields and cardinality (one-to-one, one-to-many or many-to-many). A primary key uniquely identifies a row; a foreign key refers to an existing key in another table. A many-to-many association uses a junction table, often with a composite unique key over both foreign keys. Define nullability, uniqueness and delete behavior to match business requirements.
 
 ### 1.3.2 Normalization
 
-Reduce redundancy in schemas.
-
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+Normalization organizes facts according to dependencies to reduce update, insertion and deletion anomalies. In first normal form, column values are atomic for the chosen relational domains. In second normal form, no non-prime attribute depends on just part of a candidate key. Candidate keys may be composite; a single-column primary key alone does not eliminate all other dependency issues.
 
 ### 1.3.3 Normalization
 
-Normalization is the process of organizing a database to reduce **redundancy** (repeating data) and improve **data integrity** (making sure data is accurate).
+Third normal form requires each nontrivial functional dependency X→A to have X as a superkey, or A as a prime attribute. A common violation is storing course title repeatedly in enrollment rows when title depends on course ID rather than the enrollment key. Decompose without losing facts; preserve dependencies where feasible. Deliberate denormalization can aid measured workloads, but it requires maintenance and consistency rules.
 
-Think of it like cleaning a messy room: instead of throwing everything into one giant box, you put clothes in the dresser, books on the shelf, and tools in the garage. In a database, we do this using "Normal Forms."
+### Example 1.3.1: Join students and courses
 
----
+Ali enrolls in Math and Physics. Create tables and retrieve course names through the junction table.
 
-#### The Core Concept: The "Key" Rule
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-3-schema-design-example-1.svg" alt="Ali: 1; Math: 10; Physics: 11; Enrollments: (1,10),(1,11)"}
 
-There is a famous saying in database design:
+**Solution**
 
-> "Every non-key attribute must provide a fact about **the key, the whole key, and nothing but the key** (so help me Codd)."
+The junction table records two distinct assignments; names live in their own tables.
 
----
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('PRAGMA foreign_keys=ON')
+c.executescript('CREATE TABLE students(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE courses(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE enrollment(student_id INTEGER REFERENCES students(id),course_id INTEGER REFERENCES courses(id),PRIMARY KEY(student_id,course_id));')
+c.execute('INSERT INTO students VALUES (?,?)',(1,'Ali'));c.executemany('INSERT INTO courses VALUES (?,?)',[(10,'Math'),(11,'Physics')]);c.executemany('INSERT INTO enrollment VALUES (?,?)',[(1,10),(1,11)])
+assert c.execute('SELECT courses.name FROM enrollment JOIN courses ON courses.id=enrollment.course_id WHERE student_id=? ORDER BY courses.id',(1,)).fetchall()==[('Math',),('Physics',)]
+c.close()
+```
 
-#### The Three Main Stages (Normal Forms)
+### Example 1.3.2: Change course title once
 
-#### 1NF: Atomic Data
+Two enrollments refer to course 10. Change its title from Math to Algebra in a toy normalized database.
 
-Every cell in your table must contain only **one** value. No lists or multiple items in a single box.
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-3-schema-design-example-2.svg" alt="Course 10: Math; Enrollment A → 10; Enrollment B → 10"}
 
-- **The Problem:** Storing "Physics, Math" in a single `Subjects` column.
-- **The Fix:** Split them into separate rows so every entry is atomic.
+**Solution**
 
-#### 2NF: No Partial Dependencies
+Update one course row; both enrollment joins reflect the new title.
 
-This applies if you have a composite key (a primary key made of two columns). Every other column must depend on **both** parts of that key.
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.executescript('CREATE TABLE courses(id INTEGER PRIMARY KEY,title TEXT); CREATE TABLE enrollment(student TEXT,course INTEGER);')
+c.execute('INSERT INTO courses VALUES (?,?)',(10,'Math'));c.executemany('INSERT INTO enrollment VALUES (?,?)',[('Ali',10),('Sara',10)])
+c.execute('UPDATE courses SET title=? WHERE id=?',('Algebra',10))
+assert c.execute('SELECT title FROM enrollment JOIN courses ON course=id ORDER BY student').fetchall()==[('Algebra',),('Algebra',)]
+c.close()
+```
 
-- **The Problem:** A table with `Student_ID`, `Course_ID`, and `Course_Location`. The location depends only on `Course_ID`.
-- **The Fix:** Move `Course_ID` and `Course_Location` to their own table.
+## Check your understanding
 
-#### 3NF: No Transitive Dependencies
-
-A column should not depend on another column that isn't the primary key.
-
-- **The Problem:** A table with `Student_ID`, `Zip_Code`, and `City`. The `City` depends on the `Zip_Code`.
-- **The Fix:** Create a separate table for zip codes and cities.
-
----
-
-#### When to Stop?
-
-In the real world, most developers stop at **3NF**. Going further (BCNF / 4NF) is usually unnecessary for standard web applications.
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

@@ -2,32 +2,63 @@
 title: "1.2 PostgreSQL & MySQL"
 description: "Subtopics: PostgreSQL and MySQL."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications"
 subtopics: ["PostgreSQL", "MySQL"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Application; SQL database; Rows + transactions](/images/ai-ml/be-databases-concurrency-caching/1-2-postgresql-and-mysql-concept.svg)
+
+You have a relational app and need to choose a production database. What is shared between PostgreSQL and MySQL, and what differs?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 1.2.1 PostgreSQL
 
-Relational database for production backends.
-
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+PostgreSQL is a relational database server supporting SQL, constraints, indexes, transactions and advanced extensible types. It can be deployed self-managed or as a managed service. Use a compatible database driver with pooled connections and parameterized SQL. PostgreSQL-specific extensions and SQL dialects can make migrations less portable. SQLite is used only as a local teaching stand-in here.
 
 ### 1.2.2 MySQL
 
-Widely used relational database.
+MySQL is also a relational database server; the InnoDB storage engine provides transactions and referential integrity in typical production setups. PostgreSQL and MySQL differ in SQL syntax, data types, default transaction isolation/configuration, query planners, administrative tools and extensions. Choose by workload, team skills, required features and operational requirements. Test dialect-specific migrations, driver behavior, comparison rules and constraints against the actual approved engine.
 
-#### Why it matters
+### Example 1.2.1: Practice portable SQL
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+In local SQLite, create a products table and retrieve items with price above 20.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-2-postgresql-and-mysql-example-1.svg" alt="Pen 10; Book 30; Price &gt;20"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+SQL filtering is a shared concept; SQLite does not prove dialect-specific compatibility.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.execute('CREATE TABLE products(name TEXT,price INTEGER)')
+c.executemany('INSERT INTO products VALUES (?,?)',[('Pen',10),('Book',30)])
+assert c.execute('SELECT name FROM products WHERE price>?',(20,)).fetchall()==[('Book',)]
+c.close()
+```
+
+### Example 1.2.2: Verify a uniqueness rule
+
+A model requires unique usernames. Test the rule against a toy table, not a live service.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-2-postgresql-and-mysql-example-2.svg" alt="Username: ali; Username: ali again; Unique constraint"}
+
+**Solution**
+
+A unique constraint rejects a duplicate. Production drivers and collation behavior need engine-specific tests.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:');c.execute('CREATE TABLE users(name TEXT UNIQUE)');c.execute('INSERT INTO users VALUES (?)',('ali',))
+try: c.execute('INSERT INTO users VALUES (?)',('ali',)); raise AssertionError('duplicate accepted')
+except sqlite3.IntegrityError: pass
+assert c.execute('SELECT COUNT(*) FROM users').fetchone()[0]==1
+c.close()
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

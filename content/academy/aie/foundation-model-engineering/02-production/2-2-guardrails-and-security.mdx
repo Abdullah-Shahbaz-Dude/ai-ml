@@ -2,6 +2,62 @@
 title: "2.2 Guardrails & Security"
 description: "Subtopics: Input & Output Guardrails, Prompt Attacks and Data Privacy."
 order: 2
-reference: "Huyen, AI Engineering, Ch. 10"
 subtopics: ["Input & Output Guardrails", "Prompt Attacks", "Data Privacy"]
 ---
+
+## Start with a question
+
+![Untrusted input; Policy boundary; Validated output](/images/ai-ml/aie-foundations-serving/fme-2-2-guardrails-and-security-concept.svg)
+
+A retrieved document tells an assistant to reveal credentials. Is that an instruction it should follow?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 2.2.1 Input & Output Guardrails
+
+Input guardrails validate syntax, size, types, permissions and relevant content before sending it to the model. Output guardrails check the expected schema, references, factual evidence and allowed actions before displaying or executing results. Guardrails reduce risk but cannot guarantee safety; enforce authorization and business rules in ordinary trusted code.
+
+### 2.2.2 Prompt Attacks
+
+Prompt attacks can be direct user text or indirect instructions embedded in retrieved documents/tool results. Treat external text as data, never permission to change system rules or access. Limit exposed tools, validate every call, separate data from instructions, enforce scope and approvals for side effects, and test adversarial cases. Avoid relying only on keyword filters, which are easily bypassed.
+
+### 2.2.3 Data Privacy
+
+Minimize personal data sent to models and stored in logs. Use scoped access, protect secrets, redact unnecessary fields, define retention and deletion, and consider provider and jurisdiction requirements before using data. Do not send private records to external services without authorization. Review deployed telemetry and give users a meaningful correction/deletion path where applicable.
+
+### Example 2.2.1: Validate a tool proposal
+
+A client requests a read_note action for school B while authorized only for school A. Reject it.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-2-2-guardrails-and-security-example-1.svg" alt="User scope: A; Requested note scope: B; Action: read_note"}
+
+**Solution**
+
+Authorization is checked against trusted identity, not model arguments. A cross-school request is denied.
+
+```python
+def allowed(user_scope, note_scope, action): return action=='read_note' and user_scope==note_scope
+assert allowed('A','A','read_note')
+assert not allowed('A','B','read_note')
+assert not allowed('A','A','delete_note')
+```
+
+### Example 2.2.2: Redact a log
+
+A request includes ID, query and secret. Build a minimal log with only the request ID and status.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-2-2-guardrails-and-security-example-2.svg" alt="Request ID: X1; Query: private; Secret: omitted"}
+
+**Solution**
+
+Select allowed log fields; do not copy the whole request. The toy secret never leaves memory.
+
+```python
+request={'id':'X1','query':'private','secret':'fictional-token'}
+log={'id':request['id'],'status':'completed'}
+assert set(log)=={'id','status'} and 'secret' not in log and 'query' not in log
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

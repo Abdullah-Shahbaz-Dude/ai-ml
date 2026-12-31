@@ -4,13 +4,11 @@ description: "Controlling what a GAN generates with labels, and translating one 
 order: 4
 ---
 
-> **Book reference:** Beyond the book (Géron mentions conditional GANs in Ch. 17). Written in our own words.
-
 ## Introduction
 
-An ordinary GAN generates random samples: you can't ask it for "a 7" or "a cat". A **conditional GAN** takes an extra input, a **condition**, that tells it what to generate. The condition can be a class label, a text description, or even a whole **image**.
+Ask a generator to produce a particular digit rather than any digit. It now needs both random input and an instruction. A conditional discriminator checks whether the output matches the instruction as well as looking real.
 
-When the condition is an image, we get **image-to-image translation**: turning a sketch into a photo, a map into a satellite view, a daytime scene into night, a horse into a zebra. Think of a skilled illustrator who's handed a rough pencil outline and asked to produce a finished, coloured painting that keeps the same composition. The outline is the condition; the illustrator is the generator.
+![Noise and a requested label guide generation](/images/ai-ml/dl-gen-frontier/gen-08-intro.svg)
 
 ### 2.4.1 Conditional GANs
 
@@ -59,11 +57,11 @@ Training is the same loop as in topic 2.1, with the real examples' labels passed
 
 A related design, **AC-GAN** (auxiliary classifier GAN), has the discriminator also **predict the class** of each example, adding a classification loss for both networks.
 
-> 🎬 **Animation idea:** a grid of generated digits: rows are different noise vectors, columns are the condition label 0–9. Each column shows the same digit in different "handwriting styles" (from the noise), and each row keeps the same style across all ten digits.
-
-#### Example 1: The discriminator's job
+### Example 2.4.1: The discriminator's job
 
 A conditional GAN is asked for a "dog" and produces a very realistic cat. What should the conditional discriminator say, and why does that matter?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-08-ex1.svg" alt="The requested animal and actual result differ"}
 
 **Solution**
 
@@ -113,21 +111,25 @@ _, _, cyc = cycle_losses(G_xy, G_yx, x, y)
 print(round(cyc.item(), 3))
 ```
 
-#### Example 2: Paired or unpaired?
+### Example 2.4.2: Paired or unpaired?
 
 Which method fits each task? (a) You have 5,000 pairs of satellite images and the matching map tiles. (b) You have 3,000 summer landscape photos and 3,000 winter landscape photos of **different** places. (c) You want to generate handwritten digits of a requested class.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-08-ex2.svg" alt="Three datasets"}
 
 **Solution**
 
 (a) **pix2pix** (paired data). (b) **CycleGAN** (unpaired domains). (c) A **conditional GAN** with class labels.
 
-#### Example 3: Why both losses in pix2pix?
+### Example 2.4.3: Why both losses in pix2pix?
 
 What goes wrong if pix2pix is trained with only the L1 loss? With only the adversarial loss?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-08-ex3.svg" alt="Two objectives examine the generated image"}
+
 **Solution**
 
-- **L1 only**: outputs are close to the target on average but **blurry**, because averaging several plausible answers minimizes L1 (e.g. uncertain textures become smooth).
+- **L1 only**: outputs are close to the target on average but **blurry**, because a conditional median minimizes pointwise L1 while a conditional mean minimizes squared loss; either may smooth uncertain details (e.g. uncertain textures become smooth).
 - **Adversarial only**: outputs look realistic and sharp but may **not match** the input's content (e.g. a building with different windows from the input layout).
 
 Together, the L1 term enforces the correct content and the adversarial term enforces realism.

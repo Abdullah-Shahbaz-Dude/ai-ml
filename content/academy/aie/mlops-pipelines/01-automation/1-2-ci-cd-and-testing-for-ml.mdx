@@ -2,6 +2,88 @@
 title: "1.2 CI/CD & Testing for ML"
 description: "Subtopics: Testing Data & Models, CI for ML and Continuous Delivery."
 order: 2
-reference: "Treveil et al., Introducing MLOps"
 subtopics: ["Testing Data & Models", "CI for ML", "Continuous Delivery"]
 ---
+
+## Introduction
+
+Before a new delivery-time model reaches users, a team checks whether its input schema still matches, its predictions are reasonable and its held-out results meet a baseline. Automated tests can catch surprises before the deployment stage.
+
+![CI checks code and data before any release](/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-2-ci-cd-and-testing-for-ml.svg)
+
+### 1.2.1 Testing Data & Models
+
+Data tests check type, ranges, missingness, duplicate keys and required fields. Model tests check input/output shape, finite predictions, known examples, subgroup behavior and performance against a fixed baseline. Fit preprocessing on training data only. A test suite can pass while a model still fails real-world scenarios; acceptance requires representative evaluation and risk-specific guardrails. Synthetic tests are safe for validating mechanics; they are not evidence of production accuracy.
+
+### Example 1: Work through the decision
+
+The delivery feature minutes should be nonnegative. One incoming row has a negative value, and the candidate produces a NaN. Which tests should fail?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-2-ci-cd-and-testing-for-ml-example-1.svg" alt="Data constraint and finite-output check"}
+
+**Solution**
+
+The data range check and model finite-output check. Both must fail before acceptance.
+
+```python
+import math
+def valid_data(values):
+    return bool(values) and all(type(x) in (int,float) and math.isfinite(x) and x>=0 for x in values)
+def valid_predictions(pred,expected):
+    return len(pred)==expected and all(math.isfinite(v) for v in pred)
+assert valid_data([12,18])
+assert not valid_data([12,-2])
+assert not valid_predictions([float("nan")],1)
+assert not valid_predictions([15],2)
+```
+
+### 1.2.2 CI for ML
+
+Continuous integration automatically runs checks when changes are proposed. A typical workflow verifies formatting/type checks, unit tests, feature/label schemas, a tiny training smoke test and reproducibility on fixtures. Use separately scheduled heavier evaluation when necessary. Pin tool versions and run untrusted code with restricted credentials and access; a pull request should not gain production secrets. The simple local gate below is a simulation of pass/fail logic, not a hosted CI workflow.
+
+### Example 2: Work through the decision
+
+A code test passes, data validation passes, but held-out evaluation fails the minimum performance threshold. Is the change ready for the next release stage?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-2-ci-cd-and-testing-for-ml-example-2.svg" alt="Three check results determine eligibility"}
+
+**Solution**
+
+No. The failed quality criterion blocks promotion even though the code runs.
+
+```python
+def ci_gate(checks):
+    required={"code","data","evaluation"}
+    return required<=checks.keys() and all(checks[k] is True for k in required)
+assert ci_gate({"code":True,"data":True,"evaluation":True})
+assert not ci_gate({"code":True,"data":True,"evaluation":False})
+assert not ci_gate({"code":True,"data":True})
+```
+
+### 1.2.3 Continuous Delivery
+
+Continuous delivery keeps a tested candidate ready to release; continuous deployment can automatically push qualified changes under explicit policies. In ML, code, model artifacts and data lineage must be paired. Register the exact candidate hash and its evaluation report, then validate in a safe environment before controlled rollout. Plan for rollback or a safe fallback; verify that older model/input contracts remain compatible. Never allow an exercise or a CI test to modify real infrastructure. The following release decision is an in-memory simulation.
+
+### Example 3: Work through the decision
+
+A candidate has slightly better average error but violates a latency guardrail. Should it replace the current model?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-2-ci-cd-and-testing-for-ml-example-3.svg" alt="1=passed, 0=failed; release needs both"}
+
+**Solution**
+
+No. Passing only average accuracy is insufficient; all prespecified release conditions must pass.
+
+```python
+def ready(report):
+    return (report["mae"]<=report["baseline_mae"]
+            and report["p95_ms"]<=report["max_p95_ms"]
+            and report["approved"] is True)
+assert ready(dict(mae=4,baseline_mae=5,p95_ms=80,max_p95_ms=100,approved=True))
+assert not ready(dict(mae=4,baseline_mae=5,p95_ms=150,max_p95_ms=100,approved=True))
+assert not ready(dict(mae=4,baseline_mae=5,p95_ms=80,max_p95_ms=100,approved=False))
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

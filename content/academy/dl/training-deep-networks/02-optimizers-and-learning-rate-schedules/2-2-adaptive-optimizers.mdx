@@ -4,9 +4,11 @@ description: "Optimizers that give every parameter its own learning rate: AdaGra
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("AdaGrad", "RMSProp", "Adam", "AdamW", "Optimizer comparison"). Written in our own words.
-
 ## Introduction
+
+![Can each weight use a different effective step size based on its own past gradients?](/images/ai-ml/dl-training-networks/2-2-adaptive-optimizers-concept.svg)
+
+Can each weight use a different effective step size based on its own past gradients?
 
 A network has millions of parameters, and they don't all need the same step size. Some weights see large, frequent gradients (e.g. connected to common features); others see tiny or rare gradients (e.g. connected to rare words). One single learning rate is too big for the first group and too small for the second.
 
@@ -80,11 +82,11 @@ for name, opt in optimizers.items():
     print(name, opt.defaults["lr"])
 ```
 
-> 🎬 **Animation idea:** four balls race down the same elongated, tilted loss surface: plain SGD crawls; momentum swings; RMSProp heads more directly to the minimum; Adam combines both, curving smoothly and arriving first. A side panel shows each parameter's effective learning rate as a coloured bar shrinking or growing.
-
-#### Example 1: Adam's first step
+### Example 2.2.1: Adam's first step
 
 At step $t = 1$, one parameter has gradient $g = 0.5$. Use $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\eta = 0.001$, $\varepsilon \approx 0$. Compute the update.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-2-adaptive-optimizers-example-1.svg" alt="g=0.5; β₁=0.9; β₂=0.999; η=0.001"}
 
 **Solution**
 
@@ -94,9 +96,11 @@ At step $t = 1$, one parameter has gradient $g = 0.5$. Use $\beta_1 = 0.9$, $\be
 
 The parameter moves by **0.001** (against the gradient), exactly $\eta$, regardless of the gradient's scale. Try $g = 50$: $\hat{m} = 50$, $\sqrt{\hat{s}} = 50$, same step of 0.001. That's Adam's scale invariance.
 
-#### Example 2: Why bias correction?
+### Example 2.2.2: Why bias correction?
 
 Without bias correction, what would the first-step $m$ and $\sqrt{s}$ be in Example 1, and what would the step be?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-2-adaptive-optimizers-example-2.svg" alt="Step 1; omit bias correction"}
 
 **Solution**
 
@@ -121,9 +125,11 @@ A practical starting point:
 
 **Memory note:** Adam/AdamW store $\mathbf{m}$ and $\mathbf{s}$ for every parameter, so the optimizer state is **twice** the size of the model. For billion-parameter models that's significant (topic 6.3).
 
-#### Example 3: Memory cost
+### Example 2.2.3: Memory cost
 
 A model has 100 million parameters stored as 32-bit floats (4 bytes each). How much memory do the weights take, and how much extra does AdamW's state need?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/2-2-adaptive-optimizers-example-3.svg" alt="100M parameters; 4 bytes each"}
 
 **Solution**
 

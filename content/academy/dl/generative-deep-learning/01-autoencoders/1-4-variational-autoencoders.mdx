@@ -4,15 +4,11 @@ description: "Autoencoders that can generate new data: encoding each input as a 
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Variational Autoencoders", "Generating Fashion MNIST Images"). Written in our own words.
-
 ## Introduction
 
-A regular autoencoder's decoder can turn codes into images, so why not generate **new** images by feeding it **random** codes? Try it and you mostly get garbage. The encoder places training examples at scattered points in the latent space with big empty gaps between them, and the decoder has never learned what to do in those gaps.
+A normal autoencoder gives each input one fixed code. A variational autoencoder instead predicts a distribution and samples a code from it. Learning a well-organized latent space lets us generate new examples by sampling.
 
-The **variational autoencoder (VAE)** (Kingma and Welling, 2013) fixes this. It encodes each input not as a single point but as a small **cloud** (a probability distribution), and it pushes all those clouds to overlap and fill a simple, well-known region, a standard normal distribution. The latent space becomes **smooth and continuous**: every point decodes into something plausible, and nearby points decode into similar things. Then generating new data is easy: sample a random point and decode it.
-
-Think of a map where every city is not a dot but a blurred patch, and all patches are gently pulled towards the centre of the map until they overlap. Now there are no blank regions: wherever you drop a pin, you're in or between familiar places.
+![An encoder predicts a distribution, then a sample is decoded](/images/ai-ml/dl-gen-frontier/gen-04-intro.svg)
 
 ### 1.4.1 Latent Distributions
 
@@ -41,9 +37,11 @@ First draw standard normal noise $\boldsymbol\varepsilon$ (which doesn't depend 
 
 Think of it as: instead of asking the encoder to "throw a die" (not differentiable), we throw the die ourselves and ask the encoder only "where should I move and how much should I stretch the result?".
 
-#### Example 1: Sample a code
+### Example 1.4.1: Sample a code
 
 The encoder outputs $\mu = (1.0, -0.5)$ and $\log\sigma^2 = (0.0, -2.0)$. The sampled noise is $\varepsilon = (0.3, 1.2)$. What's $\mathbf{z}$? ($e^{-1} \approx 0.368$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-04-ex1.svg" alt="Two latent coordinates"}
 
 **Solution**
 
@@ -75,6 +73,8 @@ The balance produces a latent space that's both **informative** and **smooth**. 
 
 VAE outputs tend to be **blurrier** than those of GANs (Chapter 02) or diffusion models (Chapter 03), because the reconstruction loss averages over possibilities. But VAEs are stable to train, give a meaningful latent space, and are used as the **image compressor** inside latent diffusion models.
 
+These small local CPU examples demonstrate the mechanics. Random synthetic tensors and short training runs do not demonstrate trained image quality.
+
 ```python
 import torch
 from torch import nn
@@ -101,16 +101,18 @@ def vae_loss(recon, x, mu, logvar):
 vae = VAE()
 opt = torch.optim.Adam(vae.parameters(), lr=1e-3)
 X = torch.rand(256, 784)                                              # stand-in for images in [0, 1]
-for step in range(300):
+for step in range(20):
     recon, mu, logvar = vae(X)
     loss, rec, kl = vae_loss(recon, X, mu, logvar)
     opt.zero_grad(); loss.backward(); opt.step()
 print(f"reconstruction {rec.item():.1f}  KL {kl.item():.2f}")
 ```
 
-#### Example 2: KL for one dimension
+### Example 1.4.2: KL for one dimension
 
 Compute the KL term for a single latent dimension with (a) $\mu = 0$, $\sigma^2 = 1$; (b) $\mu = 2$, $\sigma^2 = 1$; (c) $\mu = 0$, $\sigma^2 = 0.1$. ($\ln 0.1 \approx -2.303$.)
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-04-ex2.svg" alt="Compare three latent distributions"}
 
 **Solution**
 
@@ -145,15 +147,15 @@ Because the latent space is smooth, you can also:
 - do **latent arithmetic**: find the average code of "smiling" faces minus "not smiling" faces, and add that direction to any face's code to make it smile;
 - build **conditional VAEs** that also take a label, so you can ask for "a 7" or "a shirt".
 
-> 🎬 **Animation idea:** a 2-D latent space filled with a grid of decoded images: digits change smoothly from 0 to 6 to 1 as you move across. A dot walks in a straight line between a "1" and a "7", and the decoded image morphs continuously between them.
-
-#### Example 3: Why not a plain autoencoder?
+### Example 1.4.3: Why not a plain autoencoder?
 
 You decode random points from a **plain** autoencoder's latent space and from a **VAE**'s latent space. Which gives more realistic images, and why?
 
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-04-ex3.svg" alt="Compare random draws from two latent spaces"}
+
 **Solution**
 
-The **VAE**. Its KL term pushes codes to fill the region around the origin like a standard normal, and its random sampling during training forces the decoder to handle every point in that region. A plain autoencoder's codes can sit anywhere, with large empty gaps that the decoder never learned to handle, so random points decode into nonsense.
+Typically a well-trained **VAE**, though sample quality is not guaranteed. Its KL term pushes codes to fill the region around the origin like a standard normal, and its random sampling during training encourages the decoder to handle nearby points in that region. A plain autoencoder's codes can sit anywhere, with large empty gaps that the decoder never learned to handle, so random points decode into nonsense.
 
 > 💡 **Common mistake:** weighting the KL term so strongly (or the reconstruction so weakly) that the encoder ignores the input entirely: every code becomes a standard normal, and the decoder outputs the same average blurry image for everything ("posterior collapse"). Balance the terms, and consider **KL annealing** (gradually increasing the KL weight from 0 during early training).
 

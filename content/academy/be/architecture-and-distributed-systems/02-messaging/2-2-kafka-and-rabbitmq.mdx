@@ -2,32 +2,54 @@
 title: "2.2 Kafka & RabbitMQ"
 description: "Subtopics: Kafka and RabbitMQ."
 order: 2
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 11"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Kafka", "RabbitMQ"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 11. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A service needs retained order events for replay, and another needs individual background tasks with acknowledgements. Kafka and RabbitMQ offer different messaging models and can overlap in capabilities.
+
+![2.2 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-2-concept.svg)
 
 ### 2.2.1 Kafka
 
-Log-based streaming platform.
+Kafka stores event records in append-only partitions with offsets and configurable retention. Conventional consumer groups divide partition work among group members; separate groups can consume independently. Ordering is within a partition, not globally across topic partitions. Key choice affects distribution and order. Committing offsets, retries and external side effects require careful consistency; transactions can help within supported Kafka workflows but do not guarantee arbitrary external exactly-once processing.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+partitions={0:["A","C"],1:["B","D"]}
+offsets={0:0,1:1}
+record=partitions[1][offsets[1]]
+offsets[1]+=1
+assert record=="D" and offsets[1]==2
+```
 
 ### 2.2.2 RabbitMQ
 
-AMQP message broker.
+RabbitMQ routes messages through exchanges to queues using bindings and routing rules. Consumers receive messages and acknowledge after successful processing; rejected messages may be requeued or dead-lettered. Publisher confirms and durable queue/message configuration affect broker guarantees. Queue types, routing and consumer settings influence ordering. RabbitMQ also offers streams; do not reduce the full product to one queue behavior. No broker is connected in this lesson.
 
-#### Why it matters
+```python
+bindings={"report.created":["report-queue","audit-queue"]}
+queues={"report-queue":[],"audit-queue":[]}
+for name in bindings["report.created"]:queues[name].append("event-1")
+assert queues["report-queue"]==queues["audit-queue"]==["event-1"]
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 2.2.1: Apply what you learned
 
-#### How it is used
+A service needs to replay yesterday's ordered events per customer. What Kafka design consideration matters?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-2-2-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Partition by an appropriate stable customer key so records for that customer go to the same partition under the chosen partitioning policy. Retain records long enough and manage offsets; increasing partitions or outstanding retries can affect order. Do not assume global ordering.
+
+```python
+key="customer-A"
+assert key.startswith("customer-")
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

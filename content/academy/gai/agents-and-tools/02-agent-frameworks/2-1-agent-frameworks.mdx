@@ -2,222 +2,64 @@
 title: "2.1 Agent Frameworks"
 description: "Why use an agent framework, the anatomy of LangChain and LCEL, comparing popular frameworks, and when to build without one."
 order: 1
-reference: "Beyond the books"
 subtopics: ["Why Use a Framework", "Popular Frameworks", "Building Without One"]
 ---
 
-> **Topic reference:** Generative AI & LLMs • Agents & Tool Use → 2.1 Agent Frameworks.
+## Start with a question
 
-## Introduction
+![Model interface; Retrieval + tool validation; State + evaluation](/images/ai-ml/gai-rag-agents/agents-2-1-agent-frameworks-concept.svg)
 
-In the previous module, we explored how LLMs call external tools and execute ReAct (Reasoning + Acting) loops. While you can write a raw `while` loop that calls the OpenAI or Anthropic API, passes tool schemas, parses JSON outputs, and feeds observations back into the conversation, doing so by hand across complex production applications quickly leads to massive boilerplate.
+A basic assistant needs a retriever, model, validator and tool runner. What does a framework do, and when is plain Python enough?
 
-This is where **agent frameworks** come in. At the center of this ecosystem is **LangChain**, alongside alternatives like **LlamaIndex**, **AutoGen**, and **CrewAI**.
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
 
-In this lesson, we will demystify what an agent framework actually does, explore the anatomy of LangChain and the LangChain Expression Language (LCEL), compare the major players in the ecosystem, and critically assess when you should—and should *not*—use an off-the-shelf framework.
+### 2.1.1 Why Use a Framework
 
----
+A framework supplies reusable interfaces for model calls, tools, retrieval, prompt construction, state and tracing. It can reduce repeated integration code but does not replace your application's authorization, schema validation, error handling and evaluation. The host controls tool execution; a framework does not make an unsafe tool safe. Use a fixed chain for known deterministic steps rather than an open-ended agent when possible.
 
-### 2.1.1 Why Use a Framework?
+### 2.1.2 Popular Frameworks
 
-An LLM alone is just a next-token predictor. To build an intelligent assistant that acts autonomously, developers must coordinate multiple interconnected primitives:
+Popular toolkits differ in focus. LangChain provides components and agent building blocks; LangGraph supports explicit stateful graph orchestration with cycles and checkpoints. LlamaIndex focuses on connecting and retrieving data for model applications; other multi-agent libraries provide their own roles and orchestration abstractions. Interfaces and capabilities evolve, so consult official documentation for the installed version. Choose according to workflow control, debugging, dependency maintenance and integrations, not perceived popularity.
 
-```text
- ┌────────────────────────────────────────────────────────────────────────┐
- │                      APPLICATION LAYER                                 │
- ├─────────────────┬──────────────────┬─────────────────┬─────────────────┤
- │ Model I/O       │ Retrieval (RAG)  │ Tool Execution  │ State & Memory  │
- │ • Prompt formats│ • Document loads │ • Schema parser │ • Short-term ctx│
- │ • Unified client│ • Chunkers       │ • Sandbox run   │ • Vector memory │
- │ • Output parser │ • Vector index   │ • Error retry   │ • Summarizer    │
- └─────────────────┴──────────────────┴─────────────────┴─────────────────┘
-```
+### 2.1.3 Building Without One
 
-Without a framework, a simple ReAct agent requires writing:
-1. **Model Abstraction**: Boilerplate to switch between providers (OpenAI, Anthropic, Google Gemini, Ollama) without rewriting prompt formatting.
-2. **Schema Serializers**: Converting Python type hints or Pydantic models into JSON Schema specs expected by provider function-calling APIs.
-3. **Execution & Retry Loops**: Catching malformed JSON tool calls, feeding compiler or runtime errors back to the model, and enforcing max execution steps.
-4. **Memory Management**: Sliding context windows, trimming tokens, and persisting conversation histories.
-5. **Observability**: Tracking token costs, latency, intermediate thought steps, and execution traces across nested agent calls (e.g., via LangSmith or Phoenix).
+A direct implementation makes control flow visible and can be ideal for a small workflow. Use ordinary functions for deterministic steps, explicit state, allowlisted tools, validated structured input and bounded retries. For larger branching or resumable workflows, a framework may help, but test its failure modes and record versions. Here, the local Python pipeline demonstrates the concept without network services or keys.
 
-#### What Frameworks Provide
-* **Standardized Interfaces**: Swap models, embedding engines, or vector stores with single-line imports.
-* **Composability**: Chain prompts, models, retrievers, and output parsers into reusable pipelines.
-* **Ecosystem Integrations**: Pre-built connectors to thousands of data sources (SQL databases, GitHub, Google Drive, Slack, Web Search).
+### Example 2.1.1: Compose a tiny pipeline
 
----
+Given fictional notes and a query 'heat', retrieve matching notes, build an extractive answer and validate the ID.
 
-### 2.1.2 Popular Frameworks: The Ecosystem
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-2-1-agent-frameworks-example-1.svg" alt="Query: heat; Local note: H1 heat moves; Source ID check"}
 
-The agent framework landscape has evolved rapidly from monolithic wrappers into specialized tools:
+**Solution**
 
-| Framework | Primary Strength | Ideal Use Case | Architecture Style |
-| :--- | :--- | :--- | :--- |
-| **LangChain** | Massive ecosystem & modular chaining (LCEL) | General-purpose LLM apps, RAG pipelines, prototyping | Pipe-based DAG (`A \| B \| C`) |
-| **LangGraph** | Cyclic state graphs & multi-agent orchestration | Complex production agents with loops, branching, human-in-the-loop | Finite State Machine (Nodes + Edges) |
-| **LlamaIndex** | Advanced data indexing & hierarchical retrieval | Search, knowledge agents, complex multi-document RAG | Document/Node data structures |
-| **CrewAI** | Role-playing persona agents with simple delegation | Multi-agent task pipelines (e.g. Researcher + Writer + Reviewer) | Crew / Task / Agent abstraction |
-| **AutoGen** | Conversable multi-agent dialog | Multi-agent collaboration, autonomous code execution | Conversational event loop |
-
-#### Deep Dive: LangChain & LCEL (LangChain Expression Language)
-
-LangChain's foundational paradigm is the **Runnable** interface. Everything from prompt templates and chat models to retrievers and custom functions implements standard methods: `invoke()`, `batch()`, `stream()`, and `astream_events()`.
-
-Using Unix-style pipe operators (`|`), developers compose declarative chains:
+Compose deterministic functions; the result includes a known source and text.
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from langchain_openai import ChatOpenAI
-
-# 1. Define modular components
-prompt = ChatPromptTemplate.from_template("Summarize the following text in 3 bullet points:\n\n{text}")
-model = ChatOpenAI(model="gpt-4o", temperature=0.2)
-parser = StrOutputParser()
-
-# 2. Compose with LangChain Expression Language (LCEL)
-chain = prompt | model | parser
-
-# 3. Execute with streaming or batching
-response = chain.invoke({"text": "Deep learning uses multilayer artificial neural networks..."})
-print(response)
+notes={'H1':'Heat moves from hot to cold.','H2':'Waves can carry energy.'}
+def retrieve(q): return next((k for k,v in notes.items() if q.lower() in v.lower()),None)
+def answer(key): return {'source':key,'text':notes.get(key,'Insufficient evidence')}
+result=answer(retrieve('heat'))
+assert result['source']=='H1' and result['text']==notes['H1']
 ```
 
-#### Tool-Calling Agents in Modern LangChain
+### Example 2.1.2: Keep a strict tool boundary
 
-Modern LangChain (v0.2+) separates tool calling into clean, explicit steps using provider-native tool APIs:
+A proposed tool requests a lookup for note H3, which does not exist. Return a structured failure.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-2-1-agent-frameworks-example-2.svg" alt="Allowed operation: lookup; Requested ID: H3; Existing IDs: H1,H2"}
+
+**Solution**
+
+Use the same error contract whether the caller is plain Python or a framework. Never silently fabricate a missing note.
 
 ```python
-from langchain_core.tools import tool
-from langchain_openai import ChatOpenAI
-from langchain.agents import create_tool_calling_agent, AgentExecutor
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-
-# 1. Define a tool using standard Python type hints
-@tool
-def calculate_compound_interest(principal: float, rate: float, years: int) -> float:
-    """Calculates future value using compound interest formula: A = P(1 + r)^t."""
-    return round(principal * ((1 + rate) ** years), 2)
-
-tools = [calculate_compound_interest]
-
-# 2. Bind tools natively to the model
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
-
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a financial advisor assistant. Use tools when exact math is required."),
-    MessagesPlaceholder(variable_name="chat_history"),
-    ("human", "{input}"),
-    MessagesPlaceholder(variable_name="agent_scratchpad"),
-])
-
-# 3. Construct the agent loop executor
-agent = create_tool_calling_agent(llm, tools, prompt)
-agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
-
-result = agent_executor.invoke({
-    "input": "If I invest $10,000 at a 7% annual interest rate, what will it be worth in 10 years?",
-    "chat_history": []
-})
-print(result["output"])
+notes={'H1':'Heat moves.','H2':'Waves carry energy.'}
+def lookup(id): return {'ok':True,'text':notes[id]} if id in notes else {'ok':False,'error':'not found'}
+assert lookup('H3')=={'ok':False,'error':'not found'}
+assert lookup('H1')['ok']
 ```
 
----
+## Check your understanding
 
-### 2.1.3 Building Without One: The "Raw SDK" Alternative
-
-While frameworks accelerate early development, many senior engineers and AI production teams choose to **build without an agent framework**. Why?
-
-#### The Pitfalls of Over-Abstraction
-1. **The "Leaky Abstraction" Problem**: When an agent gets stuck in a loop, outputs malformed arguments, or burns context tokens, debugging 6 layers of framework abstractions (`AgentExecutor` → `Chain` → `RunnableSequence` → `ToolOutputParser`) can take significantly longer than inspecting raw API payloads.
-2. **Rapid API Divergence**: Model providers (Anthropic, OpenAI, Google) release new capabilities weekly (e.g., prompt caching, structured outputs, computer use). Framework wrappers often lag behind or introduce breaking changes across minor versions.
-3. **Rigid Control Flow**: A pure linear chain (`A | B | C`) cannot handle complex real-world branching, checkpoint rollbacks, or state restoration without cumbersome workarounds.
-
-#### A Production-Grade Agent in 60 Lines of Raw Python
-
-Here is how simple a reliable tool-calling agent actually is when written directly with provider SDKs:
-
-```python
-import json
-from openai import OpenAI
-
-client = OpenAI()
-
-# 1. Define standard tool schemas
-tools = [{
-    "type": "function",
-    "function": {
-        "name": "get_stock_price",
-        "description": "Get current stock price for a given ticker symbol.",
-        "parameters": {
-            "type": "object",
-            "properties": {"ticker": {"type": "string"}},
-            "required": ["ticker"],
-        },
-    },
-}]
-
-def execute_tool(name: str, arguments: dict):
-    if name == "get_stock_price":
-        # Mock database lookup
-        return json.dumps({"ticker": arguments["ticker"].upper(), "price": 182.50, "currency": "USD"})
-    raise ValueError(f"Unknown tool: {name}")
-
-# 2. The Native Agent Loop
-messages = [{"role": "user", "content": "What is the price of AAPL?"}]
-
-while True:
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        messages=messages,
-        tools=tools,
-        tool_choice="auto"
-    )
-    message = response.choices[0].message
-    messages.append(message)
-
-    # If the model produced a final answer, exit the loop
-    if not message.tool_calls:
-        print("Final Answer:", message.content)
-        break
-
-    # Execute all tools requested by the model
-    for call in message.tool_calls:
-        print(f"Executing: {call.function.name}({call.function.arguments})")
-        args = json.loads(call.function.arguments)
-        tool_result = execute_tool(call.function.name, args)
-        
-        # Feed the tool observation back to the model
-        messages.append({
-            "role": "tool",
-            "tool_call_id": call.id,
-            "content": tool_result
-        })
-```
-
-#### Decision Matrix: When to Use What?
-
-```text
-       Do you need complex RAG connectors, multi-source ingestion,
-       and rapid prototype validation in < 2 days?
-                          │
-                 ┌────────┴────────┐
-                YES                NO
-                 │                 │
-                 ▼                 ▼
-          Use LangChain       Do you require cyclic loops, state persistence,
-          or LlamaIndex       and multi-agent collaboration?
-                                   │
-                          ┌────────┴────────┐
-                         YES                NO
-                          │                 │
-                          ▼                 ▼
-                    Use LangGraph      Build with Raw SDKs
-                    (Topic 2.2)        (Clean, deterministic code)
-```
-
-> **Key Takeaways**
-> * **Frameworks provide standardization** for provider APIs, prompt templates, tool serialization, and tracing.
-> * **LangChain & LCEL** shine for composable linear pipelines and quick retrieval chains.
-> * **Off-the-shelf agents can be brittle** when over-abstracted; understand what happens beneath the wrapper.
-> * For production tasks requiring non-linear branching, checkpoints, and multi-agent loops, we move beyond basic chains into **state machines** — which we explore next in Multi-Agent Systems and LangGraph.
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

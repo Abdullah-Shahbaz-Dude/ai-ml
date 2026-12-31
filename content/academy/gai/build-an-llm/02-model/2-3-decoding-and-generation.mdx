@@ -2,6 +2,97 @@
 title: "2.3 Decoding & Generation"
 description: "Subtopics: Greedy Decoding, Temperature & Top-k and Stopping Criteria."
 order: 3
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 5"
 subtopics: ["Greedy Decoding", "Temperature & Top-k", "Stopping Criteria"]
 ---
+
+## Introduction
+
+A trained decoder yields scores for the next token. To generate a sequence, select a token, append it to the prefix and repeat. Different rules control predictability, diversity and length.
+
+![Next-token logits](/images/ai-ml/gai-build-llm/2-3-decoding-and-generation.svg)
+
+### 2.3.1 Greedy Decoding
+
+Greedy decoding chooses the largest next-token logit at each step. Softmax is unnecessary for argmax because it preserves order. Then append the selected token and run the model again on the updated prefix (or reuse a compatible KV cache). Greedy maximizes immediate probability, not necessarily the probability of a complete sequence, and may repeat patterns. Set eval mode and no_grad for a deterministic model forward pass, while noting ties and numerical nondeterminism. Keep context within the supported limit.
+
+### Example 1: Work out the next step
+
+Four logits are [0.1, 2.0, 1.5, −0.3]. Which token does greedy select?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-3-decoding-and-generation-example-1.svg" alt="Choose the greatest logit"}
+
+**Solution**
+
+Token ID 1 (zero-based), because logit 2.0 is greatest.
+
+```python
+import torch
+logits=torch.tensor([[.1,2.,1.5,-.3]])
+next_id=logits.argmax(dim=-1,keepdim=True)
+prefix=torch.tensor([[4,6]])
+generated=torch.cat([prefix,next_id],dim=1)
+assert next_id.item()==1
+assert generated.tolist()==[[4,6,1]]
+```
+
+### 2.3.2 Temperature & Top-k
+
+Temperature T>0 rescales logits by dividing by T before softmax: low T sharpens probabilities, higher T makes them flatter. T=0 is not valid for division; use greedy as a separate rule. Top-k sampling retains only k highest logits, masks the rest, normalizes over survivors and samples with multinomial. Set k between 1 and vocabulary size; use a generator for reproducible experiments. Top-k limits choices but does not make output factually reliable.
+
+### Example 2: Work out the next step
+
+Given logits [2,1,0] and k=2, which IDs can appear in a sample?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-3-decoding-and-generation-example-2.svg" alt="Top-k=2; renormalize retained logits"}
+
+**Solution**
+
+Only IDs 0 and 1 are retained. The third logit is masked, so token 2 has probability zero.
+
+```python
+import torch
+logits=torch.tensor([2.,1.,0.])
+def probs(logits,k,T):
+    if not 1<=k<=logits.numel() or T<=0:raise ValueError("invalid sampling")
+    values,indices=torch.topk(logits/T,k)
+    selected=torch.full_like(logits,float("-inf"))
+    selected[indices]=values
+    return selected.softmax(-1)
+p=probs(logits,2,.8)
+assert p[2]==0 and abs(p.sum().item()-1)<1e-6
+g=torch.Generator().manual_seed(4)
+samples=torch.multinomial(p,30,replacement=True,generator=g)
+assert (samples<2).all()
+assert probs(logits,3,.5)[0]>probs(logits,3,2)[0]
+```
+
+### 2.3.3 Stopping Criteria
+
+Generation stops on a configured EOS token or a maximum number of newly generated tokens. For batched generation track finished sequences separately. Decoder context length is a separate limit; use an explicit policy for longer sequences rather than indexing outside learned position embeddings. Sampling can produce inappropriate, incorrect or repetitive text despite sensible decoding settings. This toy generator consumes a local table of logits so stopping can be tested exactly.
+
+### Example 3: Work out the next step
+
+A model proposes tokens 4, 2, 7, with EOS=2 and max_new_tokens=5. Which new tokens are returned?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-3-decoding-and-generation-example-3.svg" alt="Stop after EOS or maximum new tokens"}
+
+**Solution**
+
+4 and 2 if the function includes EOS in the raw token array. It must stop immediately after EOS, never append 7. A display decoder may omit EOS.
+
+```python
+import torch
+def generate_toy(proposed,eos,max_new):
+    out=[]
+    for token in proposed[:max_new]:
+        out.append(token)
+        if token==eos:break
+    return out
+assert generate_toy([4,2,7],2,5)==[4,2]
+assert generate_toy([4,5,7],2,2)==[4,5]
+assert generate_toy([4,5],2,0)==[]
+```
+
+## Key idea
+
+A decoding strategy chooses tokens; temperature, top-k and stopping control sampling, not factual accuracy.

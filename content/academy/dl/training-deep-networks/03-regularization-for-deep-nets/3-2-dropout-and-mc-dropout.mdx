@@ -4,9 +4,11 @@ description: "Randomly switching off neurons during training to prevent co-depen
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Dropout", "Monte Carlo (MC) Dropout"). Written in our own words.
-
 ## Introduction
+
+![What does a network learn when some hidden activations are randomly removed?](/images/ai-ml/dl-training-networks/3-2-dropout-and-mc-dropout-concept.svg)
+
+What does a network learn when some hidden activations are randomly removed?
 
 Imagine a company where, every morning, a random half of the employees are told to stay home. Nobody can rely on one specific colleague always being there, so everyone has to learn to do a bit of everything and to cooperate with whoever turns up. The company becomes more **robust**: losing any one person doesn't break it.
 
@@ -55,11 +57,11 @@ drop.train(); print(drop(x))    # roughly half zeros, survivors scaled to 2.0
 drop.eval();  print(drop(x))    # all ones: dropout is switched off in eval mode
 ```
 
-> 🎬 **Animation idea:** a 3-layer network drawn with circles. Each training step, random neurons grey out and their connections disappear, and a different thinned network flashes by. At test time all neurons light up together and the caption reads "average of all thinned networks".
-
-#### Example 1: Expected value with inverted dropout
+### Example 3.2.1: Expected value with inverted dropout
 
 A neuron outputs 4.0. Dropout has $p = 0.25$. What are the possible outputs during training, with what probabilities, and what's the expected value?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-2-dropout-and-mc-dropout-example-1.svg" alt="Activation 4.0; p=0.25"}
 
 **Solution**
 
@@ -83,9 +85,11 @@ Variants:
 - **Alpha dropout** (`nn.AlphaDropout`) keeps the mean and variance of inputs, for use with SELU (topic 1.3).
 - **DropPath / stochastic depth** drops whole residual blocks (topic 3.5).
 
-#### Example 2: Read the curves
+### Example 3.2.2: Read the curves
 
 With dropout 0.5, a model's training loss is 0.45 while its validation loss is 0.38. A colleague says "something's broken: validation can't be better than training". What's going on?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-2-dropout-and-mc-dropout-example-2.svg" alt="Train loss 0.45; validation 0.38"}
 
 **Solution**
 
@@ -109,7 +113,7 @@ def mc_dropout_predict(model, X, n_samples=100):
     with torch.no_grad():
         probs = torch.stack([model(X).softmax(dim=1) for _ in range(n_samples)])
     model.eval()
-    return probs.mean(dim=0), probs.std(dim=0)
+    return probs.mean(dim=0), probs.std(dim=0, correction=0)
 
 X = torch.randn(3, 1, 28, 28)
 mean_probs, std_probs = mc_dropout_predict(model, X)
@@ -126,9 +130,11 @@ Uses of MC dropout:
 
 The costs: 100 forward passes take 100× longer (they can be batched on a GPU), and the uncertainty estimates are useful but not perfectly calibrated.
 
-#### Example 3: Interpret MC dropout
+### Example 3.2.3: Interpret MC dropout
 
 For an image, 100 MC-dropout passes give class "cat" an average probability of 0.62 with standard deviation 0.25. For another image, "cat" gets 0.91 with standard deviation 0.03. Which prediction should you trust more?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/3-2-dropout-and-mc-dropout-example-3.svg" alt="Cat: mean 0.62, std .25; mean .91, std .03"}
 
 **Solution**
 

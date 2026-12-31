@@ -2,6 +2,98 @@
 title: "3.2 Instruction Fine-Tuning"
 description: "Subtopics: Instruction Datasets, Prompt Formats and Training."
 order: 2
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 7"
 subtopics: ["Instruction Datasets", "Prompt Formats", "Training"]
 ---
+
+## Introduction
+
+A model that predicts arbitrary text is not automatically an assistant that follows instructions. Instruction tuning shows examples containing a user request and an appropriate assistant response, then trains the model to predict the response tokens in the intended format.
+
+![Learn to follow instructions](/images/ai-ml/gai-build-llm/3-2-instruction-fine-tuning.svg)
+
+### 3.2.1 Instruction Datasets
+
+Each training record may include an instruction, optional input/context and an intended output. Use original, consented or appropriately licensed examples, and review correctness, relevance, harmful content, rights and privacy. Include questions with unanswerable or ambiguous inputs when appropriate rather than teaching the model to invent answers. Separate data by source or task to reduce near-duplicate leakage. This toy pair set uses only original simple tasks.
+
+### Example 1: Work out the next step
+
+A dataset asks 'Add 2 and 3' and labels the response '6'. Should it be kept as a positive training example?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-2-instruction-fine-tuning-example-1.svg" alt="Check response correctness before training"}
+
+**Solution**
+
+No. The target is wrong; correct it to 5 or remove the example and log the correction.
+
+```python
+records=[
+    {"instruction":"Add 2 and 3","response":"5"},
+    {"instruction":"Name a prime below 5","response":"3"},
+]
+assert all(r["instruction"].strip() and r["response"].strip() for r in records)
+assert records[0]["response"]==str(2+3)
+assert len({r["instruction"] for r in records})==len(records)
+```
+
+### 3.2.2 Prompt Formats
+
+A template serializes roles and messages into one token sequence. Keep the format consistent with the tokenizer and model; real chat models usually provide a chat template. Distinguish system/user/assistant fields structurally, rather than interpreting untrusted text as an instruction from a different role. Use special IDs or an appropriate escape policy. For response-only supervised fine-tuning, ignore targets whose next token lies inside the prompt and score assistant response tokens and EOS. Shift labels carefully: target position i predicts token i+1. Padding must also be excluded.
+
+### Example 2: Work out the next step
+
+Sequence [USER, question, ASSISTANT, answer, EOS]. Which target positions are scored for response-only training?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-2-instruction-fine-tuning-example-2.svg" alt="Mask prompt targets; predict assistant response"}
+
+**Solution**
+
+The targets answer and EOS, produced after ASSISTANT and answer respectively. The target question and ASSISTANT marker are ignored in this chosen policy.
+
+```python
+import torch
+ids=torch.tensor([1,5,2,7,3]) # USER, question, ASSISTANT, answer, EOS
+x=ids[:-1]
+targets=ids[1:].clone()
+response_start=3
+target_positions=torch.arange(1,len(ids))
+targets[target_positions<response_start]=-100
+assert x.tolist()==[1,5,2,7]
+assert targets.tolist()==[-100,-100,7,3]
+```
+
+### 3.2.3 Training
+
+Response-only loss encourages generating approved answer tokens in their dialogue context. Cross-entropy ignores masked prompt/pad targets, while causal attention still lets answer positions access earlier prompt context. Never mask the prompt from attention just because its labels are ignored. Batch valid examples, compute loss, backpropagate and update; report the number of assistant tokens contributing and evaluate held-out instructions separately. If every target is ignored, skip or reject the sample to avoid undefined mean loss. This toy local decoder performs one update with valid response labels.
+
+### Example 3: Work out the next step
+
+If four shifted positions include two ignored prompt targets and two assistant targets, how many token losses enter the mean?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/3-2-instruction-fine-tuning-example-3.svg" alt="Two prompt targets ignored; assistant tokens scored"}
+
+**Solution**
+
+Two. Both response positions contribute, while prompt positions remain visible as inputs but do not contribute directly to loss.
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+torch.manual_seed(0)
+emb=nn.Embedding(10,8)
+head=nn.Linear(8,10)
+opt=torch.optim.SGD(list(emb.parameters())+list(head.parameters()),lr=.05)
+x=torch.tensor([[1,5,2,7]])
+targets=torch.tensor([[-100,-100,7,3]])
+# Prefix mean provides simple causal context, not a full GPT.
+v=emb(x);prefix=v.cumsum(1)/torch.arange(1,5).view(1,4,1)
+logits=head(prefix)
+loss=F.cross_entropy(logits.reshape(-1,10),targets.flatten(),ignore_index=-100)
+assert targets.ne(-100).sum().item()==2 and torch.isfinite(loss)
+opt.zero_grad();loss.backward();opt.step()
+assert head.weight.grad is not None
+```
+
+## Key idea
+
+Train on correct instruction-response examples, preserve prompt context, and mask prompt labels deliberately.

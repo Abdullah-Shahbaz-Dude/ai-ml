@@ -2,32 +2,60 @@
 title: "1.1 Monoliths"
 description: "Subtopics: Monolith and Modular Monolith."
 order: 1
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Monolith", "Modular Monolith"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A small bookshop app has catalog, orders and stock. These features can run in one deployable service yet still have clearly separated modules. What matters is the boundary, not how many folders exist.
+
+![1.1 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-1-concept.svg)
 
 ### 1.1.1 Monolith
 
-One deployable unit for the app.
+A monolith packages related features into one deployable application. It can scale by running multiple replicas; monolith does not mean one server or bad code. Direct in-process calls and a shared database transaction can simplify consistency and debugging. Coupling, release coordination and broad regression impact can grow if boundaries are unclear. Start simple and separate responsibilities before splitting processes.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+def subtotal(unit,qty):
+    return unit*qty
+def order(product,qty):
+    return {"product":product,"subtotal":subtotal(5,qty)}
+assert order("pen",3)["subtotal"]==15
+```
 
 ### 1.1.2 Modular Monolith
 
-Modules inside one process.
+A modular monolith gives modules explicit interfaces and responsibilities inside one deployment. Keep domain logic separate from adapters; avoid reaching directly into another module's internal tables or changing its state without a defined contract. Module boundaries can make subsequent extraction easier, but a distributed system is not automatically needed. This example models one in-process interface.
 
-#### Why it matters
+```python
+class Inventory:
+    def __init__(self):self.stock={"pen":5}
+    def reserve(self,item,count):
+        if count<=0 or self.stock.get(item,0)<count:return False
+        self.stock[item]-=count;return True
+class Orders:
+    def __init__(self,inventory):self.inventory=inventory
+    def create(self,item,count):return self.inventory.reserve(item,count)
+inventory=Inventory();orders=Orders(inventory)
+assert orders.create("pen",2) and inventory.stock["pen"]==3
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 1.1.1: Apply what you learned
 
-#### How it is used
+An app has catalog, payment and order modules in one repository and one deployment. Is that a modular monolith or three microservices?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-1-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+A modular monolith if the modules have meaningful internal boundaries. Folders alone do not establish modularity, and separate modules are not independently deployed services.
+
+```python
+deployments=1
+assert deployments==1
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

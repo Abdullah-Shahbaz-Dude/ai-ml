@@ -2,6 +2,65 @@
 title: "2.3 Evaluating RAG"
 description: "Subtopics: RAG Evaluation Basics, Retrieval Metrics and Answer Faithfulness."
 order: 3
-reference: "Huyen, AI Engineering, Ch. 6"
 subtopics: ["RAG Evaluation Basics", "Retrieval Metrics", "Answer Faithfulness"]
 ---
+
+## Start with a question
+
+![Question + known evidence; Retriever; Answer checker](/images/ai-ml/gai-rag-agents/rag-2-3-evaluating-rag-concept.svg)
+
+Your assistant answers ten questions. How do you distinguish poor retrieval from a fluent but unsupported answer?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 2.3.1 RAG Evaluation Basics
+
+Evaluate retrieval and generation separately, then measure the whole application. Build a representative test set of questions, relevant evidence IDs, approved answers or required facts, and unanswerable cases. Track versions, access scopes, latency and costs. Separate tuning from a held-out evaluation set and include difficult negatives and prompt-injection attempts.
+
+### 2.3.2 Retrieval Metrics
+
+Precision@k is the number of relevant retrieved items divided by k (when exactly k items are returned; choose and document conventions for short lists). Recall@k divides by total relevant items. Mean reciprocal rank averages 1/rank of the first relevant item across questions (zero for none). nDCG can account for graded relevance and position. Deduplicate IDs and report how questions with no relevant passage are handled separately.
+
+### 2.3.3 Answer Faithfulness
+
+Faithfulness means an answer's claims are supported by provided evidence, not simply true in the world or grammatically plausible. Verify that citations resolve and cited text actually supports each claim. Use human-reviewed evaluation samples, reference checks, and carefully calibrated model evaluators when appropriate. Avoid relying solely on a model judging itself; separate answer correctness from faithfulness and test abstention.
+
+### Example 2.3.1: Retrieval metrics
+
+Relevant IDs &#123;a,c,d&#125;; retrieved [b,a,c]. Compute precision@3, recall@3 and reciprocal rank.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-3-evaluating-rag-example-1.svg" alt="Relevant: a,c,d; Retrieved: b,a,c; k=3"}
+
+**Solution**
+
+Two of three retrieved are relevant and two of three relevant were found. First relevant at position 2 gives reciprocal rank 0.5.
+
+```python
+relevant={'a','c','d'}; ranked=['b','a','c']
+hits=len(relevant & set(ranked[:3]))
+precision=hits/3; recall=hits/len(relevant)
+rr=next((1/r for r,doc in enumerate(ranked,1) if doc in relevant),0)
+assert precision==recall==2/3 and rr==.5
+```
+
+### Example 2.3.2: Validate a citation
+
+Passage H1 says 'The library opens at 9.' A generated claim says 'The library opens at 8.' and cites H1. Is it faithful?
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-2-3-evaluating-rag-example-2.svg" alt="H1: opens at 9; Claim: opens at 8; Citation: H1"}
+
+**Solution**
+
+The ID exists but the claim differs. This simple exact-match check catches the example; real systems need fact-level support checks.
+
+```python
+evidence={'H1':'The library opens at 9.'}
+def supports(claim,source): return source in evidence and claim==evidence[source]
+assert not supports('The library opens at 8.','H1')
+assert supports('The library opens at 9.','H1')
+assert not supports('The library opens at 9.','Unknown')
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

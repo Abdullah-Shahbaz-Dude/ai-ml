@@ -2,74 +2,65 @@
 title: "5.1 Caching Basics"
 description: "Subtopics: Caching, Cache Invalidation and Caching."
 order: 1
-reference: "Xu, System Design Interview"
 subtopics: ["Caching", "Cache Invalidation", "Caching"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Request; Cache lookup; Origin store](/images/ai-ml/be-databases-concurrency-caching/5-1-caching-basics-concept.svg)
+
+A homepage repeatedly asks for the same public catalogue. Can a faster local copy reduce database work while keeping updates correct?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 5.1.1 Caching
 
-A cache holds a copy of data closer to the reader: in process, Redis, or a CDN. You trade freshness for speed and lower origin load.
-
-#### Why it matters
-
-Databases and model calls are slow and expensive. A high hit rate can cut latency and cost by an order of magnitude.
-
-#### How it is used
-
-Cache by a key that includes everything that changes the result. Set a TTL. Decide what happens on miss (stampede): single-flight or lock. Never cache personalized or secret data on a shared public cache.
+Caching stores a reusable copy near a consumer. A hit returns a valid cached entry; a miss retrieves from the source and may populate the cache. Cache-aside loads on miss; write-through and write-behind have different durability/consistency properties. Measure hit rate, latency and source load; caching is not always a benefit, especially for rapidly changing or private data.
 
 ### 5.1.2 Cache Invalidation
 
-TTL expiry, explicit delete on write, and versioned keys (`user:42:v7`) are the main strategies. There is no perfect one.
-
-#### Why it matters
-
-Stale prices and permissions cause bugs users remember. Over-invalidation kills the hit rate.
-
-#### How it is used
-
-Prefer key versions or short TTLs for volatile data. On write, delete the exact keys you know. For CDN, hash filenames so deploys do not need a global purge.
+Invalidation deals with changes to source data. TTL limits freshness under stated assumptions; explicit invalidation removes affected entries, and versioned keys separate revisions. Concurrent readers may repopulate stale values after an invalidation; use version checks or suitable consistency designs. Avoid caching authorization decisions without a robust invalidation policy. Use trusted tenant scope, model/data versions and input options in keys.
 
 ### 5.1.3 Caching
 
-At its core, **caching** is storing copies of data in a faster place (a cache) so future requests are faster.
+Caches have finite capacity and eviction policies (LRU, LFU approximations, etc.). TTL expiration and capacity eviction are different. Stampedes occur when many callers miss simultaneously, potentially overloading the origin; per-key request coalescing, jitter or stale-while-revalidate can help if freshness rules permit. Monitor and design behavior during cache outage.
 
----
+### Example 5.1.1: Cache-aside lookup
 
-#### Hit vs Miss
+Source has a catalogue entry price 25. Read twice, using an empty local cache at first.
 
-When a system needs data:
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-1-caching-basics-example-1.svg" alt="Origin: 25; Empty cache; Two requests"}
 
-1. check cache
-2. **cache hit:** return immediately
-3. **cache miss:** fetch from source (DB/API)
-4. store result back into cache
+**Solution**
 
----
+The first lookup misses and populates cache; the second hits, so there is one origin read.
 
-#### Why use caching?
+```python
+source={'catalogue':25}; cache={}; reads=0
+def get(key):
+    global reads
+    if key not in cache: reads+=1;cache[key]=source[key]
+    return cache[key]
+assert get('catalogue')==25 and get('catalogue')==25 and reads==1
+```
 
-- speed
-- reduced backend load
-- cost efficiency
+### Example 5.1.2: Invalidate after a change
 
----
+A cached value is 25; origin updates to 30. Delete the known local key and fetch again.
 
-#### Common caching locations
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/5-1-caching-basics-example-2.svg" alt="Cached: 25; Origin: 30; Invalidate key"}
 
-| Type | Location | Purpose |
-| --- | --- | --- |
-| Browser cache | user device | static assets |
-| CDN cache | edge servers | global performance |
-| DB/query cache | server RAM | fast repeated queries |
-| CPU cache | processor | instruction/data speed |
+**Solution**
 
----
+Remove the old entry and load the current source. Real concurrent systems also need a stale-fill strategy.
 
-#### The hard part: invalidation
+```python
+source={'catalogue':25};cache={'catalogue':25}
+source['catalogue']=30;cache.pop('catalogue',None)
+cache['catalogue']=source['catalogue']
+assert cache['catalogue']==30
+```
 
-Stale cache is dangerous when data changes.
+## Check your understanding
 
-A common approach is **TTL** (time-to-live), where cached entries expire automatically.
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

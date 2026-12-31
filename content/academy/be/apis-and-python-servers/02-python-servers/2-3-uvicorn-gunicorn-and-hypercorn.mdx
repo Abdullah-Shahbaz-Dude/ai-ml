@@ -2,13 +2,29 @@
 title: "2.3 Uvicorn, Gunicorn & Hypercorn"
 description: "Subtopics: Uvicorn, Gunicorn, Hypercorn and Uvicorn."
 order: 3
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Uvicorn", "Gunicorn", "Hypercorn", "Uvicorn"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+Your Python app does not accept network traffic by itself. A server implements protocols and calls the app. Different servers and worker arrangements support different workloads and deployment needs.
+
+![2.3 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-2-3-concept.svg)
 
 ### 2.3.1 Uvicorn
+
+Uvicorn is an ASGI server commonly used for FastAPI/Starlette. It manages protocol handling and the event loop; the application defines routes and logic. It supports HTTP/1.1 and WebSocket capabilities depending on installed extras/configuration. A development reloader is useful for local edits but not a production reliability strategy. A server invocation such as uvicorn app:app --host 127.0.0.1 --port 8000 is a conceptual localhost command, not executed here. The ASGI object must be importable and match the expected interface.
+
+```python
+config={"entrypoint":"app:app","host":"127.0.0.1","port":8000,"reload":False}
+module,attribute=config["entrypoint"].split(":")
+assert (module,attribute)==("app","app")
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **Uvicorn** is a **Python ASGI server**. It is commonly used to run **FastAPI** applications.
 
@@ -32,7 +48,9 @@ Browser / Client
 
 Suppose you have:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 # main.py
 
 from fastapi import FastAPI
@@ -76,7 +94,9 @@ JSON response
 
 Uvicorn is designed for **ASGI**, so it can work with Python's async ecosystem:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 @app.get("/users")
 async def users():
     users = await get_users_from_database()
@@ -136,6 +156,18 @@ uvicorn main:app --reload
 
 ### 2.3.2 Gunicorn
 
+Gunicorn is a Python web server/process manager known for a pre-fork worker architecture. Worker classes and protocol support depend on installed version and configuration; use its official documentation for WSGI or supported ASGI workers. Some deployments combine Gunicorn with an ASGI worker package, while Uvicorn can manage workers directly. Worker counts affect memory, connections and throughput, and must be measured under realistic resource limits. Processes have separate memory; do not assume a global variable is shared state.
+
+```python
+workers=3; memory_per_worker_mb=150
+assert workers*memory_per_worker_mb==450
+# Approximate application memory only; real workers share or allocate other resources.
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
+
 **Gunicorn** is a **Python application server**. Its full name is **Green Unicorn**.
 
 The important thing is that **Gunicorn is not the same thing as WSGI**.
@@ -166,7 +198,9 @@ Your Python code
 
 For example:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from flask import Flask
 
 app = Flask(__name__)
@@ -239,7 +273,7 @@ ASGI
 Uvicorn
 ```
 
-Gunicorn is traditionally a **WSGI server**, while Uvicorn is an **ASGI server**.
+Gunicorn is historically a WSGI server/process manager; current protocol capabilities depend on worker and version. Uvicorn is an ASGI server.
 
 There are also production setups where **Gunicorn manages Uvicorn workers** for FastAPI:
 
@@ -257,6 +291,18 @@ So remember:
 > **Gunicorn manages Python worker processes; WSGI/ASGI defines how the server communicates with the web application.**
 
 ### 2.3.3 Hypercorn
+
+Hypercorn is an ASGI server supporting HTTP/1, HTTP/2 and WebSockets, with asyncio, uvloop or Trio worker options as supported by configuration and version. HTTP/2 multiplexes streams over connections but requires a compatible path through proxy/client/server and proper TLS negotiation in many deployments. Choose based on measured needs, operational tooling and supported protocols rather than assuming one is always faster. No server is started here.
+
+```python
+requirements={"h2":True}
+candidate={"h2":True,"websocket":True}
+assert all(candidate.get(k)==v for k,v in requirements.items())
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **Hypercorn** is another **Python web server**, similar to **Uvicorn**. It is used to run ASGI applications such as **FastAPI** and **Starlette**.
 
@@ -279,7 +325,9 @@ Both can run your FastAPI application.
 
 Your FastAPI code:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -336,7 +384,9 @@ hypercorn main:app
 
 Both can run:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 async def home():
     ...
 ```
@@ -409,7 +459,9 @@ Hypercorn works with Python's async ecosystem.
 
 For example:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 import asyncio
 from fastapi import FastAPI
 
@@ -584,7 +636,19 @@ For your current **FastAPI/backend path**, understand **Uvicorn deeply first**; 
 
 ### 2.3.4 Uvicorn
 
-Uvicorn is the ASGI server for FastAPI. It's a high-performance, production-ready server that is used to run the FastAPI application.
+Production deployment is broader than a launch command: choose process supervision, worker count, reverse proxy/TLS settings, authentication and health checks, resource limits, logs and graceful shutdown. Use timeouts and trusted proxy headers; do not expose development interfaces unintentionally. Review version-specific worker options. Deploy only to an authorized environment after testing and verifying rollback. The following local configuration checks are illustrative, not a deployment or recommendation for every workload.
+
+```python
+settings={"debug":False,"health_route":"/health","workers":2,"proxy_trusted":True}
+assert not settings["debug"] and settings["workers"]>=1
+assert settings["health_route"]=="/health"
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
+
+Uvicorn is an ASGI server that can run FastAPI; it is not the only one. It's a high-performance, production-ready server that is used to run the FastAPI application.
 
 ```bash
 uvicorn app.main:app --reload
@@ -609,7 +673,9 @@ means:
 
 Example:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 # app/main.py
 
 from fastapi import FastAPI
@@ -625,7 +691,9 @@ uvicorn app.main:app --reload
 
 Another example:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 # server.py
 
 from fastapi import FastAPI
@@ -659,3 +727,21 @@ uvicorn main:app
 Uvicorn is effectively saying:
 
 > "Open `main.py` and find the variable named `app`."
+
+### Example 2.3.1: Apply what you learned
+
+A model server runs four worker processes, each with an approximately 300 MB private model copy. Estimate the copies' memory before other overhead.
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-2-3-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+4×300=1200 MB for these private copies. Shared pages, caches and request buffers can change total memory; measure real utilization before selecting worker count.
+
+```python
+assert 4*300==1200
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

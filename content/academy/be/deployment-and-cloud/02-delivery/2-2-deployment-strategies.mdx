@@ -2,68 +2,98 @@
 title: "2.2 Deployment Strategies"
 description: "Subtopics: Blue-Green Deployments, Canary Releases, Rolling Deployments, Rollbacks and Feature Flags."
 order: 2
-reference: "Beyond the books"
 subtopics: ["Blue-Green Deployments", "Canary Releases", "Rolling Deployments", "Rollbacks", "Feature Flags"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A school website must update without unnecessarily interrupting students. Instead of replacing everything at once, release strategies control which version receives traffic, how readiness is checked and how a failure is contained.
+
+![old version → candidate → limited traffic → monitor](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies.svg)
 
 ### 2.2.1 Blue-Green Deployments
 
-Blue is live. You deploy green, test it, then flip the balancer. Roll back by flipping back.
+Blue-green uses two independently deployable environments: one serves traffic while the other is prepared and checked. A switch of traffic exposes the new version; the old environment can remain available for rollback. Keeping two environments costs resources. Shared databases, caches and irreversible data migrations complicate rollback; both application versions must tolerate any shared schema during transition.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Users never sit on a half-migrated fleet. Rollback is instant if schemas are compatible.
+Blue serves current users, green passed smoke tests. What changes during cutover?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies-example-1.svg" alt="blue → green → traffic switch → review"}
 
-Keep both stacks sized for full load (cost). Schema changes must work with *both* binaries during the flip. Drain connections before shutting blue down.
+**Solution**
+
+Routing changes from blue to green after approval. The database must not be blindly restored or overwritten.
 
 ### 2.2.2 Canary Releases
 
-1% of users (or one cell) hit v2. Metrics compare canary vs baseline. Promote or abort.
+Canary rollout sends a small planned fraction of traffic to a candidate. Compare latency, errors and task behavior against guardrails; stop or revert if tolerance is breached. Use stable assignment and sufficient observation time, not random changes per visit when experience must be consistent. Traffic fractions and step sizes depend on actual risk and authorization.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-A bad release at 100% is an incident. A bad canary is a small blast radius.
+A 5% canary violates its error guardrail. Should the team immediately expand to 50%?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies-example-2.svg" alt="95% old → 5% canary → error alert → stop"}
 
-Pick a representative slice, not only internal staff. Auto-abort on error-rate or latency regression. Canaries do not replace tests — they catch what tests missed.
+**Solution**
+
+No. Follow the stop or rollback rule, preserve evidence and investigate the failure.
 
 ### 2.2.3 Rolling Deployments
 
-Kubernetes rolling updates: surge new pods, wait for ready, then terminate old ones.
+A rolling release replaces instances gradually while healthy replicas continue serving. Configure startup/readiness, maximum unavailable replicas and surge capacity so traffic does not reach warming containers. Old and new versions may coexist, requiring compatible APIs/data contracts. Capacity needs to accommodate replacement and unexpected failures.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-You keep capacity during the deploy. Cheaper than a full extra environment.
+Four replicas are required, and no more than one may be unavailable during an update. How many must remain ready?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies-example-3.svg" alt="4 replicas → 1 replaces → 3 ready → route"}
 
-Set `maxUnavailable` / `maxSurge`. App must run mixed versions at once. If a pod never becomes ready, the roll stops — fix the probe, do not force.
+**Solution**
+
+At least three by that stated availability policy. Traffic capacity may require stricter limits measured against actual load.
 
 ### 2.2.4 Rollbacks
 
-A rollback redeploys the previous image or flips traffic to the old stack.
+Rollback restores an earlier compatible application artifact or reverts routing/flags. Check database migrations, message formats and persisted state before reverting. Destructive schema reversal can lose valuable new data; prefer compatible expand/contract migration patterns and tested backups. A rollback must have a verified target, authority and post-change checks; this is not an instruction to perform live rollback.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-Speed of undo matters more than blame. Every deploy should have a one-command rollback.
+A release changed a database schema incompatibly. Is deploying the old app artifact alone guaranteed to work?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies-example-4.svg" alt="candidate app → changed schema → old app → compatibility?"}
 
-Keep the last N images. Do not rollback if the new version already migrated data in an incompatible way — forward-fix or restore from backup instead. Practice the command in staging.
+**Solution**
+
+No. Verify schema compatibility and recovery plan before selecting a mitigation.
 
 ### 2.2.5 Feature Flags
 
-A flag is a named boolean (or percentage) stored in a config service. Code checks `if (flags.newCheckout)`.
+Feature flags select behavior at runtime without changing the whole code version. Use scoped defaults, clear ownership, a removal date and audit changes. A flag is not an authorization check; secure endpoints independently on the server. Flags can isolate a feature after release but need testing in both states, and stale flags add complexity.
 
-#### Why it matters
+### Example 5: Reason about the system
 
-You can ship dark, test on 1% of users, and kill a bad feature in seconds.
+A new optional search layout is behind a flag. If it is disabled, should a private API become accessible to unauthenticated users?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-2-deployment-strategies-example-5.svg" alt="user → feature flag → new/old UI → auth independent"}
 
-Default safe (off). Clean up flags after the rollout or the codebase becomes a maze. Do not hide security controls behind a flag a client can guess.
+**Solution**
+
+No. Feature visibility and authorization are separate controls.
+
+### Example 6: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+def safe_to_expand(error_rate,limit,ready,approved):
+    return error_rate<=limit and ready and approved
+assert safe_to_expand(.01,.02,True,True)
+assert not safe_to_expand(.04,.02,True,True)
+assert not safe_to_expand(.01,.02,False,True)
+assert not safe_to_expand(.01,.02,True,False)
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

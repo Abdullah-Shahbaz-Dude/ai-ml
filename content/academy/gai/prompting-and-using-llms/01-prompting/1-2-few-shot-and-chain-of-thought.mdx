@@ -2,6 +2,69 @@
 title: "1.2 Few-Shot & Chain-of-Thought"
 description: "Subtopics: Zero- & Few-Shot, Chain-of-Thought and Self-Consistency."
 order: 2
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 6"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["Zero- & Few-Shot", "Chain-of-Thought", "Self-Consistency"]
 ---
+
+## Start with a question
+
+A friend learns how to classify an email by seeing two examples first. A model can also receive examples in the prompt. Clear task demonstrations may improve consistency, but they do not change trained weights.
+
+![1.2 visual explanation](/images/ai-ml/gai-llm-core/prompting-and-using-llms-1-2-concept.svg)
+
+### 1.2.1 Zero- & Few-Shot
+
+Zero-shot gives instructions without task examples; few-shot supplies a few representative input-output examples. The model uses them as context, not a training update. Include diverse examples and difficult cases, keep labels and delimiters consistent, and avoid revealing evaluation answers in examples. Test on separate cases to determine whether demonstrations help.
+
+```python
+examples=[("Receipt","Billing"),("Cannot log in","Support")]
+new="Charged twice"
+prompt="Classify Billing or Support.\n"+"\n".join(f"{a} => {b}" for a,b in examples)+f"\n{new} =>"
+assert prompt.endswith("Charged twice =>")
+```
+
+### 1.2.2 Chain-of-Thought
+
+Research on chain-of-thought prompting explores intermediate reasoning representations, but private model reasoning is not a required output. For real applications, ask for concise derivations, cited evidence, equations or independently checkable steps appropriate to the task; do not request hidden internal traces. Reasoning text can still be incorrect or post-hoc. Use known-answer tests and external verification where available.
+
+```python
+def checked_total(prices):
+    total=sum(prices)
+    return {"total":total,"calculation":" + ".join(map(str,prices))}
+out=checked_total([2,5,3])
+assert out["total"]==10 and out["calculation"]=="2 + 5 + 3"
+# A transparent calculation, not a model's private reasoning.
+```
+
+### 1.2.3 Self-Consistency
+
+One research strategy samples several answer candidates and chooses a consistent or majority answer. This can help when independent samples vary and answers are comparable, but repeated mistakes create confident-looking wrong answers. It adds latency and token cost. Decide how to normalize outputs and handle ties; check candidate answers against evidence before voting in consequential tasks.
+
+```python
+from collections import Counter
+answers=["12","11","12","12","11"] # mock candidates
+count=Counter(answers)
+winner,n=count.most_common(1)[0]
+assert winner=="12" and n==3
+# Majority agreement does not prove the answer is correct.
+```
+
+### Example 1.2.1: Apply what you learned
+
+Three mock responses give 45, 44, 45. Which wins majority voting, and how would you verify the answer if the question was 9×5?
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/prompting-and-using-llms-1-2-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+45 has two votes; multiplication independently confirms 9×5=45. If no verifier is available, disagreement is a useful signal but voting alone cannot prove truth.
+
+```python
+from collections import Counter
+winner=Counter([45,44,45]).most_common(1)[0][0]
+assert winner==9*5
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

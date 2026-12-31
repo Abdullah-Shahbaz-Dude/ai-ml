@@ -2,6 +2,47 @@
 title: "1.2 Content-Based & Hybrid"
 description: "Subtopics: Content-Based Filtering, Hybrid Systems and Cold Start."
 order: 2
-reference: "Aggarwal, Recommender Systems: The Textbook, Ch. 4 & 6"
 subtopics: ["Content-Based Filtering", "Hybrid Systems", "Cold Start"]
 ---
+
+## Start with a familiar problem
+
+A learner reads two math lessons and wants another. We can recommend lessons by their topic descriptions, even when few other learners have selected them. Combining this signal with interactions can make a system more robust.
+
+![Blend information from two sources](/images/ai-ml/applied-nlp-recs-audio-timeseries/rec02-intro.svg)
+
+### 1.2.1 Content-Based Filtering
+
+Represent items with topic features, descriptions or embeddings, and represent preferences using past liked items. Score similarity to candidate features. Descriptions may be incomplete and a similarity-only system can become repetitive.
+
+### 1.2.2 Hybrid Systems
+
+Combine content and collaborative signals using calibrated scores or a learned ranker. A weighted sum only makes sense when score scales are comparable. Diversify where appropriate and evaluate with representative users and exposure patterns.
+
+### 1.2.3 Cold Start
+
+New items have few interactions; content metadata can still help. New users may provide explicit preferences, or begin with useful general content. Avoid inferring sensitive traits or pressuring users into disclosure. Monitor new-user and new-item performance separately.
+
+### Example 1.2.1: Work through a small case
+
+Two fictional candidates have content scores (0.9,0.5) and collaborative scores (0.2,0.8). Combine each with weights 0.6 and 0.4.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/rec02-setup.svg" alt="Comparable candidate scores"}
+
+**Solution**
+
+First candidate 0.62; second 0.62. The scores tie, showing that combining signals is a policy choice rather than a universal ranking.
+
+```python
+content=[.9,.5];collab=[.2,.8]
+scores=[.6*a+.4*b for a,b in zip(content,collab)]
+assert all(abs(x-.62)<1e-12 for x in scores)
+```
+
+### Example 1.2.2: Check your understanding
+
+Why can content-based filtering help a brand-new book?
+
+**Solution**
+
+Its description may already be available when it has no interactions.

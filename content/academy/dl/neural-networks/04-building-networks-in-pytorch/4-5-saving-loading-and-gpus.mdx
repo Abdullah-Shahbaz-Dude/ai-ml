@@ -4,58 +4,66 @@ description: "Save and restore models with state_dict and checkpoints, run train
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Saving and Restoring a Model") and Ch. 19 ("Using GPUs to Speed Up Computations") — shown here with PyTorch. Written in our own words.
 
 ## Introduction
 
-Training a big network can take hours or days. You need to **save** it — to use it later, to deploy it, and to resume training if your computer crashes halfway. You also want training to be **fast**, which means using a **GPU**. And you want your results to be **reproducible**, so you (and others) can trust and repeat them.
+If a laptop shuts down halfway through training, saved model weights let you use the model again. To continue the same training process, the checkpoint needs more information, such as optimizer state. Device placement also matters.
 
-These are the practical "housekeeping" skills that separate a notebook experiment from a dependable project.
+![Visual explanation for 4.5](/images/ai-ml/dl-neural/4-5-concept.svg)
 
 ### 4.5.1 `state_dict` & Checkpoints
 
-A model's learned knowledge lives in its parameters. `model.state_dict()` returns them as a dictionary of tensors (layer name → weights). The recommended way to save a model:
+A model's learned knowledge lives in its parameters. `model.state_dict()` returns parameters and persistent buffers as a dictionary of named tensors. The recommended way to save a model:
 
 ```python
+import io
 import torch
 from torch import nn
-
-model = nn.Sequential(nn.Linear(8, 50), nn.ReLU(), nn.Linear(50, 1))
-torch.save(model.state_dict(), "model.pt")                   # save only the weights
-
-new_model = nn.Sequential(nn.Linear(8, 50), nn.ReLU(), nn.Linear(50, 1))   # same architecture
-new_model.load_state_dict(torch.load("model.pt"))
-new_model.eval()                                             # ready for predictions
+model=nn.Sequential(nn.Linear(8,6),nn.ReLU(),nn.Linear(6,1))
+buffer=io.BytesIO()
+torch.save(model.state_dict(),buffer)
+buffer.seek(0)
+new_model=nn.Sequential(nn.Linear(8,6),nn.ReLU(),nn.Linear(6,1))
+new_model.load_state_dict(torch.load(buffer,map_location="cpu",weights_only=True))
+new_model.eval()
+x=torch.randn(2,8)
+assert torch.allclose(model(x),new_model(x))
+# Use a file path instead of the in-memory buffer for persistent storage.
 ```
 
-Why save the `state_dict` rather than the whole model object? It's more **portable** and robust: the code that defines the architecture stays in your source files, and the file just holds numbers.
+Why save the `state_dict` rather than the whole model object? It's more **portable** and robust: the code that defines the architecture stays in your source files, and the checkpoint holds serialized state. Load only trusted checkpoints and use weights_only=True where possible.
 
 **Checkpoints** for resuming training save **more than the weights**:
 
 ```python
-optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
-epoch, best_val = 12, 0.31
-
-torch.save({
-    "epoch": epoch,
-    "model": model.state_dict(),
-    "optimizer": optimizer.state_dict(),     # Adam's running averages, learning-rate state
-    "best_val": best_val,
-}, "checkpoint.pt")
-
-ckpt = torch.load("checkpoint.pt")
+import io
+import torch
+from torch import nn
+model=nn.Linear(2,1)
+optimizer=torch.optim.AdamW(model.parameters(),lr=.01)
+optimizer.zero_grad()
+model(torch.ones(1,2)).square().mean().backward()
+optimizer.step()
+epoch,best_val=12,.31
+buffer=io.BytesIO()
+torch.save({"epoch":epoch,"model":model.state_dict(),
+            "optimizer":optimizer.state_dict(),"best_val":best_val},buffer)
+buffer.seek(0)
+ckpt=torch.load(buffer,map_location="cpu",weights_only=True)
 model.load_state_dict(ckpt["model"])
 optimizer.load_state_dict(ckpt["optimizer"])
-start_epoch = ckpt["epoch"] + 1                  # continue where we left off
+start_epoch=ckpt["epoch"]+1
+assert start_epoch==13 and len(optimizer.state)>0
 ```
 
 Save a checkpoint every few epochs and whenever validation improves (keep the **best** one separately).
 
-> 🎬 **Animation idea:** a training progress bar; at checkpoints a small "save" icon stores a snapshot. The power goes out at 70%, then training resumes from the last snapshot instead of 0%.
 
-#### Example 1: What's missing?
+### Example 4.5.1: What's missing?
 
 A student saves only `model.state_dict()` every epoch. After a crash at epoch 40, they reload the weights and continue training with Adam, but the loss jumps up for a few epochs. Why?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-5-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -63,15 +71,17 @@ Adam keeps **running averages** of gradients (its "momentum" state). Without sav
 
 ### 4.5.2 Moving to GPU
 
-GPUs run the matrix multiplications at the heart of deep learning many times faster than CPUs. In PyTorch you choose a **device** and move both the **model** and the **data** to it:
+GPUs can speed up large matrix operations, but small workloads or transfer overhead may favor CPUs. In PyTorch you choose a **device** and move both the **model** and the **data** to it:
 
 ```python
-device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
-model = model.to(device)                         # moves all parameters
-
-for X_batch, y_batch in [(torch.randn(64, 8), torch.randn(64, 1))]:
-    X_batch, y_batch = X_batch.to(device), y_batch.to(device)   # data must be on the same device
-    loss = nn.functional.mse_loss(model(X_batch), y_batch)
+import torch
+from torch import nn
+device=torch.device("cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
+model=nn.Linear(8,1).to(device)
+xb=torch.randn(4,8).to(device)
+yb=torch.randn(4,1).to(device)
+loss=nn.functional.mse_loss(model(xb),yb)
+assert loss.device.type==device.type
 print(loss.device)
 ```
 
@@ -84,9 +94,11 @@ Things to know:
 - **GPU memory** is limited: if you get "CUDA out of memory", reduce the batch size, use mixed precision (Training tab, topic 6.2), or a smaller model;
 - when loading a GPU-saved file on a CPU machine, use `torch.load(path, map_location="cpu")`.
 
-#### Example 2: Fix the error
+### Example 4.5.2: Fix the error
 
 Code moves the model to `"cuda"` but feeds it CPU tensors from the DataLoader. What happens, and what's the fix?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-5-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -97,15 +109,18 @@ PyTorch raises a device-mismatch error. Inside the loop, move each batch: `X_bat
 Training involves randomness: weight initialisation, data shuffling, dropout, augmentation. To make runs repeatable:
 
 ```python
-import random, numpy as np
-
+import random
+import numpy as np
+import torch
 def set_seed(seed=42):
     random.seed(seed)
     np.random.seed(seed)
-    torch.manual_seed(seed)                      # also seeds all GPUs
-    torch.backends.cudnn.benchmark = False      # avoid non-deterministic algorithm choices
-
-set_seed(42)
+    torch.manual_seed(seed)
+    torch.backends.cudnn.benchmark=False
+set_seed()
+a=torch.randn(3)
+set_seed()
+assert torch.equal(a,torch.randn(3))
 ```
 
 Also record:
@@ -113,11 +128,13 @@ Also record:
 - library versions (`torch.__version__`), hardware;
 - hyperparameters and data version (experiment tracking — Training tab, topic 6.4).
 
-Even with seeds, results on GPUs can differ slightly between runs because some GPU operations are non-deterministic (`torch.use_deterministic_algorithms(True)` forces determinism at some speed cost). The practical goal: **results that match closely**, and important comparisons checked over **several seeds**.
+Even with seeds, results on GPUs can differ slightly between runs because some GPU operations are non-deterministic (`torch.use_deterministic_algorithms(True)` requests deterministic implementations where supported and can raise an error when unavailable). The practical goal: **results that match closely**, and important comparisons checked over **several seeds**.
 
-#### Example 3: One lucky seed?
+### Example 4.5.3: One lucky seed?
 
 Model A beats model B by 0.4% accuracy on one run each. Is A better?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-5-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -127,7 +144,7 @@ Not necessarily — differences from random seeds alone can easily be that large
 
 > ✅ **Check yourself:** Why save the optimizer state in a checkpoint?
 >
-> *Answer:* Optimizers like Adam and SGD-with-momentum keep internal running averages that guide each update. Restoring them lets training continue smoothly, exactly as if it had never stopped.
+> *Answer:* Optimizers like Adam and SGD-with-momentum keep internal running averages that guide each update. Restoring them can help resume training; exact continuation also needs scheduler, randomness, data/sampler position and compatible environment as relevant.
 
 > **Key takeaways**
 > - Save weights with `torch.save(model.state_dict(), path)`; reload into the same architecture with `load_state_dict`, then `model.eval()`.

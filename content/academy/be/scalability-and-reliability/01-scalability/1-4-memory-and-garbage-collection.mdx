@@ -2,32 +2,57 @@
 title: "1.4 Memory & Garbage Collection"
 description: "Subtopics: Memory Leaks and Garbage Collection."
 order: 4
-reference: "Beyond the books"
 subtopics: ["Memory Leaks", "Garbage Collection"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A service remembers objects used by earlier requests. If the program keeps references to data it no longer needs, memory can grow over time. Cleaning unreachable objects helps, but garbage collection cannot remove objects the program still considers reachable.
+
+![request → allocate objects → references → release](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-4-memory-and-garbage-collection.svg)
 
 ### 1.4.1 Memory Leaks
 
-Caches without bounds, forgotten listeners, growing lists, native buffers not freed.
+A memory leak in a managed language often means unwanted objects remain reachable, for example an unbounded cache, event listeners or retained request history. It can also arise from native resources, handles or libraries. Monitor long-run memory after representative work, distinguish cache growth and allocator behavior from leaks, and use profilers/heap snapshots in a safe environment. Fix ownership and bounds rather than simply restarting indefinitely.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-A leak is a ticking restart. Restarts drop in-flight work and look like flaky deploys.
+A dictionary stores every request forever. Why may memory keep growing even with garbage collection?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-4-memory-and-garbage-collection-example-1.svg" alt="requests → unbounded dict → retained references → memory growth"}
 
-Cap caches. Heap profiles (pprof, clinic, dotnet-dump). Restart on RSS limit as a safety net, not the fix. Watch RSS over days, not minutes.
+**Solution**
+
+The dictionary still references its contents, so they are reachable and should not be automatically collected.
 
 ### 1.4.2 Garbage Collection
 
-JVM, Go, Node, Python (cyclic GC) all pause or steal cores to collect.
+Garbage collection reclaims unreachable objects. CPython combines reference counting with a cyclic garbage collector; implementation details vary by runtime/version. Removing a reference does not guarantee immediate OS memory release because allocators can retain freed arenas and other references may exist. Avoid relying on GC for external resources: use context managers or explicit close operations. Measure latency overhead and tune only when evidence warrants it.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-A 200ms GC pause is a 200ms user-facing latency spike.
+A file object goes out of scope but native resources need to close deterministically. What pattern is preferred?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-4-memory-and-garbage-collection-example-2.svg" alt="resource open → with block → exit → closed"}
 
-Size heaps from real load. Avoid huge short-lived object graphs in the hot path. Tune only after you measure. Native languages trade GC for manual/arena care.
+**Solution**
+
+A context manager such as with (or explicitly managed close), rather than waiting for unspecified collection timing.
+
+### Example 3: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+from collections import deque
+cache=deque(maxlen=3)
+for i in range(100):cache.append(i)
+assert list(cache)==[97,98,99]
+from io import StringIO
+with StringIO("demo") as f:assert f.read()=="demo"
+assert f.closed
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

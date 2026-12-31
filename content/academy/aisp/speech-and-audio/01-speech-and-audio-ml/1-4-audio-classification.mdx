@@ -2,6 +2,49 @@
 title: "1.4 Audio Classification"
 description: "Subtopics: Audio Features, Sound Event Detection and Keyword Spotting."
 order: 4
-reference: "Beyond the book"
 subtopics: ["Audio Features", "Sound Event Detection", "Keyword Spotting"]
 ---
+
+## Start with a familiar problem
+
+A classroom wants to recognize whether a bell is ringing in a short synthetic audio clip. Audio classification asks which event is present; event detection also asks when it happened.
+
+![Detect candidate events in short windows](/images/ai-ml/applied-nlp-recs-audio-timeseries/aud04-intro.svg)
+
+### 1.4.1 Audio Features
+
+Waveform samples, short-time spectra, log-mel features or learned embeddings can represent sound. Normalize consistently and avoid features that leak device or recording identity. A simple energy threshold is only a baseline: it cannot identify every sound type.
+
+### 1.4.2 Sound Event Detection
+
+Event detection predicts labels and time intervals, often with overlapping sounds. Choose window size and hop for event duration. Evaluate time-aware precision/recall, false alarms and missed events with an appropriate tolerance.
+
+### 1.4.3 Keyword Spotting
+
+A small model listens for a given word or phrase on short windows. False accepts and false rejects trade off with threshold. Always-on systems need strict privacy, reliable wake-word boundaries and measured energy use. Use consented data; avoid storing raw background audio unnecessarily.
+
+### Example 1.4.1: Work through a small case
+
+Compare mean squared energy of two mathematical signal windows, one silent and one [1,-1,1,-1]. Use threshold 0.1.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/aud04-setup.svg" alt="Given artificial waveform windows"}
+
+**Solution**
+
+The silent window has zero energy and the second has energy 1. This detects signal presence, not a particular type of sound.
+
+```python
+import torch
+x=torch.tensor([[0.,0.,0.,0.],[1.,-1.,1.,-1.]])
+energy=x.square().mean(dim=1)
+assert energy.tolist()==[0.,1.]
+assert (energy>.1).tolist()==[False,True]
+```
+
+### Example 1.4.2: Check your understanding
+
+Does high energy prove that a keyword was spoken?
+
+**Solution**
+
+No. A loud unrelated sound can have the same energy. Keyword recognition needs useful features and evaluation.

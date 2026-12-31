@@ -4,11 +4,11 @@ description: "Labelling every pixel: fully convolutional networks and upsampling
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Fully Convolutional Networks", "Semantic Segmentation"). Written in our own words.
-
 ## Introduction
 
-A bounding box is a rough answer: it tells you an object is somewhere inside a rectangle. Many tasks need **exact shapes**. A self-driving car needs to know precisely which pixels are road. A doctor needs the exact outline of a tumour. A photo app needs to cut a person out of the background.
+A box only marks a rough region. A segmentation model labels pixels so the shape of an object can be represented. Semantic segmentation gives categories; instance segmentation distinguishes separate objects in the same category.
+
+![Pixel mask: two object instances](/images/ai-ml/dl-vision/3-3-concept.svg)
 
 **Segmentation** gives a label to **every pixel**:
 
@@ -47,11 +47,11 @@ print(nn.functional.interpolate(x, scale_factor=2, mode="bilinear").shape)   # f
 
 The loss is ordinary **cross-entropy, applied at every pixel**: the model outputs (N, num_classes, H, W) and the target is a (N, H, W) map of class indices.
 
-> 🎬 **Animation idea:** a street image shrinks through an encoder into a small, coarse coloured grid (blocky road and car regions). It then grows back through upsampling layers; skip-connection arrows from the encoder add sharp edges at each scale, and the final map shows crisp outlines of cars and people.
-
-#### Example 1: Pixel-level loss shape
+### Example 1: Pixel-level loss shape
 
 A segmentation model handles 21 classes and a batch of 4 images of 256 × 256. What shape is the model's output, what shape is the target, and how many pixel classifications contribute to the loss?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-3-example-1.svg" alt="Segmentation tensors"}
 
 **Solution**
 
@@ -106,9 +106,11 @@ Evaluation uses **mean IoU (mIoU)**: for each class, the IoU between the predict
 
 Other well-known semantic segmentation models: **DeepLab** (atrous/dilated convolutions to grow the receptive field without downsampling), **PSPNet**, **SegFormer** (transformer-based).
 
-#### Example 2: Track the U-Net shapes
+### Example 2: Track the U-Net shapes
 
 In the `TinyUNet` above, with a 128 × 128 input, what are the shapes of `e1`, `e2`, `b`, and the concatenation `torch.cat([self.up2(b), e2], dim=1)` (batch size 1)?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-3-example-2.svg" alt="U-Net shapes"}
 
 **Solution**
 
@@ -129,6 +131,8 @@ Other approaches:
 - **Mask2Former**: a transformer-based model that handles semantic, instance and panoptic segmentation with one architecture;
 - **Segment Anything (SAM)** (Meta, 2023): a "foundation model" for segmentation, trained on over a billion masks. Give it a point, a box or (in later versions) a text prompt, and it outputs a mask for that object, even for kinds of objects it never saw labelled. It's widely used for interactive labelling.
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 from torchvision.models import detection
 
@@ -139,9 +143,11 @@ with torch.no_grad():
 print(out["masks"].shape)          # (num_detections, 1, 480, 640): one soft mask per object
 ```
 
-#### Example 3: Which kind of segmentation?
+### Example 3: Which kind of segmentation?
 
 Which type fits each task? (a) Measuring the total area of farmland in satellite images. (b) Counting and measuring each individual cell in a microscope image where cells touch. (c) Blurring the background behind every person in a video call.
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-3-example-3.svg" alt="Touching object masks"}
 
 **Solution**
 
@@ -158,3 +164,18 @@ Which type fits each task? (a) Measuring the total area of farmland in satellite
 > - **FCNs** replace dense layers with convolutions and **upsample** (bilinear or transposed convolution) to get per-pixel predictions.
 > - **U-Net**: encoder–decoder with skip connections that concatenate encoder features; losses: per-pixel cross-entropy and Dice; metric: mIoU.
 > - **Mask R-CNN** adds a mask branch to Faster R-CNN; **SAM** segments almost anything from a prompt.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch.nn.functional import cross_entropy
+logits=torch.zeros(2,3,4,4,requires_grad=True)
+labels=torch.zeros(2,4,4,dtype=torch.long)
+loss=cross_entropy(logits,labels)
+loss.backward()
+assert logits.grad.shape==(2,3,4,4)
+```

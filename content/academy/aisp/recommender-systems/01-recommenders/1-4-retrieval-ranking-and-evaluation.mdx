@@ -2,6 +2,48 @@
 title: "1.4 Retrieval, Ranking & Evaluation"
 description: "Subtopics: Candidate Retrieval, Ranking and Offline & Online Metrics."
 order: 4
-reference: "Aggarwal, Recommender Systems: The Textbook, Ch. 7"
 subtopics: ["Candidate Retrieval", "Ranking", "Offline & Online Metrics"]
 ---
+
+## Start with a familiar problem
+
+Searching a large library often begins with finding a few promising books, then ordering them more carefully. Retrieval and ranking are separate stages with different speed and accuracy requirements.
+
+![Large catalog to ranked selection](/images/ai-ml/applied-nlp-recs-audio-timeseries/rec04-intro.svg)
+
+### 1.4.1 Candidate Retrieval
+
+Use a fast filter, search index or embedding similarity to retrieve a manageable set. Candidate recall measures relevant items retained before ranking. If retrieval excludes an important item, a ranker cannot recover it.
+
+### 1.4.2 Ranking
+
+A ranking model combines features to order candidates while respecting eligibility, safety and diversity constraints. Use calibrated signals or learning-to-rank objectives as appropriate. Do not assume a high click probability equals user welfare.
+
+### 1.4.3 Offline & Online Metrics
+
+Recall@k, precision@k, MRR and NDCG measure ranking quality against relevance judgments. Historical interactions can be biased by prior exposure. Online experiments need guardrail metrics, appropriate randomization, privacy and ethical limits; do not expose users to unnecessary harm for an experiment.
+
+### Example 1.4.1: Work through a small case
+
+Three recommended items are [B, A, D]. Relevant items are {A, C}. Calculate precision@3 and recall@3.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/rec04-setup.svg" alt="Three ranked candidates"}
+
+**Solution**
+
+Only A is relevant in the top three: precision 1/3, recall 1/2.
+
+```python
+ranked=["B","A","D"]; relevant={"A","C"}; top=set(ranked[:3])
+hits=len(top&relevant)
+assert hits/3==1/3
+assert hits/len(relevant)==.5
+```
+
+### Example 1.4.2: Check your understanding
+
+If retrieval never includes C, can better ranking place C first?
+
+**Solution**
+
+No. Improve retrieval coverage before ranking.

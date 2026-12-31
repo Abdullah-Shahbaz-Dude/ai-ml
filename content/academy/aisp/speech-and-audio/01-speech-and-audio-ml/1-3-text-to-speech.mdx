@@ -2,6 +2,48 @@
 title: "1.3 Text-to-Speech"
 description: "Subtopics: TTS Pipelines, Vocoders and Voice Cloning & Consent."
 order: 3
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 16"
 subtopics: ["TTS Pipelines", "Vocoders", "Voice Cloning & Consent"]
 ---
+
+## Start with a familiar problem
+
+A text-to-speech system reads written words out loud. It must choose pronunciation, timing and sound generation. This conceptual lesson demonstrates duration accounting only; it does not clone any person’s voice.
+
+![Text through an acoustic representation to speech](/images/ai-ml/applied-nlp-recs-audio-timeseries/aud03-intro.svg)
+
+### 1.3.1 TTS Pipelines
+
+A text front end normalizes numbers and punctuation, converts text to tokens or phonemes, and predicts acoustic features or discrete audio codes. Speech rhythm and pronunciation depend on language and context. A synthesizer produces the waveform. Test intelligibility and pronunciation on authorized material.
+
+### 1.3.2 Vocoders
+
+A vocoder converts an intermediate acoustic representation to waveform samples. Neural vocoders can produce realistic speech, but quality depends on training data and conditioning. Some modern systems use codec tokens in a unified generator instead. Separate model quality from sampling and audio-device issues.
+
+### 1.3.3 Voice Cloning & Consent
+
+Voice cloning can imitate identifiable vocal characteristics and create impersonation risk. Obtain explicit authorization from the speaker or rightful voice owner, choose licensed models and data, disclose synthetic speech where appropriate, and prevent deceptive or unauthorized use. Do not clone voices from incidental recordings.
+
+### Example 1.3.1: Work through a small case
+
+A synthetic timing sequence uses three phoneme durations of 100, 80 and 120 milliseconds. At sample rate 16 kHz, how many samples represent the total duration?
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/aud03-setup.svg" alt="Given durations for a synthetic sequence"}
+
+**Solution**
+
+The total duration is 300 ms, or 0.3 seconds. Multiply by 16,000 samples per second: 4,800 samples.
+
+```python
+durations_ms=[100,80,120]
+sample_rate=16000
+sample_count=sample_rate*sum(durations_ms)//1000
+assert sample_count==4800
+```
+
+### Example 1.3.2: Check your understanding
+
+Is a recording obtained from a social post automatically consent to clone a person’s voice?
+
+**Solution**
+
+No. Use explicit permission for the intended synthetic voice use and respect applicable rights.

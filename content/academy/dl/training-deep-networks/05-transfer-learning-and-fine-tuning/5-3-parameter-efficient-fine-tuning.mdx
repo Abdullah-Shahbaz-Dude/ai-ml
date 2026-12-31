@@ -4,9 +4,11 @@ description: "Adapting huge pretrained models by training only a tiny number of 
 order: 3
 ---
 
-> **Book reference:** Beyond the book. Written in our own words. See also the Generative AI & LLMs track for fine-tuning large language models.
-
 ## Introduction
+
+![How can a small pair of matrices adapt a large frozen weight matrix?](/images/ai-ml/dl-training-networks/5-3-parameter-efficient-fine-tuning-concept.svg)
+
+How can a small pair of matrices adapt a large frozen weight matrix?
 
 Fine-tuning a model with 100 million parameters is easy on one GPU. Fine-tuning a model with **7 billion** or **70 billion** parameters is a different story. Full fine-tuning updates every weight, so you need memory for the weights, their gradients and the optimizer's state (about 4× the model size with AdamW, topic 2.2). And if you have 20 different tasks, you'd store **20 full copies** of a huge model.
 
@@ -31,9 +33,11 @@ Only the adapters (and usually a new task head) are trained. Because of the resi
 
 Each task gets its own small set of adapters, and you can swap them in and out of one shared base model. The downside: adapters add **extra layers**, which make inference slightly slower.
 
-#### Example 1: Adapter parameter count
+### Example 5.3.1: Adapter parameter count
 
 A transformer has hidden size $d = 768$ and 12 layers. Each layer gets one adapter with bottleneck $r = 16$ (ignore biases). How many adapter parameters are trained in total? Compare with a 110-million-parameter model.
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-3-parameter-efficient-fine-tuning-example-1.svg" alt="d=768; r=16; 12 adapters"}
 
 **Solution**
 
@@ -83,18 +87,19 @@ class LoRALinear(nn.Module):
     def forward(self, x):
         return self.base(x) + (x @ self.A.T @ self.B.T) * self.scale
 
-layer = LoRALinear(nn.Linear(4096, 4096), r=8)
+layer = LoRALinear(nn.Linear(64, 64), r=4)
 trainable = sum(p.numel() for p in layer.parameters() if p.requires_grad)
-print(f"trainable {trainable:,} vs full {4096 * 4096:,}")
+assert trainable == 2 * 64 * 4
+print(f"trainable {trainable:,} vs full {64 * 64:,}")
 ```
 
 In practice you rarely write this yourself; the Hugging Face **`peft`** library wraps any model in a few lines (`LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "v_proj"])` and `get_peft_model(model, config)`).
 
-> 🎬 **Animation idea:** a large square matrix W, greyed out with a padlock. Beside it, a tall thin matrix B and a short wide matrix A multiply to make a ghostly square of the same size, which is added onto W. A counter compares "16.8M parameters" for W with "65K" for A and B.
-
-#### Example 2: LoRA savings
+### Example 5.3.2: LoRA savings
 
 A weight matrix is 4,096 × 4,096. LoRA uses rank $r = 8$. How many parameters does LoRA train for this matrix, and what fraction is that?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-3-parameter-efficient-fine-tuning-example-2.svg" alt="4096×4096; rank 8"}
 
 **Solution**
 
@@ -122,9 +127,11 @@ They're extremely cheap (a few thousand to a few hundred thousand parameters) an
 | prompt / prefix tuning | input or attention prefix vectors | slightly longer sequences | very large models, many tasks |
 | BitFit | only the biases | none | very cheap baseline |
 
-#### Example 3: Choose a method
+### Example 5.3.3: Choose a method
 
 You must fine-tune a 7-billion-parameter language model for 5 customer-support domains, on one 24 GB GPU, and switch between domains at serving time. What would you use?
+
+:::question-visual{src="/images/ai-ml/dl-training-networks/5-3-parameter-efficient-fine-tuning-example-3.svg" alt="7B model; 5 domains; 24 GB GPU"}
 
 **Solution**
 

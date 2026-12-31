@@ -2,6 +2,94 @@
 title: "1.2 BPE Tokenizer"
 description: "Subtopics: Byte-Pair Encoding, Special Tokens and Using tiktoken."
 order: 2
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 2"
 subtopics: ["Byte-Pair Encoding", "Special Tokens", "Using tiktoken"]
 ---
+
+## Introduction
+
+A model cannot read text directly. We split text into pieces, give each piece an integer and then learn vectors for those integers. Byte-pair encoding learns useful pieces by merging frequently adjacent units.
+
+![Learn common pairs and assign IDs](/images/ai-ml/gai-build-llm/1-2-bpe-tokenizer.svg)
+
+### 1.2.1 Byte-Pair Encoding
+
+For byte-level BPE, start with byte symbols representing UTF-8 text. Count adjacent pairs, choose the most frequent eligible pair, replace its nonoverlapping occurrences with a new token and repeat. A fixed merge order and vocabulary allow another text to be encoded consistently. Real tokenizers may pre-split text, reserve special tokens, and have language-specific token distributions; do not assume a token equals a word. This toy one-merge example uses ASCII bytes so each visible letter starts as one byte.
+
+### Example 1: Work out the next step
+
+Our small corpus contains low twice and lower once. Which adjacent byte pairs can tie for the first merge?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/1-2-bpe-tokenizer-example-1.svg" alt="Count adjacent byte pairs"}
+
+**Solution**
+
+The pairs l-o and o-w each occur three times. Resolve ties deterministically; with lexicographic tie-breaking l-o comes first.
+
+```python
+from collections import Counter
+corpus=[b"low",b"low",b"lower"]
+counts=Counter(pair for word in corpus for pair in zip(word,word[1:]))
+best=min(counts,key=lambda p:(-counts[p],p))
+assert counts[(ord("l"),ord("o"))]==3
+assert best==(ord("l"),ord("o"))
+merge_id=256
+def merge_once(word):
+    out=[];i=0
+    while i<len(word):
+        if i+1<len(word) and (word[i],word[i+1])==best:
+            out.append(merge_id);i+=2
+        else:out.append(word[i]);i+=1
+    return out
+assert merge_once(b"lower")==[256,119,101,114]
+```
+
+### 1.2.2 Special Tokens
+
+Special IDs mark roles such as padding, beginning/end of sequence, unknown tokens or instruction boundaries. Their meanings must match the model and tokenizer configuration; they are not universal numbers. Reserve IDs without collisions with normal vocabulary. An end token tells generation to stop; padding allows variable-length batches and must be masked from attention/loss as appropriate. For byte-level tokenizers every UTF-8 byte can be represented, so an unknown token is not necessarily needed. Treat special tokens as controlled syntax rather than allowing arbitrary user text to create privileged roles.
+
+### Example 2: Work out the next step
+
+A toy vocabulary has byte IDs 0–255 and one merge ID 256. Where could two special IDs be placed safely?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/1-2-bpe-tokenizer-example-2.svg" alt="Reserve IDs without collision"}
+
+**Solution**
+
+Use 257 and 258, for example EOS=257 and PAD=258. The exact choices must be recorded and reused consistently.
+
+```python
+ordinary_ids=set(range(257))
+special={"<eos>":257,"<pad>":258}
+assert len(set(special.values()))==2
+assert not ordinary_ids.intersection(special.values())
+ids=[97,98,special["<eos>"]]
+padded=ids+[special["<pad>"]]*2
+mask=[int(x!=special["<pad>"]) for x in padded]
+assert mask==[1,1,1,0,0]
+```
+
+### 1.2.3 Using tiktoken
+
+tiktoken is an optional byte-level BPE library. The encoding name must match the intended model's tokenizer; loading a named encoding may fetch vocabulary assets on first use. To avoid hidden downloads, the following local demonstration encodes UTF-8 bytes directly and decodes them; it is the unmerged base of byte-level tokenization, not tiktoken's trained vocabulary. In an environment where the required encoding is already installed/cached, use tiktoken.get_encoding with the documented encoding name, then encoding.encode(text) and encoding.decode(ids). Check round-trip behavior, special token policy and token counts. Do not attach a tokenizer from a different model blindly.
+
+### Example 3: Work out the next step
+
+The text is 'café'. Why may there be more UTF-8 byte IDs than characters?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/1-2-bpe-tokenizer-example-3.svg" alt="Characters versus UTF-8 byte units"}
+
+**Solution**
+
+The é character uses two UTF-8 bytes; the text has four characters but five bytes. Learned BPE can merge some byte sequences, so final token count depends on vocabulary.
+
+```python
+text="café"
+ids=list(text.encode("utf-8"))
+assert len(text)==4 and len(ids)==5
+assert bytes(ids).decode("utf-8")==text
+print(ids) # unmerged UTF-8 bytes, not trained BPE token IDs
+```
+
+## Key idea
+
+Tokenization is a fixed mapping whose vocabulary and special IDs must match the model.

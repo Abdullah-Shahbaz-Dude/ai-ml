@@ -2,6 +2,51 @@
 title: "1.2 Speech Recognition"
 description: "Subtopics: ASR Pipelines, CTC & Encoder–Decoder Models and Whisper-Style Models."
 order: 2
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 16"
 subtopics: ["ASR Pipelines", "CTC & Encoder–Decoder Models", "Whisper-Style Models"]
 ---
+
+## Start with a familiar problem
+
+Speech recognition turns a microphone signal into a sequence of written tokens. A spoken phrase varies with speed, accent, background noise and microphone conditions. The model needs to account for variable alignment from audio frames to words.
+
+![Recognize speech from a signal](/images/ai-ml/applied-nlp-recs-audio-timeseries/aud02-intro.svg)
+
+### 1.2.1 ASR Pipelines
+
+An automatic speech recognition pipeline typically performs input validation, resampling, feature extraction, neural encoding, decoding and possibly punctuation. Streaming requires handling partial hypotheses and latency. Record permission and privacy constraints for real audio.
+
+### 1.2.2 CTC & Encoder–Decoder Models
+
+CTC can train with unaligned output tokens by summing valid frame-level alignments with a blank symbol. In simple greedy decoding, collapse repeated nonblank labels before removing blanks. Encoder-decoder models instead predict tokens conditional on encoded audio and past outputs.
+
+### 1.2.3 Whisper-Style Models
+
+Multilingual encoder-decoder speech systems can learn speech recognition and related tasks from large data. A strong pretrained model still has errors on domain-specific speech and may generate text not supported by the audio. Test accents, silence, background noise and relevant language settings; official model documentation describes input requirements.
+
+### Example 1.2.1: Work through a small case
+
+Decode a toy CTC frame sequence H,H,blank,I,I,blank into text.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/aud02-setup.svg" alt="Toy frame-level labels"}
+
+**Solution**
+
+Collapse consecutive identical labels, then drop blanks. The result is HI. This is synthetic symbols, not a real microphone recording.
+
+```python
+raw=["H","H","_","I","I","_"]
+collapsed=[]
+for i,t in enumerate(raw):
+    if i==0 or t!=raw[i-1]:
+        collapsed.append(t)
+text="".join(x for x in collapsed if x!="_")
+assert text=="HI"
+```
+
+### Example 1.2.2: Check your understanding
+
+How do you represent repeated letters in CTC output?
+
+**Solution**
+
+A blank between identical consecutive labels can keep them distinct after collapsing.

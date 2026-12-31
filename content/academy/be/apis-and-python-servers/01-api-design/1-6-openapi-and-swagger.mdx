@@ -2,32 +2,52 @@
 title: "1.6 OpenAPI & Swagger"
 description: "Subtopics: OpenAPI and Swagger."
 order: 6
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["OpenAPI", "Swagger"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A developer integrates an API without knowing its paths or required fields. An OpenAPI document describes the contract, and an interactive viewer can render it into human-friendly documentation.
+
+![1.6 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-6-concept.svg)
 
 ### 1.6.1 OpenAPI
 
-Machine-readable API descriptions.
+OpenAPI is a language-neutral specification for HTTP API contracts: servers, paths, operations, inputs, response status codes, schemas and security requirements. It supports documentation, client generation and contract validation. A documented requirement does not enforce runtime validation or permissions by itself. Keep generated specs consistent with implementation and avoid embedding secrets. This is a minimal local dictionary illustrating a contract.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+spec={"openapi":"3.1.0","info":{"title":"Library API","version":"1.0"},"paths":{"/books/{id}":{"get":{"parameters":[{"name":"id","in":"path","required":True,"schema":{"type":"integer"}}],"responses":{"200":{"description":"Found"},"404":{"description":"Missing"}}}}}}
+assert spec["paths"]["/books/{id}"]["get"]["parameters"][0]["required"]
+assert "404" in spec["paths"]["/books/{id}"]["get"]["responses"]
+```
 
 ### 1.6.2 Swagger
 
-UI and tooling around OpenAPI.
+Swagger UI renders OpenAPI definitions into interactive documentation, and Swagger Editor helps author/validate definitions. Swagger is a tool family; OpenAPI is the specification. The authorization dialog supplies request credentials but does not guarantee server acceptance. Use only authorized test endpoints and private tokens; do not paste secrets into public documentation or logs. A schema example and actual response should be verified separately. This toy validation reads a local response.
 
-#### Why it matters
+```python
+schema={"required":["id","title"]}
+response={"id":7,"title":"Data notes"}
+assert set(schema["required"])<=response.keys()
+assert not set(schema["required"])<={"id"}
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 1.6.1: Apply what you learned
 
-#### How it is used
+The documentation marks an id path parameter required, but the live response has a different shape than documented. Is the documentation evidence the server enforces the contract?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-6-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+No. The spec expresses the intended contract. Add contract tests and correct implementation or documentation after deciding which behavior is authoritative.
+
+```python
+expected={"id","title"};actual={"id","name"}
+assert expected!=actual
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

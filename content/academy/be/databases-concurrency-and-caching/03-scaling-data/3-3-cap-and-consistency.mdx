@@ -2,44 +2,66 @@
 title: "3.3 CAP & Consistency"
 description: "Subtopics: CAP Theorem, Eventual Consistency and Leader Election."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 9"
 subtopics: ["CAP Theorem", "Eventual Consistency", "Leader Election"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 9. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![Node A; Network disconnected; Node B](/images/ai-ml/be-databases-concurrency-caching/3-3-cap-and-consistency-concept.svg)
+
+Two database nodes lose their network link. Can both keep accepting every request while promising the latest value?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 3.3.1 CAP Theorem
 
-If two datacenters cannot talk, a CP system refuses some writes; an AP system accepts them and reconciles later.
-
-#### Why it matters
-
-It is the vocabulary for “why is this database like this?” It is not an excuse to skip backups.
-
-#### How it is used
-
-Postgres primary + failover is mostly CP. Dynamo-style stores lean AP with conflict rules. Choose per use case (ledger vs likes).
+The CAP result concerns distributed read/write systems during a network partition: a system cannot guarantee both linearizable consistency (operations behave like one up-to-date copy) and availability (every request to a non-failed node eventually gets a non-error response) if nodes cannot communicate. A system may choose different behavior per operation and failure mode. Partition tolerance describes handling network communication failure, not a feature to simply disable. CAP consistency differs from ACID constraint consistency.
 
 ### 3.3.2 Eventual Consistency
 
-After a write, some nodes or services have not seen it yet. Given time and no new writes, they converge.
-
-#### Why it matters
-
-This is the cost of availability and partition tolerance. Denying it leads to hidden bugs (“I saved but the list is empty”).
-
-#### How it is used
-
-Show “processing…” states. Read-your-writes via sticky primary or version tokens. Do not mix strongly consistent billing with casual list views without a plan.
+Eventually consistent replicas converge if updates stop and communication/reconciliation eventually succeeds. Intermediate reads can be stale; concurrent updates need an explicit conflict-resolution rule. Read-your-writes is a session guarantee, not automatic from eventual consistency. Versioning, causal relationships and conflict rules matter. Use stronger guarantees for invariants that cannot tolerate conflicting updates.
 
 ### 3.3.3 Leader Election
 
-ZooKeeper, etcd, Consul, or DB leases: candidates race; one holds a lock with a TTL and heartbeats.
+Leader election coordinates which node may act as leader for a term or epoch. Production systems typically rely on established consensus protocols and quorums rather than naive local clocks or ad-hoc leases. A stale leader must be unable to write after losing authority: a monotonic fencing token checked by the protected resource is one mechanism. Detect missing quorum, stop unsafe writes and test recovery.
 
-#### Why it matters
+### Example 3.3.1: Choose partition behavior
 
-Two crons billing the same invoice is a saga you did not want.
+Node A wrote version 2; disconnected B still has version 1. A read on B requires latest version.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-3-cap-and-consistency-example-1.svg" alt="A: v2; Link unavailable; B: v1"}
 
-On lock loss, stop immediately. Fence tokens so a stale leader's writes are rejected. Prefer “all instances can work” when you can — election is extra failure mode.
+**Solution**
+
+Without a reachable authority, B cannot promise latest version. A strict read can report unavailable rather than present stale state as current.
+
+```python
+def read(policy,local,connected):
+    if policy=='latest' and not connected: return 'unavailable'
+    return local
+assert read('latest',1,False)=='unavailable'
+assert read('allow_stale',1,False)==1
+```
+
+### Example 3.3.2: Reject a stale leader
+
+New leader token 8; previous leader sends token 7. Protect the local resource by requiring a current token.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/3-3-cap-and-consistency-example-2.svg" alt="Old token 7; Current token 8; Guarded resource"}
+
+**Solution**
+
+Reject token 7. The token is checked by the resource; an application promise alone is insufficient.
+
+```python
+state={'current_token':8,'value':0}
+def write(token,value):
+    if token!=state['current_token']: return False
+    state['value']=value;return True
+assert not write(7,99) and state['value']==0
+assert write(8,3) and state['value']==3
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

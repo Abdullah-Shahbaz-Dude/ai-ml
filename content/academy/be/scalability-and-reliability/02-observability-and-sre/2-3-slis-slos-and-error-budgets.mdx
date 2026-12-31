@@ -2,56 +2,84 @@
 title: "2.3 SLIs, SLOs & Error Budgets"
 description: "Subtopics: SLIs, SLOs, Error Budgets and Alerting."
 order: 3
-reference: "Beyer et al., Site Reliability Engineering, Ch. 4"
 subtopics: ["SLIs", "SLOs", "Error Budgets", "Alerting"]
 ---
 
-> **Book reference:** Beyer et al., *Site Reliability Engineering*, Ch. 4. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A team wants a measurable reliability target instead of a vague promise that the website will always work. The target should describe users' experience, the period measured and how errors affect release decisions.
+
+![user requests → SLI → SLO target → error budget](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-3-slis-slos-and-error-budgets.svg)
 
 ### 2.3.1 SLIs
 
-The measurements behind SLOs.
+A service level indicator measures user-relevant behavior such as the fraction of eligible valid requests that succeed within a latency threshold. Define which requests are included, time window and measurement boundary. An HTTP success status alone may not indicate semantic success; distinguish service-side and client-side failures. Aggregating counts rather than averaging percentages avoids weighting small cohorts incorrectly.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Out of 10,000 eligible requests, 9,970 succeeded under the SLI definition. What is availability SLI?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-3-slis-slos-and-error-budgets-example-1.svg" alt="9970 good → 10000 eligible → availability?"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+9,970/10,000 = 99.7%. The definition and interval must accompany the result.
 
 ### 2.3.2 SLOs
 
-An SLI is the measurement. An SLO is the target. An error budget is the remainder (the amount you may fail).
+A service level objective states a target for an indicator over a defined window, e.g. 99.9% eligible requests successful over 30 days. Choose it with service owners and users given business needs and costs. An SLA is a contractual commitment with possible consequences; not all internal SLOs are SLAs. The goal is a decision tool, not a guarantee against outages.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-Without an SLO, every latency complaint is an argument. With one, you know when to freeze features and fix reliability.
+The measured SLI is 99.7%, target 99.9% for the same window. Does it meet SLO?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-3-slis-slos-and-error-budgets-example-2.svg" alt="SLI 99.7% → SLO 99.9% → target met?"}
 
-Pick a few user journeys. Measure from the edge. When the budget is spent, prioritize reliability work.
+**Solution**
+
+No. Investigate and assess error budget, while recognizing that individual periods can be noisy.
 
 ### 2.3.3 Error Budgets
 
-How much failure you can afford.
+An error budget is the permitted amount of bad outcomes under the SLO. For a request-based SLO, multiply eligible count by 1−target. Use consistent definitions: time-based budgets instead use downtime minutes. Monitor budget consumption and define what actions release policy requires when exhausted. A budget is not a license to ignore serious user impact.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+At 99.9% request-success SLO over 100,000 eligible requests, how many bad requests are allowed?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-3-slis-slos-and-error-budgets-example-3.svg" alt="100k requests → 99.9% SLO → budget ?"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+100. If 70 are bad, 30 remain under this simple request-based budget.
 
 ### 2.3.4 Alerting
 
-An alert is a condition + a destination (PagerDuty, Slack). Good alerts are rare, actionable, and documented.
+Alerts should be actionable, tied to user impact, assigned to an owner and calibrated to avoid noise. Burn-rate alerts compare current error fraction to the SLO's allowed error fraction; use short and long windows with minimum counts to reduce false alarms. A sudden high rate may require immediate action under emergency policy. Avoid alerting on every metric without a runbook.
 
-#### Why it matters
+### Example 4: Reason about the system
 
-Alert fatigue trains people to ignore pages. Then the real one is missed.
+The allowed error fraction is 0.1%; current fraction is 1%. What is the burn rate?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-2-3-slis-slos-and-error-budgets-example-4.svg" alt="allowed 0.1% → observed 1% → burn rate?"}
 
-Alert on SLO burn (error rate, latency) not on “CPU > 70%.” Include a runbook link. Tickets for warnings; pages for nights.
+**Solution**
+
+10×. A complete alert policy considers duration and sufficient evidence as well as rate.
+
+### Example 5: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+good,total=9970,10000
+assert good/total==.997
+assert good/total<.999
+allowed=round(100000*(1-.999))
+assert allowed==100 and allowed-70==30
+assert .01/.001==10
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

@@ -2,6 +2,50 @@
 title: "2.2 Faces & Pose"
 description: "Subtopics: Face Detection & Recognition, Human Pose Estimation and Privacy Considerations."
 order: 2
-reference: "Szeliski, Computer Vision: Algorithms and Applications (2nd ed.), Ch. 6"
 subtopics: ["Face Detection & Recognition", "Human Pose Estimation", "Privacy Considerations"]
 ---
+
+## Start with a familiar problem
+
+A sports or exercise application may only need anonymous joint positions, not the person’s name. Distinguish locating a face in a photo, associating it with an identity, and estimating body geometry. Those tasks have different privacy risks.
+
+![cv05 concept illustration](/images/ai-ml/applied-vision-domain/cv05-intro.svg)
+
+### 2.2.1 Face Detection & Recognition
+
+Face detection estimates regions containing faces. Recognition compares biometric representations and attempts to associate images with identities; false matches and bias are important risks. A detector does not recognize identities. This lesson does not train or perform biometric identification; use synthetic illustrations only and assess whether a less intrusive method suffices.
+
+### 2.2.2 Human Pose Estimation
+
+Pose models output estimated landmarks such as shoulder, elbow and wrist coordinates (often with confidence and visibility). A pose describes geometry rather than identity. Heatmaps or direct coordinate regression can represent landmarks. Missing or occluded points should remain uncertain; measure error against appropriate annotated test data.
+
+### 2.2.3 Privacy Considerations
+
+Obtain appropriate consent for collecting sensitive biometric or pose data; limit collection, retention and access. Do not use surveillance or real-person identification without a justified lawful basis and proper oversight. Evaluate false positives and group disparities, and preserve a human review and contest mechanism where decisions matter.
+
+### Example 2.2.1: Work through a small case
+
+Calculate the elbow angle from three artificial two-dimensional points. No images or biometric identity are used.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv05-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Form vectors from elbow to shoulder and wrist, then obtain their angle from the dot product. The zero dot product means the two segments are perpendicular.
+
+```python
+import torch, math
+shoulder=torch.tensor([0.,0.]);elbow=torch.tensor([1.,0.]);wrist=torch.tensor([1.,1.])
+a=shoulder-elbow; b=wrist-elbow
+cos=torch.dot(a,b)/(a.norm()*b.norm())
+angle=torch.acos(cos.clamp(-1,1)).item()*180/math.pi
+assert abs(angle-90)<1e-4
+```
+
+### Example 2.2.2: Check your understanding
+
+Does pose estimation need to store the identity of the person?
+
+**Solution**
+
+Not for many tasks. Process only necessary keypoint geometry and avoid collecting identity information if it is not needed.

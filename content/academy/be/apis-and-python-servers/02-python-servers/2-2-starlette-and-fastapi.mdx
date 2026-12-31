@@ -2,13 +2,35 @@
 title: "2.2 Starlette & FastAPI"
 description: "Subtopics: Starlette."
 order: 2
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Starlette"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A Python application needs routes, request parsing and response formatting. Starlette provides foundational ASGI application tools; FastAPI builds on that with type-driven validation and OpenAPI generation.
+
+![2.2 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-2-2-concept.svg)
 
 ### 2.2.1 Starlette
+
+Starlette is an ASGI framework offering routing, request/response objects, middleware, WebSockets and application lifecycle tools. FastAPI builds on Starlette and uses typed declarations (with Pydantic validation) for many inputs, dependency injection, and automatic OpenAPI. They are frameworks, not the underlying listening server. Validation does not replace authorization or business rules; async background tasks are not a durable job queue. Use in-memory tests or dependency injection for local app logic, and real server integration tests separately. The code here demonstrates framework-independent routing and validation, not a running FastAPI app.
+
+```python
+def create_book(payload):
+    title=payload.get("title") if isinstance(payload,dict) else None
+    if not isinstance(title,str) or not title.strip():
+        return 422,{"error":"title required"}
+    return 201,{"title":title.strip()}
+routes={("POST","/books"):create_book}
+status,body=routes["POST","/books"]({"title":" Notes "})
+assert status==201 and body["title"]=="Notes"
+assert create_book({"title":2})[0]==422
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **Starlette** is a lightweight **ASGI web framework** for Python.
 
@@ -38,7 +60,9 @@ FastAPI is built on top of Starlette and uses Starlette for:
 
 For example, when you write:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -60,7 +84,9 @@ Behind the scenes:
 
 You can use Starlette directly:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from starlette.applications import Starlette
 from starlette.responses import JSONResponse
 from starlette.routing import Route
@@ -103,13 +129,17 @@ Starlette
 
 When you use:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from fastapi.middleware.cors import CORSMiddleware
 ```
 
 or
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from fastapi import Request
 ```
 
@@ -118,3 +148,22 @@ many of those components ultimately come from Starlette.
 For backend interviews, a good one-line answer is:
 
 > **Starlette is the ASGI framework underneath FastAPI. It provides routing, middleware, request/response handling, WebSockets, and async support, while FastAPI builds on it by adding validation, dependency injection, and automatic API documentation.**
+
+### Example 2.2.1: Apply what you learned
+
+An input has title=42, but the endpoint requires a string. Should application/schema validation accept this automatically?
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-2-2-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+For a strict contract reject the invalid type. Framework coercion settings vary; explicit tests and domain checks ensure the desired behavior.
+
+```python
+def valid(x):return isinstance(x,str) and bool(x.strip())
+assert not valid(42) and valid("Notes")
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

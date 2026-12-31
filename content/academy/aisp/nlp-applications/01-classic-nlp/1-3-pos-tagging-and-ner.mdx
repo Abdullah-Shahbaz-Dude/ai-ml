@@ -2,6 +2,53 @@
 title: "1.3 POS Tagging & NER"
 description: "Subtopics: Part-of-Speech Tagging, Named Entity Recognition and Sequence Labelling."
 order: 3
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 17"
 subtopics: ["Part-of-Speech Tagging", "Named Entity Recognition", "Sequence Labelling"]
 ---
+
+## Start with a familiar problem
+
+A sentence contains both grammatical roles and meaningful names. In “Ali visited Lahore”, a part-of-speech tagger describes words, while entity recognition identifies a person and a place. These are related but distinct tasks.
+
+![Words receive grammatical and entity labels](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp03-intro.svg)
+
+### 1.3.1 Part-of-Speech Tagging
+
+POS tagging labels words as noun, verb, adjective or other grammatical categories. The same surface word can have different tags depending on context. Classical taggers may use hidden Markov models; neural encoders can use surrounding tokens.
+
+### 1.3.2 Named Entity Recognition
+
+NER marks spans with categories such as person, location or organization. A BIO scheme marks the beginning, inside and outside of a span. The label identifies a mention category, not a verified real-world identity. Annotator guidelines influence what counts as an entity.
+
+### 1.3.3 Sequence Labelling
+
+Assign one label per token, accounting for dependencies between adjacent labels. A conditional random field or neural token classifier can learn transitions and token features. Subword tokenization requires an explicit label alignment policy. Evaluate entity spans with precision, recall and F1, not only token accuracy.
+
+### Example 1.3.1: Work through a small case
+
+Represent the fictional sentence “Ali visited Old Town” with BIO entity tags, treating Old Town as one location.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp03-setup.svg" alt="Label two fictional entities"}
+
+**Solution**
+
+Mark Ali as B-PER, visited as O, and the two location words B-LOC, I-LOC. Decode the spans without accessing real records.
+
+```python
+tokens=["Ali","visited","Old","Town"]
+tags=["B-PER","O","B-LOC","I-LOC"]
+spans=[]
+for i,t in enumerate(tags):
+    if t.startswith("B-"):
+        spans.append([i,i+1,t[2:]])
+    elif t.startswith("I-") and spans and spans[-1][1]==i and spans[-1][2]==t[2:]:
+        spans[-1][1]=i+1
+assert spans==[[0,1,"PER"],[2,4,"LOC"]]
+```
+
+### Example 1.3.2: Check your understanding
+
+Can a model know whether two people named Ali are the same person from a PERSON tag alone?
+
+**Solution**
+
+No. Entity recognition marks mentions; linking mentions to a verified entity requires a separate task and evidence.

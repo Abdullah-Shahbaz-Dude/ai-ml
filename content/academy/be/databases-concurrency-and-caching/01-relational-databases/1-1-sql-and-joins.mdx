@@ -2,32 +2,64 @@
 title: "1.1 SQL & Joins"
 description: "Subtopics: SQL and Joins."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 2"
 subtopics: ["SQL", "Joins"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 2. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![school 1: North; teacher 7: Ali → 1; teacher 8: Sara → 1](/images/ai-ml/be-databases-concurrency-caching/1-1-sql-and-joins-concept.svg)
+
+A school has teacher records and school records. How can we find teachers from one school without copying school details into every teacher row?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 1.1.1 SQL
 
-Query language for relational data.
-
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+Structured Query Language (SQL) describes operations over relational tables. SELECT retrieves columns; FROM identifies the table; WHERE filters rows; ORDER BY sets deterministic ordering; GROUP BY with aggregation summarizes records. INSERT, UPDATE and DELETE change rows, while CREATE and ALTER change schema. Always parameterize external values instead of building SQL by string concatenation. All executable examples here use an isolated in-memory SQLite database.
 
 ### 1.1.2 Joins
 
-Combine rows across tables.
+A join matches rows by a relationship between keys. INNER JOIN returns matching rows; LEFT JOIN keeps all left rows and represents unmatched right-side values as NULL. A one-to-many match gives multiple output rows per parent. Choose the join condition explicitly; wrong or missing conditions can multiply rows. Use indexed keys where appropriate and verify counts before aggregating.
 
-#### Why it matters
+### Example 1.1.1: Read teachers by school
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Given North school ID 1, teachers Ali and Sara, select the two teachers in ascending order.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-1-sql-and-joins-example-1.svg" alt="School ID: 1; Ali → 1; Sara → 1"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Use a parameterized WHERE and ORDER BY. Both teachers match school 1.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.execute('CREATE TABLE teachers(id INTEGER PRIMARY KEY, name TEXT, school_id INTEGER)')
+c.executemany('INSERT INTO teachers VALUES (?,?,?)',[(7,'Ali',1),(8,'Sara',1),(9,'Noor',2)])
+rows=c.execute('SELECT name FROM teachers WHERE school_id=? ORDER BY id',(1,)).fetchall()
+assert rows==[('Ali',),('Sara',)]
+c.close()
+```
+
+### Example 1.1.2: Keep empty schools
+
+North has Ali; South has no teacher. Join from schools and keep both schools.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/1-1-sql-and-joins-example-2.svg" alt="North: 1; South: 2; Ali → 1"}
+
+**Solution**
+
+LEFT JOIN returns North with Ali and South with a NULL child.
+
+```python
+import sqlite3
+c=sqlite3.connect(':memory:')
+c.executescript('CREATE TABLE schools(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE teachers(name TEXT,school_id INTEGER);')
+c.executemany('INSERT INTO schools VALUES (?,?)',[(1,'North'),(2,'South')]); c.execute('INSERT INTO teachers VALUES (?,?)',('Ali',1))
+assert c.execute('SELECT s.name,t.name FROM schools s LEFT JOIN teachers t ON t.school_id=s.id ORDER BY s.id').fetchall()==[('North','Ali'),('South',None)]
+c.close()
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

@@ -4,9 +4,11 @@ description: "Turning text into numbers a network can process: word, character a
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Generating Shakespearean Text": character-level encoding; "Sentiment Analysis": word and subword tokenization, BPE, WordPiece). Written in our own words.
-
 ## Introduction
+
+A neural network cannot directly consume letters on a printed page. We first divide text into pieces and assign IDs to those pieces. Different tokenization rules create different lengths and vocabularies.
+
+![Words → token IDs](/images/ai-ml/dl-sequences-transformers/3-1-tokenization.svg)
 
 Neural networks work with numbers, not letters. Before a model can read a sentence, the text must be split into small units called **tokens**, and each token mapped to an integer **ID** from a fixed **vocabulary**. This step is **tokenization**, and it shapes everything that follows: how long sequences are, how big the model's vocabulary is, and whether it can handle words it has never seen.
 
@@ -43,9 +45,11 @@ It combines the best of both: a **moderate vocabulary** (typically 30,000–200,
 | meaning per token | high | low | medium–high |
 | used by | older models | some special tasks | **nearly all modern models** |
 
-#### Example 1: Count the tokens
+### Example 1: Count the tokens
 
 Tokenize "I love deep learning" at the word level and at the character level (count spaces as characters). How many tokens each?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-1-tokenization-example-1.svg" alt="Compare words with characters, including spaces"}
 
 **Solution**
 
@@ -73,25 +77,33 @@ To tokenize new text, apply the learned merges in the same order. Frequent words
 
 Every tokenizer also defines **special tokens**: padding `[PAD]`, beginning/end of sequence (`<s>`, `</s>`), separator `[SEP]`, classification `[CLS]`, mask `[MASK]`, and so on.
 
+This offline exercise learns toy tokenizers from a tiny original corpus. These are not the vocabularies of BERT or GPT. For actual pretrained models, use the checkpoint's exact tokenizer.
+
 ```python
-from transformers import AutoTokenizer               # pip install transformers
+from tokenizers import Tokenizer, models, pre_tokenizers, trainers
 
-bert_tok = AutoTokenizer.from_pretrained("bert-base-uncased")    # WordPiece
-gpt_tok = AutoTokenizer.from_pretrained("gpt2")                  # byte-level BPE
-
-text = "Tokenization handles unbelievably rare words."
-print(bert_tok.tokenize(text))   # word pieces, with ## marking continuations
-print(gpt_tok.tokenize(text))    # BPE pieces, with a special symbol marking a leading space
-ids = bert_tok(text)["input_ids"]
-print(ids)                       # starts with [CLS] (101) and ends with [SEP] (102)
-print(bert_tok.decode(ids))
+corpus = ["low"] * 5 + ["lower"] * 2 + ["newest"] * 6 + ["widest"] * 3
+bpe = Tokenizer(models.BPE(unk_token="[UNK]"))
+bpe.pre_tokenizer = pre_tokenizers.Whitespace()
+bpe.train_from_iterator(corpus, trainers.BpeTrainer(vocab_size=26,
+                         special_tokens=["[UNK]"]))
+wp = Tokenizer(models.WordPiece(unk_token="[UNK]"))
+wp.pre_tokenizer = pre_tokenizers.Whitespace()
+wp.train_from_iterator(corpus, trainers.WordPieceTrainer(vocab_size=26,
+                         special_tokens=["[UNK]"]))
+for tokenizer in [bpe, wp]:
+    encoded = tokenizer.encode("lower newest")
+    print(encoded.tokens, encoded.ids)
+    assert len(encoded.tokens) == len(encoded.ids) > 0
+assert len("I love deep learning".split()) == 4
+assert len("I love deep learning") == 20
 ```
 
-> 🎬 **Animation idea:** a small corpus of words split into letters. The most frequent adjacent pair glows and fuses into a single tile ("e"+"r" → "er"), and the vocabulary list on the side grows by one. After many merges, common words have become single tiles while rare words remain made of several.
-
-#### Example 2: One BPE merge
+### Example 2: One BPE merge
 
 A tiny corpus contains the words (with counts): "low" ×5, "lower" ×2, "newest" ×6, "widest" ×3. Starting from characters, which pair would BPE merge first, among "l"+"o", "e"+"s" and "s"+"t"?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-1-tokenization-example-2.svg" alt="Count adjacent character pairs"}
 
 **Solution**
 
@@ -116,9 +128,11 @@ Practical consequences you'll meet:
 - tokenization affects **arithmetic and spelling**: numbers may be split oddly ("2025" → "20", "25"), which partly explains why language models can struggle with digits and letter-counting;
 - you must use **the same tokenizer** a pretrained model was trained with.
 
-#### Example 3: Embedding table size
+### Example 3: Embedding table size
 
 A model uses embeddings of size 768. How many parameters are in the embedding table for a vocabulary of 30,000? Of 250,000?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/3-1-tokenization-example-3.svg" alt="Compare vocabulary 30,000 and 250,000"}
 
 **Solution**
 

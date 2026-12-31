@@ -2,32 +2,55 @@
 title: "2.3 Infrastructure as Code"
 description: "Subtopics: Infrastructure as Code and Terraform."
 order: 3
-reference: "Beyond the books"
 subtopics: ["Infrastructure as Code", "Terraform"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A test backend and a production backend should have predictable, reviewed settings rather than hidden manual changes. Describe what you want in code, compare it to current state, and apply only approved changes.
+
+![desired state → observed state → review diff → approval](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-3-infrastructure-as-code.svg)
 
 ### 2.3.1 Infrastructure as Code
 
-Terraform, Pulumi, CloudFormation, CDK: a plan/apply instead of clicking the console.
+Infrastructure as Code versions desired cloud or on-prem resources, networks, access boundaries and dependencies as configuration. Review changes like software, use environment-specific values and track immutable artifact references. State files and variables can be sensitive; never commit secrets. Configuration can drift when humans make manual changes. The safe local example computes a hypothetical difference only; it does not touch resources.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-ClickOps cannot be reviewed or rebuilt after a fire. Drift between staging and prod is a bug factory.
+The desired system has two workers, but the actual description has one. What should be reviewed?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-3-infrastructure-as-code-example-1.svg" alt="observed: 1 → desired: 2 → diff → review"}
 
-One repo (or module set) per account. PR the plan. Lock state. Never apply from a laptop as the only path to prod.
+**Solution**
+
+The proposed increase and its costs, capacity and permission implications before any real modification.
 
 ### 2.3.2 Terraform
 
-`.tf` files declare resources. `terraform plan` shows the diff. `apply` mutates the cloud. State maps addresses to real IDs.
+Terraform uses declarative configuration and providers, a dependency graph and state linking resources to managed objects. In an authorized environment initialize providers, preview a plan, inspect additions/removals/replacements and apply after approval. Store state securely with appropriate locking. Plans can get stale, and applying changes may incur costs or destroy resources. This example is not Terraform's plan output and does not execute Terraform commands.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-It is the default IaC for multi-cloud teams. State is sensitive — treat it like a database.
+A planned diff proposes removing a data volume. Can it be ignored as a routine configuration edit?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-2-3-infrastructure-as-code-example-2.svg" alt="volume → planned deletion → backup → approval"}
 
-Remote state + lock (S3+Dynamo, Terraform Cloud). Pin provider versions. Split state so a typo in DNS does not recreate the database.
+**Solution**
+
+No. Review data retention, backups, dependencies and authorization before approving any destructive change.
+
+### Example 3: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+current={"workers":1,"volume":True}
+desired={"workers":2,"volume":True}
+diff={k:(current.get(k),v) for k,v in desired.items() if current.get(k)!=v}
+assert diff=={"workers":(1,2)}
+assert current["workers"]==1 and current["volume"]
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

@@ -2,20 +2,52 @@
 title: "4.3 Clock Skew"
 description: "Subtopics: Clock Skew."
 order: 3
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8"
 subtopics: ["Clock Skew"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+![A: 12:01 send; B: 11:59 receive; Message order](/images/ai-ml/be-databases-concurrency-caching/4-3-clock-skew-concept.svg)
+
+Server A says an event happened at 12:01. Server B receives it but its clock says 11:59. Which clock tells us causality?
+
+Follow the records or requests through the diagram. Notice which facts must remain consistent even when extra operations or failures occur.
 
 ### 4.3.1 Clock Skew
 
-Clocks disagree across machines.
+Clock skew is disagreement between machine wall clocks; drift is the rate at which their readings diverge. Synchronization protocols can reduce but not abolish uncertainty, and wall clocks can jump. Use monotonic clocks for durations and timeouts within one process, wall-clock timestamps for human/event time, and explicit ordering/version mechanisms for distributed causality. Logical clocks (such as Lamport clocks) advance on local events and update on messages; if event A happens-before B then its logical timestamp is smaller, but the reverse implication does not prove causality. Don't use wall-clock time alone to decide which concurrent update is valid.
 
-#### Why it matters
+### Example 4.3.1: Logical ordering
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+Node A sends logical clock value 5. B currently has clock 2. Update B upon receipt.
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-3-clock-skew-example-1.svg" alt="A sends 5; B local 2; Receive event"}
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+**Solution**
+
+Set B's clock to max(local,received)+1 = 6, preserving send-before-receive logical ordering.
+
+```python
+local=2; received=5
+clock=max(local,received)+1
+assert clock==6 and clock>received
+```
+
+### Example 4.3.2: Measure a duration
+
+Given a simulated monotonic start at 100 and end at 103.5, find elapsed time independent of wall-clock labels.
+
+:::question-visual{src="/images/ai-ml/be-databases-concurrency-caching/4-3-clock-skew-example-2.svg" alt="Monotonic start 100; Monotonic end 103.5; Wall clock unrelated"}
+
+**Solution**
+
+Subtract the monotonic readings to get 3.5 time units. No system clock is changed.
+
+```python
+start=100.;end=103.5
+assert end-start==3.5
+```
+
+## Check your understanding
+
+Modify a local example to include a missing row, duplicated key, stale value or conflicting request. Predict the expected invariant and test it. Never try these changes directly against a production system.

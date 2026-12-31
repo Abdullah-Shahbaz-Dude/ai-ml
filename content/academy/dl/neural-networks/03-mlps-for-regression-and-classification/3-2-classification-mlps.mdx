@@ -4,13 +4,12 @@ description: "Set up a neural network for binary, multiclass and multilabel clas
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Classification MLPs"). Written in our own words.
 
 ## Introduction
 
-Most famous deep-learning successes are **classification**: recognising objects in photos, detecting spam, diagnosing disease from scans, identifying spoken words. An MLP classifier is built just like a regression MLP — dense hidden layers with ReLU — but its **output layer** and **loss** are designed to produce **class probabilities**.
+A recycling sorter chooses whether an item is paper, plastic or metal. The model produces one score per class, or one score per independent label. The output design depends on whether categories compete or can occur together.
 
-Think of the output layer as a panel of judges, one per class, each holding up a score. The final step turns those scores into probabilities that say how confident the network is in each class.
+![Visual explanation for 3.2](/images/ai-ml/dl-neural/3-2-concept.svg)
 
 ### 3.2.1 Binary, Multiclass & Multilabel Heads
 
@@ -24,15 +23,16 @@ The part of the network that makes the final prediction is often called the **he
 
 In PyTorch, the network outputs raw scores called **logits** (no activation). The loss functions above apply sigmoid/softmax **internally**, in a numerically stable way. You only apply sigmoid/softmax yourself when you want to **read** probabilities.
 
-> 🎬 **Animation idea:** the same hidden layers feeding three different heads: a single neuron with a sigmoid gauge (binary), ten neurons with a softmax bar chart summing to 100% (multiclass), and ten independent sigmoid lights that can switch on together (multilabel).
 
-#### Example 1: Choose the head
+### Example 3.2.1: Choose the head
 
 Pick the output layer for: (a) predicting whether a transaction is fraud; (b) classifying a news article into one of 12 sections; (c) predicting which of 8 symptoms a patient report mentions.
 
+:::question-visual{src="/images/ai-ml/dl-neural/3-2-example-1.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-(a) **1 neuron**, sigmoid, binary cross-entropy. (b) **12 neurons**, softmax, cross-entropy. (c) **8 neurons**, sigmoid each, binary cross-entropy per symptom.
+(a) **1 logit**, binary cross-entropy with logits; sigmoid when probabilities are needed. (b) **12 logits**, cross-entropy; softmax when probabilities are needed. (c) **8 logits**, binary cross-entropy with logits per symptom; sigmoid at inference.
 
 ### 3.2.2 Softmax & Cross-Entropy
 
@@ -56,15 +56,17 @@ It strongly punishes confident mistakes, which pushes the network to be honest a
 
 For **binary** and **multilabel** problems, each output uses a sigmoid and the **binary cross-entropy** (log loss).
 
-#### Example 2: Softmax and cross-entropy by hand
+### Example 3.2.2: Softmax and cross-entropy by hand
 
 A 3-class network outputs logits [2, 0, −1]. Compute the probabilities and the loss if the true class is the first one. (e² ≈ 7.39, e⁰ = 1, e⁻¹ ≈ 0.37.)
+
+:::question-visual{src="/images/ai-ml/dl-neural/3-2-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
 Sum = 7.39 + 1 + 0.37 = 8.76.
-Probabilities: 7.39 / 8.76 ≈ **0.84**, 1 / 8.76 ≈ **0.11**, 0.37 / 8.76 ≈ **0.04**.
-Loss = −ln(0.84) ≈ **0.17**.
+Probabilities: 7.39 / 8.76 ≈ **0.844**, 1 / 8.76 ≈ **0.114**, 0.37 / 8.76 ≈ **0.042**.
+Loss = −ln(0.844) ≈ **0.17**.
 
 ### 3.2.3 Predicting Probabilities
 
@@ -76,47 +78,46 @@ After training:
 
 Remember that a network's probabilities can be **overconfident**, especially for inputs unlike the training data. If the probabilities themselves matter (risk scores, deciding when to ask a human), check their **calibration** and consider calibration methods (e.g. temperature scaling) or uncertainty methods (Training Deep Networks, topic 3.2).
 
-A complete classifier on handwritten digits:
+A complete CPU-friendly classifier on three synthetic 2D clusters. These toy results do not establish real-world performance:
 
 ```python
 import torch
 from torch import nn
-from sklearn.datasets import load_digits
-from sklearn.model_selection import train_test_split
-
-X, y = load_digits(return_X_y=True)
-X = X / 16.0                                              # pixel values 0..16 -> 0..1
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
-X_tr, X_te = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_te, dtype=torch.float32)
-y_tr, y_te = torch.tensor(y_tr), torch.tensor(y_te)       # integer class labels
 
 torch.manual_seed(0)
-model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(),
-                      nn.Linear(128, 64), nn.ReLU(),
-                      nn.Linear(64, 10))                  # 10 logits, no softmax here
-loss_fn = nn.CrossEntropyLoss()                           # applies softmax internally
-opt = torch.optim.Adam(model.parameters(), lr=1e-3)
-
-for epoch in range(50):
+centers=torch.tensor([[-2.,-1.],[2.,-1.],[0.,2.]])
+y=torch.arange(3).repeat_interleave(48)
+X=centers[y] + .35*torch.randn(144,2)
+order=torch.randperm(len(y))
+X,y=X[order],y[order]
+X_tr,X_te=X[:108],X[108:]
+y_tr,y_te=y[:108],y[108:]
+model=nn.Sequential(nn.Linear(2,12),nn.ReLU(),nn.Linear(12,3))
+loss_fn=nn.CrossEntropyLoss()
+opt=torch.optim.Adam(model.parameters(),lr=.03)
+for epoch in range(40):
     opt.zero_grad()
-    loss = loss_fn(model(X_tr), y_tr)                     # full-batch for this small dataset
+    loss=loss_fn(model(X_tr),y_tr)
     loss.backward()
     opt.step()
-
 model.eval()
 with torch.no_grad():
-    probs = torch.softmax(model(X_te), dim=1)
-    acc = (probs.argmax(dim=1) == y_te).float().mean().item()
-print(round(acc, 3), probs[0].round(decimals=2))         # accuracy, probabilities for one test digit
+    probs=torch.softmax(model(X_te),dim=1)
+    acc=(probs.argmax(1)==y_te).float().mean()
+assert probs.shape==(36,3)
+assert torch.allclose(probs.sum(1),torch.ones(36))
+print("Toy test accuracy:",acc.item(), "First probability vector:",probs[0])
 ```
 
-#### Example 3: Spot the bug
+### Example 3.2.3: Spot the bug
 
 A student adds `nn.Softmax(dim=1)` as the last layer of a model and also uses `nn.CrossEntropyLoss`. Training is slow and accuracy is poor. Why?
 
+:::question-visual{src="/images/ai-ml/dl-neural/3-2-example-3.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-`CrossEntropyLoss` already applies (log-)softmax. Adding another softmax applies it **twice**: the outputs are squashed into a narrow range, gradients become tiny, and learning slows down. Remove the softmax layer and feed **logits** to the loss.
+`CrossEntropyLoss` already applies (log-)softmax. Adding another softmax applies it **twice**: the outputs are squashed into a narrow range, the loss operates on probabilities as if they were logits, changing gradients and training behavior. Remove the softmax layer and feed **logits** to the loss.
 
 > 💡 **Common mistake:** using `CrossEntropyLoss` for a multilabel problem. It assumes exactly one correct class (probabilities compete). For multilabel, use `BCEWithLogitsLoss` with a 0/1 target per label.
 

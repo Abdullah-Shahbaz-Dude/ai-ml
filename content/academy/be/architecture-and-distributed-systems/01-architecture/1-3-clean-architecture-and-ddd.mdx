@@ -2,32 +2,64 @@
 title: "1.3 Clean Architecture & DDD"
 description: "Subtopics: Clean Architecture and Domain Driven Design (DDD)."
 order: 3
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Clean Architecture", "Domain Driven Design (DDD)"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+An order rule says quantity must be positive, whether it comes from a website, terminal script or batch import. Put the rule in the domain so every adapter uses the same behavior.
+
+![1.3 system flow](/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-3-concept.svg)
 
 ### 1.3.1 Clean Architecture
 
-Dependencies point inward.
+Clean Architecture separates domain/business logic from delivery frameworks, persistence and external systems. Dependencies point toward stable policy; adapters implement defined interfaces. This supports unit testing without databases and reduces framework coupling. Not every small program needs many layers; choose boundaries that help changes. Dependency injection means supplying implementations instead of hard-coding global infrastructure.
 
-#### Why it matters
-
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
-
-#### How it is used
-
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+```python
+class InMemoryOrders:
+    def __init__(self):self.orders=[]
+    def add(self,order):self.orders.append(order)
+def create_order(repo,qty):
+    if qty<=0:raise ValueError("positive required")
+    order={"qty":qty}
+    repo.add(order);return order
+repo=InMemoryOrders()
+assert create_order(repo,2)=={"qty":2} and len(repo.orders)==1
+```
 
 ### 1.3.2 Domain Driven Design (DDD)
 
-Model the business domain.
+DDD centers software around business language and bounded contexts. Entities have identity, value objects capture immutable values, aggregates enforce invariants over a cluster of domain objects, and repositories provide persistence abstractions. The same word can have distinct meanings in different contexts. Aggregates are not automatically microservices; model only useful boundaries and enforce invariants transactionally.
 
-#### Why it matters
+```python
+from dataclasses import dataclass
+@dataclass(frozen=True)
+class Quantity:
+    value:int
+    def __post_init__(self):
+        if type(self.value) is not int or self.value<=0:raise ValueError
+assert Quantity(3)==Quantity(3)
+try:Quantity(0)
+except ValueError:invalid=True
+assert invalid
+```
 
-Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+### Example 1.3.1: Apply what you learned
 
-#### How it is used
+A shopping order can never have zero or negative quantity. Where should this invariant live: HTTP handler only or shared domain/use-case?
 
-Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+:::question-visual{src="/images/ai-ml/be-systems-core/architecture-and-distributed-systems-1-3-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+Place it in the domain/use-case boundary shared by both; the HTTP adapter may additionally validate input shape for a clear error. Tests should cover both callers.
+
+```python
+def valid(q):return type(q) is int and q>0
+assert not valid(0) and not valid(-1) and valid(3)
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

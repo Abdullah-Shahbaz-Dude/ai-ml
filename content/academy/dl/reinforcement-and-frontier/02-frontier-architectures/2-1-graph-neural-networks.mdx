@@ -4,21 +4,11 @@ description: "Deep learning on networks of connected things: representing data a
 order: 1
 ---
 
-> **Book reference:** Beyond the book. Written in our own words. See also Math for AI → Linear Algebra (adjacency matrices) for background.
-
 ## Introduction
 
-A lot of important data isn't a grid (like an image) or a sequence (like text). It's a **network** of connected things:
+Some data arrives as a web of connections instead of a regular grid. A graph neural network lets each node receive and combine information from its neighbors, building features from both data and structure.
 
-- a **social network**: people connected by friendships;
-- a **molecule**: atoms connected by chemical bonds;
-- a **road map**: junctions connected by roads;
-- a **knowledge graph**: facts like (Paris, capital of, France);
-- **recommendations**: users connected to the products they bought.
-
-These are **graphs**. Their size and shape vary, nodes have different numbers of neighbours, and there's no natural "first" or "left" node, so CNNs and RNNs don't fit. **Graph neural networks (GNNs)** are built for exactly this kind of data.
-
-Think of how opinions form in a group of friends. Each person starts with their own view, then talks to their friends and updates it based on what they hear. After a few rounds of conversation, each person's opinion reflects not just their friends, but their friends' friends too. GNNs work the same way: each node repeatedly gathers information from its neighbours.
+![Neighbors exchange messages](/images/ai-ml/dl-gen-frontier/rl-06-intro.svg)
 
 ### 2.1.1 Graph Data
 
@@ -40,9 +30,11 @@ Typical GNN tasks:
 
 A key requirement: the result shouldn't depend on the **order** in which nodes are numbered. Renumbering the nodes of a molecule doesn't change the molecule. GNN layers are designed to respect this (**permutation invariance/equivariance**).
 
-#### Example 1: Build an adjacency matrix
+### Example 2.1.1: Build an adjacency matrix
 
 A graph has 4 nodes with undirected edges 1–2, 2–3, 2–4. Write the adjacency matrix. What's each node's **degree** (number of neighbours)?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-06-ex1.svg" alt="Given undirected graph"}
 
 **Solution**
 
@@ -70,11 +62,11 @@ After $k$ layers, each node's vector contains information from nodes up to **$k$
 
 For **graph-level** tasks, a **readout** (pooling) step combines all node vectors into one graph vector, e.g. by summing or averaging them, then a classifier or regressor predicts the property.
 
-> 🎬 **Animation idea:** a small molecule graph with coloured nodes. In layer 1, arrows flow from each atom to its bonded neighbours and each node's colour blends with its neighbours'. In layer 2, colours blend again, now carrying information from two hops away. Finally all node colours pool into one "molecule" vector that predicts "toxic: 12%".
-
-#### Example 2: One round of mean aggregation
+### Example 2.1.2: One round of mean aggregation
 
 Using the graph of Example 1, node features are 1-D: $h_1 = 4$, $h_2 = 0$, $h_3 = 2$, $h_4 = 6$. Each node's new value is the **mean of its own value and its neighbours' values**. Compute the new values.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-06-ex2.svg" alt="Node features before mean aggregation"}
 
 **Solution**
 
@@ -131,9 +123,11 @@ print(h.shape, graph_vector.shape)                               # torch.Size([4
 
 Real-world successes: predicting molecular properties and helping discover new antibiotics, protein structure modelling, traffic and travel-time prediction in mapping services, fraud detection in payment networks, and large-scale recommendation systems.
 
-#### Example 3: Pick the task type
+### Example 2.1.3: Pick the task type
 
 Classify each problem as a node, edge or graph task: (a) predicting whether a new compound binds to a target protein; (b) suggesting "people you may know"; (c) flagging fraudulent accounts in a transaction network.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/rl-06-ex3.svg" alt="Three graph-prediction targets"}
 
 **Solution**
 

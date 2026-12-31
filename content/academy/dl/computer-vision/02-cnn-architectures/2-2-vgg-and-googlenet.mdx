@@ -4,11 +4,11 @@ description: "Two 2014 architectures with opposite philosophies: VGG's simple de
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("GoogLeNet", "VGGNet"). Written in our own words.
-
 ## Introduction
 
-After AlexNet, the obvious question was: **how do we go deeper?** In 2014, two teams gave very different answers.
+CNNs can grow deeper by stacking small filters, or use parallel branches to examine patterns of different sizes. VGG uses repeated small filters; Inception uses multiple scales in one module.
+
+![Multi-scale features](/images/ai-ml/dl-vision/2-2-concept.svg)
 
 - **VGG** (Oxford's Visual Geometry Group) said: keep it simple. Use only tiny 3 × 3 filters and stack lots of them.
 - **GoogLeNet** (Google) said: be clever. Build a special module that looks at the image with several filter sizes at once, and use 1 × 1 convolutions to keep the cost down.
@@ -53,9 +53,11 @@ mini_vgg = nn.Sequential(
 print(mini_vgg(torch.randn(2, 3, 64, 64)).shape)    # torch.Size([2, 10])
 ```
 
-#### Example 1: Size through VGG
+### Example 1: Size through VGG
 
 A 224 × 224 image passes through VGG's five blocks, each ending with a 2 × 2 max pool (stride 2). The convolutions keep the size. What's the spatial size after the last block?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-2-example-1.svg" alt="VGG repeated pooling"}
 
 **Solution**
 
@@ -78,8 +80,6 @@ GoogLeNet stacks 9 Inception modules (22 layers deep), and it ends with **global
 
 Its successors refined the idea: **Inception-v2/v3** (batch norm, factorized filters such as 3 × 3 replaced by 1 × 3 then 3 × 1), **Inception-v4**, **Inception-ResNet** (with residual connections) and **Xception** (topic 2.4).
 
-> 🎬 **Animation idea:** an input block splits into four colour-coded paths: thin (1 × 1), medium (3 × 3), wide (5 × 5) and a pooling path. Each passes through its filters, then the four output slabs slide together side by side into one thicker block.
-
 ### 2.2.3 1×1 Convolutions
 
 A **1 × 1 convolution** looks at only **one pixel position** at a time, but across **all channels**. At each pixel it computes a weighted combination of the $C_{\text{in}}$ channel values, for each of its $C_{\text{out}}$ filters. So it's like a small **dense layer applied at every pixel**.
@@ -90,9 +90,11 @@ Why is that useful?
 - **mix information across channels** with an extra non-linearity, at very low cost;
 - **match shapes** in residual shortcuts.
 
-#### Example 2: Bottleneck savings
+### Example 2: Bottleneck savings
 
 A layer receives 256 channels of 28 × 28 and should output 64 channels with a 5 × 5 convolution. Compare the number of weights for (a) a direct 5 × 5 convolution, and (b) a 1 × 1 convolution to 32 channels followed by the 5 × 5 convolution to 64 channels. Ignore biases.
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-2-example-2.svg" alt="Bottleneck comparison"}
 
 **Solution**
 
@@ -101,9 +103,11 @@ A layer receives 256 channels of 28 × 28 and should output 64 channels with a 5
 
 The bottleneck uses about **7× fewer** weights (and, since both run on 28 × 28 maps, about 7× less computation).
 
-#### Example 3: Inception output channels
+### Example 3: Inception output channels
 
 An Inception module's four branches output 64, 128, 32 and 32 channels, each at 28 × 28. What's the output shape of the module?
+
+:::question-visual{src="/images/ai-ml/dl-vision/2-2-example-3.svg" alt="Branch output channels"}
 
 **Solution**
 
@@ -136,3 +140,16 @@ print(block(torch.randn(1, 192, 28, 28)).shape)     # torch.Size([1, 256, 28, 28
 > - Stacked small filters give large receptive fields with fewer parameters and more non-linearity.
 > - **GoogLeNet/Inception**: parallel 1 × 1, 3 × 3, 5 × 5 and pooling branches concatenated along channels; ~7M parameters.
 > - **1 × 1 convolutions** mix channels per pixel; used as cheap bottlenecks before expensive convolutions.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+from torch import nn
+x=torch.zeros(1,8,12,12)
+branches=[nn.Conv2d(8,4,k,padding=k//2)(x) for k in (1,3,5)]
+assert torch.cat(branches,dim=1).shape==(1,12,12,12)
+```

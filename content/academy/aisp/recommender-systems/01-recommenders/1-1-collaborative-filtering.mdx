@@ -2,6 +2,48 @@
 title: "1.1 Collaborative Filtering"
 description: "Subtopics: User–Item Matrices, Neighbourhood Methods and Matrix Factorization."
 order: 1
-reference: "Aggarwal, Recommender Systems: The Textbook, Ch. 2–3"
 subtopics: ["User–Item Matrices", "Neighbourhood Methods", "Matrix Factorization"]
 ---
+
+## Start with a familiar problem
+
+A library wants to suggest a book using the reading choices of people with similar tastes. Collaborative filtering learns patterns from past interactions, without requiring a description of every book.
+
+![Past interactions guide item recommendations](/images/ai-ml/applied-nlp-recs-audio-timeseries/rec01-intro.svg)
+
+### 1.1.1 User–Item Matrices
+
+Rows can represent users and columns items; entries are observed ratings or implicit interactions. Missing is unknown rather than negative by default. Implicit clicks reflect exposure as well as preference. Control evaluation leakage by splitting interactions appropriately.
+
+### 1.1.2 Neighbourhood Methods
+
+Find similar users or items using common observations or vectors. A user-based method combines ratings from neighbors; item-based methods compare items. Similarity needs sufficient overlap, and popularity can dominate if not accounted for.
+
+### 1.1.3 Matrix Factorization
+
+Represent each user and item by lower-dimensional vectors. Their dot product estimates preference; biases and regularization are often included. Learn from observed entries with a suitable objective and treat unobserved interactions according to the data-generating assumptions.
+
+### Example 1.1.1: Work through a small case
+
+In a fictional matrix, user A rated two books 5 and 1, and user B rated them 4 and 1. Compute cosine similarity.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/rec01-setup.svg" alt="Known fictional user ratings"}
+
+**Solution**
+
+Use the dot product normalized by vector magnitudes. The high score describes agreement on these two fictional ratings only.
+
+```python
+import torch
+a=torch.tensor([5.,1.]);b=torch.tensor([4.,1.])
+cos=torch.nn.functional.cosine_similarity(a,b,dim=0)
+assert .99<cos.item()<=1
+```
+
+### Example 1.1.2: Check your understanding
+
+Should an unknown rating be encoded as dislike automatically?
+
+**Solution**
+
+No. It could mean the user never saw the item; model missingness and exposure thoughtfully.

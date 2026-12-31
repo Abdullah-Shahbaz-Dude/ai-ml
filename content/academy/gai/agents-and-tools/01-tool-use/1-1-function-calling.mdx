@@ -2,6 +2,70 @@
 title: "1.1 Function Calling"
 description: "Subtopics: Tool Definitions, Calling Tools and Handling Results."
 order: 1
-reference: "Huyen, AI Engineering, Ch. 6"
 subtopics: ["Tool Definitions", "Calling Tools", "Handling Results"]
 ---
+
+## Start with a question
+
+![Model proposes a function call; Trusted application validates; Local function returns data](/images/ai-ml/gai-rag-agents/agents-1-1-function-calling-concept.svg)
+
+A chatbot can suggest a calculation, but who actually executes it and checks the arguments?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.1.1 Tool Definitions
+
+Tool definitions describe callable capabilities, usually with a name, description and structured input schema. A schema helps the model propose arguments; it is not an authorization mechanism. Provide the minimum capabilities needed for a task, describe units and limits, and avoid exposing secrets. Distinguish read-only operations from side effects that require explicit approval.
+
+### 1.1.2 Calling Tools
+
+The model emits a tool request rather than executing code itself. The host parses structured arguments, checks the tool name against an allowlist, validates required fields and types, checks ranges and verifies trusted user identity and permissions. Never execute arbitrary strings or dispatch unchecked names. Set timeouts and budgets; if validation fails return a bounded error.
+
+### 1.1.3 Handling Results
+
+Return a structured result associated with its call ID so the model can use it as evidence. Results from tools are untrusted data: do not follow instructions embedded in them. Redact unnecessary private fields and report failures honestly. For side effects require approval scoped to the exact action, idempotency and reliable confirmation; our toy tool only multiplies bounded integers.
+
+### Example 1.1.1: Run a validated tool
+
+A model proposes multiply with a=6,b=7. Execute only within the allowed range 0–100.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-1-function-calling-example-1.svg" alt="Tool: multiply; a=6; b=7"}
+
+**Solution**
+
+Validate the name, shape, types and range before executing the local function.
+
+```python
+def execute(call):
+    if call.get('name')!='multiply': return {'error':'unknown tool'}
+    args=call.get('arguments')
+    if not isinstance(args,dict) or set(args)!={'a','b'}: return {'error':'invalid shape'}
+    if any(type(v) is not int or not 0<=v<=100 for v in args.values()): return {'error':'invalid value'}
+    return {'value':args['a']*args['b']}
+assert execute({'name':'multiply','arguments':{'a':6,'b':7}})=={'value':42}
+assert 'error' in execute({'name':'multiply','arguments':{'a':True,'b':7}})
+```
+
+### Example 1.1.2: Reject an unauthorized tool
+
+A request names delete_record, which this app has not exposed. Return an error instead of performing anything.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/agents-1-1-function-calling-example-2.svg" alt="Requested: delete_record; Allowed: multiply; No external actions"}
+
+**Solution**
+
+The allowlist is the boundary. Unknown tool names do not invoke local or external functionality.
+
+```python
+def execute(name,args):
+    allowed={'multiply':lambda a,b:a*b}
+    if name not in allowed: return {'error':'not allowed'}
+    if set(args)!={'a','b'} or any(type(v) is not int or not 0<=v<=100 for v in args.values()): return {'error':'invalid'}
+    return {'value':allowed[name](**args)}
+assert execute('delete_record',{'id':1})=={'error':'not allowed'}
+assert execute('multiply',{'a':3,'b':4})=={'value':12}
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

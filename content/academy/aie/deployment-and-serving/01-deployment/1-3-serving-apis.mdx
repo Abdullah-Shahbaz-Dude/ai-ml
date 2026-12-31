@@ -2,6 +2,66 @@
 title: "1.3 Serving APIs"
 description: "Subtopics: REST & gRPC Endpoints, Model Servers and Edge Deployment."
 order: 3
-reference: "Huyen, Designing Machine Learning Systems, Ch. 7"
 subtopics: ["REST & gRPC Endpoints", "Model Servers", "Edge Deployment"]
 ---
+
+## Start with a question
+
+![Client request; Validation + inference; Response/status](/images/ai-ml/aie-foundations-serving/serv-1-3-serving-apis-concept.svg)
+
+A frontend needs a prediction from a trained model. What should the backend contract look like?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.3.1 REST & gRPC Endpoints
+
+A serving API defines request and response formats, authentication, error handling and versioning. REST commonly uses HTTP/JSON; gRPC typically uses protocol buffers with typed service definitions and can support streaming. Pick based on clients, interoperability and latency needs. Validate shape, types, size, range, scope and missing fields before inference; never trust the client to enforce permissions.
+
+### 1.3.2 Model Servers
+
+A model server manages model loading, request queues, batching, concurrency, memory and monitoring. Separate readiness (model ready to accept work) from liveness (process running). Return model version, request identifier and appropriate errors, but not secrets or private stack traces. Use resource limits, deadlines and staged rollouts. A pure Python handler can test API logic without starting a server.
+
+### 1.3.3 Edge Deployment
+
+Edge deployment places inference nearer users or on devices to reduce latency, offline dependency or data transfer. Constraints include memory, CPU/GPU, battery and update reliability. Use small compatible models, validated preprocessing and versioned artifacts. Evaluate local performance and fallback behavior before deployment; never assume a cloud model can simply run on every device.
+
+### Example 1.3.1: Validate a request
+
+A local predictor doubles an integer from 0–100. Return a result for input 7 and reject text '7'.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-3-serving-apis-example-1.svg" alt="Input: 7; Allowed integer 0–100; Output: prediction"}
+
+**Solution**
+
+Check exact integer type and range, then return a structured result with model version. This is a handler simulation, not a running API.
+
+```python
+def predict(req):
+    if not isinstance(req,dict) or set(req)!={'value'}: return {'status':400}
+    x=req['value']
+    if type(x) is not int or not 0<=x<=100: return {'status':400}
+    return {'status':200,'prediction':2*x,'model':'toy-v1'}
+assert predict({'value':7})['prediction']==14
+assert predict({'value':'7'})['status']==400
+```
+
+### Example 1.3.2: Readiness gate
+
+A fictional server process is running but model not loaded. Check liveness and readiness separately.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-3-serving-apis-example-2.svg" alt="Process: running; Model: not ready; No inference call"}
+
+**Solution**
+
+Liveness is true; readiness is false until the model is loaded and usable.
+
+```python
+state={'process':True,'model_loaded':False}
+assert state['process'] and not state['model_loaded']
+state['model_loaded']=True
+assert state['process'] and state['model_loaded']
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

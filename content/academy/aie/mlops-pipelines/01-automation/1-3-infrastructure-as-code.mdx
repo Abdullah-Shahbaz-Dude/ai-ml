@@ -2,6 +2,86 @@
 title: "1.3 Infrastructure as Code"
 description: "Subtopics: Why IaC, Terraform Basics and Reproducible Environments."
 order: 3
-reference: "Huyen, Designing Machine Learning Systems, Ch. 10"
 subtopics: ["Why IaC", "Terraform Basics", "Reproducible Environments"]
 ---
+
+## Introduction
+
+Suppose one ML service runs on a development server, and another is used for evaluation. Manual configuration changes can make them different without anyone noticing. Infrastructure as code represents the intended environment in reviewable files.
+
+![No infrastructure changes in this lesson](/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-3-infrastructure-as-code.svg)
+
+### 1.3.1 Why IaC
+
+Infrastructure as code describes compute, networking, storage, permissions and deployment resources in source-controlled configuration. Teams can review a proposed change, audit its history, use reusable modules and reproduce environments. Declarative configuration describes desired state, not a guarantee of identical datasets or model output. Configuration should not contain keys or credentials, and state may contain sensitive values. Review access, naming, network exposure, cost and dependencies before any real change.
+
+### Example 1: Work through the decision
+
+Development expects two worker replicas while the observed configuration lists one. What should be recorded first?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-3-infrastructure-as-code-example-1.svg" alt="Worker replica counts"}
+
+**Solution**
+
+The difference between desired and observed state. The team should review whether adding a replica is authorized and appropriate before applying it.
+
+```python
+observed={"workers":1,"private_network":True}
+desired={"workers":2,"private_network":True}
+changes={k:(observed.get(k),v) for k,v in desired.items()
+         if observed.get(k)!=v}
+assert changes=={"workers":(1,2)}
+assert observed["workers"]==1 # no actual infrastructure change
+```
+
+### 1.3.2 Terraform Basics
+
+Terraform reads configuration expressed in HCL, uses providers to understand resources and maintains state linking declared resources to their managed objects. The core workflow is author configuration, initialize required providers, plan proposed changes, review, and apply only after explicit approval. Plans can include replacement or deletion, and real conditions may change after review. State storage and locking require access control. In a permitted real environment the official Terraform commands include terraform init, terraform plan and terraform apply; this lesson intentionally runs none of them. The Python comparison below is only a conceptual mock diff, not a Terraform plan.
+
+### Example 2: Work through the decision
+
+The current state contains a public endpoint and a private endpoint; desired state removes the public endpoint. Should a reviewer treat this as a harmless addition?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-3-infrastructure-as-code-example-2.svg" alt="Review a potentially disruptive change"}
+
+**Solution**
+
+No. Removal of an endpoint may affect clients and requires explicit review of dependencies and rollback strategy.
+
+```python
+observed={"endpoint_public","endpoint_private"}
+desired={"endpoint_private"}
+local_preview={"create":sorted(desired-observed),
+               "remove":sorted(observed-desired)}
+assert local_preview=={"create":[],"remove":["endpoint_public"]}
+assert observed=={"endpoint_public","endpoint_private"}
+```
+
+### 1.3.3 Reproducible Environments
+
+Record dependency lockfiles, interpreter versions, OS/architecture, container image digest, code commit, feature schema, seed and data snapshot. A pinned environment reduces surprises but does not guarantee bitwise-identical results across hardware, parallel kernels or versions. Never commit credentials or raw confidential data. Store artifacts and metadata with access controls and retention limits. A content digest helps identify immutable manifests; identical metadata does not prove identical underlying data unless digests or immutable snapshot IDs are included.
+
+### Example 3: Work through the decision
+
+Two experiments have the same configuration fields in different order, but equal values. Should a canonical manifest hash change?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-1-3-infrastructure-as-code-example-3.svg" alt="Same content yields same digest"}
+
+**Solution**
+
+No. Sort keys before serialization to make our manifest ordering stable. A genuine value or data digest change should produce a new hash.
+
+```python
+import hashlib,json
+def digest(obj):
+    raw=json.dumps(obj,sort_keys=True,separators=(",",":")).encode()
+    return hashlib.sha256(raw).hexdigest()
+a={"schema":"v1","seed":3,"snapshot":"synthetic-v1"}
+b={"seed":3,"snapshot":"synthetic-v1","schema":"v1"}
+assert digest(a)==digest(b)
+assert digest(a)!=digest(dict(a,seed=4))
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

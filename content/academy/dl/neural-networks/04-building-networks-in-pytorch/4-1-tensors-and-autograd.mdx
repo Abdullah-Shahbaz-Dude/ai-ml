@@ -4,16 +4,12 @@ description: "PyTorch's two foundations: tensors (multi-dimensional arrays that 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 12 ("Using TensorFlow like NumPy", "Computing Gradients Using Autodiff") — shown here with PyTorch. Written in our own words.
 
 ## Introduction
 
-**PyTorch** is the most widely used deep-learning library in research and industry. Almost everything in it rests on two ideas:
+Picture a numerical table, and then a stack of such tables representing images. PyTorch tensors store these values with shapes. Autograd tracks operations so the computer can calculate gradients for learning.
 
-1. **Tensors** — multi-dimensional arrays of numbers, like NumPy arrays, but able to run on **GPUs**;
-2. **Autograd** — PyTorch watches every operation you do on tensors and can **automatically compute gradients**, which is exactly what training needs.
-
-If NumPy is a calculator, PyTorch is a calculator that can also tell you, for every number you typed in, **how much it affected the final answer**.
+![Visual explanation for 4.1](/images/ai-ml/dl-neural/4-1-concept.svg)
 
 ### 4.1.1 Tensors vs NumPy Arrays
 
@@ -44,17 +40,18 @@ print(t @ t.T)                              # matrix product: shape (2, 2)
 print(t * 10)                               # element-wise: every value times 10
 
 a = np.arange(6).reshape(2, 3)
-print(torch.from_numpy(a).float() + t)     # NumPy -> tensor (shares memory), then add
+print(torch.from_numpy(a).float() + t)     # from_numpy can share memory; float() here makes a conversion
 
 if torch.cuda.is_available():
     print((t.to("cuda") * 2).device)        # the same maths, on the GPU
 ```
 
-> 🎬 **Animation idea:** a stack of shapes growing in rank — a dot (scalar), a row of dots (vector), a grid (matrix), a cube (3-D tensor), a row of cubes (a batch of images) — each labelled with its shape.
 
-#### Example 1: Read a shape
+### Example 4.1.1: Read a shape
 
 A batch of 16 RGB images, each 64 × 64 pixels, is stored in PyTorch's usual layout. What is its shape, and how many numbers does it hold?
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-1-example-1.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -75,9 +72,11 @@ This is **reverse-mode autodiff**: one backward pass computes the gradients for 
 
 The graph is built **dynamically**, as the code runs. So you can use ordinary Python — `if` statements, loops — inside a model, and autograd still works. This "define-by-run" style is a big reason researchers like PyTorch.
 
-#### Example 2: A gradient by hand and by autograd
+### Example 4.1.2: A gradient by hand and by autograd
 
 For f(w) = (3w + 1)², compute the derivative at w = 2 by hand.
+
+:::question-visual{src="/images/ai-ml/dl-neural/4-1-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -117,13 +116,15 @@ with torch.no_grad():              # inference: no graph, less memory
 print(preds.requires_grad)         # False
 ```
 
-#### Example 3: Spot the bug
+### Example 4.1.3: Spot the bug
 
 A training loop calls `loss.backward()` and `optimizer.step()` each iteration but never resets gradients. What goes wrong?
 
+:::question-visual{src="/images/ai-ml/dl-neural/4-1-example-3.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-Each step's gradients are **added** to all the previous ones, so the updates become larger and larger and point in a mix of old directions. Training becomes erratic or diverges. Call `optimizer.zero_grad()` (before `backward()`) every iteration.
+Each step's gradients are **added** to all the previous ones, so the updates accumulate old gradients and may point in inappropriate directions. Training becomes erratic or diverges. Call `optimizer.zero_grad()` (before `backward()`) every iteration.
 
 > 💡 **Common mistake:** doing evaluation without `torch.no_grad()`. It still works, but PyTorch builds a graph for every prediction, wasting memory — on big models this can cause out-of-memory errors.
 

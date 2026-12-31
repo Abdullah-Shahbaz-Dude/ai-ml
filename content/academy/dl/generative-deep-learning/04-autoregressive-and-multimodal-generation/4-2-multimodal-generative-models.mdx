@@ -4,19 +4,11 @@ description: "Generating across text, images, audio and video: how text-to-image
 order: 2
 ---
 
-> **Book reference:** Beyond the book. Written in our own words. See also Computer Vision tab, topic 4.3 (vision-language models) and the Generative AI & LLMs track.
-
 ## Introduction
 
-A **modality** is a kind of data: text, images, audio, video, 3-D shapes, sensor signals. **Multimodal** generative models take one or more modalities as input and generate another: text → image, text → speech, image → text, speech → speech, text → video.
+A picture, a sentence and an audio clip use different raw data. A multimodal model converts each into representations that can exchange information, then generates the requested type of output.
 
-The good news is that you already know the building blocks. Almost every multimodal generator combines a few ideas from this course:
-
-- **encoders** that turn each modality into vectors or tokens (CNNs, ViTs, audio encoders, text transformers);
-- a **shared space** or **cross-attention** that connects modalities (CLIP, Computer Vision tab topic 4.3; Sequences tab topic 4.4);
-- a **generator**: an **autoregressive transformer** (topic 4.1) or a **diffusion model** (Chapter 03), often working in a compressed **latent space**.
-
-Think of a film studio. The script (text) goes to a storyboard artist (image), a composer (music), voice actors (speech) and an animation team (video). Each specialist speaks a different "language", but they all work from a shared understanding of the story. Multimodal models build that shared understanding inside one system.
+![Different inputs feed one learned representation](/images/ai-ml/dl-gen-frontier/gen-13-intro.svg)
 
 ### 4.2.1 Text-to-Image, Audio & Video
 
@@ -46,11 +38,11 @@ Think of a film studio. The script (text) goes to a storyboard artist (image), a
 | video | latent diffusion transformers | spatio-temporal latent patches |
 | text | autoregressive transformer | subword tokens |
 
-> 🎬 **Animation idea:** a single text prompt, "a calm piano melody over a rainy city street", flows into four branches: an image of a rainy street appears, a waveform for piano music draws itself, a spectrogram for rain sounds fills in, and a short video clip of the street plays.
-
-#### Example 1: Tokens for audio
+### Example 4.2.1: Tokens for audio
 
 A neural audio codec turns each second of audio into 75 frames, each represented by 8 discrete codes. How many tokens must a model generate for 10 seconds of speech? Compare with about 30 text tokens for the transcript.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-13-ex1.svg" alt="Audio coding rates"}
 
 **Solution**
 
@@ -94,9 +86,11 @@ llm_input = torch.cat([image_tokens, text_embeds], dim=1)
 print(llm_input.shape)                               # torch.Size([1, 596, 4096]): the LLM reads image + text
 ```
 
-#### Example 2: Design a system
+### Example 4.2.2: Design a system
 
 You want an assistant that looks at a photo of a broken appliance and **explains** in a spoken voice how to fix it. Sketch the components.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-13-ex2.svg" alt="Image to spoken explanation"}
 
 **Solution**
 
@@ -104,9 +98,11 @@ You want an assistant that looks at a photo of a broken appliance and **explains
 2. a **language model** that reads the image tokens and the user's question and generates the explanation as text (or as audio tokens directly);
 3. a **text-to-speech** model (or the model's own audio decoder) that turns the answer into speech.
 
-#### Example 3: Image token budget
+### Example 4.2.3: Image token budget
 
 A vision encoder produces 24 × 24 patch features for each image, and each becomes one token for the language model. A user sends 5 images and a 100-token question. How many tokens does the language model read?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-13-ex3.svg" alt="Vision and text token budget"}
 
 **Solution**
 

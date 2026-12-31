@@ -2,6 +2,74 @@
 title: "1.2 From n-grams to GPT"
 description: "Subtopics: n-gram Models, Neural Language Models and The GPT Family."
 order: 2
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 1"
+reference: "Original TOI curriculum; official PyTorch and model documentation"
 subtopics: ["n-gram Models", "Neural Language Models", "The GPT Family"]
 ---
+
+## Start with a question
+
+A phone keyboard learns which word usually follows 'good'. It could count previous phrases, or learn a richer representation of context. Both predict language but differ in how they share information across cases.
+
+![1.2 visual explanation](/images/ai-ml/gai-llm-core/llm-foundations-1-2-concept.svg)
+
+### 1.2.1 n-gram Models
+
+An n-gram model predicts from the preceding n−1 tokens using counts or estimated probabilities. A bigram uses one previous token; trigrams use two. Maximum likelihood estimates count(context,next)/count(context). Unseen combinations have zero probability without smoothing or backoff. n-grams are fast, transparent baselines but limited by short context and sparse data.
+
+```python
+from collections import Counter
+sentences=["good morning","good evening","good morning"]
+counts=Counter()
+for sentence in sentences:
+    a,b=sentence.split()
+    if a=="good":counts[b]+=1
+assert counts["morning"]/sum(counts.values())==2/3
+```
+
+### 1.2.2 Neural Language Models
+
+A neural LM learns token embeddings and transformations that share statistical strength across contexts. A small neural bigram predicts logits with an embedding table and linear layer; more powerful models use recurrence or attention to incorporate many earlier tokens. The training objective compares predicted logits with actual next tokens using cross-entropy. Here a tiny random network demonstrates shapes, not language intelligence.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(1)
+model=nn.Sequential(nn.Embedding(6,4),nn.Linear(4,6))
+ids=torch.tensor([1,2,3])
+logits=model(ids)
+target=torch.tensor([2,3,4])
+loss=nn.functional.cross_entropy(logits,target)
+assert logits.shape==(3,6) and torch.isfinite(loss)
+```
+
+### 1.2.3 The GPT Family
+
+GPT denotes generative pretrained transformer models. A decoder-only transformer uses causal self-attention and learns from predicting next tokens. Pretraining learns general language patterns; later instruction tuning and preference-based training may alter interaction behavior. Family names and capabilities vary by version, and many non-GPT models use similar architecture. No model download is required to demonstrate causal next-token sequence preparation.
+
+```python
+import torch
+seq=torch.tensor([1,2,3,4])
+inputs,targets=seq[:-1],seq[1:]
+assert inputs.tolist()==[1,2,3]
+assert targets.tolist()==[2,3,4]
+```
+
+### Example 1.2.1: Apply what you learned
+
+Corpus: 'warm tea', 'warm soup', 'warm tea', 'cold water'. Calculate the bigram probability of 'tea' given 'warm'.
+
+:::question-visual{src="/images/ai-ml/gai-llm-core/llm-foundations-1-2-example.svg" alt="Given text, values or settings for the example."}
+
+**Solution**
+
+Only three examples have 'warm' as context, and two are followed by 'tea', so the unsmoothed conditional estimate is 2/3. Unseen contexts require another policy.
+
+```python
+from collections import Counter
+c=Counter(["tea","soup","tea"])
+assert c["tea"]/sum(c.values())==2/3
+```
+
+## Try it yourself
+
+Change the example input or one assumption, predict the new output, then run the local check. Explain what is demonstrated and what would still need evaluation on a real model or dataset.

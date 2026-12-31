@@ -2,6 +2,82 @@
 title: "2.2 ML Platforms"
 description: "Subtopics: Build vs Buy, Managed Platforms and Platform Components."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 10"
 subtopics: ["Build vs Buy", "Managed Platforms", "Platform Components"]
 ---
+
+## Introduction
+
+A small ML team can assemble tools for data pipelines, experiment tracking and serving, or adopt a platform that manages many of them. The decision depends on workload, budget, security constraints and the team's ability to maintain infrastructure.
+
+![Choose based on measurable requirements](/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-2-ml-platforms.svg)
+
+### 2.2.1 Build vs Buy
+
+Building internally offers control and customization but requires maintaining reliability, security, upgrades, support and integration. Buying managed services reduces some operational work, but introduces costs, limits, provider dependencies and data governance considerations. Evaluate total cost of ownership including staff effort, egress, idle capacity, vendor lock-in and migration/exit costs. Compare using the same workload/retention assumptions and prototype critical requirements. The numbers below are fictional for learning, not pricing or financial advice.
+
+### Example 1: Work through the decision
+
+Option A has 40 units of infrastructure cost and 60 units of staff effort. Option B has 75 units of service cost and 20 units of staff effort. Which is cheaper under this narrow model?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-2-ml-platforms-example-1.svg" alt="Fictional cost units per period"}
+
+**Solution**
+
+A totals 100 and B totals 95. B is cheaper here, but the decision also needs constraints, risk, migration and scaling costs.
+
+```python
+costs={"build":{"infra":40,"effort":60},
+       "buy":{"service":75,"effort":20}}
+totals={k:sum(v.values()) for k,v in costs.items()}
+assert totals=={"build":100,"buy":95}
+assert min(totals,key=totals.get)=="buy"
+```
+
+### 2.2.2 Managed Platforms
+
+Managed ML platforms can provide training jobs, model registries, batch or endpoint serving, monitoring and access-management integration. For example, Google Cloud's managed ML tooling offers pipelines, training and model management; other providers have similar categories but different features and terms. Verify current capabilities, region availability, security and actual pricing before choosing one. A managed service does not remove your responsibility for data quality, authorization, model evaluation, cost limits and incident response. This lesson does not provision anything.
+
+### Example 2: Work through the decision
+
+An organization requires private networking and a regional data boundary. A candidate platform provides convenient training but cannot meet the boundary. Should convenience override the hard requirement?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-2-ml-platforms-example-2.svg" alt="Check hard requirements before scoring"}
+
+**Solution**
+
+No. The platform must be excluded or redesigned to satisfy the requirement; otherwise the team would violate its constraints.
+
+```python
+required={"private_network","region_control","audit_logs"}
+candidates={"A":{"private_network","audit_logs"},
+            "B":{"private_network","region_control","audit_logs"}}
+eligible=[name for name,caps in candidates.items() if required<=caps]
+assert eligible==["B"]
+```
+
+### 2.2.3 Platform Components
+
+A practical ML platform connects a data catalog/feature pipeline, experiment tracker, artifact store, model registry, evaluation gate, deployment interface and monitoring/incident workflow. Keep clear contracts and ownership. A model registry should record version and lineage; registering is not equivalent to approval or deployment. Separate model versions from application versions and retain rollback information. The mock report below verifies that a candidate cannot be considered ready without lineage and review metadata.
+
+### Example 3: Work through the decision
+
+A model artifact has a score and registry ID, but no training data version or evaluation report. Is it ready for review?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/mlops-pipelines-2-2-ml-platforms-example-3.svg" alt="Lineage and evaluation connect each stage"}
+
+**Solution**
+
+No. It lacks lineage and reproducible evidence. Record the required metadata before promotion.
+
+```python
+required={"data_version","code_version","model_hash","evaluation_id"}
+def complete(record):
+    return required<=record.keys() and all(record[k] for k in required)
+record=dict(data_version="fixture-v1",code_version="abc",model_hash="toy-hash")
+assert not complete(record)
+assert complete(dict(record,evaluation_id="eval-1"))
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

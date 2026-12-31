@@ -2,6 +2,84 @@
 title: "1.3 Continual Learning"
 description: "Subtopics: Stateless vs Stateful Retraining, Retraining Triggers and Challenges."
 order: 3
-reference: "Huyen, Designing Machine Learning Systems, Ch. 9"
 subtopics: ["Stateless vs Stateful Retraining", "Retraining Triggers", "Challenges"]
 ---
+
+## Introduction
+
+A delivery model can become stale as travel patterns change. Sometimes teams train a candidate again from a complete snapshot; sometimes they update an existing model using additional observations. The release process still needs evaluation and review.
+
+![No automatic production changes](/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-3-continual-learning.svg)
+
+### 1.3.1 Stateless vs Stateful Retraining
+
+Stateless retraining starts a new model from an approved initial configuration and uses the selected snapshot. Stateful or incremental retraining continues from existing weights or learned state, often with new batches or replay samples. Stateful updates can be efficient but may depend on data order, model history and optimizer state. Stateless retraining is easier to reproduce when its starting point and snapshot are fixed. Neither is automatically more accurate. A running mean is a transparent toy example of maintaining state.
+
+### Example 1: Work through the decision
+
+Two batches have values [10,20] and [30]. What mean results from retraining on all three or correctly updating a running mean?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-3-continual-learning-example-1.svg" alt="Compare all-data and stateful mean"}
+
+**Solution**
+
+Both give 20. Retaining count and sum lets us update exactly, whereas averaging the two batch means equally gives 22.5.
+
+```python
+a=[10,20];b=[30]
+state={"sum":sum(a),"count":len(a)}
+state["sum"]+=sum(b);state["count"]+=len(b)
+assert state["sum"]/state["count"]==sum(a+b)/len(a+b)==20
+assert (sum(a)/len(a)+sum(b)/len(b))/2==22.5
+```
+
+### 1.3.2 Retraining Triggers
+
+Retraining can be calendar-based, triggered by enough reviewed labels, by measured quality deterioration, or by controlled experiments. Use quality evidence and checks for schema failures, drift and label delays rather than automatically training every time an alert fires. Set cool-down windows and minimum sample sizes. A trigger creates a candidate training/review request, not authorization for automatic deployment. Decisions should be recorded with dataset versions, metrics and reason.
+
+### Example 2: Work through the decision
+
+Quality has fallen below the approved threshold, but only ten new labeled examples are available and the policy requires at least one hundred. Should we start retraining solely from those ten?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-3-continual-learning-example-2.svg" alt="Minimum evidence rule"}
+
+**Solution**
+
+No. Raise an investigation and collect enough reliable labels, unless the incident requires a safe fallback first.
+
+```python
+def retrain_request(label_count,quality_below,contract_ok):
+    if not contract_ok:return "fix data"
+    if label_count>=100 and quality_below:return "candidate training review"
+    if quality_below:return "investigate/collect labels"
+    return "monitor"
+assert retrain_request(10,True,True)=="investigate/collect labels"
+assert retrain_request(120,True,True)=="candidate training review"
+assert retrain_request(120,True,False)=="fix data"
+```
+
+### 1.3.3 Challenges
+
+Incremental learning may forget older patterns (catastrophic forgetting), amplify feedback loops, regress on rare cohorts or inherit corrupted labels. Replay representative samples where lawful and appropriate, regularization or controlled update schedules can help with forgetting; no technique eliminates it universally. Validate new and old segments separately, keep baseline tests, and track uncertainty. Protect training data against poisoning and preserve privacy. Rollback to an older model requires compatible data schemas and serving contracts.
+
+### Example 3: Work through the decision
+
+A candidate improves recent MAE from 6 to 5 but worsens older MAE from 4 to 9. What should be considered before release?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-3-continual-learning-example-3.svg" alt="MAE by time cohort"}
+
+**Solution**
+
+The older segment has regressed sharply. Investigate forgetting and compare against the approved cohort guardrails; the overall average may hide the problem.
+
+```python
+before={"old":4,"recent":6}
+after={"old":9,"recent":5}
+guardrail={"old":1,"recent":1}
+regressions=[k for k in before if after[k]-before[k]>guardrail[k]]
+assert regressions==["old"]
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

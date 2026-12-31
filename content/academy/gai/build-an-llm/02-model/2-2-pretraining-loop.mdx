@@ -2,6 +2,110 @@
 title: "2.2 Pretraining Loop"
 description: "Subtopics: Loss on Unlabelled Text, Training Loop and Loading Pretrained Weights."
 order: 2
-reference: "Raschka, Build a Large Language Model (From Scratch), Ch. 5"
 subtopics: ["Loss on Unlabelled Text", "Training Loop", "Loading Pretrained Weights"]
 ---
+
+## Introduction
+
+A language model receives some text and scores what should come next. The correct next tokens are already in the documents, so no human labeling is required. Loss measures prediction mistakes, and backpropagation adjusts the model's parameters.
+
+![Predict the next token at each position](/images/ai-ml/gai-build-llm/2-2-pretraining-loop.svg)
+
+### 2.2.1 Loss on Unlabelled Text
+
+Language-model pretraining uses next-token targets obtained directly from the token sequence. Cross-entropy takes raw logits and integer labels; it combines log-softmax and negative log likelihood. For vocabulary V and logits (B,L,V), reshape to (B×L,V) and targets to (B×L). Mask unused labels using ignore_index such as −100. Perplexity is exp(mean token loss); compare it only on identical tokenization and evaluation examples. A loss of zero means perfect probability in the limit, whereas uniform scores give log(V).
+
+### Example 1: Work out the next step
+
+With a four-token vocabulary and all four logits equal, what is the cross-entropy for any correct target?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-2-pretraining-loop-example-1.svg" alt="Four equal logits; correct answer B"}
+
+**Solution**
+
+Every token has probability 1/4, so loss is −ln(1/4)=ln(4)≈1.386; perplexity is four.
+
+```python
+import math,torch
+from torch.nn import functional as F
+logits=torch.zeros(1,4)
+label=torch.tensor([1])
+loss=F.cross_entropy(logits,label)
+assert abs(loss.item()-math.log(4))<1e-6
+assert abs(math.exp(loss.item())-4)<1e-6
+```
+
+### 2.2.2 Training Loop
+
+For each batch clear gradients, compute logits, compute loss, backpropagate, optionally clip gradients, and update with an optimizer such as AdamW. Learning rate, token batch size and training duration are design decisions. Monitor both train and validation losses; do not tune on the test set. The tiny causal decoder below learns a synthetic repeating pattern in 12 CPU updates. Its performance is not evidence of useful language ability. It trains on original artificial token IDs, with no network or file writes.
+
+### Example 2: Work out the next step
+
+What happens if optimizer.zero_grad is forgotten between updates?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-2-pretraining-loop-example-2.svg" alt="Repeat on training batches"}
+
+**Solution**
+
+PyTorch accumulates gradients into existing gradient buffers. This changes the intended optimization unless gradient accumulation is deliberately implemented and scaled.
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+torch.manual_seed(3)
+class MiniLM(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.e=nn.Embedding(4,8)
+        self.p=nn.Embedding(4,8)
+        self.b=nn.TransformerEncoderLayer(8,2,16,dropout=0,batch_first=True)
+        self.h=nn.Linear(8,4)
+    def forward(self,ids):
+        T=ids.size(1)
+        mask=torch.triu(torch.ones(T,T,dtype=torch.bool),1)
+        x=self.e(ids)+self.p(torch.arange(T))
+        return self.h(self.b(x,src_mask=mask))
+m=MiniLM();opt=torch.optim.AdamW(m.parameters(),lr=.03)
+x=torch.tensor([[0,1,2,3],[1,2,3,0]]);y=(x+1)%4
+def loss():return F.cross_entropy(m(x).reshape(-1,4),y.reshape(-1))
+initial=loss().item()
+for _ in range(12):
+    opt.zero_grad()
+    l=loss();l.backward()
+    nn.utils.clip_grad_norm_(m.parameters(),1.0)
+    opt.step()
+assert loss().item()<initial
+print(initial,loss().item())
+```
+
+### 2.2.3 Loading Pretrained Weights
+
+A saved state dictionary contains named parameter tensors. To reuse compatible weights, instantiate the same architecture and load the state dictionary, checking missing/unexpected keys and tensor shapes. A matching tokenizer, context configuration and special IDs are also essential. A strict load catches incompatible shapes rather than silently ignoring errors. Only load checkpoints from trusted, authorized sources. Prefer a tensor-only safe loading mechanism, and do not execute arbitrary model code. This in-memory example saves our own toy weights and checks they produce identical output.
+
+### Example 3: Work out the next step
+
+Two models have the same linear layer shape. After loading the first model's state into the second, what should happen to their outputs for the same input?
+
+:::question-visual{src="/images/ai-ml/gai-build-llm/2-2-pretraining-loop-example-3.svg" alt="Source weights → identical target architecture"}
+
+**Solution**
+
+They should match. A model with incompatible input width would need an explicit mapping or different architecture.
+
+```python
+import io,torch
+from torch import nn
+a=nn.Linear(4,3)
+buffer=io.BytesIO()
+torch.save(a.state_dict(),buffer)
+buffer.seek(0)
+b=nn.Linear(4,3)
+b.load_state_dict(torch.load(buffer,weights_only=True,map_location="cpu"))
+x=torch.ones(2,4)
+torch.testing.assert_close(a(x),b(x))
+```
+
+## Key idea
+
+Optimize the raw-logit cross-entropy on valid next-token targets, and load only compatible trusted weights.

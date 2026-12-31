@@ -2,20 +2,41 @@
 title: "1.1 Docker"
 description: "Subtopics: Docker."
 order: 1
-reference: "Beyond the books"
 subtopics: ["Docker"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A web API runs on one developer's laptop but fails on another because library versions differ. Package the application and its runtime dependencies into an image, then start a process from that image.
+
+![source → image → container → request](/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-1-docker.svg)
 
 ### 1.1.1 Docker
 
-A Docker image is a filesystem snapshot plus a start command. A container is a running instance of that image.
+A Docker image is a layered package of files and configuration; a container is an isolated running process created from an image, usually sharing the host kernel. A Dockerfile specifies how to build an image. Image tags are convenient names but can move; digests identify exact content. Bind mounts and volumes persist selected data independently of a container's writable layer. Publishing a port maps host traffic to a container; do not expose unnecessary ports or run with excessive privileges. Use a minimal trusted base, pin dependencies, scan images and keep keys out of layers. Docker build/run are optional workflows for an approved sandbox; nothing is executed here.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-“Works on my machine” dies when the image *is* the machine. CI, staging, and prod run the same bits.
+If two containers are created from one image, does changing files in one writable layer modify the other container or original image?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/deployment-and-cloud-1-1-docker-example-1.svg" alt="image → container A → container B → separate state"}
 
-Write a small Dockerfile (slim base, non-root user, one process). Tag images by git SHA. Do not bake secrets into the image — inject them at runtime.
+**Solution**
+
+Not normally. Each container has a separate writable layer; shared mounts are an explicit exception.
+
+### Example 2: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+from copy import deepcopy
+image={"app":"v1","files":[]}
+a,b=deepcopy(image),deepcopy(image)
+a["files"].append("local")
+assert b["files"]==[] and image["files"]==[]
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

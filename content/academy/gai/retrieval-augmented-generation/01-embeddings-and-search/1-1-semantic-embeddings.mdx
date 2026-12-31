@@ -2,6 +2,66 @@
 title: "1.1 Semantic Embeddings"
 description: "Subtopics: Embeddings & Similarity, Embedding Models and Choosing an Embedding Model."
 order: 1
-reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 8"
 subtopics: ["Embeddings & Similarity", "Embedding Models", "Choosing an Embedding Model"]
 ---
+
+## Start with a question
+
+![Electricity bill; Energy charges; Plant biology](/images/ai-ml/gai-rag-agents/rag-1-1-semantic-embeddings-concept.svg)
+
+A student types 'electricity bill' instead of 'energy charges'. Can search find documents that mean the same thing without matching every word?
+
+Start with the visible data and the allowed operations. An assistant can propose a next step, but the application must verify what it receives and returns.
+
+### 1.1.1 Embeddings & Similarity
+
+An embedding is a vector representing a piece of data. A trained text embedding model typically maps related text to nearby vectors in a learned space. Cosine similarity is the dot product divided by both vector lengths, between −1 and 1 for nonzero real vectors. Dot product and Euclidean distance are other options; use the metric the model and index expect. The two-dimensional coordinates in our examples are hand-made for understanding, not genuine learned embeddings.
+
+### 1.1.2 Embedding Models
+
+Embedding models are trained to represent context and semantic relationships. Some are optimized for retrieving passages from queries, others for classification, images or multilingual data. Many retrieval models use different instructions or encoders for queries and documents; follow the model guidance. Index documents with the same compatible model used for queries. Changing model or vector dimensions generally requires rebuilding the index.
+
+### 1.1.3 Choosing an Embedding Model
+
+Evaluate candidate models on your own queries, with positive examples and confusing negatives. Compare recall at k, language/domain coverage, embedding dimension, latency, indexing cost and privacy constraints. A larger model is not necessarily best for your task. Handle empty/zero vectors, and record model version and preprocessing so results can be reproduced.
+
+### Example 1.1.1: Calculate cosine scores
+
+Use query vector (1,0), document A=(0.9,0.1), and B=(0,1). Which is most similar?
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-1-semantic-embeddings-example-1.svg" alt="Query (1,0); A=(0.9,0.1); B=(0,1)"}
+
+**Solution**
+
+A points almost in the query's direction; B is perpendicular. Normalize the vectors when calculating the scores.
+
+```python
+from math import hypot
+def cosine(a,b):
+    na=hypot(*a); nb=hypot(*b)
+    if not na or not nb: raise ValueError('zero vector')
+    return sum(x*y for x,y in zip(a,b))/(na*nb)
+assert cosine((1,0),(.9,.1)) > .99
+assert cosine((1,0),(0,1)) == 0
+```
+
+### Example 1.1.2: Compare search choices
+
+One toy model retrieves correct documents d1 and d3 as its first two results. Another retrieves d2 and d1 first. The relevant set is &#123;d1,d3&#125;. Compare recall@2.
+
+:::question-visual{src="/images/ai-ml/gai-rag-agents/rag-1-1-semantic-embeddings-example-2.svg" alt="Relevant: d1, d3; Model A: d1,d3; Model B: d2,d1"}
+
+**Solution**
+
+Recall@2 counts how many known relevant documents appear among the first two divided by the number relevant. A gets 1, B gets 0.5.
+
+```python
+relevant={'d1','d3'}
+def recall_at_k(ranked,k): return len(set(ranked[:k]) & relevant)/len(relevant)
+assert recall_at_k(['d1','d3','d2'],2)==1
+assert recall_at_k(['d2','d1','d3'],2)==.5
+```
+
+## Check your understanding
+
+Change one input or introduce missing evidence, an unauthorized record or an unsupported tool. Predict which validation should reject it before you run the example. A successful execution alone is not proof of correctness or permission.

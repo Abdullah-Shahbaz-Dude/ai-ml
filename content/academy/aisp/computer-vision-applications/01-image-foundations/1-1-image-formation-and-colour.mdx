@@ -2,14 +2,50 @@
 title: "1.1 Image Formation & Colour"
 description: "Subtopics: What Computer Vision Covers, Cameras & Pixels and Colour Spaces."
 order: 1
-reference: "Szeliski, Computer Vision: Algorithms and Applications (2nd ed.), Ch. 2"
 subtopics: ["What Computer Vision Covers", "Cameras & Pixels", "Colour Spaces"]
 ---
 
-> **Book reference:** Szeliski, *Computer Vision: Algorithms and Applications* (2nd ed.), Ch. 2. Original notes kept below; rewrite them in your own words.
+## Start with a familiar problem
+
+A phone camera turns the light from an object into a grid of numbers. A computer vision system uses those numbers to answer questions about the picture. Start by examining a small image before training a model.
+
+![cv01 concept illustration](/images/ai-ml/applied-vision-domain/cv01-intro.svg)
 
 ### 1.1.1 What Computer Vision Covers
 
-#### AI Specializations Overview
+Classification assigns one or more labels to an image. Detection locates objects with boxes, and segmentation labels individual pixels. Tracking follows objects over frames. Choose the task that matches the intended output; an image label alone cannot tell you where an object is.
 
-Add your MDX content here. This topic is listed from `content/learn/ai-specializations/`.
+### 1.1.2 Cameras & Pixels
+
+A camera lens projects light onto a sensor. Sensor response, exposure, optical blur, sampling and quantization affect the recorded pixels. An H-by-W grayscale image has one value per pixel; RGB usually uses three channels. Channel order matters: PyTorch image batches commonly use N,C,H,W. More pixels do not recover detail the optics never captured.
+
+### 1.1.3 Colour Spaces
+
+RGB represents red, green and blue components, while HSV describes hue, saturation and value. Grayscale is a weighted brightness-like representation, not simply the arithmetic average in all conventions. Distinguish encoded sRGB values from linear-light measurements: luminance formulas require the correct transfer function. Normalize input consistently with the model.
+
+### Example 1.1.1: Work through a small case
+
+Store three RGB pixels and apply an elementary weighted grayscale conversion to their normalized linear intensities.
+
+:::question-visual{src="/images/ai-ml/applied-vision-domain/cv01-setup.svg" alt="Given example measurements and setup."}
+
+**Solution**
+
+Each pixel has three values. For this teaching example use linear-light Rec.709 coefficients. Green gets the highest weight, red next, blue lowest.
+
+```python
+import torch
+rgb=torch.tensor([[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]])
+weights=torch.tensor([.2126,.7152,.0722])
+gray=rgb @ weights
+assert torch.allclose(gray,weights)
+assert gray[1]>gray[0]>gray[2]
+```
+
+### Example 1.1.2: Check your understanding
+
+Does a 200×100 RGB image always contain exactly 60,000 bytes?
+
+**Solution**
+
+It has 60,000 channel values. Byte size depends on data type, encoding, metadata and compression.

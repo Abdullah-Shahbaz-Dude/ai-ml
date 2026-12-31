@@ -2,44 +2,70 @@
 title: "1.1 Scaling Up & Out"
 description: "Subtopics: Horizontal Scaling, Vertical Scaling and Autoscaling."
 order: 1
-reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 1"
 subtopics: ["Horizontal Scaling", "Vertical Scaling", "Autoscaling"]
 ---
 
-> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 1. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A popular course website receives more simultaneous requests than one server can handle. We can choose a larger machine, distribute traffic across more machines, or automatically adjust capacity according to demand.
+
+![request load → load balancer → replicas → database](/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-1-scaling-up-and-out.svg)
 
 ### 1.1.1 Horizontal Scaling
 
-Scale-out: more replicas behind a balancer. Requires the app to be mostly stateless.
+Scale out by adding instances and distributing work. A shared load balancer routes requests to ready replicas. Keep request handling stateless where possible; store durable data and session state with suitable shared services. More replicas do not solve a shared database bottleneck and may increase contention. Measure throughput, error rate, latency and dependency saturation before increasing replica count.
 
-#### Why it matters
+### Example 1: Reason about the system
 
-Vertical scaling hits a ceiling (one box, one failure domain). Horizontal scaling is how the web grew.
+Each of three workers can handle 50 requests/s in isolation. What is the optimistic combined worker capacity?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-1-scaling-up-and-out-example-1.svg" alt="worker 50 → worker 50 → worker 50 → total?"}
 
-Put session and files in shared stores. Make each instance disposable. Databases scale out later via read replicas and sharding — that is harder than scaling the app tier.
+**Solution**
+
+150 requests/s, assuming balanced load and no shared resource bottleneck. Measure actual combined capacity.
 
 ### 1.1.2 Vertical Scaling
 
-Scale-up: bigger instance type. Simple, until you max the largest SKU or need redundancy.
+Scale up by increasing CPU, RAM, storage throughput or other resources of one machine. It can be simpler for a stateful database or a small service but has size limits, costs and downtime/failure-domain considerations. Examine the measured bottleneck: extra CPU will not fix all network or lock contention.
 
-#### Why it matters
+### Example 2: Reason about the system
 
-A single fat box can be enough for an early product. It is also a single point of failure.
+A service is memory-limited, but CPU usage is low. Which change is a sensible candidate?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-1-scaling-up-and-out-example-2.svg" alt="low CPU → high memory → measure → scale choice"}
 
-Use it for sticky stateful systems (a primary DB) while you plan replicas. Pair with backups and a failover story. Do not pretend a 64-core VM is a platform.
+**Solution**
+
+More memory may help, or reduce memory requirements. Test before assuming a larger CPU instance is necessary.
 
 ### 1.1.3 Autoscaling
 
-A controller watches a metric and changes replica count. Scale out when busy, in when idle (within a min/max).
+Autoscaling adjusts replica count or capacity using workload signals such as concurrency, queue backlog, utilization or custom metrics. Set bounds, cool-down/stabilization and startup/readiness behavior. Rapid scaling can overload dependencies or oscillate. Forecast capacity for predictable peaks and test the policy; never infer required changes from a single spike. The toy calculation assumes measured effective capacity per ready replica.
 
-#### Why it matters
+### Example 3: Reason about the system
 
-Fixed capacity wastes money at night and falls over at launch. Autoscaling matches spend to load.
+Demand is 220 requests/s, target per replica 80 requests/s, min 1 and max 5. What is the toy desired count?
 
-#### How it is used
+:::question-visual{src="/images/ai-ml/be-deploy-reliability/scalability-and-reliability-1-1-scaling-up-and-out-example-3.svg" alt="220 rps → 80 rps/replica → bounded count → desired?"}
 
-Scale on something that tracks user pain (RPS, queue lag), not only CPU. Set a max so a retry storm cannot bill you into bankruptcy. Cool down so you do not flap.
+**Solution**
+
+ceil(220/80)=3. Observe readiness and dependency capacity before changing traffic allocation.
+
+### Example 4: Run a local simulation
+
+This small in-memory Python example tests the decision rule. It is deliberately offline: no cloud resources, deployment, server, credentials or external service are involved.
+
+**Solution**
+
+```python
+from math import ceil
+def desired(demand,target,minimum,maximum):
+ return min(maximum,max(minimum,ceil(demand/target)))
+assert desired(220,80,1,5)==3
+assert desired(0,80,1,5)==1
+assert desired(1000,80,1,5)==5
+```
+
+Check the assertions and deliberately change an input so you can see how the rule behaves when a requirement fails.

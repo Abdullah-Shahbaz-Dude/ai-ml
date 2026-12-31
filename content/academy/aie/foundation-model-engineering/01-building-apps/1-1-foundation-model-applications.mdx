@@ -2,6 +2,63 @@
 title: "1.1 Foundation-Model Applications"
 description: "Subtopics: Use Cases, The AI Engineering Stack and Planning an App."
 order: 1
-reference: "Huyen, AI Engineering, Ch. 1"
 subtopics: ["Use Cases", "The AI Engineering Stack", "Planning an App"]
 ---
+
+## Start with a question
+
+![Student question; Application + evidence; Model reply](/images/ai-ml/aie-foundations-serving/fme-1-1-foundation-model-applications-concept.svg)
+
+A school wants a notes assistant. Should it use a large model for every task, or choose a smaller tool when enough?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.1.1 Use Cases
+
+Foundation models are trained on broad datasets and adapted to many tasks, such as classification, summarization, translation, search-assisted Q&amp;A and multimodal understanding. A foundation-model application is more than an API call: it must select a suitable task, provide context, check results and manage limitations. Use simple deterministic code for exact calculations and rules when it is sufficient.
+
+### 1.1.2 The AI Engineering Stack
+
+The stack commonly includes user interface, application backend, model interface, data/retrieval layer, approved tools, output validation, monitoring and evaluation. Keep secrets and access control in the trusted backend, not in model prompts or client-side code. Track model, prompt and data versions so you can reproduce changes. A model may be hosted remotely or locally; the engineering boundaries remain useful either way.
+
+### 1.1.3 Planning an App
+
+Start with the intended user, inputs, outputs, success metric, failure cases and risk. Define a small baseline and an evaluation set; estimate token usage and latency. Prefer a narrow prototype, measure, and then add retrieval or tool use only for demonstrated needs. High-impact or irreversible decisions require appropriate human oversight.
+
+### Example 1.1.1: Choose a method
+
+A notes assistant must add two integers and answer a course question. Pick a deterministic rule for arithmetic and a toy lookup for the question.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-1-foundation-model-applications-example-1.svg" alt="2 + 5; Course opening time; Known fictional note"}
+
+**Solution**
+
+Exact arithmetic needs no model. A lookup can return a known source rather than inventing a fact.
+
+```python
+notes={'hours':'The practice room opens at 9.'}
+assert 2+5==7
+assert notes['hours']=='The practice room opens at 9.'
+```
+
+### Example 1.1.2: Plan an output
+
+A toy lesson assistant must return an answer and a valid source ID, or abstain. Validate a sample reply.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/fme-1-1-foundation-model-applications-example-2.svg" alt="Answer: opens at 9; Source: H1; Known IDs: H1"}
+
+**Solution**
+
+Check the response shape and source existence. This is only structure validation; factual support also needs checking.
+
+```python
+docs={'H1':'The room opens at 9.'}
+def valid(reply):
+    return isinstance(reply,dict) and set(reply)=={'answer','source'} and isinstance(reply['answer'],str) and (reply['source'] is None or reply['source'] in docs)
+assert valid({'answer':'The room opens at 9.','source':'H1'})
+assert not valid({'answer':'Guess','source':'H99'})
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

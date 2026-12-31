@@ -2,13 +2,35 @@
 title: "2.1 WSGI & ASGI"
 description: "Subtopics: WSGI and ASGI."
 order: 1
-reference: "Beyond the books"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["WSGI", "ASGI"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A browser speaks HTTP, while a Python application is a callable. A web server translates the network request into an interface the application understands.
+
+![2.1 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-2-1-concept.svg)
 
 ### 2.1.1 WSGI
+
+WSGI is the Web Server Gateway Interface defined by PEP 3333. A server calls an application with environ and start_response; the app returns iterable bytes. It describes synchronous HTTP request/response, not a server or framework itself. Workers, threads and process management affect concurrency; not every WSGI deployment handles requests serially. WSGI frameworks include Flask (depending on implementation) and Django's WSGI entry point. This standard-library example calls a minimal WSGI app directly using an in-memory environment, no port or HTTP request.
+
+```python
+def app(environ,start_response):
+    body=b"Hello"
+    start_response("200 OK",[("Content-Type","text/plain"),("Content-Length",str(len(body)))])
+    return [body]
+captured={}
+def start(status,headers):
+    captured.update(status=status,headers=headers)
+body=b"".join(app({"REQUEST_METHOD":"GET","PATH_INFO":"/"},start))
+assert body==b"Hello" and captured["status"]=="200 OK"
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **WSGI** stands for **Web Server Gateway Interface**.
 
@@ -57,7 +79,9 @@ Flask
 
 With WSGI:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 def get_data():
     data = database_query()  # waits here
     return data
@@ -67,7 +91,9 @@ The request handling is traditionally synchronous.
 
 With ASGI:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 async def get_data():
     data = await database_query()
     return data
@@ -147,7 +173,9 @@ Your Python code
 
 For example:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 from flask import Flask
 
 app = Flask(__name__)
@@ -220,7 +248,7 @@ ASGI
 Uvicorn
 ```
 
-Gunicorn is traditionally a **WSGI server**, while Uvicorn is an **ASGI server**.
+Gunicorn is historically a WSGI server/process manager; current protocol capabilities depend on worker and version. Uvicorn is an ASGI server.
 
 There are also production setups where **Gunicorn manages Uvicorn workers** for FastAPI:
 
@@ -238,6 +266,27 @@ So remember:
 > **Gunicorn manages Python worker processes; WSGI/ASGI defines how the server communicates with the web application.**
 
 ### 2.1.2 ASGI
+
+ASGI is an asynchronous interface that handles structured scope and event messages using async receive/send. It supports HTTP request/response and bidirectional protocols such as WebSockets when supported by both server and framework. ASGI lets cooperative tasks yield during I/O; calling blocking work on the event loop can still degrade concurrency. An ASGI server can run compatible apps, and adapters can wrap WSGI when appropriate. This local application is called directly with a fake scope and event functions.
+
+```python
+import asyncio
+async def app(scope,receive,send):
+    await receive()
+    await send({"type":"http.response.start","status":200,"headers":[]})
+    await send({"type":"http.response.body","body":b"OK"})
+async def test():
+    sent=[]
+    async def receive():return {"type":"http.request","body":b"","more_body":False}
+    async def send(m):sent.append(m)
+    await app({"type":"http"},receive,send)
+    assert sent[0]["status"]==200 and sent[1]["body"]==b"OK"
+asyncio.run(test())
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **ASGI** stands for **Asynchronous Server Gateway Interface**.
 
@@ -328,10 +377,30 @@ A good mental model is:
 
 And this is why your FastAPI code:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 @app.get("/")
 async def home():
     return {"hello": "world"}
 ```
 
 can work with an event loop and `async/await`.
+
+### Example 2.1.1: Apply what you learned
+
+A real-time chat app needs long-lived bidirectional connections. Which interface natively models asynchronous receive/send events: WSGI or ASGI?
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-2-1-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+ASGI supports event-based connection handling, including WebSockets when the server/framework implement that protocol. WSGI targets synchronous HTTP request/response.
+
+```python
+assert "WebSocket" in {"ASGI":["HTTP","WebSocket"]}["ASGI"]
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

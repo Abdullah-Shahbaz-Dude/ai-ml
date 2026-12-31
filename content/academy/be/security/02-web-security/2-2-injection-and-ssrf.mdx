@@ -2,32 +2,56 @@
 title: "2.2 Injection & SSRF"
 description: "Subtopics: SQL Injection and SSRF."
 order: 2
-reference: "Beyond the books"
+reference: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
 subtopics: ["SQL Injection", "SSRF"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A search form receives a course name. Another feature retrieves a partner catalog. How can we keep inputs from controlling unintended operations?
+
+![SQL Injection illustration](/images/ai-ml/be-security/2-2-concept.svg)
 
 ### 2.2.1 SQL Injection
 
-`'` OR 1=1 --` in a form field. The database executes the attacker's SQL.
+SQL injection is the risk that untrusted data becomes part of an SQL command's structure. Parameterized queries separate query syntax from supplied values. The database driver binds those values. Validate inputs and restrict database permissions to required operations.
 
-#### Why it matters
+This in-memory database uses fictional data and a parameterized statement. Dynamic table or column identifiers typically cannot be supplied as ordinary bound values; select those from an explicit allowlist when necessary.
 
-This still dumps tables in 2026 when someone concatenates strings.
+```python
+import sqlite3
+from contextlib import closing
+with closing(sqlite3.connect(":memory:")) as conn:
+    conn.execute("CREATE TABLE courses(name TEXT, seats INTEGER)")
+    conn.execute("INSERT INTO courses VALUES (?, ?)",("Math",20))
+    result=conn.execute("SELECT seats FROM courses WHERE name = ?",("Math",)).fetchone()
+    assert result==(20,)
+```
 
-#### How it is used
+Bound values do not automatically enforce authorization. Scope resources, limit database privileges and avoid exposing private error details.
 
-Parameterized queries only. Never build SQL with string plus user input. Least-privilege DB users. WAF is a seatbelt, not the engine.
 
 ### 2.2.2 SSRF
 
-“Preview this link” that hits `169.254.169.254` or `http://localhost:6379`.
+Server-Side Request Forgery (SSRF) is a risk when untrusted input controls a server-side outbound request to an unintended destination. Server environments may have access unavailable to regular visitors. Prefer fixed approved services rather than arbitrary URL fetching. Apply independently enforced egress restrictions, safe redirect handling, protocol and destination validation, timeouts and response limits.
 
-#### Why it matters
+For real outbound features validate the actual network destination, not just a user-supplied string, and use vetted HTTP clients and appropriate network policies. This pure function maps fictional identifiers to fixed service names; it performs no network calls.
 
-Cloud IAM credentials live on the metadata IP. Internal admin apps assume they are not reachable from the internet.
+```python
+services={"catalog":"approved-catalog","schedule":"approved-schedule"}
+def destination(service_name):
+    return services.get(service_name)
+assert destination("catalog")=="approved-catalog"
+assert destination("unknown-service") is None
+```
 
-#### How it is used
+A toy map illustrates the principle, not complete production SSRF protection.
 
-Allowlist schemes and hosts. Block link-local and private ranges. IMDSv2. Do not pass raw URLs from users into your HTTP client.
+
+### Example 2.2.1
+
+A search receives Math. Combine it into SQL text, or bind it as a value?
+
+:::question-visual{src="/images/ai-ml/be-security/2-2-setup.svg" alt="Input to the worked example"}
+
+**Solution**
+
+Bind Math through a parameter; keep SQL structure fixed. Separately authorize the course resource.

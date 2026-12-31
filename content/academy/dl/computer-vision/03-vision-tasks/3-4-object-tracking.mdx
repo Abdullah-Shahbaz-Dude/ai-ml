@@ -4,11 +4,11 @@ description: "Following objects through video: the tracking-by-detection approac
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Object Tracking"). Written in our own words.
-
 ## Introduction
 
-A detector looks at **one image** at a time. In a video, you usually want more: not just "there are 5 people in this frame", but "**this** is the same person who entered 10 seconds ago, and here's the path they walked". That's **multi-object tracking**: giving each object a consistent **ID** across frames.
+A video detector can find a player in each frame, but a tracker additionally tries to keep that player's identity from one frame to the next. It predicts motion, then associates new detections with existing tracks.
+
+![Track ID through frames](/images/ai-ml/dl-vision/3-4-concept.svg)
 
 Tracking is behind counting cars on a road, analysing players in sports broadcasts, following cells in microscopy videos, and helping self-driving cars predict where pedestrians are going.
 
@@ -35,19 +35,21 @@ This smooths out jittery detections and lets a track **coast** through a few fra
 
 **Matching detections to tracks.** Each frame, we build a **cost matrix** between every track (its predicted box) and every new detection, for example with cost = $1 - \text{IoU}$. Then the **Hungarian algorithm** finds the assignment with the lowest total cost, so each detection goes to at most one track and vice versa. Pairs with too little overlap (e.g. IoU < 0.3) are rejected.
 
-> 🎬 **Animation idea:** three people walking across frames. Each has a coloured box and ID. A faint "predicted" box moves ahead of each person using their velocity; new detections appear as white boxes and snap to the nearest predicted box. When one person walks behind a pillar, their predicted box keeps moving for a few frames and re-locks when they reappear.
-
-#### Example 1: Predict the next box
+### Example 1: Predict the next box
 
 A track's box centre was at (100, 50) two frames ago and (110, 54) in the last frame. Using a constant-velocity assumption, where do you predict the centre in the next frame?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-4-example-1.svg" alt="Predict next centre"}
 
 **Solution**
 
 Velocity per frame: $(110 - 100, 54 - 50) = (10, 4)$. Prediction: $(110 + 10, 54 + 4) = $ **(120, 58)**. A Kalman filter does this, while also tracking how uncertain the estimate is.
 
-#### Example 2: Build the assignment
+### Example 2: Build the assignment
 
 Two tracks have predicted boxes T1 and T2. Two detections D1 and D2 arrive. IoUs: T1–D1 = 0.8, T1–D2 = 0.1, T2–D1 = 0.2, T2–D2 = 0.7. Using cost = 1 − IoU, what's the best assignment?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-4-example-2.svg" alt="IoU assignment matrix"}
 
 **Solution**
 
@@ -84,6 +86,8 @@ Later trackers improved on these ideas:
 
 Many detection libraries (e.g. Ultralytics YOLO) include ready-made trackers like ByteTrack and BoT-SORT.
 
+**Optional workflow (not executed here):** requires compatible optional packages and, where relevant, locally supplied images or model weights. Do not run the pretrained calls without choosing to download those weights. The small synthetic CPU lab below needs only PyTorch.
+
 ```python
 import numpy as np
 import torch
@@ -113,9 +117,11 @@ print(associate(tracks, dets))     # matches (0,1) and (1,0); detection 2 starts
 - **IDF1**: how well IDs are preserved over time;
 - **HOTA**: a newer metric balancing detection and association quality.
 
-#### Example 3: Which tracker?
+### Example 3: Which tracker?
 
 (a) Counting cars passing a toll gate from a fixed camera, where cars rarely overlap. (b) Tracking football players who constantly cross paths and wear similar kits. Would SORT be enough in each case?
+
+:::question-visual{src="/images/ai-ml/dl-vision/3-4-example-3.svg" alt="Tracker scenarios"}
 
 **Solution**
 
@@ -132,3 +138,15 @@ print(associate(tracks, dets))     # matches (0,1) and (1,0); detection 2 starts
 > - A **Kalman filter** predicts motion and smooths noisy boxes; the **Hungarian algorithm** finds the best detection-to-track assignment (e.g. with cost $1 - \text{IoU}$).
 > - **SORT** = Kalman + IoU matching (fast); **DeepSORT** adds **appearance embeddings** to reduce ID switches; ByteTrack and others refine these ideas.
 > - Evaluate with MOTA, IDF1 or HOTA; tracking quality depends heavily on detection quality.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+previous=torch.tensor([100.,50.]); last=torch.tensor([110.,54.])
+predicted=last+(last-previous)
+assert torch.equal(predicted,torch.tensor([120.,58.]))
+```

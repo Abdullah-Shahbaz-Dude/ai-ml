@@ -2,13 +2,40 @@
 title: "1.3 Idempotency & Rate Limiting"
 description: "Subtopics: Idempotent and Rate Limiting."
 order: 3
-reference: "Xu, System Design Interview, Ch. 4"
+reference: "Original TOI curriculum; official protocol and framework documentation"
 subtopics: ["Idempotent", "Rate Limiting"]
 ---
 
-> **Book reference:** Xu, *System Design Interview*, Ch. 4. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A customer clicks submit, but the response gets lost. The frontend tries again. The backend must avoid creating a second order while also protecting itself from an excessive number of requests.
+
+![1.3 system flow](/images/ai-ml/be-systems-core/apis-and-python-servers-1-3-concept.svg)
 
 ### 1.3.1 Idempotent
+
+Idempotency means repeating an identical operation has the same intended effect as doing it once, not necessarily the same status or response time. Setting book status to archived is idempotent; incrementing a counter is not. HTTP defines GET/PUT/DELETE idempotent semantics; POST may be made idempotent by design. For POST commands, scope an idempotency key by authenticated principal and operation, store the request fingerprint and result, reject reused keys with different payload, and atomically reserve/process the key with business state. Use database uniqueness constraints or transactions, especially under concurrency. Distinguish idempotency from deduplication, safe/read-only operations and locking. Timeouts create unknown outcomes; retries require an appropriate policy. The simple in-memory example has no concurrency protection and is illustrative, not production-ready.
+
+```python
+import json
+orders={};keys={}
+def create(key,data):
+    key_input=json.dumps(data,sort_keys=True)
+    if key in keys:
+        previous,result=keys[key]
+        return (409,None) if previous!=key_input else (200,result)
+    order_id=len(orders)+1
+    orders[order_id]=data.copy()
+    keys[key]=(key_input,order_id)
+    return 201,order_id
+assert create("K",{"item":"book"})==(201,1)
+assert create("K",{"item":"book"})==(200,1)
+assert create("K",{"item":"pen"})==(409,None) and len(orders)==1
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **Idempotent** means:
 
@@ -116,7 +143,7 @@ It means:
 
 For backend/API development, this concept becomes particularly important with **payments, order creation, background jobs, retries, and distributed systems**.
 
-Since you're working on the **Elara Training Platform**, here's a very practical example.
+Consider a generic training platform as a practical example.
 
 ---
 
@@ -148,14 +175,14 @@ Backend:
 
 #### Problem Without Idempotency
 
-Suppose Umaisa sends the request.
+Suppose the integration client sends the request.
 
 Network times out.
 
-Umaisa thinks:
+the integration client thinks:
 
 ```text
-Maybe Elara didn't receive it.
+Maybe the sample service didn't receive it.
 ```
 
 So it sends the same request again.
@@ -219,7 +246,11 @@ No duplicate assignment is created.
 
 #### FastAPI Example
 
-```python
+This illustrative read-then-insert fragment is not concurrency safe by itself. Enforce a database uniqueness constraint and transactional insert/handling of conflicts for real assignment writes.
+
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 for module_id in module_ids:
 
     existing = await session.scalar(
@@ -267,7 +298,7 @@ Exactly the same as after the first request.
 
 ---
 
-#### Another Elara Example: Mark Module Complete
+#### Another the sample service Example: Mark Module Complete
 
 Endpoint:
 
@@ -277,7 +308,9 @@ POST /modules/1/complete
 
 Bad implementation:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 teacher.completed_modules += 1
 ```
 
@@ -298,7 +331,9 @@ Better:
 
 Store completion as a state.
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 module_progress.completed = True
 ```
 
@@ -392,7 +427,9 @@ Now customer gets charged **twice**.
 
 #### Bad Implementation
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 @app.post("/payments")
 async def create_payment(payment: PaymentCreate):
     charge_customer(payment.amount)
@@ -419,7 +456,9 @@ Customer pays $200.
 
 Frontend generates a unique UUID:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 import uuid
 
 idempotency_key = str(uuid.uuid4())
@@ -444,7 +483,9 @@ Idempotency-Key: c8b5e5d0-9f2c-4fd4-a9e2-123456789abc
 
 Before processing:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 existing = db.query(Payment).filter(
     Payment.idempotency_key == key
 ).first()
@@ -455,7 +496,9 @@ if existing:
 
 If not found:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 charge_customer()
 
 payment = Payment(
@@ -559,7 +602,9 @@ UNIQUE(email)
 
 Then:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 existing_user = get_user_by_email(email)
 
 if existing_user:
@@ -603,6 +648,27 @@ FastAPI
 This is how systems handle retries safely when networks, browsers, mobile apps, or load balancers resend the same request.
 
 ### 1.3.2 Rate Limiting
+
+Rate limiting controls request volume over a time period, separate from authentication and authorization. Fixed-window counting is simple but can allow boundary bursts; sliding windows use recent history to smooth limits; token buckets refill at a rate and permit bounded bursts; leaky-bucket approaches drain work at a controlled rate. Apply limits by appropriate principal, IP and endpoint, with fairness and privacy; IP alone can combine many users behind shared addresses. Distributed enforcement needs atomic updates in a shared store or edge policy, not independent process counters. Redis operations/scripting can implement atomic counters, but eviction, failure mode and expiration need design. Respond with HTTP 429 and a Retry-After hint when applicable; distinguish rate limits from long-term quotas and global overload. Queueing, throttling or load shedding have latency trade-offs. Rate limits do not replace DDoS protection or authentication. This deterministic sliding window uses supplied timestamps rather than real network requests.
+
+```python
+from collections import deque
+class Window:
+    def __init__(self,limit,seconds):
+        self.limit=limit;self.seconds=seconds;self.hits=deque()
+    def allow(self,now):
+        while self.hits and self.hits[0]<=now-self.seconds:self.hits.popleft()
+        if len(self.hits)>=self.limit:return False
+        self.hits.append(now);return True
+w=Window(2,10)
+assert w.allow(0) and w.allow(1)
+assert not w.allow(2)
+assert w.allow(10)
+```
+
+#### Implementation reference and additional notes
+
+> The following retained reference material illustrates commands and application fragments. External HTTP requests, server processes, database operations and deployment recipes are not executed in this lesson. Use only authorized test environments; the local self-contained code above is the verified exercise.
 
 **Rate limiting** is a technique used by a server/API to control **how many requests a client is allowed to make within a certain amount of time**.
 
@@ -2126,7 +2192,9 @@ Daily quota:
 
 When you write:
 
-```python
+**Reference fragment (requires its surrounding application; not executed in this lesson).**
+
+```text
 @app.post("/login")
 async def login():
     ...
@@ -2359,7 +2427,7 @@ So production API protection is broader than rate limiting alone.
 
 #### 39. Real production example for your type of backend
 
-Imagine your Elara/FastAPI-style backend has:
+Imagine your the sample service/FastAPI-style backend has:
 
 ```text
 POST /auth/token
@@ -2499,7 +2567,7 @@ Think of rate limiting as a **security + reliability gate**:
 
 **Rate limiting = controlling request frequency before uncontrolled traffic can consume your application's resources.**
 
-And the next level after understanding this is to actually build a **Redis-backed rate limiter in FastAPI**, because that will make concepts like token buckets, TTL, atomicity, and `429` responses click much more clearly.
+A Redis-backed rate limiter is a possible implementation study; validate atomicity, TTL, and failure behavior in an authorized local environment.
 
 #### Real-life example
 
@@ -2536,3 +2604,22 @@ Password reset:
 Different endpoints can have different limits.
 
 #### Real-life example
+
+### Example 1.3.1: Apply what you learned
+
+Create order K succeeds but the response times out. The same payload is submitted with key K. What should happen, and what if the payload changes?
+
+:::question-visual{src="/images/ai-ml/be-systems-core/apis-and-python-servers-1-3-example.svg" alt="Given request, state and constraints for the example."}
+
+**Solution**
+
+The backend should return the previously recorded outcome without creating an extra order. A different payload using the same key should be rejected according to the documented conflict policy.
+
+```python
+entries={"K":("book",1)}
+assert entries["K"][1]==1 and entries["K"][0]!="pen"
+```
+
+## Try it yourself
+
+Change one request field, event or operational constraint. Predict the new result, then run the local check. Identify which additional validation, concurrency handling and integration tests would be required before production.

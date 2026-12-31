@@ -2,6 +2,62 @@
 title: "1.1 Batch vs Online Prediction"
 description: "Subtopics: Batch Prediction, Online Prediction and Streaming Features."
 order: 1
-reference: "Huyen, Designing Machine Learning Systems, Ch. 7"
 subtopics: ["Batch Prediction", "Online Prediction", "Streaming Features"]
 ---
+
+## Start with a question
+
+![Records in a queue; Batch result; Single online request](/images/ai-ml/aie-foundations-serving/serv-1-1-batch-vs-online-prediction-concept.svg)
+
+A shop needs tomorrow's forecasts and immediate predictions at checkout. Why not serve both the same way?
+
+Consider the inputs, the operation being performed, and the conditions that determine whether the result is acceptable.
+
+### 1.1.1 Batch Prediction
+
+Batch prediction runs inference for a collection of records on a schedule or trigger and stores results for later consumption. It usually prioritizes throughput and cost over immediate response latency. Define data snapshot, model version, idempotent output keys and retry rules; monitor missing or duplicate records. Batch prediction is useful for forecasts and precomputed recommendations.
+
+### 1.1.2 Online Prediction
+
+Online prediction returns a result for a single request or small request batch within a latency budget. Validate inputs, obtain fresh authorized features, apply matching preprocessing, run inference and return a versioned response. Use timeouts, load shedding, health checks and safe fallbacks. Model loading belongs in service startup rather than every request.
+
+### 1.1.3 Streaming Features
+
+Streaming features update state continuously from events, e.g. number of purchases in the last hour. Track event time versus arrival time, late events, duplicates, watermarks and feature freshness. Ensure training and serving transformations agree and avoid training leakage by only using features available at prediction time. Batch and online methods can share versioned features.
+
+### Example 1.1.1: Batch predictor
+
+A toy model doubles three counts [2,5,8]. Produce stable ID/value pairs.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-1-batch-vs-online-prediction-example-1.svg" alt="A:2; B:5; C:8"}
+
+**Solution**
+
+Run the same deterministic predictor over all three records, preserving IDs.
+
+```python
+records={'A':2,'B':5,'C':8}
+result={key:2*value for key,value in records.items()}
+assert result=={'A':4,'B':10,'C':16}
+```
+
+### Example 1.1.2: Deduplicate streaming events
+
+Event E1 arrives twice with value 4 and E2 once with value 3. Sum only unique events.
+
+:::question-visual{src="/images/ai-ml/aie-foundations-serving/serv-1-1-batch-vs-online-prediction-example-2.svg" alt="E1:4; E1:4 again; E2:3"}
+
+**Solution**
+
+Use stable event IDs to prevent double counting before updating feature state.
+
+```python
+events=[('E1',4),('E1',4),('E2',3)]; seen=set(); total=0
+for id,value in events:
+    if id not in seen: seen.add(id); total+=value
+assert total==7
+```
+
+## Check your understanding
+
+Modify an input or introduce an unavailable resource, invalid value or failed validation. Predict what should happen and test your prediction. Keep assumptions, outputs and observed measurements separate when comparing real systems.

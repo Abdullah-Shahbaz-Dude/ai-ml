@@ -2,6 +2,89 @@
 title: "2.2 Incident Response for ML"
 description: "Subtopics: ML Failure Modes, Runbooks and Postmortems."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 8"
 subtopics: ["ML Failure Modes", "Runbooks", "Postmortems"]
 ---
+
+## Introduction
+
+When a model service starts giving slow or wrong predictions, the immediate task is to protect users and restore a reliable service. A prepared incident process helps the team avoid impulsive changes that might make the failure worse.
+
+![Restore safe behavior, then investigate causes](/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-2-incident-response-for-ml.svg)
+
+### 2.2.1 ML Failure Modes
+
+ML incidents may originate from schema changes, stale or missing features, corrupt artifacts, elevated latency, drift, biased segment outcomes, incorrect labels, unsafe generated responses or dependency failures. A system can return HTTP 200 while predictions are wrong. Diagnose using model/version tags, recent deployment changes, health checks and actual quality signals. Prioritize user impact, preserve relevant evidence and minimize exposure of personal data. A toy classifier of incident signals is a triage aid, not an automated action.
+
+### Example 1: Work through the decision
+
+The API returns HTTP 200, but predicted delivery times are all identical because a feature feed stopped updating. Is this an operational success?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-2-incident-response-for-ml-example-1.svg" alt="Success status does not guarantee quality"}
+
+**Solution**
+
+No. A valid transport response does not prove model quality; the stale feature is a model/data incident.
+
+```python
+def triage(http_ok,feature_fresh,predictions_finite):
+    if not http_ok:return "service failure"
+    if not feature_fresh:return "stale feature incident"
+    if not predictions_finite:return "invalid predictions"
+    return "continue quality checks"
+assert triage(True,False,True)=="stale feature incident"
+assert triage(False,True,True)=="service failure"
+assert triage(True,True,False)=="invalid predictions"
+```
+
+### 2.2.2 Runbooks
+
+A runbook lists the incident owner, severity criteria, evidence to preserve, read-only diagnostic steps, approved mitigations, communication path and recovery checks. A response may pause an experiment, use a safe fallback, roll back to a verified compatible version or disable a harmful feature, but only within authorization. A rollback can fail if schemas or dependencies changed, so verify the target and smoke tests. Record what changed and when. The function below produces suggested actions only; it never modifies any system.
+
+### Example 2: Work through the decision
+
+The latest model causes invalid outputs, and a previous version has a compatible schema and known healthy checks. What must the team verify before rollback?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-2-incident-response-for-ml-example-2.svg" alt="Use authorized mitigation only"}
+
+**Solution**
+
+Verify the rollback target and compatibility, obtain the required authorization, check dependencies and execute the established recovery procedure with smoke tests. A runbook should not assume rollback is harmless.
+
+```python
+def mitigation(critical,rollback_compatible,approved):
+    if not critical:return "monitor and investigate"
+    if rollback_compatible and approved:return "authorized rollback procedure"
+    if not approved:return "escalate for approval"
+    return "review safe alternative"
+assert mitigation(True,True,False)=="escalate for approval"
+assert mitigation(True,False,True)=="review safe alternative"
+assert mitigation(True,True,True)=="authorized rollback procedure"
+```
+
+### 2.2.3 Postmortems
+
+After restoration, a blameless postmortem documents the timeline, observed impact and uncertainty, contributing conditions, mitigations, and concrete prevention tasks with owners and deadlines. Do not equate a correlation with root cause or blame individuals. Distinguish verified events from hypotheses. Share only appropriate details with approved audiences, and remove credentials/private data. Track follow-up verification, such as a new test that reproduces the issue. The local structured record checks whether the action list is actionable.
+
+### Example 3: Work through the decision
+
+An incident report says 'bad data happened; be careful next time.' What is missing?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-2-2-incident-response-for-ml-example-3.svg" alt="Track owners and verification"}
+
+**Solution**
+
+The concrete trigger, affected behavior, recovery evidence, preventive action, an owner, a due date and how the fix will be checked.
+
+```python
+def actionable(items):
+    required={"action","owner","due","verification"}
+    return bool(items) and all(required<=r.keys() and all(r[k] for k in required) for r in items)
+record=[dict(action="add freshness check",owner="data team",
+             due="next sprint",verification="stale fixture rejected")]
+assert actionable(record)
+assert not actionable([{"action":"be more careful"}])
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

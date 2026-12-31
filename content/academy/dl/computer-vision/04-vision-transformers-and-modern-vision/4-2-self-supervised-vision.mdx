@@ -4,11 +4,11 @@ description: "Learning strong visual features from unlabelled images: contrastiv
 order: 2
 ---
 
-> **Book reference:** Beyond the book (Géron discusses unsupervised pretraining in Ch. 11). Written in our own words. See also Training tab, topic 5.2, for the general ideas.
-
 ## Introduction
 
-ImageNet's 1.2 million labelled images took years of human effort to annotate. Meanwhile, billions of **unlabelled** images exist. **Self-supervised vision** methods learn from those unlabelled images by inventing tasks whose answers come from the images themselves. The resulting **backbones** are then fine-tuned (or used as-is) for classification, detection, segmentation, retrieval and more, often beating supervised pretraining.
+Labels are expensive. Self-supervised methods create a learning signal from images themselves: compare two crops of one image, reconstruct hidden patches, or learn from a slowly updated teacher.
+
+![Masked patches and visible tokens](/images/ai-ml/dl-vision/4-2-concept.svg)
 
 The Training tab (topic 4.2) introduced the general ideas. This topic looks at three landmark methods for images in more detail:
 
@@ -35,9 +35,11 @@ Lessons SimCLR revealed:
 
 **Linear probing** is the standard test of such features: freeze the encoder and train only a linear classifier on top. Good self-supervised features reach high accuracy with just that linear layer.
 
-#### Example 1: Count the negatives
+### Example 1: Count the negatives
 
 SimCLR uses a batch of 512 images. How many views are there, and how many negatives does each view have?
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-2-example-1.svg" alt="SimCLR batch"}
 
 **Solution**
 
@@ -75,11 +77,11 @@ visible, ids = random_mask(patches)
 print(visible.shape)              # torch.Size([4, 49, 768]): the encoder sees only 49 of 196 patches
 ```
 
-> 🎬 **Animation idea:** a photo of a dog split into a grid; three quarters of the tiles go grey. The remaining tiles enter the encoder; the decoder's output fills the grey tiles with blurry but recognizable dog parts: an ear, a paw, the tail. A loss meter compares them only on the previously hidden tiles.
-
-#### Example 2: Encoder savings
+### Example 2: Encoder savings
 
 Self-attention cost grows with the square of the number of tokens. If MAE's encoder sees 49 tokens instead of 196, roughly how much cheaper are its attention layers? And its feed-forward layers (which scale linearly)?
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-2-example-2.svg" alt="MAE encoder budget"}
 
 **Solution**
 
@@ -122,9 +124,11 @@ def ema_update(teacher, student, momentum=0.996):
 ema_update(teacher, student)
 ```
 
-#### Example 3: EMA teacher
+### Example 3: EMA teacher
 
 The teacher's weight is 0.50 and the student's is 0.90, with momentum 0.996. What's the teacher's weight after one EMA update? After many updates with the student fixed at 0.90?
+
+:::question-visual{src="/images/ai-ml/dl-vision/4-2-example-3.svg" alt="EMA update"}
 
 **Solution**
 
@@ -141,3 +145,18 @@ One update: $0.996 \times 0.50 + 0.004 \times 0.90 = 0.498 + 0.0036 = $ **0.5016
 > - **SimCLR**: two augmented views of each image, contrastive loss with many negatives; augmentation choice is crucial; MoCo uses a queue and momentum encoder.
 > - **MAE**: hide 75% of patches, encode only visible ones, reconstruct hidden pixels; efficient and fine-tunes very well.
 > - **DINO / DINOv2**: a student matches an EMA teacher across crops; produces excellent frozen features and emergent object segmentation.
+
+
+### Try it on a tiny CPU example
+
+This self-contained lab uses only generated tensors and PyTorch. No data, model weights or network access are needed.
+
+```python
+import torch
+tokens=torch.arange(16).reshape(1,16,1)
+visible=tokens[:,::4,:]
+assert visible.shape[1]==4
+teacher=torch.tensor(0.5);student=torch.tensor(.9)
+teacher=.996*teacher+.004*student
+assert torch.isclose(teacher,torch.tensor(.5016))
+```

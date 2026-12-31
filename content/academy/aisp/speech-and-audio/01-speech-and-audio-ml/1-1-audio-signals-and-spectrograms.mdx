@@ -2,6 +2,51 @@
 title: "1.1 Audio Signals & Spectrograms"
 description: "Subtopics: Sampling & Waveforms, Fourier Transform and Mel Spectrograms."
 order: 1
-reference: "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft), Ch. 16"
 subtopics: ["Sampling & Waveforms", "Fourier Transform", "Mel Spectrograms"]
 ---
+
+## Start with a familiar problem
+
+A microphone measures pressure changes over time. A recording becomes a sequence of sampled numbers; a spectrogram shows how different frequencies vary over time. The diagrams use mathematical synthetic signals, not a music recording.
+
+![Waveform to frequency features](/images/ai-ml/applied-nlp-recs-audio-timeseries/aud01-intro.svg)
+
+### 1.1.1 Sampling & Waveforms
+
+Sampling takes measurements at regular times. A sample rate of fs means fs measurements per second. To represent a band-limited signal without aliasing, its highest frequency must be below half the sampling rate, with practical anti-alias filters. Amplitude depends on calibration and digital scale.
+
+### 1.1.2 Fourier Transform
+
+A Fourier transform represents a signal as frequency components. The discrete transform analyzes finite sample windows, so bin spacing is fs/N. Windowing changes leakage and resolution. A spectrogram applies a short-time Fourier transform to overlapping windows.
+
+### 1.1.3 Mel Spectrograms
+
+Mel filterbanks combine spectral energy in frequency bands spaced approximately by perceptual pitch. Log-mel features compress dynamic range and are common in speech/audio classifiers. Use consistent sample rate, window, hop and normalization; phase and fine spectral detail are not all retained.
+
+### Example 1.1.1: Work through a small case
+
+A synthetic 4 Hz oscillation is sampled at 32 Hz for 1 second. Use an FFT to find its strongest frequency bin.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/aud01-setup.svg" alt="Synthetic signal parameters"}
+
+**Solution**
+
+The 32 samples produce bins 1 Hz apart. The positive-frequency spectrum peaks at 4 Hz.
+
+```python
+import torch
+fs=32
+t=torch.arange(fs)/fs
+x=torch.sin(2*torch.pi*4*t)
+spec=torch.fft.rfft(x).abs()
+freq=torch.fft.rfftfreq(len(x),1/fs)
+assert freq[int(spec.argmax())].item()==4
+```
+
+### Example 1.1.2: Check your understanding
+
+If the signal frequency exceeds half the sample rate, can the samples uniquely identify it?
+
+**Solution**
+
+No. Aliasing can make different frequencies appear identical; band-limit before sampling.

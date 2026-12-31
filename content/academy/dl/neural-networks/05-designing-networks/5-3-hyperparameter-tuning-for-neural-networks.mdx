@@ -4,13 +4,12 @@ description: "What to tune first, how random and Bayesian search find good setti
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Fine-Tuning Neural Network Hyperparameters"). Written in our own words. See also ML track → Advanced & Production ML, topic 2.2 (AutoML).
 
 ## Introduction
 
-A neural network has many hyperparameters: learning rate, batch size, number of layers, neurons per layer, dropout, weight decay, optimiser, schedule… Each training run can take minutes to days. You can't try everything, so you need to **tune smartly**.
+Trying every possible network setting wastes time. Hold out validation data, compare candidate learning rates and architectures fairly, then reserve the final test data for the chosen model.
 
-Think of tuning a car before a race. You don't randomly adjust every screw. You start with the settings that matter most (tyre pressure, gear ratios), test, and adjust — with a stopwatch to compare fairly.
+![Visual explanation for 5.3](/images/ai-ml/dl-neural/5-3-concept.svg)
 
 ### 5.3.1 What to Tune First
 
@@ -32,19 +31,21 @@ Good habits:
 - **Change one group at a time** when debugging; use automated search once the setup works.
 - **Use a separate validation set** (or cross-validation for small data); keep the test set for the end.
 
-#### Example 1: Prioritise
+### Example 5.3.1: Prioritise
 
 You have time for about 30 training runs. Which would you rather search: (a) the learning rate and dropout rate, or (b) Adam's β₁ and β₂ and the activation function?
 
+:::question-visual{src="/images/ai-ml/dl-neural/5-3-example-1.svg" alt="Given data and setup for the worked example."}
+
 **Solution**
 
-**(a)**. The learning rate has by far the largest effect, and dropout directly controls overfitting. Adam's βs and the activation (ReLU vs GELU) rarely change results much; their defaults are fine.
+**(a)**. Learning rate is often a high-impact choice, and dropout directly controls overfitting. Adam's βs and the activation (ReLU vs GELU) may also matter, but defaults are a sensible baseline to start from.
 
 ### 5.3.2 Random & Bayesian Search
 
 **Grid search** (try every combination) wastes runs: if one hyperparameter barely matters, many runs just repeat the same result for it. **Random search** samples each hyperparameter independently, so with the same budget it tries **many more distinct values** of the important ones. It's a strong, simple baseline.
 
-**Bayesian optimization** goes further: after each run, it updates a model of "which settings score well" and chooses the next settings where improvement is most likely. It usually finds good settings in **fewer runs**.
+**Bayesian optimization** goes further: after each run, it updates a model of "which settings score well" and chooses the next settings where improvement is most likely. It can find good settings with fewer runs, but the result depends on the problem and budget.
 
 **Early stopping of bad trials (pruning)**: if a trial is clearly worse than others after a few epochs, stop it and spend the compute elsewhere. **Hyperband** and **successive halving** do this systematically: start many trials cheaply, keep only the best fraction, give them more epochs, repeat.
 
@@ -55,11 +56,12 @@ You have time for about 30 training runs. Which would you rather search: (a) the
 | Bayesian (e.g. TPE) | fewer trials needed | sequential by nature; more setup |
 | Hyperband / pruning | saves compute by dropping bad trials early | needs meaningful early signals |
 
-> 🎬 **Animation idea:** a 2-D map (learning rate × dropout) coloured by validation accuracy. A grid of dots covers it evenly; random dots scatter; Bayesian dots start random and then cluster in the bright region; pruned trials fade out after a few epochs.
 
-#### Example 2: Grid vs random
+### Example 5.3.2: Grid vs random
 
 You tune learning rate and dropout with 25 runs. A 5 × 5 grid tests how many distinct learning rates? How many does random search test?
+
+:::question-visual{src="/images/ai-ml/dl-neural/5-3-example-2.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -67,49 +69,49 @@ Grid: only **5** distinct learning rates (each repeated with 5 dropout values). 
 
 ### 5.3.3 Tools (Optuna, Ray Tune)
 
-**Optuna** — define an objective function that trains a model and returns a validation score; Optuna suggests hyperparameters (Bayesian/TPE by default) and can prune bad trials:
+**Optuna** — define an objective function that trains a model and returns a validation score; Optuna can suggest hyperparameters and prune trials. The following small random-search implementation illustrates an objective and budget with only PyTorch; the optional Optuna/Ray integrations are not required or executed here:
 
 ```python
-import optuna                                      # pip install optuna
+import random
 import torch
 from torch import nn
-from sklearn.datasets import load_digits
-from sklearn.model_selection import train_test_split
-
-X, y = load_digits(return_X_y=True)
-X_tr, X_va, y_tr, y_va = train_test_split(X / 16.0, y, test_size=0.2, random_state=0, stratify=y)
-X_tr, X_va = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_va, dtype=torch.float32)
-y_tr, y_va = torch.tensor(y_tr), torch.tensor(y_va)
-
-def objective(trial):
-    lr = trial.suggest_float("lr", 1e-4, 1e-1, log=True)
-    n_hidden = trial.suggest_int("n_hidden", 32, 512, log=True)
-    dropout = trial.suggest_float("dropout", 0.0, 0.5)
-    model = nn.Sequential(nn.Linear(64, n_hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(n_hidden, 10))
-    opt = torch.optim.AdamW(model.parameters(), lr=lr)
-    for epoch in range(30):
+random.seed(0)
+torch.manual_seed(0)
+X=torch.randn(96,2)
+y=(X[:,0]+X[:,1]>0).long()
+X_tr,X_va=X[:72],X[72:]
+y_tr,y_va=y[:72],y[72:]
+def objective(lr,width,dropout):
+    torch.manual_seed(0)
+    model=nn.Sequential(nn.Linear(2,width),nn.ReLU(),nn.Dropout(dropout),nn.Linear(width,2))
+    opt=torch.optim.AdamW(model.parameters(),lr=lr)
+    for epoch in range(15):
         model.train()
         opt.zero_grad()
-        nn.functional.cross_entropy(model(X_tr), y_tr).backward()
+        nn.functional.cross_entropy(model(X_tr),y_tr).backward()
         opt.step()
-        model.eval()
-        with torch.no_grad():
-            acc = (model(X_va).argmax(1) == y_va).float().mean().item()
-        trial.report(acc, epoch)
-        if trial.should_prune():                    # stop clearly bad trials early
-            raise optuna.TrialPruned()
-    return acc
-
-study = optuna.create_study(direction="maximize", pruner=optuna.pruners.MedianPruner())
-study.optimize(objective, n_trials=40)
-print(study.best_params, round(study.best_value, 3))
+    model.eval()
+    with torch.no_grad():
+        return (model(X_va).argmax(1)==y_va).float().mean().item()
+results=[]
+for _ in range(6):
+    lr=10**random.uniform(-3,-1)
+    width=random.choice([4,8,16])
+    dropout=random.uniform(0,.3)
+    results.append((objective(lr,width,dropout),lr,width,dropout))
+best=max(results,key=lambda x:x[0])
+assert len(results)==6 and 0<=best[0]<=1
+print("Toy validation score and settings:",best)
+# In a real study, rerun selected settings across seeds and use a separate test set.
 ```
 
-**Ray Tune** runs trials in parallel across many CPUs/GPUs or machines, with schedulers like ASHA (an asynchronous Hyperband) and search algorithms including Optuna's. Other options: **Keras Tuner**, **Weights & Biases Sweeps**, cloud tuners (Vertex AI, SageMaker).
+**Ray Tune** runs trials in parallel across many CPUs/GPUs or machines, with schedulers like ASHA (an asynchronous Hyperband) and search algorithms including Optuna's. Other options: **Weights & Biases Sweeps**, cloud tuners (Vertex AI, SageMaker).
 
-#### Example 3: Interpret a study
+### Example 5.3.3: Interpret a study
 
 Optuna's best trial has lr = 0.0021, n_hidden = 290, dropout = 0.14, validation accuracy 0.983. The next five trials score 0.978–0.982 with quite different settings. What does that tell you?
+
+:::question-visual{src="/images/ai-ml/dl-neural/5-3-example-3.svg" alt="Given data and setup for the worked example."}
 
 **Solution**
 
@@ -124,5 +126,5 @@ The result is **not very sensitive** to these hyperparameters near the good regi
 > **Key takeaways**
 > - Tune what matters most first: **learning rate**, batch size, model size, regularization — on log scales where appropriate.
 > - Prefer **random search** or **Bayesian optimization** over grids, and **prune** bad trials early (Hyperband).
-> - Tools: **Optuna** (Bayesian + pruning), **Ray Tune** (parallel, distributed), Keras Tuner, W&B Sweeps.
+> - Tools: **Optuna** (Bayesian + pruning), **Ray Tune** (parallel, distributed), W&B Sweeps.
 > - Start from known-good recipes, explore cheaply, and confirm the final choice on held-out data with several seeds.

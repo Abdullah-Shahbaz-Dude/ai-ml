@@ -2,6 +2,50 @@
 title: "1.2 Anomaly Detection"
 description: "Subtopics: Statistical Baselines, Autoencoder-Based Detection and Evaluation."
 order: 2
-reference: "Beyond the book"
 subtopics: ["Statistical Baselines", "Autoencoder-Based Detection", "Evaluation"]
 ---
+
+## Start with a familiar problem
+
+A temperature sensor usually reports similar values, then suddenly jumps. An anomaly detector flags unusual observations, which might be errors, rare normal events or something worth inspecting. A flag is evidence for review, not an automatic conclusion.
+
+![Compare observations with a baseline](/images/ai-ml/applied-nlp-recs-audio-timeseries/ts02-intro.svg)
+
+### 1.2.1 Statistical Baselines
+
+Use a moving average, robust median/MAD or seasonal residual as a simple baseline. Fit thresholds on appropriate normal or labeled data, and account for time dependence. Some anomalies are changes in pattern rather than large raw values. Do not assume every outlier is corrupt.
+
+### 1.2.2 Autoencoder-Based Detection
+
+An autoencoder trained on typical samples may reconstruct unfamiliar patterns poorly; use reconstruction error as a score. A powerful model can also reconstruct anomalies well, so high or low error is not proof. Fit thresholds on held-out validation data, without using the final test labels to select thresholds.
+
+### 1.2.3 Evaluation
+
+Rare anomalies make accuracy misleading. Evaluate precision, recall, false alarms per time period and detection delay. Event-level evaluation can differ from point-level scoring. Use representative data and a review workflow; monitor new failure modes after deployment.
+
+### Example 1.2.1: Work through a small case
+
+A toy sensor sequence has typical readings 10,11,10,9 and then a reading 25. With a fixed training mean 10 and absolute residual threshold 5, flag unusual points.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/ts02-setup.svg" alt="Given sensor measurements"}
+
+**Solution**
+
+The residual for 25 is 15, while the others are at most 1. Flag the last value for investigation.
+
+```python
+values=[10,11,10,9,25]
+mean=10
+score=[abs(x-mean) for x in values]
+flags=[s>5 for s in score]
+assert score==[0,1,0,1,15]
+assert flags==[False,False,False,False,True]
+```
+
+### Example 1.2.2: Check your understanding
+
+Does a high residual prove the sensor is defective?
+
+**Solution**
+
+No. It may be a real event. Validate using other evidence and qualified review.

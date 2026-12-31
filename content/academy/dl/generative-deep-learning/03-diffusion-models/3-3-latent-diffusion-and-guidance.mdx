@@ -4,19 +4,11 @@ description: "How Stable Diffusion works: running diffusion in a compressed late
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Diffusion Models": latent diffusion, Stable Diffusion overview). Written in our own words.
-
 ## Introduction
 
-Running diffusion directly on pixels is expensive: a 512 × 512 colour image has about 786,000 values, and the network must process all of them at every one of many steps. And an unconditional model generates **random** images, while what people want is to type "an astronaut riding a horse in watercolour" and get exactly that.
+A large picture has many pixel values. Latent diffusion first learns a smaller image representation, then performs denoising in that representation. The decoder expands the final latent back into pixels.
 
-Three ideas solved both problems and produced **Stable Diffusion** (Rombach et al., 2022) and similar text-to-image systems:
-
-1. **latent diffusion**: compress images with an autoencoder and run diffusion in the much smaller **latent space**;
-2. **conditioning**: feed a text description into the denoising network through **cross-attention**;
-3. **classifier-free guidance**: make the output follow the prompt more strongly.
-
-Think of an architect. Instead of building a full-size house over and over to try ideas, they work on a compact **blueprint** (the latent space) and only build the real house (decode to pixels) at the end. And they follow the client's **written brief** (the text prompt) at every step of the design.
+![Denoise in latent space rather than all pixels](/images/ai-ml/dl-gen-frontier/gen-11-intro.svg)
 
 ### 3.3.1 Latent Diffusion (Stable Diffusion)
 
@@ -43,9 +35,11 @@ latent_values = 64 * 64 * 4
 print(f"latent is {image_values / latent_values:.0f}x smaller")       # 48x fewer numbers per denoising step
 ```
 
-#### Example 1: Latent size
+### Example 3.3.1: Latent size
 
 An autoencoder downsamples by a factor of 8 in height and width and uses 4 latent channels. What's the latent shape for a 1024 × 768 RGB image, and how many times fewer numbers does it have?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-11-ex1.svg" alt="Given image and downsampling factor"}
 
 **Solution**
 
@@ -80,11 +74,11 @@ The older **classifier guidance** (Dhariwal and Nichol, 2021) used a separately 
 
 **Negative prompts** use the same mechanism: replace the empty prompt $\varnothing$ with a description of what you **don't** want ("blurry, low quality"), so sampling is pushed away from it.
 
-> 🎬 **Animation idea:** two arrows from the same noisy image: a grey arrow (unconditional prediction) and a blue arrow (conditional, "a red bicycle"). A slider for w extends the guided arrow beyond the blue one. Below, four generated images update: at w = 1 a vague bicycle-ish shape; at w = 7.5 a crisp red bicycle; at w = 20 a garish, over-sharpened bicycle.
-
-#### Example 2: Apply guidance
+### Example 3.3.2: Apply guidance
 
 For one latent value, the unconditional noise prediction is 0.20 and the conditional prediction is 0.30. What's the guided prediction with $w = 1$, $w = 7.5$ and $w = 0$?
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-11-ex2.svg" alt="Noise estimates and guidance scales"}
 
 **Solution**
 
@@ -121,23 +115,27 @@ Extensions you'll meet:
 - **diffusion transformers (DiT)** replace the U-Net with a transformer over latent patches, which scales very well (used by Stable Diffusion 3 and many recent image and video models).
 
 ```python
-from diffusers import StableDiffusionPipeline              # pip install diffusers transformers accelerate
-
-pipe = StableDiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5", torch_dtype=torch.float16)
-pipe = pipe.to("cuda")
-image = pipe("a watercolour painting of a lighthouse at sunrise",
-             negative_prompt="blurry, low quality",
-             num_inference_steps=30, guidance_scale=7.5).images[0]
-image.save("lighthouse.png")
+# CPU demonstration of classifier-free guidance on a tiny latent grid.
+import torch
+torch.manual_seed(0)
+unconditional = torch.rand(1,4,8,8)
+conditional = unconditional + 0.1
+scale = 7.5
+guided = unconditional + scale * (conditional - unconditional)
+assert guided.shape == unconditional.shape
+assert torch.allclose(guided - unconditional,
+                      scale * (conditional - unconditional))
 ```
 
-(Model repository names on the Hugging Face Hub change over time; check the current name and licence of the model you use.)
+This tiny example verifies the guidance arithmetic, not a trained text-to-image model. For full generation, use a locally available, authorized model and matching text encoder, decoder and scheduler. Check model documentation, licence, hardware requirements and safety constraints before running.
 
 Responsible use matters here: text-to-image models can reproduce **biases** from their training data, imitate living artists' styles, and be misused for deceptive images. Many systems add safety filters, watermarking and provenance metadata.
 
-#### Example 3: Pipeline order
+### Example 3.3.3: Pipeline order
 
 Put these steps of text-to-image generation in order: (a) decode the latent with the VAE decoder; (b) encode the prompt with the text encoder; (c) sample random latent noise; (d) run the denoiser for 30 steps with classifier-free guidance.
+
+:::question-visual{src="/images/ai-ml/dl-gen-frontier/gen-11-ex3.svg" alt="Arrange the pipeline steps"}
 
 **Solution**
 

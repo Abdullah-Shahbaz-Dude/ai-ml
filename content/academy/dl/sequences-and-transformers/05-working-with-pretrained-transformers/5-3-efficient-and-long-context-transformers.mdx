@@ -4,9 +4,11 @@ description: "Why attention gets expensive for long inputs, sparse and linear at
 order: 3
 ---
 
-> **Book reference:** Beyond the book (Géron briefly surveys efficient transformers in Ch. 16). Written in our own words. See also Frontier tab, topic 2.3, for state space models.
-
 ## Introduction
+
+A short sentence has relatively few query-key pairs. As inputs grow, the dense attention grid grows in both dimensions. Efficient methods reduce stored intermediate results, restrict connections or cache already computed values.
+
+![Dense attention grid vs local window](/images/ai-ml/dl-sequences-transformers/5-3-efficient-and-long-context-transformers.svg)
 
 Self-attention compares **every token with every other token** (topic 4.2). For a 512-token input that's about 260,000 comparisons per head per layer, which is fine. For a 100,000-token document (a book, a codebase, hours of transcripts), it's **10 billion**. Doubling the length **quadruples** the cost.
 
@@ -28,9 +30,11 @@ For a sequence of $n$ tokens with model size $d$:
 
 For short sequences, the feed-forward layers dominate. Once $n$ is larger than roughly $d$ (a few thousand tokens for typical models), **attention dominates**, and its quadratic growth becomes the bottleneck.
 
-#### Example 1: Quadratic growth
+### Example 1: Quadratic growth
 
 A model's attention score matrix for one head takes 1 MB for a 512-token input. How much would it take for 4,096 tokens? For 32,768?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-3-efficient-and-long-context-transformers-example-1.svg" alt="Baseline matrix 1 MB; compare 4096 and 32768 tokens"}
 
 **Solution**
 
@@ -60,11 +64,11 @@ and the sums over $j$ can be computed **once** and reused for every query: cost 
 
 Trade-offs: these approximations are faster for very long inputs, but often **lose some quality** compared with full attention, especially for tasks needing precise retrieval from far away. Ideas from linear attention evolved into recurrent-style models such as **state space models** and Mamba (Frontier tab, topic 2.3), and hybrids that mix them with attention layers.
 
-> 🎬 **Animation idea:** a 16 × 16 attention grid. "Full": every cell lit. "Sliding window": a diagonal band lit. "Window + global": the band plus a few fully lit rows and columns. "Random": scattered extra cells. A counter shows the number of lit cells for each pattern, growing linearly instead of quadratically as the grid is enlarged.
-
-#### Example 2: Sliding-window savings
+### Example 2: Sliding-window savings
 
 A sequence has 65,536 tokens. Compare the number of query–key pairs for full attention and for sliding-window attention with window 4,096.
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-3-efficient-and-long-context-transformers-example-2.svg" alt="Full vs sliding window (schematic), n=65,536"}
 
 **Solution**
 
@@ -75,15 +79,15 @@ That's **16× fewer** (the ratio $65{,}536 / 4{,}096 = 16$), and the savings gro
 
 ### 5.3.3 FlashAttention & KV Caching
 
-**FlashAttention** (Dao et al., 2022) computes **exact** standard attention, just much more efficiently. Its insight: on GPUs, the bottleneck isn't arithmetic but **moving data** between the large, slow GPU memory (HBM) and the small, fast on-chip memory (SRAM).
+**FlashAttention** (Dao et al., 2022) computes **exact** standard attention, just much more efficiently. Its insight: on GPUs, a major bottleneck can be **moving data** between the large, slow GPU memory (HBM) and the small, fast on-chip memory (SRAM).
 
 Naive attention writes the whole $n \times n$ score matrix to slow memory, reads it back for the softmax, writes again, reads again to multiply by $V$. FlashAttention instead processes queries, keys and values in **tiles** that fit in fast memory, and computes the softmax **incrementally** (an "online softmax" that keeps a running maximum and sum). The full score matrix is **never stored**.
 
 Results:
 
 - **memory** for attention becomes **linear** in $n$ instead of quadratic;
-- **speed**: often 2–4× faster than standard implementations;
-- **identical outputs** (it's not an approximation).
+- **speed**: depends on hardware, dtype, sequence length and kernel; compare benchmarks for your workload;
+- **same mathematical result up to floating-point rounding** (not an approximation).
 
 FlashAttention-2 and -3 improved parallelism and newer-GPU support. In PyTorch, `torch.nn.functional.scaled_dot_product_attention` automatically uses FlashAttention or a similar memory-efficient kernel when the hardware and inputs allow it.
 
@@ -108,10 +112,11 @@ The catch: the cache uses a lot of **memory**, growing with sequence length × l
 import torch
 import torch.nn.functional as F
 
-q = torch.randn(1, 8, 1024, 64)                       # (batch, heads, tokens, head_dim)
-k = torch.randn(1, 8, 1024, 64)
-v = torch.randn(1, 8, 1024, 64)
+q = torch.randn(1, 4, 64, 16)                       # (batch, heads, tokens, head_dim)
+k = torch.randn(1, 4, 64, 16)
+v = torch.randn(1, 4, 64, 16)
 out = F.scaled_dot_product_attention(q, k, v, is_causal=True)   # uses a fused, memory-efficient kernel when available
+assert out.shape == q.shape
 print(out.shape)
 
 def kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch=1, bytes_per_value=2):
@@ -121,15 +126,17 @@ print(f"{kv_cache_bytes(32, 32, 128, 8192)/1e9:.1f} GB with 32 KV heads")    # f
 print(f"{kv_cache_bytes(32, 8, 128, 8192)/1e9:.1f} GB with 8 KV heads (GQA)")
 ```
 
-#### Example 3: KV cache size
+### Example 3: KV cache size
 
 A model has 32 layers, 32 key/value heads of size 128, uses 16-bit values, and serves one user with an 8,192-token context. How big is the KV cache? How big with grouped-query attention using 8 key/value heads?
+
+:::question-visual{src="/images/ai-ml/dl-sequences-transformers/5-3-efficient-and-long-context-transformers-example-3.svg" alt="32 layers, context 8192; compare 32 vs 8 KV heads"}
 
 **Solution**
 
 Per token: $2 \text{ (K and V)} \times 32 \text{ layers} \times 32 \times 128 \times 2 \text{ bytes} = 524{,}288$ bytes ≈ 0.5 MB.
 
-For 8,192 tokens: $524{,}288 \times 8{,}192 \approx 4.3 \times 10^9$ bytes ≈ **4.3 GB**. With 8 KV heads: **4× smaller**, about **1.07 GB**. That's why GQA is standard in modern LLMs.
+For 8,192 tokens: $524{,}288 \times 8{,}192 \approx 4.3 \times 10^9$ bytes ≈ **4.3 GB**. With 8 KV heads: **4× smaller**, about **1.07 GB**. Grouped-query attention can therefore substantially reduce cache storage.
 
 > 💡 **Common mistake:** assuming a model with a "128K-token context window" uses information equally well from everywhere in it. Many long-context models are weaker at retrieving facts from the **middle** of very long inputs ("lost in the middle"). Test on your real documents, and consider retrieval (RAG track) instead of stuffing everything into the context.
 

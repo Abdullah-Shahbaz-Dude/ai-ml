@@ -2,6 +2,85 @@
 title: "1.2 Monitoring & Observability"
 description: "Subtopics: Operational Metrics, ML Metrics and Dashboards & Alerts."
 order: 2
-reference: "Huyen, Designing Machine Learning Systems, Ch. 8"
 subtopics: ["Operational Metrics", "ML Metrics", "Dashboards & Alerts"]
 ---
+
+## Introduction
+
+A deployed model can produce accurate predictions but respond too slowly, or respond quickly and quietly give wrong answers. Monitoring combines system signals and model quality; observability helps explain the reason behind a problem.
+
+![Separate operational and model quality signals](/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-2-monitoring-and-observability.svg)
+
+### 1.2.1 Operational Metrics
+
+Track request volume, successful/error counts, latency quantiles, queue depth, CPU/memory and resource utilization. Define time windows, included requests and denominators. Averages hide slow tail requests; a p95 or p99 estimate is often useful but depends on sample size and quantile convention. Service level objectives are team-approved targets, not arbitrary defaults. Avoid logging raw user text or credentials, and use trace identifiers with access control. The nearest-rank p95 is the element at sorted index ceil(0.95×N)−1.
+
+### Example 1: Work through the decision
+
+Five requests lasted 20, 25, 30, 40, and 180 ms. What is nearest-rank p95?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-2-monitoring-and-observability-example-1.svg" alt="Latency in milliseconds"}
+
+**Solution**
+
+ceil(0.95×5)=5, so the p95 is 180 ms. A five-request sample is too small for a stable production tail estimate.
+
+```python
+import math
+def nearest_rank(values,q):
+    if not values or not 0<q<=1:raise ValueError("invalid percentile")
+    return sorted(values)[math.ceil(q*len(values))-1]
+assert nearest_rank([20,25,30,40,180],.95)==180
+assert nearest_rank([20,25,30,40,180],.5)==30
+assert sum([20,25,30,40,180])/5==59
+```
+
+### 1.2.2 ML Metrics
+
+Choose metrics aligned to the task: MAE for delivery-time regression, precision/recall for detection, ranking metrics for recommendations, or calibrated task/quality rubrics for generative systems. Include slices, time periods, uncertainty and label coverage. Ground truth can arrive late; report pending labels rather than interpreting them as negative outcomes. For an ETA, use actual arrival times matched to prediction IDs and feature/version timestamps. The error below only includes labeled records.
+
+### Example 2: Work through the decision
+
+Three predictions are 10, 20, 30 minutes, with observed outcomes 12, 18, and pending. What is current MAE and label coverage?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-2-monitoring-and-observability-example-2.svg" alt="Measure only matched labels"}
+
+**Solution**
+
+Both observed errors are 2, so MAE=2 minutes on two labeled cases. Label coverage is 2/3. The pending case is not counted.
+
+```python
+pred=[10,20,30];labels=[12,18,None]
+errors=[abs(p-y) for p,y in zip(pred,labels) if y is not None]
+mae=sum(errors)/len(errors) if errors else None
+assert mae==2
+assert len(errors)/len(labels)==2/3
+```
+
+### 1.2.3 Dashboards & Alerts
+
+A dashboard summarizes current and historical signals, but an alert needs a clear owner, threshold, minimum event count, duration and response procedure. Use several windows or control limits where appropriate, avoid alert fatigue, and retain incident context. Include deployment markers, version filters and label freshness. Logs answer what happened, metrics quantify patterns, traces link operations across components. A toy alert below triggers only after a prespecified sample count and sustained high error rate; it never contacts anyone.
+
+### Example 3: Work through the decision
+
+Two successive windows have error rates 8% and 7%, each with 100 requests. The policy triggers above 5% for two windows with at least 50 requests. Does it alert?
+
+:::question-visual{src="/images/ai-ml/aie-mlops-monitoring/monitoring-and-maintenance-1-2-monitoring-and-observability-example-3.svg" alt="Two sustained error-rate windows"}
+
+**Solution**
+
+Yes; both windows meet rate and sample count conditions. One elevated window alone would not satisfy the policy.
+
+```python
+def should_alert(windows,limit=.05,min_n=50,count=2):
+    recent=windows[-count:]
+    return len(recent)==count and all(n>=min_n and err/n>limit for err,n in recent)
+assert should_alert([(8,100),(7,100)])
+assert not should_alert([(8,100),(1,100)])
+assert not should_alert([(8,10),(7,100)])
+assert not should_alert([])
+```
+
+## Key idea
+
+Decide what evidence is needed before changing a model or service. Test the smallest representative case first, retain versioned records and approval boundaries, and verify outcomes instead of assuming automation makes changes safe.

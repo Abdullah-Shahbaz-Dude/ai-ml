@@ -2,6 +2,50 @@
 title: "2.1 Text Classification at Scale"
 description: "Subtopics: Fine-Tuned Classifiers, Zero-Shot Classification and Deployment."
 order: 1
-reference: "Tunstall, von Werra & Wolf, Natural Language Processing with Transformers, Ch. 2"
 subtopics: ["Fine-Tuned Classifiers", "Zero-Shot Classification", "Deployment"]
 ---
+
+## Start with a familiar problem
+
+A museum receives messages about tickets, opening hours and exhibits. A classifier can sort them into categories for staff to review. The design must handle changing messages, uncertain predictions and latency limits.
+
+![Sort a message, then check uncertainty](/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp05-intro.svg)
+
+### 2.1.1 Fine-Tuned Classifiers
+
+A pretrained text encoder can be fine-tuned with labeled examples and a classification head. Split by time, source or group as appropriate; compare against simple baselines. For imbalance, measure suitable class-level precision/recall and inspect calibration.
+
+### 2.1.2 Zero-Shot Classification
+
+A zero-shot system may compare a premise with candidate labels expressed as hypotheses, or use a prompted model. It needs no target-task training labels to run, but a representative evaluation set is still necessary. Label wording and ambiguous classes can change scores.
+
+### 2.1.3 Deployment
+
+Batching can improve throughput; max sequence lengths and timeouts bound work. Validate allowed labels and define an abstention state for low confidence or unsupported requests. Monitor drift and human-corrected outcomes, preserving privacy in logs. Confidence is not proof of correctness.
+
+### Example 2.1.1: Work through a small case
+
+Three fictional class logits are 2.0, 0.7, 0.3 for tickets, hours, exhibits. Convert them to probabilities and abstain below confidence 0.8.
+
+:::question-visual{src="/images/ai-ml/applied-nlp-recs-audio-timeseries/nlp05-setup.svg" alt="Given category logits"}
+
+**Solution**
+
+Use softmax for mutually exclusive classes. The largest probability is below 0.8, so this illustrative policy sends the item for review.
+
+```python
+import torch
+labels=["tickets","hours","exhibits"]
+p=torch.softmax(torch.tensor([2.,.7,.3]),dim=0)
+i=int(p.argmax())
+decision=labels[i] if p[i]>=.8 else "review"
+assert i==0 and decision=="review"
+```
+
+### Example 2.1.2: Check your understanding
+
+Does the review threshold guarantee that accepted decisions are correct?
+
+**Solution**
+
+No. Calibrate and validate it against independent examples, and monitor mistakes and changing inputs.
