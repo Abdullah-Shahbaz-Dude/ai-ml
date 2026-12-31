@@ -187,6 +187,7 @@ export default function StudentDashboardView({
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {section === "overview" && <button type="button" onClick={() => setSection("progress")} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-teal-700 hover:border-teal-500 focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:text-[#00D2B4]">View my progress →</button>}
           {!signedIn ? (
             <Link href="/login?redirect=/dashboard" className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-bold text-white">
               Sign in
@@ -249,7 +250,6 @@ export default function StudentDashboardView({
           {snapshot.tools.filter(tool => ["ai-tutor","test-session","focus","mistakes"].includes(tool.id)).map(tool => <Link key={tool.id} href={dashboardToolHref(tool.href, signedIn, {grade,board})} className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-bold transition hover:border-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d]">{tool.title} ↗</Link>)}
         </div>
       </section>
-      <button type="button" onClick={() => setSection("progress")} className="self-start rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-teal-700 dark:border-neutral-800 dark:text-[#00D2B4]">View my progress →</button>
       </>}
       {section === "progress" &&       <section aria-label="Weekly activity and study stats" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
