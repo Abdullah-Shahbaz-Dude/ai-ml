@@ -11,6 +11,8 @@ import logo from "./logo.png";
 import Footer from "./Footer";  
 import { rememberNavPath } from "./components/SidebarBackLink";
 import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { DASHBOARD_READER_FOCUS_EVENT } from "@/components/dashboard/DashboardReaderFocus";
+import "@/components/dashboard/dashboard-theme.css";
 
 export function isLearnPath(pathname: string) {
   return pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
@@ -78,7 +80,7 @@ export function isLoginPath(pathname: string) {
   );
 }
 
-function DashboardHeader() {
+function DashboardHeader({readingFocused = false}: {readingFocused?:boolean}) {
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
 
@@ -97,7 +99,7 @@ function DashboardHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-[60] h-12 shrink-0 border-b border-slate-200 bg-[#f7f9fb] dark:border-neutral-800 dark:bg-black">
+    <header data-dashboard-topbar data-dashboard-chrome aria-hidden={readingFocused || undefined} inert={readingFocused} className={`sticky top-0 z-[60] shrink-0 border-slate-200 bg-[#f7f9fb] dark:border-neutral-800 dark:bg-black motion-safe:transition-[height,opacity] motion-safe:duration-200 motion-reduce:transition-none ${readingFocused ? "h-0 overflow-hidden border-b-0 pointer-events-none opacity-0" : "h-12 border-b"}`}>
       <div className="flex h-full min-w-0 items-center justify-between gap-2 px-3 sm:px-5">
         <Link href="/" aria-label="Theory of Intelligence" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
           <Image src={logo} alt="Theory of Intelligence logo" width={34} height={34} className="h-8 w-8 shrink-0 object-contain transition-transform group-hover:scale-105" />
@@ -121,6 +123,14 @@ function DashboardHeader() {
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [readingFocused,setReadingFocused] = useState(false);
+  const isDashboardReader = /^\/dashboard\/tools\/academy\/[^/]+\/[^/]+\/[^/]+\/[^/]+\/[^/]+/.test(pathname);
+  useEffect(() => {
+    const onFocus = (event:Event) => setReadingFocused(Boolean((event as CustomEvent<{active:boolean}>).detail?.active));
+    window.addEventListener(DASHBOARD_READER_FOCUS_EVENT,onFocus);
+    return () => window.removeEventListener(DASHBOARD_READER_FOCUS_EVENT,onFocus);
+  },[]);
+  useEffect(() => { if (!isDashboardReader) setReadingFocused(false); },[isDashboardReader]);
   const isAiTutor = isAiTutorPath(pathname);
   const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   const isReader = isLessonReaderPath(pathname);
@@ -151,14 +161,16 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {isDashboard ? <DashboardHeader key={pathname} /> : <Header />}
+      {isDashboard ? <DashboardHeader key={pathname} readingFocused={isDashboardReader && readingFocused} /> : <Header />}
       <main
         className={
           isFullScreenApp
             ? "flex min-h-0 w-full flex-1 flex-col overflow-hidden"
-            : isDashboard
-              ? "flex min-h-0 w-full flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none lg:overflow-hidden"
-              : "flex min-h-0 w-full flex-1 flex-col"
+            : isDashboardReader
+              ? `flex min-h-0 w-full flex-none flex-col overflow-hidden motion-safe:transition-[height] motion-safe:duration-200 motion-reduce:transition-none ${readingFocused ? "h-dvh" : "h-[calc(100dvh-3rem)]"}`
+              : isDashboard
+                ? "flex min-h-0 w-full flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none lg:overflow-hidden"
+                : "flex min-h-0 w-full flex-1 flex-col"
         }
       >
         {children}

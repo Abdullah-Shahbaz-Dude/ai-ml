@@ -26,6 +26,7 @@ import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
 import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { useDashboardReaderFocus } from "@/components/dashboard/DashboardReaderFocus";
 import readingStyles from "./AcademicReading.module.css";
 import { AcademicChapterReader, AcademicPractice, AcademicVideoLessons, collectAcademicCatalog, type AcademicExerciseGroup } from "./AcademicChapterReader";
 import { isNationalBoardReader } from "@/lib/content/academicReader";
@@ -356,6 +357,8 @@ export default function AcademyLessonPageLayout({
 }: Props) {
   const { resolvedTheme } = useTheme();
   const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
+  const dashboardFocus = useDashboardReaderFocus();
+  const nativeFocus = embeddedDashboard && dashboardFocus.enabled;
   const trackReader = baseHref.startsWith("/ai-ml/");
   const academicReader = trackReader || chapter5Academic || isNationalBoardReader(grade, subject, categorySlug);
   const genericGuided = academicReader && !chapter5Academic && initialTab !== "exercise" && !!chapterTopics?.some(topic => topic.slug === initialTopicSlug);
@@ -1831,7 +1834,8 @@ export default function AcademyLessonPageLayout({
                     type="button"
                     onClick={() => {
                       setAppearanceOpen(false);
-                      setZenMode(true);
+                      if (nativeFocus) dashboardFocus.setMode("focused");
+                      else setZenMode(true);
                     }}
                     className={`w-full flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                       theme === "midnight"
@@ -1842,7 +1846,7 @@ export default function AcademyLessonPageLayout({
                     }`}
                   >
                     <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">center_focus_strong</span>
-                    <span>Enter Zen Mode</span>
+                    <span>{nativeFocus ? "Focus reading" : "Enter Zen Mode"}</span>
                   </button>
                 </div>
               ) : null}
@@ -1851,11 +1855,13 @@ export default function AcademyLessonPageLayout({
             {/* Zen Focus Mode Button */}
             <button
               type="button"
-              onClick={() => setZenMode(true)}
-              title="Zen Focus Mode"
+              onClick={() => nativeFocus ? dashboardFocus.setMode(dashboardFocus.active ? "visible" : "focused") : setZenMode(true)}
+              title={nativeFocus ? (dashboardFocus.active ? "Exit focus" : "Focus reading") : "Zen Focus Mode"}
               data-reader-toolbar-control
-              aria-label="Zen Focus Mode"
-              className={`hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+              data-dashboard-reader-focus-toggle={nativeFocus || undefined}
+              aria-pressed={nativeFocus ? dashboardFocus.active : undefined}
+              aria-label={nativeFocus ? (dashboardFocus.active ? "Exit focus" : "Focus reading") : "Zen Focus Mode"}
+              className={`${nativeFocus ? "inline-flex w-8 sm:w-auto sm:gap-1 sm:px-2" : "hidden sm:inline-flex w-8"} h-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 theme === "midnight"
                   ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-slate-500 hover:text-white"
                   : theme === "sepia"
@@ -1863,7 +1869,7 @@ export default function AcademyLessonPageLayout({
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
             >
-              {embeddedDashboard ? <Focus size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[17px]">center_focus_strong</span>}
+              {embeddedDashboard ? <><Focus size={17} aria-hidden="true" /><span className="hidden sm:inline whitespace-nowrap">{dashboardFocus.active ? "Exit focus" : "Focus"}</span></> : <span className="material-symbols-outlined text-[17px]">center_focus_strong</span>}
             </button>
 
             {/* Split Screen Textbook Companion Button */}
@@ -2174,6 +2180,7 @@ export default function AcademyLessonPageLayout({
         {/* Main Focus Reading Container */}
         <main
           ref={mainRef}
+          data-dashboard-reading-scroll={embeddedDashboard || undefined}
           style={
             hasRightSplitPane
               ? {

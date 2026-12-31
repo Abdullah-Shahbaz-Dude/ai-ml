@@ -76,5 +76,5 @@ export default async function DashboardAcademyReader({params,searchParams}: {
       } else notFound();
     }
   }
-  return <DashboardShell role="student" guest={false} scope={scope} name={preview ? "Ayesha Khan" : user?.name} fullBleed={reader} isPreview={preview}>{content}</DashboardShell>;
+  return <DashboardShell role="student" guest={false} scope={scope} name={preview ? "Ayesha Khan" : user?.name} fullBleed={reader} readingWorkspace={reader} isPreview={preview}>{content}</DashboardShell>;
 }
