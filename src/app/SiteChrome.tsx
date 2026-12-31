@@ -3,6 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import Header from "./Header";
+import SiteSearch from "@/components/search/SiteSearch";
+import {DashboardSearchScopeSetter} from "@/components/dashboard/DashboardSearchScope";
+import type {StudyScope} from "@/lib/dashboard/toolRoutes";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { LogOut } from "lucide-react";
 import Image from "next/image";
@@ -80,7 +83,7 @@ export function isLoginPath(pathname: string) {
   );
 }
 
-function DashboardHeader({readingFocused = false, animateReading = false}: {readingFocused?:boolean; animateReading?:boolean}) {
+function DashboardHeader({readingFocused = false, animateReading = false,searchScope}: {readingFocused?:boolean; animateReading?:boolean;searchScope?:StudyScope}) {
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
 
@@ -109,6 +112,7 @@ function DashboardHeader({readingFocused = false, animateReading = false}: {read
           </div>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
+          <SiteSearch dashboard scope={searchScope}/>
           <ThemeToggle className="!h-8 !w-8" />
           <button type="button" title="Sign out" aria-label="Sign out" onClick={handleSignOut} disabled={signingOut} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] disabled:opacity-60 dark:border-neutral-800 dark:bg-[#121212] dark:text-slate-200">
             <LogOut size={14} aria-hidden="true" />
@@ -123,6 +127,7 @@ function DashboardHeader({readingFocused = false, animateReading = false}: {read
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [dashboardSearchScope,setDashboardSearchScope]=useState<StudyScope|undefined>();
   const isDashboardReader = /^\/dashboard\/tools\/academy\/[^/]+\/[^/]+\/[^/]+\/[^/]+\/[^/]+/.test(pathname);
   const [readerState, setReaderState] = useState(() => ({inReader:isDashboardReader, active:isDashboardReader, animate:false}));
   // Reset before rendering a newly entered reader, rather than collapsing the
@@ -179,8 +184,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   }, [isFullScreenApp]);
 
   return (
-    <>
-      {isDashboard ? <DashboardHeader key={pathname} readingFocused={isDashboardReader && readingFocused} animateReading={animateReading} /> : <Header />}
+    <DashboardSearchScopeSetter.Provider value={setDashboardSearchScope}>
+      {isDashboard ? <DashboardHeader key={pathname} readingFocused={isDashboardReader && readingFocused} animateReading={animateReading} searchScope={dashboardSearchScope}/> : <Header />}
       <main
         className={
           isFullScreenApp
@@ -196,6 +201,6 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       </main>
       {isFullScreenApp || isDashboard || isSubjectIndexPath(pathname) ? null : <Footer />}
       {isAiTutor || isDashboard ? null : <FloatingChatWidget />}
-    </>
+    </DashboardSearchScopeSetter.Provider>
   );
 }

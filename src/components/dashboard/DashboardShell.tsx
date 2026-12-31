@@ -9,6 +9,7 @@ import { LayoutDashboard, GraduationCap, BrainCircuit, Sparkles, Timer, Clipboar
 import type { DashboardRole } from "@/lib/dashboard/roles";
 import DashboardSubjectSwitcher from "./DashboardSubjectSwitcher";
 import { DashboardReaderFocusContext, useDashboardReaderFocusController } from "./DashboardReaderFocus";
+import {DashboardSearchScopeSetter} from "./DashboardSearchScope";
 
 const icons: Record<string, LucideIcon> = { dashboard: LayoutDashboard, school: GraduationCap, psychology: BrainCircuit, auto_awesome: Sparkles, timer: Timer, fact_check: ClipboardCheck, quiz: CircleHelp, science: FlaskConical, style: Layers, functions: FunctionSquare, error_outline: CircleAlert, rate_review: FileCheck, library_books: LibraryBig, memory: Cpu, code: Code2, account_tree: Route, menu_book: BookOpen, import_contacts: BookText, family_restroom: UsersRound, groups: UsersRound, person_add: UserRoundPlus, assignment: ClipboardList };
 
@@ -36,6 +37,12 @@ const parentGroups = [{ title: "Family", items: [["Weekly report", "/dashboard",
 const teacherGroups = [{ title: "Classroom", items: [["Class overview", "/dashboard", "dashboard"], ["Class roster", "#class-roster", "groups"], ["Class management", "#class-management", "person_add"], ["Assignments", "#class-assignments", "assignment"], ["Board test session", "/test-session", "fact_check"], ["Academy", "/academy", "school"], ["Paper grader", "/paper-grader", "rate_review"]] }];
 
 export default function DashboardShell({ role, guest, name, children, initialSection = "overview", fullBleed = false, scope, isPreview = false, studySubject, readingWorkspace = false }: { role: DashboardRole; guest: boolean; name?: string; children: ReactNode; initialSection?: StudentSection; fullBleed?: boolean; scope?: StudyScope; isPreview?: boolean; studySubject?: string; readingWorkspace?: boolean }) {
+  const setSearchScope=useContext(DashboardSearchScopeSetter);
+  const activeGrade=scope?.grade,activeBoard=scope?.board;
+  useLayoutEffect(()=>{
+    setSearchScope(role==="student"&&!guest&&activeGrade&&activeBoard?{grade:activeGrade,board:activeBoard}:undefined);
+    return()=>setSearchScope(undefined);
+  },[setSearchScope,role,guest,activeGrade,activeBoard]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tutorSidebarTarget,setTutorSidebarTarget] = useState<HTMLDivElement | null>(null);
   const [section, setSection] = useState<StudentSection>(initialSection)

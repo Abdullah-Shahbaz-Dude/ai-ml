@@ -7,13 +7,17 @@
     "dev:admin": "TOI_DEV_ROLE_PREVIEW=1 next dev --hostname 127.0.0.1",
     "dev:webpack": "next dev --webpack",
     "build:manifest": "npx tsx scripts/build-academy-manifest.ts",
-    "prebuild": "npm run build:manifest",
+    "prebuild": "npm run build:manifest && npm run build:search",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "vercel": "vercel",
     "vercel:link": "vercel link --scope abdullahshahbazanddudes-9460",
-    "vercel:deploy": "vercel deploy --prod"
+    "vercel:deploy": "vercel deploy --prod",
+    "build:search": "node --conditions=react-server --import tsx scripts/build-site-search-index.ts",
+    "predev": "npm run build:search",
+    "predev:admin": "npm run build:search",
+    "predev:webpack": "npm run build:search"
   },
   "dependencies": {
     "@google/genai": "^2.31.0",
