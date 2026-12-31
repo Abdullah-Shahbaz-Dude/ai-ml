@@ -1,5 +1,7 @@
 "use client";
 
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
+
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
@@ -307,6 +309,18 @@ export default function AiTutorWorkstationClient({studyScope}: {studyScope?: imp
       >
         <PhotoDropOverlay visible={photo.isDragging} />
         {/* Top Control Bar with Clean Workstation Title & Live Status */}
+        {embedded ? (
+          <div className="z-10 shrink-0 border-b border-slate-200/80 bg-[#f7f9fb] px-3 py-5 sm:px-6 lg:px-8 lg:py-8 dark:border-neutral-800 dark:bg-black">
+            <div className="mx-auto max-w-[1400px]">
+              <DashboardToolHeading
+                inFlow
+                title="TOI"
+                description="AI study assistant"
+                actions={<div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><MessageSquare size={15} className="shrink-0 text-teal-600" aria-hidden/><span className="max-w-[100px] truncate sm:max-w-[220px]" title={sessions.find(s=>s.id===currentSessionId)?.title || "New conversation"}>{sessions.find(s=>s.id===currentSessionId)?.title || "New conversation"}</span></div>}
+              />
+            </div>
+          </div>
+        ) : (
         <header className={`border-b border-slate-200/80 bg-white px-4 sm:px-6 flex items-center justify-between shrink-0 z-10 ${embedded ? "h-14 dark:bg-[#101923]" : "h-14 shadow-xs"}`}>
           <div className="flex items-center gap-3">
             {!embedded && <button
@@ -356,6 +370,8 @@ export default function AiTutorWorkstationClient({studyScope}: {studyScope?: imp
             </span>}
           </div>
         </header>
+        )}
+
 
         {/* Message Stream */}
         <div className={`flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 py-6 space-y-6 custom-scrollbar ${embedded && messages.length<=1 && !isLoading ? "flex flex-col justify-center" : ""}`}>

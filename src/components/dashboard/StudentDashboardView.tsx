@@ -5,6 +5,7 @@ import { FlaskConical, Calculator, Monitor, LockKeyhole, ArrowRight } from "luci
 import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
+import DashboardToolHeading from "./DashboardToolHeading";
 import type { ReactNode } from "react";
 import type { DashboardBoardId, DashboardGradeId, DashboardSnapshot } from "@/lib/dashboard/types";
 
@@ -204,19 +205,14 @@ export default function StudentDashboardView({
   whatsappLink: string | null;
 }) {
   const { section, setSection, settingsHref } = useStudentSection();
-  if (section === "tools") return <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />;
-  const titles = {progress:"My progress",parent:"Parent report",overview:"Overview"};
+  const titles = {progress:"My progress",parent:"Parent report",overview:"Overview",tools:"Study tools"};
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="font-sans text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">Student launchpad</p>
-          <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
-            {section !== "overview" ? titles[section] : snapshot.displayName === "Student" ? "Today’s board prep" : `${snapshot.displayName}’s board prep`}
-          </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <DashboardToolHeading
+        inFlow
+        title={section !== "overview" ? titles[section] : snapshot.displayName === "Student" ? "Today’s board prep" : `${snapshot.displayName}’s board prep`}
+        description={<>{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></>}
+        actions={<>
           {section === "overview" && <button type="button" onClick={() => setSection("progress")} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-teal-700 hover:border-teal-500 focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:text-[#00D2B4]">View my progress →</button>}
           {!signedIn ? (
             <Link href="/login?redirect=/dashboard" className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-bold text-white">
@@ -230,8 +226,8 @@ export default function StudentDashboardView({
           ) : (
             <span className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-black text-white">Pro unlocked</span>
           )}
-        </div>
-      </div>
+        </>}
+      />
 
       {signedIn && !sampleView && <p className="text-xs text-slate-500 dark:text-slate-400">Study progress comes from this browser, not a synced account. On shared devices, verify the records before sharing a parent report.</p>}
       {assignmentBanner ? (
@@ -239,6 +235,8 @@ export default function StudentDashboardView({
           {assignmentBanner}
         </p>
       ) : null}
+      {section === "tools" && <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />}
+
       {section === "overview" && <>
         <StudentSubjectTiles grade={grade} />
         <div className="grid gap-4 lg:grid-cols-12">

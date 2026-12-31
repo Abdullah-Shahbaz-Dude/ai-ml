@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { dashboardToolHref, type StudentSection, type StudyScope } from "@/lib/dashboard/toolRoutes";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LayoutDashboard, GraduationCap, BrainCircuit, Sparkles, Timer, ClipboardCheck, CircleHelp, FlaskConical, Layers, FunctionSquare, CircleAlert, FileCheck, LibraryBig, Cpu, Code2, Route, BookOpen, BookText, UsersRound, UserRoundPlus, ClipboardList, type LucideIcon } from "lucide-react";
 import type { DashboardRole } from "@/lib/dashboard/roles";
 
@@ -40,14 +40,15 @@ export default function DashboardShell({ role, guest, name, children, initialSec
   const pathname = usePathname();
   const isTool = pathname !== "/dashboard";
   const contentRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { contentRef.current?.scrollTo({ top: 0 }); }, [section]);
+  useLayoutEffect(() => { if (contentRef.current) contentRef.current.scrollTop = 0; }, [section, pathname]);
   const settingsHref=guest ? "/login?tab=signup&redirect=/dashboard/account" : isPreview ? "/dashboard/account?" + new URLSearchParams({preview:role,...(scope ?? {})}).toString() : "/dashboard/account";
   const groups = role === "parent" ? parentGroups : role === "teacher" ? teacherGroups : studentGroups;
   return (
     <div className="min-h-[calc(100vh-3rem)] flex-1 bg-[#f7f9fb] lg:flex lg:min-h-0 lg:overflow-hidden text-slate-900 dark:bg-black dark:text-slate-100">
       <div className="flex w-full flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
-        <button type="button" aria-expanded={mobileOpen} className="flex items-center justify-between border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] px-4 py-3 text-sm font-semibold lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}><span className="capitalize">{guest ? "Guest preview" : role + " workspace"}</span><span className="text-teal-700 dark:text-[#00D2B4]">{mobileOpen ? "Close tools" : "Browse tools"} ▾</span></button>
-        <aside className={`${mobileOpen ? "block" : "hidden"} border-r border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] lg:block lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain`}>
+        <div className="relative shrink-0 lg:contents">
+        <button type="button" aria-expanded={mobileOpen} aria-controls="dashboard-navigation" className="flex w-full items-center justify-between border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] px-4 py-3 text-sm font-semibold lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}><span className="capitalize">{guest ? "Guest preview" : role + " workspace"}</span><span className="text-teal-700 dark:text-[#00D2B4]">{mobileOpen ? "Close tools" : "Browse tools"} ▾</span></button>
+        <aside id="dashboard-navigation" className={`${mobileOpen ? "absolute inset-x-0 top-full z-40 block max-h-[calc(100dvh-6rem)] overflow-y-auto shadow-lg" : "hidden"} border-r border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] lg:static lg:block lg:h-full lg:max-h-none lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain lg:shadow-none lg:[scrollbar-gutter:stable]`}>
           <div className="px-4 py-5">
             <div className="mb-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#121212] p-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00D2B4] text-sm font-black text-[#0F172A]">{guest ? "G" : (name || "U").charAt(0).toUpperCase()}</span>
@@ -74,7 +75,8 @@ export default function DashboardShell({ role, guest, name, children, initialSec
             </div>
           </div>
         </aside>
-        <div ref={contentRef} data-dashboard-content className={`min-w-0 flex-1 lg:h-full lg:min-h-0 lg:overscroll-contain ${fullBleed ? "h-[calc(100dvh-7rem)] overflow-hidden" : "px-3 py-5 sm:px-6 lg:overflow-y-auto lg:px-8 lg:py-8"}`}>
+        </div>
+        <div ref={contentRef} data-dashboard-content className={`min-w-0 flex-1 lg:h-full lg:min-h-0 lg:overscroll-contain lg:[scrollbar-gutter:stable] ${fullBleed ? "h-[calc(100dvh-7rem)] overflow-hidden" : "px-3 py-5 sm:px-6 lg:overflow-y-auto lg:px-8 lg:py-8"}`}>
           <div className={fullBleed ? "h-full w-full overflow-hidden" : "mx-auto max-w-[1400px]"}><StudentSectionContext.Provider value={{section,setSection,settingsHref}}><TutorSidebarContext.Provider value={{container:tutorSidebarTarget,closeMobile:()=>setMobileOpen(false)}}>{children}</TutorSidebarContext.Provider></StudentSectionContext.Provider></div>
         </div>
       </div>

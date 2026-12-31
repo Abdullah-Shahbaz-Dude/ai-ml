@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
 import { ChevronDown, Maximize2, Timer } from "lucide-react";
 import type { ReactNode } from "react";
 import {
@@ -400,6 +401,8 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
   const shell = (
     <div className={fullFocus ? "min-h-screen bg-[#0b1220] text-white" : ""}>
       <div className={studyGrade && !fullFocus ? "w-full" : `mx-auto max-w-7xl px-4 py-8 sm:px-6 ${fullFocus ? "py-6" : "py-10"}`}>
+
+        {dashboardMode && <DashboardToolHeading title="Focus Rooms & Daily Streaks" description="Study with a shared Pomodoro timer and track your daily focus target." />}
 
         {!fullFocus && !studyGrade && (
           <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">

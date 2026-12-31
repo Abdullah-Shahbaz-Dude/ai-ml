@@ -43,7 +43,7 @@ export default async function DashboardToolPage({params,searchParams}: {params:P
     redirect(DASHBOARD_TOOL_PATHS[tool] + (query.size ? "?" + query.toString() : ""));
   }
   return <div className="flex min-h-0 flex-1 flex-col lg:overflow-hidden">
-  {preview && <DashboardPreviewToolbar role="student" scope={scope} />}
+  {preview && queryValues.previewControls === "1" && <DashboardPreviewToolbar role="student" scope={scope} />}
   <DashboardShell role="student" initialSection={tool === "parent-report" ? "parent" : "overview"} guest={false} name={preview ? "Ayesha Khan" : user?.name} fullBleed={tool === "ai-tutor"} scope={scope} isPreview={preview}>
     <div className={tool==="ai-tutor"?"dashboard-tool-surface h-full":"dashboard-tool-surface"}><Suspense fallback={<PageSkeleton label="Loading study tool" />}>
       {tool === "ai-tutor" && <AiTutorWorkstationClient studyScope={scope} />}

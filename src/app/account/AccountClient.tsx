@@ -6,6 +6,7 @@ import type { StudyScope } from "@/lib/dashboard/toolRoutes";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
 import { useSearchParams } from "next/navigation";
 import { getProUpgradeCtaLabel } from "@/lib/billing/plans";
 
@@ -73,10 +74,17 @@ export default function AccountClient({previewRole,previewScope,embedded=false}:
 
   return (
     <div className={embedded ? "w-full max-w-4xl space-y-5" : "mx-auto w-full max-w-3xl space-y-6 px-4 py-10 text-slate-900 sm:px-6 dark:text-slate-100"}>
+      {embedded ? <DashboardToolHeading
+        inFlow
+        title="Account settings"
+        description={previewRole ? "Development preview — no real account changes" : data.user.email}
+        actions={<Link href={previewRole ? "/dashboard?" + new URLSearchParams({preview:previewRole,...(data.user.studyScope ?? {})}) : "/dashboard"} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Back to dashboard</Link>}
+      /> : (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h1 className="text-3xl font-black">Account settings</h1><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{previewRole ? "Development preview — no real account changes" : data.user.email}</p></div>
         <Link href={previewRole ? "/dashboard?" + new URLSearchParams({preview:previewRole,...(data.user.studyScope ?? {})}) : "/dashboard"} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Back to dashboard</Link>
       </div>
+      )}
       <ProfileSettingsForm initialName={data.user.name} role={data.user.role ?? null} scope={data.user.studyScope} preview={Boolean(previewRole)} onSaved={(name,scope)=>setData(prev=>prev?.user?{...prev,user:{...prev.user,name,studyScope:scope}}:prev)} />
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]">
         <h2 className="text-lg font-black text-slate-900 dark:text-slate-100">Subscription</h2>
