@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { SubjectConcept } from "@/lib/content/concepts";
+import styles from "./PublicSubjectTabs.module.css";
 import AcademyLessonMarkdownClient from "./AcademyLessonMarkdownClient";
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
   subjectSlug: string;
   concepts: SubjectConcept[];
   baseHref?: string;
+  compactPublic?: boolean;
 };
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -19,6 +21,7 @@ export default function ConceptBookIndexView({
   subjectSlug,
   concepts,
   baseHref = `/academy/11th/${subjectSlug}`,
+  compactPublic = false,
 }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLetter, setSelectedLetter] = useState<string>("ALL");
@@ -89,10 +92,10 @@ export default function ConceptBookIndexView({
   }, [filteredConcepts]);
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className={compactPublic ? styles.concepts : "space-y-8 pb-16"} data-public-concepts={compactPublic || undefined}>
       {/* 1. Header Banner */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-[#0F172A]/40 p-6 sm:p-8 shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className={compactPublic ? styles.conceptHead : "rounded-2xl border border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-[#0F172A]/40 p-6 sm:p-8 shadow-xs"}>
+        <div className={compactPublic ? styles.conceptBanner : "flex flex-col md:flex-row md:items-center justify-between gap-6"}>
           <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#00D2B4]/10 text-[#009688] dark:text-[#00D2B4]">
               <span className="material-symbols-outlined text-sm">menu_book</span>
@@ -120,7 +123,7 @@ export default function ConceptBookIndexView({
         </div>
 
         {/* 2. Search & Controls */}
-        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-neutral-800 space-y-4">
+        <div className={compactPublic ? styles.conceptControls : "mt-6 pt-6 border-t border-slate-100 dark:border-neutral-800 space-y-4"}>
           <div className="relative w-full">
             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
               search
@@ -234,7 +237,7 @@ export default function ConceptBookIndexView({
       )}
 
       {/* 4. Alphabetical Book Index Listing */}
-      <div className="space-y-10">
+      <div className={compactPublic ? styles.conceptDirectory : "space-y-10"}>
         {grouped.map(([letter, items]) => (
           <div key={letter} className="space-y-4">
             {/* Letter Sticky Section Header */}
@@ -255,7 +258,7 @@ export default function ConceptBookIndexView({
                   <div
                     key={concept.slug}
                     id={`concept-${concept.slug}`}
-                    className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-[#0C1220] p-5 sm:p-6 transition-all shadow-xs hover:border-[#00D2B4]/40"
+                    className={compactPublic ? styles.conceptRow : "rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-[#0C1220] p-5 sm:p-6 transition-all shadow-xs hover:border-[#00D2B4]/40"}
                   >
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                       <div className="space-y-2 flex-1">
@@ -274,7 +277,7 @@ export default function ConceptBookIndexView({
 
                         {/* Formula Badge (if present) */}
                         {concept.formula && (
-                          <div className="my-2.5 px-3.5 py-2 rounded-xl bg-slate-50/90 dark:bg-[#141A28]/90 border border-slate-200/70 dark:border-neutral-800">
+                          <div className={compactPublic ? styles.conceptFormula : "my-2.5 px-3.5 py-2 rounded-xl bg-slate-50/90 dark:bg-[#141A28]/90 border border-slate-200/70 dark:border-neutral-800"}>
                             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold mb-0.5">
                               Key Formula:
                             </div>
@@ -297,7 +300,7 @@ export default function ConceptBookIndexView({
                               <Link
                                 key={i}
                                 href={ref.href}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00D2B4]/10 hover:bg-[#00D2B4]/20 text-[#00796B] dark:text-[#00D2B4] font-medium transition-colors"
+                                className={compactPublic ? styles.conceptReference : "inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00D2B4]/10 hover:bg-[#00D2B4]/20 text-[#00796B] dark:text-[#00D2B4] font-medium transition-colors"}
                               >
                                 <span>{ref.label}</span>
                                 <span className="font-mono text-[10px]">↗</span>

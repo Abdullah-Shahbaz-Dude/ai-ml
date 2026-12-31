@@ -134,3 +134,11 @@
  .watchMain { gap:7px; }
 }
 @media(max-width:767px) { .filterBar .filters { flex-basis:100%; } }
+
+/* The same contiguous outer shell as the adjacent Curriculum & Chapters surface. */
+.explorer { background:#fff; background-image:none; padding:0 0 14px; }
+.header { background-image:none; }
+.filterBar,.watchLayout,.empty { margin-inline:16px; }
+.pendingArea,.selectedVideo,.playlist,.videoStatus { background-image:none; }
+:global(.dark) .explorer { background:#0d0d0d; }
+@media(max-width:767px){.filterBar,.watchLayout,.empty{margin-inline:10px;}}

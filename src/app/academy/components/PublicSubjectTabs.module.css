@@ -40,3 +40,41 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 :global(.dark) .resourceReady{color:#94d8bf;}
 :global(.dark) .resourcePending{color:#fcd34d;}
 @media(max-width:639px){.resourceRow{padding:14px;align-items:flex-start;gap:6px;flex-direction:column;}}
+.concepts{display:grid;gap:18px;min-width:0;font-family:var(--font-ui),system-ui,sans-serif;}
+.conceptHead{background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;}
+.conceptBanner{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0f172a;color:white;padding:18px 24px;}
+.conceptBanner h2{font-size:1.5rem!important;font-weight:700;color:#fff!important;line-height:1.2;}
+.conceptBanner p{font-size:13px!important;line-height:1.55;color:#cbd5e1!important;}
+.conceptBanner [class*="font-mono"]{font-family:inherit;color:#00d2b4!important;background:none!important;padding:0;border-radius:0;}
+.conceptControls{padding:12px 18px;display:grid;gap:8px;}
+.conceptDirectory{display:grid;gap:16px;}
+.conceptDirectory>div{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:14px 18px;}
+.conceptRow{padding:10px 0 15px;border-bottom:1px solid #e2e8f0;min-width:0;}
+.conceptRow:last-child{border-bottom:0;}
+.conceptRow h3{font-size:17px!important;line-height:1.5;}
+.conceptFormula{border-block:1px solid #e2e8f0;padding:9px 0;margin:7px 0;}
+.conceptReference{display:inline-flex;align-items:center;gap:3px;color:#0f766e;font-size:12px;padding:3px 5px;text-decoration:none;}
+.conceptReference:hover{background:#f8fafc;text-decoration:none;}
+.conceptReference:focus-visible{outline:2px solid #126450;outline-offset:1px;}
+:global(.dark) .conceptHead,:global(.dark) .conceptDirectory>div{background:#171b23;border-color:#303743;}
+:global(.dark) .conceptRow,:global(.dark) .conceptFormula{border-color:#303743;}
+:global(.dark) .conceptReference{color:#94d8bf;}
+:global(.dark) .conceptReference:hover{background:#1e293b;}
+@media(max-width:639px){.conceptBanner{padding:14px 16px;align-items:flex-start;flex-direction:column;}.conceptBanner h2{font-size:1.25rem!important;}.conceptControls,.conceptDirectory>div{padding:12px 14px;}}
+/* Preserve the original syllabus diagram/flow; only use TOI's own solid palette. */
+.syllabusWireframe{width:100%;font-family:var(--font-ui),system-ui,sans-serif;color:#0f172a;}
+.syllabusWireframe>header{background:#0f172a;color:#fff;border-radius:6px;padding:18px 24px;margin-bottom:18px;}
+.syllabusWireframe>header>div{display:none;}
+.syllabusWireframe>header h1{font-size:1.5rem;font-weight:700;color:#fff;line-height:1.2;}
+.syllabusWireframe>header p{color:#cbd5e1;font-size:13px;margin-top:5px;}
+.syllabusWireframe section{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;}
+.syllabusWireframe section h2,.syllabusWireframe section h3{color:#0f172a;}
+.syllabusWireframe section h3{font-size:15px;}
+.syllabusWireframe section [class*="border-indigo-200"]{background:#f8fafc;border-color:#e2e8f0;border-radius:6px;}
+.syllabusWireframe section a{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:6px;box-shadow:none;font-size:13px;}
+.syllabusWireframe section a:hover{background:#f8fafc;color:#0f766e;border-color:#0f766e;text-decoration:none;}
+:global(.dark) .syllabusWireframe section{background:#171b23;border-color:#303743;}
+:global(.dark) .syllabusWireframe section h2,:global(.dark) .syllabusWireframe section h3{color:#e2e8f0;}
+:global(.dark) .syllabusWireframe section [class*="border-indigo-200"]{background:#0f172a;border-color:#303743;}
+:global(.dark) .syllabusWireframe section a{background:#171b23;border-color:#475569;color:#cbd5e1;}
+@media(max-width:639px){.syllabusWireframe>header{padding:14px 16px;}.syllabusWireframe>header h1{font-size:1.25rem;}.syllabusWireframe section{padding:10px;}}

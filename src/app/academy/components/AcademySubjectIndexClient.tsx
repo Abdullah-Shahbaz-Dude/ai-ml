@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import PublicSubjectResources from "./PublicSubjectResources";
-import PublicSubjectSyllabus from "./PublicSubjectSyllabus";
 import chapterHeroManifest from "@/components/dashboard/chapter-hero-manifest.json";
 import styles from "./PublicStemCurriculum.module.css";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -590,8 +589,8 @@ export default function AcademySubjectIndexClient({
         <section id="chapters-curriculum" className="lg:h-screen lg:max-h-screen flex flex-col overflow-hidden bg-[#f7f9fb] dark:bg-[#000000]">
           {/* Top: Navigation Tabs Bar */}
           <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 bg-[#f7f9fb]/95 dark:bg-[#000000]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1F1F1F]">
-            <div className="mx-auto max-w-7xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-              <div className="flex flex-1 items-center gap-2 overflow-x-auto scrollbar-none min-w-0 max-sm:basis-full">
+            <div className={`mx-auto max-w-7xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 ${currentPublicBook ? styles.publicToolbar : ""}`}>
+              <div className={`flex flex-1 items-center gap-2 min-w-0 max-sm:basis-full ${currentPublicBook ? styles.toolbarNavigation : "overflow-x-auto scrollbar-none"}`}>
               <button
                 type="button"
                 onClick={() => selectView("theory")}
@@ -697,9 +696,9 @@ export default function AcademySubjectIndexClient({
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                   className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   title="Scroll back to Overview"
+                  aria-label="Overview"
                 >
-                  <span>↑</span>
-                  <span>Overview</span>
+                  <span aria-hidden="true">↑</span>
                 </button>
               </div>
             </div>
@@ -732,6 +731,7 @@ export default function AcademySubjectIndexClient({
             {showConcepts ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
                 <ConceptBookIndexView
+                  compactPublic={Boolean(currentPublicBook)}
                   subjectTitle={subjectTitle}
                   subjectSlug={subjectSlug}
                   concepts={concepts || []}
@@ -750,7 +750,7 @@ export default function AcademySubjectIndexClient({
               </div>
             ) : showSyllabus ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
-                {currentPublicBook ? <PublicSubjectSyllabus track={syllabusTrackFromModules(modules, { title: copy.title, description: copy.description, phaseTitle: subjectTitle })} /> : <CourseSyllabusView
+                <CourseSyllabusView
                   title={copy.title}
                   description={copy.description}
                   tracks={[
@@ -761,10 +761,11 @@ export default function AcademySubjectIndexClient({
                     }),
                   ]}
                   activeTrackId="main"
-                />}
+                  publicBrand={Boolean(currentPublicBook)}
+                />
               </div>
             ) : showLecturesGallery ? (
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
+              <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin ${currentPublicBook ? styles.videoSurface : "pr-1"}`}>
                 <AcademyLecturesView
                   compactPublic={boardGrade && baseHref === `/academy/${grade}/${subjectSlug}` && publicSubjectBooks.some(book => book.slug === subjectSlug)}
                   modules={boardGrade && baseHref === `/academy/${grade}/${subjectSlug}` && publicSubjectBooks.some(book => book.slug === subjectSlug) ? allModules : modules}

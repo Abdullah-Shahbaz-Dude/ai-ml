@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import publicStyles from "../../academy/components/PublicSubjectTabs.module.css";
 import type {
   SyllabusAccent,
   SyllabusNode,
@@ -18,6 +19,7 @@ type Props = {
   /** Base path for track tab links, e.g. `/learn/python?view=syllabus` */
   trackHrefBase?: string;
   continuous?: boolean;
+  publicBrand?: boolean;
 };
 
 const ACCENT: Record<
@@ -159,6 +161,7 @@ export default function CourseSyllabusView({
   activeTrackId,
   trackHrefBase,
   continuous = false,
+  publicBrand = false,
 }: Props) {
   if (continuous) {
     return (
@@ -213,7 +216,7 @@ export default function CourseSyllabusView({
   const showTabs = tracks.length > 1;
 
   return (
-    <div className="w-full max-w-4xl animate-[academy-video-in_0.4s_ease-out_both]">
+    <div className={publicBrand ? publicStyles.syllabusWireframe : "w-full max-w-4xl animate-[academy-video-in_0.4s_ease-out_both]"} data-public-syllabus={publicBrand || undefined}>
       <header className="mb-8">
         {showTabs ? (
           <div
