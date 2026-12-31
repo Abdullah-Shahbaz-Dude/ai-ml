@@ -122,6 +122,28 @@ export default function AcademyLecturesView({
           </div>
           {channelUrl && <a className={styles.youtube} href={channelUrl} target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true">↗</span></a>}
         </header>
+        <div className={`${styles.watchLayout} ${styles.watchWorkspace}`}>
+          <div className={styles.watchMain}>
+          {selected ? <>
+            <article className={styles.selectedVideo} aria-label="Selected lecture">
+              {selected.youtubeId ? <AcademyVideoCard key={selected.key} variant="lesson" title={selected.title} youtubeId={selected.youtubeId} channelUrl={channelUrl} lessonHref={selected.lesson.href} /> : (
+                <div className={styles.pendingArea}><strong>No video recording available</strong><p>This topic has written lesson notes and practice instead.</p></div>
+              )}
+              <div className={styles.selectedHeader}>
+                <div className="min-w-0"><h3>{selected.title}</h3><p>{selected.moduleLabel}</p></div>
+                <span className={styles.videoStatus}>{selected.youtubeId ? "Recorded" : "Not recorded"}</span>
+              </div>
+              <Link href={selected.lesson.href} prefetch={false} className={styles.readNotes}>Read written lesson <span aria-hidden="true">→</span></Link>
+            </article>
+            <nav className={styles.videoNav} aria-label="Lecture navigation">
+              <button type="button" disabled={selectedIndex <= 0} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex-1]?.key ?? null)}>← Previous</button>
+              <span>{selectedIndex + 1} of {filteredItems.length}</span>
+              <button type="button" disabled={selectedIndex >= filteredItems.length-1} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex+1]?.key ?? null)}>Next →</button>
+            </nav>
+          </> : <div className={styles.empty} role="status"><h3>No matching topics</h3><p>Try another search or chapter.</p><button type="button" onClick={() => {setSearchQuery("");setOnlyAvailable(false);setVideoCategory("all");}}>Reset filters</button></div>}
+          </div>
+          <aside className={styles.playlist} aria-label="Lecture playlist">
+            <header><strong>Chapter playlist</strong><span>{filteredItems.length} items</span></header>
         <div className={styles.filterBar}>
         <div className={styles.filters}>
           <label className={styles.searchLabel}>
@@ -140,40 +162,16 @@ export default function AcademyLecturesView({
           {categoryCounts.filter(category => category.count > 0 || category.id === videoCategory).map(category => <button key={category.id} type="button" aria-pressed={videoCategory === category.id} disabled={category.count === 0} onClick={() => setVideoCategory(videoCategory === category.id ? "all" : category.id)} className={styles[`category_${category.id}`]}>{category.label} <span>{category.count}</span></button>)}
         </nav>
         </div>
-        {selected && <div className={styles.watchLayout}>
-          <div className={styles.watchMain}>
-            <article className={styles.selectedVideo} aria-label="Selected lecture">
-              <div className={styles.selectedHeader}>
-                <div className="min-w-0"><h3>{selected.title}</h3><p>{selected.moduleLabel}</p></div>
-                <span className={styles.videoStatus}>{selected.youtubeId ? "Recorded" : "Not recorded"}</span>
-              </div>
-              {selected.youtubeId ? <AcademyVideoCard key={selected.key} variant="lesson" title={selected.title} youtubeId={selected.youtubeId} channelUrl={channelUrl} lessonHref={selected.lesson.href} /> : (
-                <div className={styles.pendingArea}><strong>No video recording available</strong><p>This topic has written lesson notes and practice instead.</p></div>
-              )}
-              <Link href={selected.lesson.href} prefetch={false} className={styles.readNotes}>Read written lesson <span aria-hidden="true">→</span></Link>
-            </article>
-            <nav className={styles.videoNav} aria-label="Lecture navigation">
-              <button type="button" disabled={selectedIndex <= 0} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex-1]?.key ?? null)}>← Previous</button>
-              <span>{selectedIndex + 1} of {filteredItems.length}</span>
-              <button type="button" disabled={selectedIndex >= filteredItems.length-1} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex+1]?.key ?? null)}>Next →</button>
-            </nav>
-          </div>
-          <aside className={styles.playlist} aria-label="Lecture playlist">
-            <header><strong>{effectiveChapterIdx !== null && modules[effectiveChapterIdx] ? publicModuleLabel(modules[effectiveChapterIdx]) : "Lecture playlist"}</strong><span>{filteredItems.length} items</span></header>
+
             <div className={styles.playlistRows}>
-              {filteredItems.map((item, index) => <button key={item.key} type="button" aria-pressed={item.key === selected.key} className={styles.playlistRow} onClick={() => setSelectedVideoKey(item.key)}>
+              {filteredItems.map((item, index) => <button key={item.key} type="button" aria-pressed={item.key === selected?.key} className={styles.playlistRow} onClick={() => setSelectedVideoKey(item.key)}>
                 <span className={styles.playlistIndex}>{index + 1}</span>
                 {item.youtubeId && <img loading="lazy" src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`} alt="" className={styles.thumb} />}
-                <span className={styles.playlistTitle}><strong>{item.title}</strong><small>{item.youtubeId ? "Recorded" : "Not recorded"} · {item.moduleShortLabel}</small></span>
+                <span className={styles.playlistTitle}><strong>{item.title}</strong><small>{item.youtubeId ? "Recorded" : "Not recorded"}</small></span>
               </button>)}
             </div>
           </aside>
-        </div>}
-        {filteredItems.length === 0 && <div className={styles.empty} role="status">
-          <h3>No matching topics</h3>
-          <p>Try another search or chapter.</p>
-          <button type="button" onClick={() => {setSearchQuery(""); setSelectedChapterIdx(null); setOnlyAvailable(false); setVideoCategory("all");}}>Reset filters</button>
-        </div>}
+        </div>
       </section>
     );
   }
