@@ -1,0 +1,158 @@
+/* Public STEM chapter content, original chapter rail styling. */
+.contentSurface { border-radius: 8px; padding: 0; box-shadow: none; }
+.chapterIntro { padding: 18px 24px; margin: 0; align-items: center; min-height: 100px; gap: 12px; border-bottom: 1px solid #dbe3ea; }
+.chapterArt { width: min(40%, 350px); height: auto; max-height: 84px; object-fit: contain; align-self: center; }
+.lessonList { background: transparent; padding: 0 24px 24px; }
+.lessonCard { border: 0; border-bottom: 1px solid #dbe3ea; border-radius: 0; padding: 20px 0; margin: 0; background: transparent; transition: none; }
+.lessonCard:hover { background: transparent; border-bottom-color: #cbd5e1; }
+.lessonCard:last-child { border-bottom: 0; }
+.lessonCard > :first-child { align-items: flex-start; }
+.lessonCard > :first-child > a { align-items: flex-start; gap: 12px; }
+.lessonCard > :first-child > a > span:first-child:not(:last-child):not([class*="material-symbols"]) { display: none; }
+.lessonCard > :first-child > a > span:last-child { font-size: 20px; line-height: 1.35; font-weight: 750; }
+.subtopicGroup, .practiceGroup { margin-inline-start: 0; }
+.subtopicGroup { gap: 8px 32px; margin-top: 13px; }
+.subtopicGroup > div { border-left-width: 0; padding-left: 0; }
+.subtopicGroup > div > a { font-size: 14px; line-height: 1.55; padding-block: 3px; }
+.subtopicGroup > div > a span:last-child { line-height: 1.55; }
+.practiceGroup { border-top: 0; padding-top: 2px; margin-top: 10px; }
+.controls { border: 0; border-radius: 0; background: transparent; padding: 0; gap: 12px; }
+:global(.dark) .chapterIntro { border-color: #303743; }
+:global(.dark) .lessonList, :global(.dark) .lessonCard, :global(.dark) .lessonCard:hover { background: transparent; border-color: #303743; }
+:global(.dark) .controls { background: transparent; }
+:global(.dark) .chapterArt { filter: invert(.88) hue-rotate(180deg); }
+@media(max-width:1023px) {
+  .chapterIntro { padding: 16px; min-height: 0; }
+  .lessonList { overflow: visible; padding: 0 16px 16px; }
+  .lessonCard { padding: 16px 0; }
+}
+@media(max-width:479px) {
+  .chapterIntro { align-items: flex-start; flex-direction: column; }
+  .chapterArt { width: 100%; max-height: 80px; align-self: center; }
+  .lessonCard > :first-child > div { margin-left: 0; }
+  .lessonCard > :first-child > a { gap: 8px; }
+  .lessonCard > :first-child > a > span:last-child { font-size: 19px; }
+  .subtopicGroup { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .controls { gap: 8px; }
+}
+
+/* Approved public STEM lesson rows. */
+.editorial .lessonCard { padding-block: 18px; }
+.editorial .lessonCard > :first-child > a > span:last-child { font-weight: 750; font-size: 21px; }
+.editorial .subtopicGroup { display: block; }
+.editorial .subtopicGroup > div { display: contents; }
+.editorial .subtopicGroup > div > a { display: flex; padding-block: 4px; }
+.editorial .practiceGroup { margin-top: 15px; }
+.editorial .controls { display: block; }
+.editorial .controls > div { display: grid; gap: 0; border-top: 1px solid #e2e8f0; }
+.editorial [data-curriculum-action] { display: flex; width: 100%; justify-content: flex-start; border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 0; padding: 12px 5px; background: transparent; box-shadow: none; font-size: 14px; color: #0f172a; }
+.editorial [data-curriculum-action] > span:last-child { margin-left: auto; }
+.editorial .controls > a { margin-top: 8px; }
+.editorial .lessonCard > :first-child > div { margin-left: 8px; }
+
+/* Option A: closed lesson disclosures; original dashboard academic example and
+   numbered-exercise palettes, copied exactly (not the rejected orange/teal). */
+.editorial .lessonCard { padding-block: 16px; }
+.editorial .lessonCounts { margin: .3rem 0 0; color: #62736d; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.editorial .lessonDisclosure { display: inline-flex; align-items: center; gap: .35rem; color: #126450; font-size: .8rem; font-weight: 700; padding: .35rem .15rem; cursor: pointer; }
+.editorial .lessonDisclosure:focus-visible { outline: 2px solid #126450; outline-offset: 3px; }
+.editorial .lessonDetails[hidden] { display: none; }
+.editorial .lessonDetails { padding-top: .2rem; }
+.editorial [data-curriculum-action=example] { --practice-bg: #e9f2fc; --practice-open: #dceafa; --practice-accent: #2780e3; --practice-tag: #2364aa; --practice-chip: #d6e7fb; --practice-ink: #172c33; }
+.editorial [data-curriculum-action=exercise] { --practice-bg: #ecf8e8; --practice-open: #e4f3de; --practice-accent: #629c58; --practice-tag: #326b36; --practice-chip: #d9efcf; --practice-ink: #172c33; }
+:global(.dark) .editorial [data-curriculum-action=example] { --practice-bg: #17334d; --practice-open: #214562; --practice-accent: #7cb8f4; --practice-tag: #b9dafe; --practice-chip: #294d70; --practice-ink: #edf3f0; }
+:global(.dark) .editorial [data-curriculum-action=exercise] { --practice-bg: #233b2a; --practice-open: #2d4834; --practice-accent: #98c88c; --practice-tag: #c2e6b5; --practice-chip: #36543a; --practice-ink: #edf3f0; }
+.editorial [data-curriculum-action=example], .editorial [data-curriculum-action=exercise],
+:global(.dark) .editorial [data-curriculum-action=example], :global(.dark) .editorial [data-curriculum-action=exercise] { background: var(--practice-bg); color: var(--practice-ink); border-bottom-color: transparent; border-left: 3px solid var(--practice-accent); }
+.editorial [data-curriculum-action=example]:is(:hover, [aria-expanded=true]), .editorial [data-curriculum-action=exercise]:is(:hover, [aria-expanded=true]),
+:global(.dark) .editorial [data-curriculum-action=example]:is(:hover, [aria-expanded=true]), :global(.dark) .editorial [data-curriculum-action=exercise]:is(:hover, [aria-expanded=true]) { background: var(--practice-open); color: var(--practice-ink); }
+.editorial [data-curriculum-action=example] > span:first-child, .editorial [data-curriculum-action=exercise] > span:first-child,
+:global(.dark) .editorial [data-curriculum-action=example] > span:first-child, :global(.dark) .editorial [data-curriculum-action=exercise] > span:first-child { color: var(--practice-tag); }
+.editorial [data-curriculum-action][aria-expanded=true] > span:first-child, :global(.dark) .editorial [data-curriculum-action][aria-expanded=true] > span:first-child { color: var(--practice-tag); }
+.editorial [data-curriculum-action] > span:last-child { color: var(--practice-accent); }
+:global(.dark) .editorial .lessonCounts { color: #a5b5ae; }
+:global(.dark) .editorial .lessonDisclosure { color: #94d8bf; }
+/* Match the site's shared public UI font (--font-ui), slate headings/body and
+   normal brand weights; no new typeface or independent palette. */
+.editorial { font-family: var(--font-ui), system-ui, sans-serif; }
+.editorial .lessonCard > :first-child > a > span:last-child { font-size: 1.125rem; font-weight: 700; color: #0F172A; letter-spacing: -.015em; }
+.editorial .lessonCounts { color: #64748b; font-weight: 400; }
+.editorial .subtopicGroup > div > a { font-size: 14px; font-weight: 400; color: #475569; }
+.editorial [data-curriculum-action] { font-weight: 600; }
+:global(.dark) .editorial .lessonCard > :first-child > a > span:last-child { color: #f1f5f9; }
+:global(.dark) .editorial .lessonCounts, :global(.dark) .editorial .subtopicGroup > div > a { color: #cbd5e1; }
+
+/* Expanded question/example lists reuse the same academic-reader tokens as their disclosure. */
+.editorial [data-curriculum-drawer=example], .editorial [data-curriculum-item=example] { --drawer-bg:#e9f2fc; --drawer-open:#dceafa; --drawer-accent:#2780e3; --drawer-tag:#2364aa; --drawer-chip:#d6e7fb; --drawer-ink:#172c33; }
+.editorial [data-curriculum-drawer=exercise], .editorial [data-curriculum-item=exercise], .editorial [data-curriculum-chip=exercise] { --drawer-bg:#ecf8e8; --drawer-open:#e4f3de; --drawer-accent:#629c58; --drawer-tag:#326b36; --drawer-chip:#d9efcf; --drawer-ink:#172c33; }
+:global(.dark) .editorial [data-curriculum-drawer=example], :global(.dark) .editorial [data-curriculum-item=example] { --drawer-bg:#17334d; --drawer-open:#214562; --drawer-accent:#7cb8f4; --drawer-tag:#b9dafe; --drawer-chip:#294d70; --drawer-ink:#edf3f0; }
+:global(.dark) .editorial [data-curriculum-drawer=exercise], :global(.dark) .editorial [data-curriculum-item=exercise], :global(.dark) .editorial [data-curriculum-chip=exercise] { --drawer-bg:#233b2a; --drawer-open:#2d4834; --drawer-accent:#98c88c; --drawer-tag:#c2e6b5; --drawer-chip:#36543a; --drawer-ink:#edf3f0; }
+.editorial [data-curriculum-drawer] { border-color:var(--drawer-accent); border-radius:0; box-shadow:none; }
+.editorial [data-curriculum-drawer] > div:first-child :is(a, span:global(.material-symbols-outlined)) { color:var(--drawer-tag); }
+.editorial [data-curriculum-item] { background:var(--drawer-bg); border:0; border-left:3px solid var(--drawer-accent); border-radius:0; color:var(--drawer-ink); }
+.editorial [data-curriculum-item]:hover { background:var(--drawer-open); }
+.editorial [data-curriculum-item] > span:first-child, .editorial [data-curriculum-chip] { background:var(--drawer-chip); color:var(--drawer-tag); }
+.editorial [data-curriculum-chip]:hover { background:var(--drawer-open); color:var(--drawer-tag); }
+/* The complete lesson header is the only lesson disclosure. Read Lesson is a
+   separate real link inside the opened content. Practice panels are adjacent
+   to their controls in normal document flow, including when both are open. */
+.editorial .lessonHeader { width:100%; display:flex; gap:12px; text-align:left; justify-content:space-between; align-items:center; padding:0; background:transparent; border:0; cursor:pointer; color:#0f172a; }
+.editorial .lessonHeader:hover .lessonTitle { color:#0f766e; }
+.editorial .lessonHeader:focus-visible { outline:2px solid #126450; outline-offset:4px; }
+.editorial .lessonHeader .lessonTitle { display:block; font-size:1.125rem; font-weight:700; letter-spacing:-.015em; line-height:1.35; color:inherit; }
+.editorial .lessonHeader .lessonCounts { display:block; }
+.editorial .lessonHeader .lessonStatus { font-size:.73rem; color:#126450; font-weight:600; }
+.editorial .lessonHeader .lessonDisclosure { flex:none; }
+.editorial .readLesson { display:inline-flex; gap:.45rem; align-items:center; padding:.45rem .75rem; margin:.65rem 0 .25rem; border:1px solid #cbd5e1; border-radius:.35rem; color:#126450; font-weight:700; font-size:.85rem; }
+.editorial .readLesson:hover { background:#f2f7f3; }
+.editorial .readLesson:focus-visible { outline:2px solid #126450; outline-offset:3px; }
+.editorial .controls > .actionGroup { display:block; border:0; margin-top:8px; }
+.editorial [data-curriculum-drawer][hidden] { display:none; }
+.editorial [data-curriculum-drawer] { margin-top:0; border-top:0; animation:none; }
+.editorial [data-curriculum-drawer] > div { max-height:none; overflow:visible; }
+:global(.dark) .editorial .lessonHeader { color:#f1f5f9; }
+:global(.dark) .editorial .lessonHeader:hover .lessonTitle, :global(.dark) .editorial .lessonHeader .lessonStatus, :global(.dark) .editorial .readLesson { color:#94d8bf; }
+:global(.dark) .editorial .readLesson { border-color:#3c4a42; }
+@media(max-width:479px) { .editorial .lessonHeader { gap:8px; } .editorial .lessonHeader .lessonDisclosure span { display:none; } .editorial .lessonHeader .lessonTitle { font-size:1.05rem; } }
+/* Expanded examples are a semantic list, not nested individual cards. */
+.editorial .exampleList { list-style:none; padding:0; margin:0; }
+.editorial .exampleList > li + li { border-top:1px solid #e2e8f0; }
+.editorial .exampleList [data-curriculum-item=example] { display:flex; align-items:baseline; gap:12px; border:0; background:transparent; border-radius:0; padding:.7rem 0; font-size:14px; line-height:1.5; color:#475569; }
+.editorial .exampleList [data-curriculum-item=example]:hover { background:transparent; color:#2364aa; text-decoration:underline; }
+.editorial .exampleList [data-curriculum-item=example] > span:first-child { flex:none; border:0; border-radius:0; background:transparent; padding:0; color:#2364aa; font:inherit; font-weight:600; }
+.editorial .exampleList [data-curriculum-item=example] > span:last-child { display:block; overflow:visible; -webkit-line-clamp:unset; line-clamp:unset; }
+:global(.dark) .editorial .exampleList > li + li { border-color:#3c4a42; }
+:global(.dark) .editorial .exampleList [data-curriculum-item=example] { color:#cbd5e1; }
+:global(.dark) .editorial .exampleList [data-curriculum-item=example]:hover, :global(.dark) .editorial .exampleList [data-curriculum-item=example] > span:first-child { color:#b9dafe; }
+/* One integrated chapter introduction band: title and art share the same
+   existing academic-reader surface. No separate illustration card. */
+.editorial .chapterIntro { min-height:112px; padding:16px 24px; background:#0F172A; border-bottom-color:#1E293B; border-radius:6px; gap:20px; }
+.editorial .chapterArt { width:min(47%,420px); max-height:100px; margin-inline-start:auto; object-position:right center; }
+:global(.dark) .editorial .chapterIntro { background:#0F172A; border-bottom-color:#1E293B; }
+@media(max-width:639px) {
+  .editorial .chapterIntro { gap:10px; padding:14px 16px; }
+  .editorial .chapterArt { width:42%; max-height:82px; }
+}
+@media(max-width:479px) {
+  .editorial .chapterIntro { min-height:0; }
+  .editorial .chapterArt { width:100%; max-width:360px; max-height:86px; margin-inline:auto; object-position:center; }
+}
+
+/* User-selected original established website navy and brand teal. */
+.editorial .chapterIntro h2 { color:#fff; }
+.editorial .chapterIntro > div > p:first-child { color:#00D2B4; }
+.editorial .chapterIntro > div > p:last-child { color:#cbd5e1; }
+.editorial .chapterArt, :global(.dark) .editorial .chapterArt { filter:invert(.88) hue-rotate(180deg); }
+/* Identical flat numbered rows for opened examples and questions; preserve the
+   native blue and green accents, and keep every quick-jump destination. */
+.editorial .exerciseList { list-style:none; padding:0; margin:0; }
+.editorial .exerciseList > li + li { border-top:1px solid #e2e8f0; }
+.editorial .exerciseList [data-curriculum-item=exercise] { display:flex; align-items:baseline; gap:12px; border:0; background:transparent; border-radius:0; padding:.7rem 0; font-size:14px; line-height:1.5; color:#475569; }
+.editorial .exerciseList [data-curriculum-item=exercise]:hover { background:transparent; color:#326b36; text-decoration:underline; }
+.editorial .exerciseList [data-curriculum-item=exercise] > span:first-child { flex:none; border:0; border-radius:0; background:transparent; padding:0; color:#326b36; font:inherit; font-weight:600; }
+.editorial .exerciseList [data-curriculum-item=exercise] > div { font-size:inherit; line-height:inherit; color:inherit; }
+.editorial [data-curriculum-chip=exercise] { background:transparent; border-radius:0; color:#326b36; font:inherit; font-size:12px; font-weight:600; padding-inline:.4rem; min-width:0; }
+.editorial [data-curriculum-chip=exercise]:hover { text-decoration:underline; background:transparent; color:#326b36; }
+:global(.dark) .editorial .exerciseList > li + li { border-color:#3c4a42; }
+:global(.dark) .editorial .exerciseList [data-curriculum-item=exercise] { color:#cbd5e1; }
+:global(.dark) .editorial .exerciseList [data-curriculum-item=exercise]:hover, :global(.dark) .editorial .exerciseList [data-curriculum-item=exercise] > span:first-child, :global(.dark) .editorial [data-curriculum-chip=exercise] { color:#c2e6b5; }

@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import chapterHeroManifest from "@/components/dashboard/chapter-hero-manifest.json";
+import styles from "./PublicStemCurriculum.module.css";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import katex from "katex";
 import {
@@ -325,6 +328,7 @@ export default function AcademySubjectIndexClient({
   }, [allModules, moduleFilter, rawActiveView]);
 
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
+  const [openEditorialLesson, setOpenEditorialLesson] = useState<string | null>(null);
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
   const [expandedExamples, setExpandedExamples] = useState<Record<string, boolean>>({});
   const [expandedExercise, setExpandedExercise] = useState<Record<string, boolean>>({});
@@ -398,6 +402,12 @@ export default function AcademySubjectIndexClient({
   const isAnswersAppendix = (m: CourseIndexModule) => grade === "10th" && subjectSlug === "math" && m.lessons.some(l => l.href === "/academy/10th/math/answers/answers");
   const chapterCount = modules.filter(m => !isAnswersAppendix(m)).length;
   const activeModule = modules[activeModuleIdx] || modules[0];
+  // Public numbered STEM books only; unrelated subjects and non-curriculum views remain unchanged.
+  const redesignedCurriculum = /^(9|10|11|12)th$/.test(grade) && ["physics", "math", "computer"].includes(subjectSlug) && rawActiveView === "theory" && baseHref === `/academy/${grade}/${subjectSlug}` && modules.some(module => module.lessons.length > 0);
+  const chapterSlug = activeModule?.lessons[0]?.href.split("/")[4];
+  const chapterArt = redesignedCurriculum && chapterSlug
+    ? (chapterHeroManifest as Record<string, { src: string; alt: string }>)[`${grade}/${subjectSlug}/${chapterSlug}`]
+    : undefined;
   const boardGrade = /^(9|10|11|12)th$/.test(grade);
   const showChapterLinks = boardGrade && ["math", "physics", "computer"].includes(subjectSlug);
   const subjectHeadline = boardGrade ? `${subjectKicker} ${subjectTitle.replace(/\s*\(Class \d+\)$/, "")}` : subjectKicker;
@@ -738,7 +748,7 @@ export default function AcademySubjectIndexClient({
               </div>
             ) : (
               /* Two-Column Chapter & Lesson Explorer (Python Page Style) */
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-0 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-0 items-stretch" data-public-stem-curriculum={redesignedCurriculum ? `${grade}/${subjectSlug}` : undefined}>
                 {/* Left Chapter Selector (Matching Card Shell) */}
                 <div className="lg:col-span-4 h-full min-h-0">
                   <div className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs">
@@ -762,18 +772,13 @@ export default function AcademySubjectIndexClient({
                       {modules.map((m, idx) => {
                         const isActive = idx === activeModuleIdx;
                         const appendix = isAnswersAppendix(m);
-                        return (
-                          <div key={idx} className="flex items-stretch gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setActiveModuleIdx(idx)}
-                            className={`min-w-0 flex-1 text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
+                        const chapterClass = `min-w-0 flex-1 text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
                               isActive
                                 ? "bg-[#0F172A] dark:bg-[#181818] border-[#0F172A] dark:border-[#333333] text-white shadow-sm"
                                 : "bg-slate-50/70 dark:bg-[#121212] border-slate-200/70 dark:border-[#1F1F1F] hover:bg-slate-100/80 dark:hover:bg-[#181818] hover:border-slate-300 dark:hover:border-[#2A2A2A] text-slate-700 dark:text-slate-300"
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-2">
+                            }`;
+                        const chapterLabel = (<>
+<div className="flex items-center justify-between gap-2">
                               <span
                                 className={`font-mono text-xs font-bold uppercase tracking-wider ${
                                   isActive ? "text-[#00D2B4]" : "text-slate-400 dark:text-slate-500"
@@ -796,8 +801,20 @@ export default function AcademySubjectIndexClient({
                             >
                               {m.title}
                             </h4>
-                          </button>
-                          {showChapterLinks && m.lessons[0]?.href && (
+                        </>);
+                        return (
+                          <div key={idx} className="flex items-stretch gap-1.5">
+                          {redesignedCurriculum && m.lessons[0]?.href ? (
+                            <Link href={m.lessons[0].href} prefetch={false} className={chapterClass} aria-current={isActive ? "true" : undefined}
+                              title={`Show Chapter ${m.numberLabel}: ${m.title}. Open in new tab to read directly.`}
+                              onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); setActiveModuleIdx(idx); setOpenEditorialLesson(null); } }}
+                              onKeyDown={(event) => { if (event.key === " ") { event.preventDefault(); setActiveModuleIdx(idx); setOpenEditorialLesson(null); } }}>
+                              {chapterLabel}
+                            </Link>
+                          ) : (
+                            <button type="button" onClick={() => setActiveModuleIdx(idx)} className={chapterClass}>{chapterLabel}</button>
+                          )}
+                          {!redesignedCurriculum && showChapterLinks && m.lessons[0]?.href && (
                             <Link
                               href={m.lessons[0].href}
                               prefetch={false}
@@ -819,18 +836,20 @@ export default function AcademySubjectIndexClient({
                 {/* Right Lessons List (Python Page Clean Editorial divide-y Design) */}
                 <div className="lg:col-span-8 h-full min-h-0">
                   {activeModule ? (
-                    <div className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 lg:p-6 shadow-2xs">
+                    <div className={`h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 lg:p-6 shadow-2xs ${redesignedCurriculum ? `${styles.contentSurface} ${styles.editorial}` : ""}`} data-public-stem-content={redesignedCurriculum ? "true" : undefined}>
                       {/* Active Chapter Header */}
-                      <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                        <div>
+                      <div className={`shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 ${redesignedCurriculum ? styles.chapterIntro : ""}`}>
+                        <div className="min-w-0">
+                          {redesignedCurriculum && <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-teal-700 dark:text-[#00D2B4]">{subjectKicker} {subjectTitle.replace(/\s*\(Class \d+\)$/, "")} · {isAnswersAppendix(activeModule) ? "Answers appendix" : `Chapter ${activeModule.numberLabel}`}</p>}
                           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                             {activeModule.title}
                           </h2>
                           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
                             {activeModule.lessons.length}{" "}
-                            {activeModule.lessons.length === 1 ? "Lesson" : "Lessons"} • {isAnswersAppendix(activeModule) ? "Answers appendix" : `Chapter ${activeModule.numberLabel}`}
+                            {activeModule.lessons.length === 1 ? "Lesson" : "Lessons"}{redesignedCurriculum ? "" : ` • ${isAnswersAppendix(activeModule) ? "Answers appendix" : `Chapter ${activeModule.numberLabel}`}`}
                           </p>
                         </div>
+                        {chapterArt && <Image src={chapterArt.src.replace("/dashboard-chapters/", "/curriculum-chapters/")} alt={chapterArt.alt} width={1200} height={subjectSlug === "math" ? 253 : 340} loading="lazy" unoptimized className={styles.chapterArt} />}
                       </div>
 
                       {activeModule.lessons.length === 0 ? (
@@ -838,21 +857,35 @@ export default function AcademySubjectIndexClient({
                           {copy.emptyMessage || "No lessons available yet in this chapter."}
                         </div>
                       ) : (
-                        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-2 scrollbar-thin divide-y divide-slate-200/80 dark:divide-[#1F1F1F]">
+                        <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain pr-2 scrollbar-thin divide-y divide-slate-200/80 dark:divide-[#1F1F1F] ${redesignedCurriculum ? styles.lessonList : ""}`}>
                           {activeModule.lessons.map((lesson, lIdx) => {
                             const numStr = String(lIdx + 1).padStart(2, "0");
                             const isDone = isLessonDone(lesson.href);
                             const vKey = videoKeyFromHref(lesson.href);
                             const hasVideo = Boolean(String(videos?.videos?.[vKey]?.youtubeId ?? "").trim());
+                            const accordion = redesignedCurriculum;
+                            const lessonExpanded = openEditorialLesson === lesson.href;
+                            const detailId = `curriculum-lesson-${activeModuleIdx}-${lIdx}`;
+                            const detailCounts = [lesson.subtopics?.length ? `${lesson.subtopics.length} ${lesson.subtopics.length === 1 ? "topic" : "topics"}` : "", lesson.exampleCount ? `${lesson.exampleCount} ${lesson.exampleCount === 1 ? "example" : "examples"}` : "", lesson.questionCount ? `${lesson.questionCount} ${lesson.questionCount === 1 ? "question" : "questions"}` : ""].filter(Boolean).join(" · ");
                             return (
                               <div
                                 key={lesson.href || lIdx}
-                                className={`py-3.5 px-3 sm:px-4 transition-all rounded-lg ${
+                                className={`${redesignedCurriculum ? styles.lessonCard : ""} py-3.5 px-3 sm:px-4 transition-all rounded-lg ${
                                   isDone
                                     ? "hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20"
                                     : "hover:bg-slate-100/60 dark:hover:bg-[#141414]"
                                 }`}
                               >
+                                {accordion ? (
+                                  <button type="button" className={styles.lessonHeader} aria-expanded={lessonExpanded} aria-controls={detailId} onClick={() => setOpenEditorialLesson(lessonExpanded ? null : lesson.href)}>
+                                    <span className="min-w-0 flex-1 text-left">
+                                      <span className={styles.lessonTitle}>{lesson.title}</span>
+                                      {detailCounts && <span className={styles.lessonCounts}>{detailCounts}</span>}
+                                    </span>
+                                    {hasVideo && <span className={styles.lessonStatus}>Video</span>}
+                                    <span className={styles.lessonDisclosure}><span>{lessonExpanded ? "Collapse" : "Expand"}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" className={lessonExpanded ? "rotate-180" : ""}><path d="m6 9 6 6 6-6"/></svg></span>
+                                  </button>
+                                ) : (
                                 <div className="flex items-center justify-between gap-3">
                                   <Link
                                     href={lesson.href}
@@ -905,13 +938,15 @@ export default function AcademySubjectIndexClient({
                                       className="group/arrow flex items-center p-1"
                                       title="Open lesson"
                                     >
-                                      <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-lg transition-transform group-hover/arrow:translate-x-1.5 group-hover/arrow:text-[#0F172A] dark:group-hover/arrow:text-white">
-                                        arrow_forward
-                                      </span>
+                                      <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-lg transition-transform group-hover/arrow:translate-x-1.5 group-hover/arrow:text-[#0F172A] dark:group-hover/arrow:text-white">arrow_forward</span>
                                     </Link>
                                   </div>
                                 </div>
 
+
+                                )}
+                                <div id={accordion ? detailId : undefined} hidden={accordion && !lessonExpanded} className={accordion ? styles.lessonDetails : "contents"}>
+                                {accordion && <Link href={lesson.href} prefetch={false} className={styles.readLesson}>Read Lesson <span aria-hidden="true">→</span></Link>}
                                 {(() => {
                                   const subtopics = lesson.subtopics || [];
                                   const hasExamples =
@@ -949,37 +984,17 @@ export default function AcademySubjectIndexClient({
                                     );
                                   };
 
-                                  return (
-                                    <>
-                                      {subtopics.length > 0 && (
-                                        <div className="mt-3 ml-8 sm:ml-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
-                                          <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
-                                            {col1.map((sub, idx) => renderSubItem(sub, idx))}
-                                          </div>
-                                          {col2.length > 0 && (
-                                            <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
-                                              {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
-                                            </div>
-                                          )}
-                                        </div>
-                                      )}
-
-                                      {/* Dedicated Footer Strip: Worked Examples & Textbook Practice */}
-                                      {(hasExamples || hasExercise) && (
-                                        <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-[#1E1E1E] ml-8 sm:ml-9">
-                                          <div className="rounded-xl bg-slate-50/80 dark:bg-[#141414] border border-slate-200/60 dark:border-[#222222] p-2 sm:px-3 flex flex-wrap items-center justify-between gap-2.5">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                              {/* Worked Examples Pill Button */}
-                                              {hasExamples && (
+                                  const exampleControl = hasExamples && (
                                                 <button
                                                   type="button"
                                                   onClick={() => toggleExamples(lesson.href)}
+                                                  data-curriculum-action={redesignedCurriculum ? "example" : undefined}
                                                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                                                     expandedExamples[lesson.href]
                                                       ? "bg-amber-500 text-white shadow-xs"
                                                       : "bg-white dark:bg-[#1A1A1A] text-slate-700 dark:text-neutral-300 border border-slate-200 dark:border-[#2C2C2C] hover:border-amber-400 dark:hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300"
                                                   }`}
-                                                  aria-expanded={expandedExamples[lesson.href]}
+                                                  aria-expanded={!!expandedExamples[lesson.href]} aria-controls={redesignedCurriculum ? `${detailId}-examples` : undefined}
                                                 >
                                                   <span className={`material-symbols-outlined text-[15px] ${expandedExamples[lesson.href] ? "text-white" : "text-amber-500"}`}>
                                                     lightbulb
@@ -995,19 +1010,18 @@ export default function AcademySubjectIndexClient({
                                                     expand_more
                                                   </span>
                                                 </button>
-                                              )}
-
-                                              {/* Textbook Exercise Pill Button */}
-                                              {hasExercise && (
+                                              );
+                                  const exerciseControl = hasExercise && (
                                                 <button
                                                   type="button"
                                                   onClick={() => toggleExercise(lesson.href)}
+                                                  data-curriculum-action={redesignedCurriculum ? "exercise" : undefined}
                                                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                                                     expandedExercise[lesson.href]
                                                       ? "bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] shadow-xs"
                                                       : "bg-white dark:bg-[#1A1A1A] text-slate-700 dark:text-neutral-300 border border-slate-200 dark:border-[#2C2C2C] hover:border-teal-400 dark:hover:border-[#00D2B4]/50 hover:text-teal-700 dark:hover:text-[#00D2B4]"
                                                   }`}
-                                                  aria-expanded={expandedExercise[lesson.href]}
+                                                  aria-expanded={!!expandedExercise[lesson.href]} aria-controls={redesignedCurriculum ? `${detailId}-exercise` : undefined}
                                                 >
                                                   <span className={`material-symbols-outlined text-[15px] ${expandedExercise[lesson.href] ? "text-white dark:text-[#0F172A]" : "text-teal-600 dark:text-[#00D2B4]"}`}>
                                                     assignment
@@ -1023,11 +1037,8 @@ export default function AcademySubjectIndexClient({
                                                     expand_more
                                                   </span>
                                                 </button>
-                                              )}
-                                            </div>
-
-                                            {/* Quick Direct Link on Right */}
-                                            {hasExercise && (
+                                              );
+                                  const solverLink = hasExercise && (
                                               <Link
                                                 href={`${lesson.href}?tab=exercise`}
                                                 prefetch={false}
@@ -1038,12 +1049,10 @@ export default function AcademySubjectIndexClient({
                                                   arrow_forward
                                                 </span>
                                               </Link>
-                                            )}
-                                          </div>
-
-                                          {/* Expanded Examples Drawer */}
-                                          {expandedExamples[lesson.href] && hasExamples && (
-                                            <div className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-amber-400/40 dark:border-amber-500/30 shadow-xs space-y-2.5 animate-in fade-in-50 duration-150">
+                                            );
+                                  const ExampleList = redesignedCurriculum ? "ul" : "div";
+                                  const exampleDrawer = hasExamples && (redesignedCurriculum || expandedExamples[lesson.href]) && (
+                                            <div id={redesignedCurriculum ? `${detailId}-examples` : undefined} hidden={redesignedCurriculum && !expandedExamples[lesson.href]} data-curriculum-drawer={redesignedCurriculum ? "example" : undefined} className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-amber-400/40 dark:border-amber-500/30 shadow-xs space-y-2.5 animate-in fade-in-50 duration-150">
                                               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
                                                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                   <span className="material-symbols-outlined text-amber-500 text-sm">menu_book</span>
@@ -1058,11 +1067,13 @@ export default function AcademySubjectIndexClient({
                                                   <span className="material-symbols-outlined text-[11px]">open_in_new</span>
                                                 </Link>
                                               </div>
-                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
+                                              <ExampleList className={redesignedCurriculum ? styles.exampleList : "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin"}>
                                                 {lesson.examples && lesson.examples.length > 0 ? (
-                                                  lesson.examples.map((ex, exIdx) => (
-                                                    <Link
-                                                      key={`${lesson.href}-ex-${ex.id}-${exIdx}`}
+                                                  lesson.examples.map((ex, exIdx) => {
+                                                    const exampleKey = `${lesson.href}-ex-${ex.id}-${exIdx}`;
+                                                    const exampleLink = <Link
+                                                      key={exampleKey}
+                                                      data-curriculum-item={redesignedCurriculum ? "example" : undefined}
                                                       href={`${lesson.href}?tab=examples#${ex.id}`}
                                                       prefetch={false}
                                                       className="group/ex flex items-start gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-[#181818] border border-slate-100 dark:border-[#242424] hover:border-amber-400/50 hover:bg-amber-50/30 dark:hover:bg-amber-950/20 transition-all text-xs text-slate-700 dark:text-neutral-300"
@@ -1073,24 +1084,20 @@ export default function AcademySubjectIndexClient({
                                                       <span className="leading-snug line-clamp-2">
                                                         {renderMathText(ex.title || ex.label)}
                                                       </span>
-                                                    </Link>
-                                                  ))
+                                                    </Link>;
+                                                    return redesignedCurriculum ? <li key={exampleKey}>{exampleLink}</li> : exampleLink;
+                                                  })
+                                                ) : (redesignedCurriculum ? (
+                                                  <li><Link href={`${lesson.href}?tab=examples`} prefetch={false} className="text-sm text-slate-600 hover:underline">Explore worked examples walkthrough</Link></li>
                                                 ) : (
-                                                  <Link
-                                                    href={`${lesson.href}?tab=examples`}
-                                                    prefetch={false}
-                                                    className="text-xs text-slate-500 hover:underline"
-                                                  >
-                                                    Explore worked examples walkthrough
-                                                  </Link>
-                                                )}
-                                              </div>
+                                                  <Link href={`${lesson.href}?tab=examples`} prefetch={false} className="text-xs text-slate-500 hover:underline">Explore worked examples walkthrough</Link>
+                                                ))}
+                                              </ExampleList>
                                             </div>
-                                          )}
-
-                                          {/* Expanded Exercise Drawer */}
-                                          {expandedExercise[lesson.href] && hasExercise && (
-                                            <div className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-slate-200/90 dark:border-[#282828] shadow-xs space-y-3 animate-in fade-in-50 duration-150">
+                                          );
+                                  const ExerciseList = redesignedCurriculum ? "ul" : "div";
+                                  const exerciseDrawer = hasExercise && (redesignedCurriculum || expandedExercise[lesson.href]) && (
+                                            <div id={redesignedCurriculum ? `${detailId}-exercise` : undefined} hidden={redesignedCurriculum && !expandedExercise[lesson.href]} data-curriculum-drawer={redesignedCurriculum ? "exercise" : undefined} className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-slate-200/90 dark:border-[#282828] shadow-xs space-y-3 animate-in fade-in-50 duration-150">
                                               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
                                                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                   <span className="material-symbols-outlined text-teal-600 dark:text-[#00D2B4] text-sm">quiz</span>
@@ -1116,6 +1123,7 @@ export default function AcademySubjectIndexClient({
                                                     {lesson.questions.map((q, qIdx) => (
                                                       <Link
                                                         key={`${lesson.href}-chip-${q.number}-${qIdx}`}
+                                                        data-curriculum-chip={redesignedCurriculum ? "exercise" : undefined}
                                                         href={`${lesson.href}?tab=exercise&q=${q.number}`}
                                                         prefetch={false}
                                                         className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-md font-mono text-xs font-medium bg-slate-100 dark:bg-[#1E1E1E] text-slate-700 dark:text-slate-300 hover:bg-[#0F172A] hover:text-white dark:hover:bg-[#00D2B4] dark:hover:text-black transition-colors"
@@ -1129,11 +1137,13 @@ export default function AcademySubjectIndexClient({
                                               )}
 
                                               {/* Question List */}
-                                              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1 scrollbar-thin divide-y divide-slate-100 dark:divide-[#1C1C1C]">
+                                              <ExerciseList className={redesignedCurriculum ? styles.exerciseList : "space-y-1.5 max-h-64 overflow-y-auto pr-1 scrollbar-thin divide-y divide-slate-100 dark:divide-[#1C1C1C]"}>
                                                 {lesson.questions && lesson.questions.length > 0 ? (
-                                                  lesson.questions.map((q, qIdx) => (
-                                                    <Link
-                                                      key={`${lesson.href}-q-${q.number}-${qIdx}`}
+                                                  lesson.questions.map((q, qIdx) => {
+                                                    const questionKey = `${lesson.href}-q-${q.number}-${qIdx}`;
+                                                    const questionLink = <Link
+                                                      key={questionKey}
+                                                      data-curriculum-item={redesignedCurriculum ? "exercise" : undefined}
                                                       href={`${lesson.href}?tab=exercise&q=${q.number}`}
                                                       prefetch={false}
                                                       className="group/q flex items-start gap-2.5 pt-2 pb-1.5 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-[#161616] transition-colors"
@@ -1144,28 +1154,59 @@ export default function AcademySubjectIndexClient({
                                                       <div className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed min-w-0 flex-1">
                                                         {renderMathText(q.statement)}
                                                       </div>
-                                                      <span className="material-symbols-outlined text-[13px] text-slate-300 dark:text-neutral-600 group-hover/q:text-teal-600 dark:group-hover/q:text-[#00D2B4] group-hover/q:translate-x-0.5 transition-all shrink-0 mt-0.5">
-                                                        arrow_forward
-                                                      </span>
-                                                    </Link>
-                                                  ))
+                                                      {!redesignedCurriculum && <span className="material-symbols-outlined text-[13px] text-slate-300 dark:text-neutral-600 group-hover/q:text-teal-600 dark:group-hover/q:text-[#00D2B4] group-hover/q:translate-x-0.5 transition-all shrink-0 mt-0.5">arrow_forward</span>}
+                                                    </Link>;
+                                                    return redesignedCurriculum ? <li key={questionKey}>{questionLink}</li> : questionLink;
+                                                  })
+                                                ) : (redesignedCurriculum ? (
+                                                  <li><Link href={`${lesson.href}?tab=exercise`} prefetch={false} className="text-sm text-slate-600 hover:underline">Solve textbook exercise</Link></li>
                                                 ) : (
-                                                  <Link
-                                                    href={`${lesson.href}?tab=exercise`}
-                                                    prefetch={false}
-                                                    className="text-xs text-slate-500 hover:underline"
-                                                  >
-                                                    Solve textbook exercise
-                                                  </Link>
-                                                )}
-                                              </div>
+                                                  <Link href={`${lesson.href}?tab=exercise`} prefetch={false} className="text-xs text-slate-500 hover:underline">Solve textbook exercise</Link>
+                                                ))}
+                                              </ExerciseList>
                                             </div>
+                                          );
+                                  return (
+                                    <>
+                                      {subtopics.length > 0 && (
+                                        <div className={`mt-3 ml-8 sm:ml-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 ${redesignedCurriculum ? styles.subtopicGroup : ""}`}>
+                                          {redesignedCurriculum && <p className="col-span-full mb-1 text-[11px] uppercase tracking-widest font-bold text-slate-500 dark:text-slate-400">Topics in this lesson</p>}
+                                          <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
+                                            {col1.map((sub, idx) => renderSubItem(sub, idx))}
+                                          </div>
+                                          {col2.length > 0 && (
+                                            <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
+                                              {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+
+                                      {/* Dedicated Footer Strip: Worked Examples & Textbook Practice */}
+                                      {(hasExamples || hasExercise) && (
+                                        <div className={`mt-3.5 pt-3 border-t border-slate-100 dark:border-[#1E1E1E] ml-8 sm:ml-9 ${redesignedCurriculum ? styles.practiceGroup : ""}`}>
+                                          {redesignedCurriculum && <p className="mb-2 text-[11px] uppercase tracking-widest font-bold text-slate-500 dark:text-slate-400">Examples & practice</p>}
+                                          {redesignedCurriculum ? (
+                                            <div className={styles.controls}>
+                                              {hasExamples && <div className={styles.actionGroup}>{exampleControl}{exampleDrawer}</div>}
+                                              {hasExercise && <div className={styles.actionGroup}>{exerciseControl}{exerciseDrawer}</div>}
+                                              {solverLink}
+                                            </div>
+                                          ) : (
+                                            <>
+                                              <div className="rounded-xl bg-slate-50/80 dark:bg-[#141414] border border-slate-200/60 dark:border-[#222222] p-2 sm:px-3 flex flex-wrap items-center justify-between gap-2.5">
+                                                <div className="flex flex-wrap items-center gap-2">{exampleControl}{exerciseControl}</div>
+                                                {solverLink}
+                                              </div>
+                                              {exampleDrawer}{exerciseDrawer}
+                                            </>
                                           )}
                                         </div>
                                       )}
                                     </>
                                   );
                                 })()}
+                                </div>
                               </div>
                             );
                           })}
