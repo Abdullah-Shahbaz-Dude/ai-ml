@@ -1053,11 +1053,11 @@ export default function AcademySubjectIndexClient({
                                   const ExampleList = redesignedCurriculum ? "ul" : "div";
                                   const exampleDrawer = hasExamples && (redesignedCurriculum || expandedExamples[lesson.href]) && (
                                             <div id={redesignedCurriculum ? `${detailId}-examples` : undefined} hidden={redesignedCurriculum && !expandedExamples[lesson.href]} data-curriculum-drawer={redesignedCurriculum ? "example" : undefined} className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-amber-400/40 dark:border-amber-500/30 shadow-xs space-y-2.5 animate-in fade-in-50 duration-150">
-                                              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
-                                                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                              <div className={`flex items-center ${redesignedCurriculum ? "justify-end" : "justify-between"} pb-2 border-b border-slate-100 dark:border-[#202020]`}>
+                                                {!redesignedCurriculum && <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                   <span className="material-symbols-outlined text-amber-500 text-sm">menu_book</span>
                                                   Worked Examples Walkthrough
-                                                </span>
+                                                </span>}
                                                 <Link
                                                   href={`${lesson.href}?tab=examples`}
                                                   prefetch={false}
@@ -1098,7 +1098,7 @@ export default function AcademySubjectIndexClient({
                                   const ExerciseList = redesignedCurriculum ? "ul" : "div";
                                   const exerciseDrawer = hasExercise && (redesignedCurriculum || expandedExercise[lesson.href]) && (
                                             <div id={redesignedCurriculum ? `${detailId}-exercise` : undefined} hidden={redesignedCurriculum && !expandedExercise[lesson.href]} data-curriculum-drawer={redesignedCurriculum ? "exercise" : undefined} className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-slate-200/90 dark:border-[#282828] shadow-xs space-y-3 animate-in fade-in-50 duration-150">
-                                              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
+                                              {!redesignedCurriculum && <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
                                                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                   <span className="material-symbols-outlined text-teal-600 dark:text-[#00D2B4] text-sm">quiz</span>
                                                   {lesson.exerciseTitle || "Textbook Exercise"} Questions
@@ -1111,7 +1111,7 @@ export default function AcademySubjectIndexClient({
                                                   <span>Launch interactive solver</span>
                                                   <span className="material-symbols-outlined text-[11px]">arrow_forward</span>
                                                 </Link>}
-                                              </div>
+                                              </div>}
 
                                               {/* Legacy views keep the original quick-jump controls; the approved public list already has direct numbered links. */}
                                               {!redesignedCurriculum && lesson.questions && lesson.questions.length > 0 && (
