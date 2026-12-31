@@ -97,25 +97,25 @@ export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref, d
   const paperDescription = `Class ${paper.grade} · ${paper.timeMinutes} minutes · ${paper.totalMarks} marks${paper.objectiveMinutes ? ` · Objective ${paper.objectiveMinutes} min + written ${paper.timeMinutes - paper.objectiveMinutes} min` : ""}`;
   return <>
     {dashboardBackHref && <DashboardToolHeading inFlow title={paper.title} description={paperDescription} actions={state === "idle" || state === "results" ? <Link href={dashboardBackHref} prefetch={false} className={secondary}>← Back to papers</Link> : undefined} />}
-    <header className={panel}>
-      <p className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Original practice paper · Punjab BISE · {paper.year}</p>
+    <header className={dashboardBackHref ? panel : "rounded-lg bg-[#0F172A] p-5 text-white sm:p-7"}>
+      <p className={dashboardBackHref ? "text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300" : "text-xs font-semibold uppercase tracking-wider text-[#00D2B4]"}>Original practice paper · Punjab BISE · {paper.year}</p>
       {!dashboardBackHref && <>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{paper.title}</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{paperDescription}</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{paper.title}</h1>
+        <p className="mt-2 text-sm font-semibold text-[#00D2B4]">{paperDescription}</p>
       </>}
       {dashboardBackHref && state === "running" && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Keep this page open until you finish; leaving during an attempt will discard its unsaved answers.</p>}
-      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Independently authored by Theory of Intelligence for revision, not an official board paper or predicted questions. <a className="underline text-teal-700 dark:text-teal-300" href={paper.patternSource.url} target="_blank" rel="noreferrer">{paper.patternSource.title}</a> (pattern checked {paper.patternSource.verifiedDate}).</p>
+      <p className={dashboardBackHref ? "mt-3 text-sm text-slate-600 dark:text-slate-300" : "mt-3 max-w-4xl text-sm leading-relaxed text-slate-300"}>Independently authored by Theory of Intelligence for revision, not an official board paper or predicted questions. <a className={dashboardBackHref ? "underline text-teal-700 dark:text-teal-300" : "underline text-[#00D2B4]"} href={paper.patternSource.url} target="_blank" rel="noreferrer">{paper.patternSource.title}</a> (pattern checked {paper.patternSource.verifiedDate}).</p>
       {state === "idle" && <div className="mt-4 flex flex-wrap gap-2">
-        <a href={paperPdfHref} download className={secondary}>Download question paper (PDF)</a>
-        <a href={keyPdfHref} download className={secondary}>Separate worked marking key (PDF)</a>
+        <a href={paperPdfHref} download className={dashboardBackHref ? secondary : "rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100"}>Download question paper (PDF)</a>
+        <a href={keyPdfHref} download className={dashboardBackHref ? secondary : "rounded-md border border-slate-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"}>Separate worked marking key (PDF)</a>
       </div>}
     </header>
 
-    {state === "idle" && <section className={panel}>
+    {state === "idle" && <section className={dashboardBackHref ? panel : "rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#171b23] sm:p-6"}>
       <h2 className="text-xl font-bold">Instructions</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">{paper.instructions.map((line, i) => <li key={i}>{renderMockMath(line)}</li>)}</ul>
       <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">The timer runs in this browser. {paper.objectiveMinutes ? "The objective section is timed separately; once time expires or you continue, its answers lock and the written timer begins. " : "One continuous timer covers the whole paper; move between objective and written questions at your own pace. "}Multiple-choice answers are marked automatically; written answers are self-marked with the worked rubric after finishing. No AI grading is used.</p>
-      <button type="button" onClick={start} className={primary + " mt-5"}>Start timed mock</button>
+      <button type="button" onClick={start} className={dashboardBackHref ? primary + " mt-5" : "mt-5 rounded-md bg-[#0F172A] px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"}>Start timed mock</button>
     </section>}
 
     {(state === "running" || state === "submitting" || state === "failed") && <>

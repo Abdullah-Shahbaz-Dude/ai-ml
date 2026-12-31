@@ -29,7 +29,7 @@ export default async function AuthoredMockPage({ params }: { params: Promise<{ s
   const { paper, paperPdfHref, keyPdfHref } = record;
   // Intentionally pass only the validated question projection, never the marking-key JSON.
   return <main className="min-h-screen bg-[#f7f9fb] px-4 py-8 text-slate-900 dark:bg-slate-950 dark:text-slate-100 sm:px-6">
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-5">
       <Link href={MOCK_PAPERS_PATH} className="text-sm font-semibold text-teal-700 dark:text-teal-300">← All original mock papers</Link>
       {paper.publicationStatus === "draft" && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">Private draft preview · not published</p>}
       <AuthoredMockSession paper={paper} paperPdfHref={paperPdfHref} keyPdfHref={keyPdfHref} />
