@@ -1,6 +1,7 @@
 import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 import type { Metadata } from "next";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
+import { getAcademyBookConceptIndex } from "@/lib/content/academyBookConcepts";
 import { getPublishedAcademyBooks } from "@/lib/content/academyPublishedBooks";
 import { generateAcademyGradeShortcutParams } from "@/lib/content/academyRouteIndex";
 import { getAcademySubjectModules } from "@/lib/content/academy";
@@ -35,7 +36,8 @@ export default async function AcademyMathPage({ params }: Props) {
 
   const videos = getAcademyVideos(grade, "math");
   const extrasAll = getAcademyExtrasAll(grade, "math");
-  const concepts = await getSubjectConcepts("math");
+  const bookConceptIndex = await getAcademyBookConceptIndex(grade, "math", allModules);
+  const concepts = bookConceptIndex ? null : await getSubjectConcepts("math");
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "math");
 
@@ -48,6 +50,7 @@ export default async function AcademyMathPage({ params }: Props) {
       subjectKicker={kicker}
       subjectTitle={title}
       heroLine={heroLine}
+      bookConceptIndex={bookConceptIndex}
       allModules={allModules}
       moduleFilter="math"
       videos={videos}

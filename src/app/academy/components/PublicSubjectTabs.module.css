@@ -160,3 +160,25 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 .syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{font-size:16px;text-align:left;min-height:0;padding:5px 10px;}
 :global(.dark) .roadmapNodes:not([hidden]){border-color:#303743;}
 @media(max-width:639px){.roadmapChapterToggle .roadmapTitle{font-size:15px;}.roadmapChapterToggle{gap:7px;}.roadmapNodes:not([hidden]){padding:10px 0 0;}.syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{font-size:15px;}.roadmapArt{width:min(30%,100px);}}
+.bookConceptFilters{background:white;border:1px solid #e2e8f0;border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;}
+.bookConceptFilters label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#475569;}
+.bookConceptFilters input,.bookConceptFilters select{border:1px solid #cbd5e1;border-radius:6px;padding:9px 10px;color:#0f172a;background:white;font-size:14px;min-width:0;}
+.conceptLetters{grid-column:1/-1;display:flex;gap:3px;flex-wrap:wrap;}
+.conceptLetters button{font-size:13px;padding:5px 8px;border-radius:5px;color:#475569;cursor:pointer;}
+.conceptLetters button[aria-pressed=true]{background:#0f172a;color:white;}
+.conceptLetters button:disabled{opacity:.35;cursor:default;}
+.bookConceptRow{padding:14px 18px;border-bottom:1px solid #e2e8f0;min-width:0;}
+.bookConceptRow:last-child{border-bottom:0;}
+.bookConceptRow h4,.bookConceptRow summary strong{font-size:16px;font-weight:700;color:inherit;}
+.bookConceptRow p,.bookConceptRow summary span{font-size:13px;color:#64748b;margin:4px 0;line-height:1.45;}
+.bookConceptRow summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.conceptLinkList{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:7px;}
+.conceptLinkList a{color:#0f766e;font-size:14px;line-height:1.4;text-decoration:none;}
+.conceptLinkList a:hover{text-decoration:underline;}
+.moreConcepts{display:block;margin:14px auto;padding:10px 18px;border-radius:6px;background:#0f172a;color:white;font-size:14px;cursor:pointer;}
+.bookConceptFilters :focus-visible,.conceptLinkList a:focus-visible,.moreConcepts:focus-visible,.bookConceptRow summary:focus-visible{outline:2px solid #0f766e;outline-offset:2px;}
+:global(.dark) .bookConceptFilters,:global(.dark) .bookConceptFilters input,:global(.dark) .bookConceptFilters select{background:#171b23;border-color:#303743;color:#e2e8f0;}
+:global(.dark) .bookConceptFilters label,:global(.dark) .bookConceptRow p,:global(.dark) .bookConceptRow summary span,:global(.dark) .conceptLetters button{color:#cbd5e1;}
+:global(.dark) .bookConceptRow{border-color:#303743;}
+:global(.dark) .conceptLinkList a{color:#94d8bf;}
+@media(max-width:639px){.bookConceptFilters{grid-template-columns:1fr;padding:12px 14px;}.bookConceptRow{padding:12px 14px;}}

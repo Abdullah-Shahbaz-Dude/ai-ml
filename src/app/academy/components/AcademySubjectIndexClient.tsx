@@ -28,6 +28,8 @@ import CourseSyllabusView from "../../ai-ml/components/CourseSyllabusView";
 import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import AcademyLecturesView from "./AcademyLecturesView";
 import type { SubjectConcept } from "@/lib/content/concepts";
+import BookConceptIndexView from "./BookConceptIndexView";
+import type { BookConceptIndex } from "@/lib/content/academyBookConceptIndex";
 import ConceptBookIndexView from "./ConceptBookIndexView";
 
 export type CourseIndexLesson = {
@@ -72,6 +74,7 @@ type Props = {
   videos?: AcademyVideosFile | null;
   extrasAll?: Partial<Record<CourseExtraKind, CourseExtrasFile | null>>;
   concepts?: SubjectConcept[] | null;
+  bookConceptIndex?: BookConceptIndex;
   /** Overrides the default `/academy/{grade}/{subject}` index URL. */
   baseHref?: string;
   /** Overrides the "{GRADE} • RIGOROUS CURRICULUM." hero line. */
@@ -221,6 +224,7 @@ export default function AcademySubjectIndexClient({
   videos = null,
   extrasAll,
   concepts = null,
+  bookConceptIndex,
   baseHref = `/academy/${grade}/${subjectSlug}`,
   heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
   subjectTabs,
@@ -730,13 +734,13 @@ export default function AcademySubjectIndexClient({
             {/* TAB CONTENT: CONCEPTS, SYLLABUS, LECTURES, EXTRAS, OR CHAPTER VIEW */}
             {showConcepts ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
-                <ConceptBookIndexView
+                {bookConceptIndex ? <BookConceptIndexView subjectTitle={subjectTitle} modules={allModules} index={bookConceptIndex} /> : <ConceptBookIndexView
                   compactPublic={Boolean(currentPublicBook)}
                   subjectTitle={subjectTitle}
                   subjectSlug={subjectSlug}
                   concepts={concepts || []}
                   baseHref={baseHref}
-                />
+                />}
               </div>
             ) : showExtras && extrasKind ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
