@@ -1792,7 +1792,7 @@ export default function Header() {
             title="Launch TOI "
           >
             <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[#0F172A] group-hover:rotate-12 transition-transform" />
-            <span className="hidden sm:inline">Ask TOI</span>
+            <span className="hidden md:inline">Ask TOI</span>
           </Link>
 
           {/* Account area: Dashboard is available only after session verification. */}
@@ -1806,7 +1806,7 @@ export default function Header() {
                 title={`Dashboard · ${user.name}`}
               >
                 <LayoutDashboard aria-hidden="true" className="h-4 w-4 shrink-0 text-[#00D2B4]" />
-                <span className="hidden sm:inline">Dashboard</span>
+                <span className="hidden md:inline">Dashboard</span>
               </Link>
               <button
                 type="button"
