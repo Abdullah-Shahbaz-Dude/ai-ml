@@ -5,8 +5,16 @@ export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 
+// Public curriculum readers are immutable build artifacts. A completely
+// cookie-free request needs no session refresh. Preserve the original broad
+// matcher whenever ANY cookie is supplied, including chunked auth cookies;
+// protect every other route exactly as before.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    {
+      source: "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+      has: [{ type: "header", key: "cookie" }],
+    },
+    "/((?!_next/static|_next/image|favicon.ico|academy(?:/|$)|ai-ml(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

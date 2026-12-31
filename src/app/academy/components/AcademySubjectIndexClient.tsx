@@ -856,6 +856,7 @@ export default function AcademySubjectIndexClient({
                                 <div className="flex items-center justify-between gap-3">
                                   <Link
                                     href={lesson.href}
+                                    prefetch={false}
                                     className="group/title flex items-baseline gap-4 min-w-0 flex-1"
                                   >
                                     {isDone ? (
@@ -900,6 +901,7 @@ export default function AcademySubjectIndexClient({
                                     ) : null}
                                     <Link
                                       href={lesson.href}
+                                      prefetch={false}
                                       className="group/arrow flex items-center p-1"
                                       title="Open lesson"
                                     >
@@ -931,6 +933,7 @@ export default function AcademySubjectIndexClient({
                                       <Link
                                         key={sIdx}
                                         href={`${lesson.href}?subtopic=${sIdx}`}
+                                        prefetch={false}
                                         className="group/sub flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-[#00D2B4] transition-colors py-1 min-w-0"
                                       >
                                         <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all mt-1.5 shrink-0" />
@@ -1027,6 +1030,7 @@ export default function AcademySubjectIndexClient({
                                             {hasExercise && (
                                               <Link
                                                 href={`${lesson.href}?tab=exercise`}
+                                                prefetch={false}
                                                 className="group/solve inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-neutral-400 hover:text-teal-600 dark:hover:text-[#00D2B4] transition-colors"
                                               >
                                                 <span>Solve in interactive solver</span>
@@ -1047,6 +1051,7 @@ export default function AcademySubjectIndexClient({
                                                 </span>
                                                 <Link
                                                   href={`${lesson.href}?tab=examples`}
+                                                  prefetch={false}
                                                   className="text-[11px] font-mono font-medium text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
                                                 >
                                                   <span>View full solutions</span>
@@ -1059,6 +1064,7 @@ export default function AcademySubjectIndexClient({
                                                     <Link
                                                       key={`${lesson.href}-ex-${ex.id}-${exIdx}`}
                                                       href={`${lesson.href}?tab=examples#${ex.id}`}
+                                                      prefetch={false}
                                                       className="group/ex flex items-start gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-[#181818] border border-slate-100 dark:border-[#242424] hover:border-amber-400/50 hover:bg-amber-50/30 dark:hover:bg-amber-950/20 transition-all text-xs text-slate-700 dark:text-neutral-300"
                                                     >
                                                       <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300">
@@ -1072,6 +1078,7 @@ export default function AcademySubjectIndexClient({
                                                 ) : (
                                                   <Link
                                                     href={`${lesson.href}?tab=examples`}
+                                                    prefetch={false}
                                                     className="text-xs text-slate-500 hover:underline"
                                                   >
                                                     Explore worked examples walkthrough
@@ -1091,6 +1098,7 @@ export default function AcademySubjectIndexClient({
                                                 </span>
                                                 <Link
                                                   href={`${lesson.href}?tab=exercise`}
+                                                  prefetch={false}
                                                   className="text-[11px] font-mono font-medium text-teal-600 dark:text-[#00D2B4] hover:underline flex items-center gap-1"
                                                 >
                                                   <span>Launch interactive solver</span>
@@ -1109,6 +1117,7 @@ export default function AcademySubjectIndexClient({
                                                       <Link
                                                         key={`${lesson.href}-chip-${q.number}-${qIdx}`}
                                                         href={`${lesson.href}?tab=exercise&q=${q.number}`}
+                                                        prefetch={false}
                                                         className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-md font-mono text-xs font-medium bg-slate-100 dark:bg-[#1E1E1E] text-slate-700 dark:text-slate-300 hover:bg-[#0F172A] hover:text-white dark:hover:bg-[#00D2B4] dark:hover:text-black transition-colors"
                                                         title={`Go to Question ${q.number}`}
                                                       >
@@ -1126,6 +1135,7 @@ export default function AcademySubjectIndexClient({
                                                     <Link
                                                       key={`${lesson.href}-q-${q.number}-${qIdx}`}
                                                       href={`${lesson.href}?tab=exercise&q=${q.number}`}
+                                                      prefetch={false}
                                                       className="group/q flex items-start gap-2.5 pt-2 pb-1.5 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-[#161616] transition-colors"
                                                     >
                                                       <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-[#222] text-slate-700 dark:text-slate-300 group-hover/q:bg-teal-500/10 group-hover/q:text-teal-700 dark:group-hover/q:text-[#00D2B4]">
@@ -1142,6 +1152,7 @@ export default function AcademySubjectIndexClient({
                                                 ) : (
                                                   <Link
                                                     href={`${lesson.href}?tab=exercise`}
+                                                    prefetch={false}
                                                     className="text-xs text-slate-500 hover:underline"
                                                   >
                                                     Solve textbook exercise

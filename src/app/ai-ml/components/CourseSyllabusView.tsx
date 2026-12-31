@@ -66,7 +66,7 @@ function NodeChip({ node }: { node: SyllabusNode }) {
     "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 shadow-xs transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-900";
   if (node.href) {
     return (
-      <Link href={node.href} className={className}>
+      <Link href={node.href} prefetch={false} className={className}>
         {node.label}
       </Link>
     );

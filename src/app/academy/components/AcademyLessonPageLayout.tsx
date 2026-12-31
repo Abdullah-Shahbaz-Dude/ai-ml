@@ -1396,7 +1396,7 @@ export default function AcademyLessonPageLayout({
                 } as Record<string, [string, string]>)[slug] ?? ["", item.label];
                 const active = !!item.active;
                 return (
-                  <Link key={item.href} href={item.href}
+                  <Link key={item.href} href={item.href} prefetch={false}
                     aria-current={active ? "page" : undefined}
                     onClick={e => {
                       if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && changeChapterSection(slug, item.href)) e.preventDefault();
@@ -2075,6 +2075,7 @@ export default function AcademyLessonPageLayout({
                     >
                       <Link
                         href={item.href}
+                        prefetch={false}
                         onClick={(e) => {
                           if (isUnifiedChapter && document.getElementById(`chapter-topic-${itemSlug}`)) {
                             e.preventDefault();
