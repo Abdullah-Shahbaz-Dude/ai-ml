@@ -81,7 +81,7 @@ const ROLES: Array<{
   },
 ];
 
-export default function AiTutorWorkstationClient({studyScope}: {studyScope?: import("@/lib/dashboard/toolRoutes").StudyScope} = {}) {
+export default function AiTutorWorkstationClient({studyScope,studySubject}: {studyScope?: import("@/lib/dashboard/toolRoutes").StudyScope;studySubject?: string} = {}) {
   const suggestions = getPageSuggestions("/ai-tutor");
   const redirectPath = studyScope ? "/dashboard/tools/ai-tutor?" + new URLSearchParams(studyScope).toString() : "/ai-tutor";
   const [inputPrompt, setInputPrompt] = useState("");
@@ -116,7 +116,7 @@ export default function AiTutorWorkstationClient({studyScope}: {studyScope?: imp
     openSignInModal,
     closeSignInModal,
     persistConversationForSignIn,
-  } = useTutorFreemium(studyScope ? "Student is studying Class "+studyScope.grade+" under "+studyScope.board+" board. Prioritize that syllabus and level when answering." : "");
+  } = useTutorFreemium(studyScope ? "Student is studying Class "+studyScope.grade+" under "+studyScope.board+" board. Prioritize that syllabus and level when answering."+(studySubject ? " Current study subject: "+studySubject+"." : "") : "");
 
   const photo = usePhotoDoubtAttachment(true);
 
@@ -315,7 +315,7 @@ export default function AiTutorWorkstationClient({studyScope}: {studyScope?: imp
               <DashboardToolHeading
                 inFlow
                 title="TOI"
-                description="AI study assistant"
+                description={studySubject ? "AI study assistant · "+studySubject : "AI study assistant"}
                 actions={<div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400"><MessageSquare size={15} className="shrink-0 text-teal-600" aria-hidden/><span className="max-w-[100px] truncate sm:max-w-[220px]" title={sessions.find(s=>s.id===currentSessionId)?.title || "New conversation"}>{sessions.find(s=>s.id===currentSessionId)?.title || "New conversation"}</span></div>}
               />
             </div>

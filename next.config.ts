@@ -41,6 +41,15 @@ const nextConfig: NextConfig = {
     "/test-session": ["./content/academy/**/*", "./content/mock-papers/**/*", "./public/mock-papers/**/*"],
     "/test-session/**": ["./content/academy/**/*", "./content/mock-papers/**/*", "./public/mock-papers/**/*"],
     "/dashboard/tools/**": ["./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/dashboard/tools/academy/**": [
+      "./content/academy/9th/**/*", "./content/academy/10th/**/*",
+      "./content/academy/11th/**/*", "./content/academy/12th/**/*",
+      "./content/academy/videos/9th/**/*", "./content/academy/videos/10th/**/*",
+      "./content/academy/videos/11th/**/*", "./content/academy/videos/12th/**/*",
+      "./generated/academy-module-map.json", "./generated/academy-lesson-map.json",
+      "./generated/academy/9th/**/*", "./generated/academy/10th/**/*",
+      "./generated/academy/11th/**/*", "./generated/academy/12th/**/*",
+    ],
     "/api/test-session": ["./content/academy/**/*"],
     "/api/test-session/**": ["./content/academy/**/*"],
     "/ai-ml/math-for-ai": [

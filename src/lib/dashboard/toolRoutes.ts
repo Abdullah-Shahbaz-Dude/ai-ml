@@ -28,6 +28,10 @@ export function dashboardToolHref(href: string, signedIn: boolean, scope?: Study
   if (scope && url.pathname === "/academy") url.pathname = "/academy/" + scope.grade;
   return url.pathname + url.search + url.hash;
 }
+export function dashboardAcademySubjectHref(scope: StudyScope, subject: string): string {
+  return `/dashboard/tools/academy/${scope.board}/${scope.grade}/${subject}`;
+}
+
 export function dashboardMockPapersHref(scope: StudyScope, paperSlug?: string): string {
   const params = new URLSearchParams({ grade:scope.grade, board:scope.board, view:"mock-papers" });
   if (paperSlug) params.set("paper", paperSlug);

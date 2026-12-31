@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FlaskConical, Calculator, Monitor, LockKeyhole, ArrowRight } from "lucide-react";
-import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
+import { dashboardAcademySubjectHref, dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
 import DashboardToolHeading from "./DashboardToolHeading";
@@ -24,7 +24,7 @@ const STUDY_SUBJECTS = [
   { slug: "computer", title: "Computer Science", icon: Monitor, description: "Fundamentals, theory, and practice questions." },
 ] as const;
 
-function StudentSubjectTiles({ grade }: { grade: DashboardGradeId }) {
+function StudentSubjectTiles({ grade, board }: { grade: DashboardGradeId; board: DashboardBoardId }) {
   return (
     <section aria-label="My subjects">
       <h2 className="text-lg font-black">My subjects</h2>
@@ -34,7 +34,7 @@ function StudentSubjectTiles({ grade }: { grade: DashboardGradeId }) {
           return (
             <Link
               key={subject.slug}
-              href={`/academy/${grade}/${subject.slug}`}
+              href={dashboardAcademySubjectHref({grade,board},subject.slug)}
               prefetch={false}
               className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:bg-[#0d0d0d]"
             >
@@ -238,7 +238,7 @@ export default function StudentDashboardView({
       {section === "tools" && <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />}
 
       {section === "overview" && <>
-        <StudentSubjectTiles grade={grade} />
+        <StudentSubjectTiles grade={grade} board={board} />
         <div className="grid gap-4 lg:grid-cols-12">
         <div className="rounded-xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white lg:col-span-7">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#00D2B4]">

@@ -5,7 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
-import { FileDown } from "lucide-react";
+import { ArrowLeft, BookOpen, FileDown, Focus, ListTree, Menu, Palette } from "lucide-react";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
@@ -261,6 +261,8 @@ type Props = {
   children?: React.ReactNode;
   /** Overrides the default `/academy/{grade}/{subject}` subject URL. */
   baseHref?: string;
+  /** Render inside the authenticated DashboardShell, leaving public reader unchanged. */
+  embeddedDashboard?: boolean;
   /** Overrides the grade shown in the breadcrumb and back label. */
   gradeLabel?: string;
   /** Set only for published, reviewed Academy theory routes, never practice or private material. */
@@ -348,6 +350,7 @@ export default function AcademyLessonPageLayout({
   subtopics: initialSubtopics,
   children,
   baseHref = `/academy/${grade}/${subject}`,
+  embeddedDashboard = false,
   gradeLabel = grade,
   printableNotesOrigin,
 }: Props) {
@@ -430,7 +433,7 @@ export default function AcademyLessonPageLayout({
   }, [exerciseQuestions]);
 
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
-  const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
+  const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => embeddedDashboard ? false : cachedAcademyLeftNavOpen);
   const [rightTocOpen, setRightTocOpen] = useState(false);
   const [textbookOpen, setTextbookOpen] = useState(false);
   const [splitTextbookOpen, setSplitTextbookOpen] = useState(false);
@@ -570,6 +573,7 @@ export default function AcademyLessonPageLayout({
   const updateLeftNavOpen = (value: boolean | ((prev: boolean) => boolean)) => {
     setLeftNavOpen((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
+      if (embeddedDashboard) return next;
       if (!guidedReader) cachedAcademyLeftNavOpen = next;
       try {
         if (!guidedReader || window.innerWidth >= 1024) {
@@ -1072,7 +1076,9 @@ export default function AcademyLessonPageLayout({
         setCompletedMap(JSON.parse(savedCompleted));
       }
       const savedNav = localStorage.getItem(specialChapter5Guided ? "academy_chapter5_left_nav_open" : genericGuided ? (trackReader ? "academy_ai_ml_left_nav_open" : "academy_academic_left_nav_open") : "academy_left_nav_open");
-      if (guidedReader) {
+      if (embeddedDashboard) {
+        setLeftNavOpen(false);
+      } else if (guidedReader) {
         setLeftNavOpen(window.innerWidth >= 1024 && savedNav !== "false");
       } else if (savedNav !== null) {
         const val = savedNav === "true";
@@ -1567,7 +1573,7 @@ export default function AcademyLessonPageLayout({
 
   return (
     <div
-      className={`flex h-screen flex-col overflow-hidden reader-theme-${theme} ${
+      className={`flex ${embeddedDashboard ? "h-full min-h-0 relative" : "h-screen"} flex-col overflow-hidden reader-theme-${theme} ${
         theme === "sepia"
           ? "bg-[#fbf7ee] text-[#292524]"
           : theme === "midnight"
@@ -1582,8 +1588,8 @@ export default function AcademyLessonPageLayout({
         subject={subjectDisplayName(subject)}
         chapter={chapterNavigation ? `Chapter ${chapterNavigation.current.number}: ${chapterNavigation.current.title}` :
           `${chapter5Academic ? "Chapter 5: " : ""}${titleFromSlug(categorySlug)}`}
-        sourceUrl={`${printableNotesOrigin}${baseHref}/${categorySlug}/${currentTopicSlug}`}
-        chapterUrl={`${printableNotesOrigin}${baseHref}/${categorySlug}`}
+        sourceUrl={`${printableNotesOrigin}${embeddedDashboard ? `/academy/${grade}/${subject}` : baseHref}/${categorySlug}/${currentTopicSlug}`}
+        chapterUrl={`${printableNotesOrigin}${embeddedDashboard ? `/academy/${grade}/${subject}` : baseHref}/${categorySlug}`}
         markdown={markdown}
         explanationMarkdown={explanationMarkdown}
         examples={examples}
@@ -1612,10 +1618,10 @@ export default function AcademyLessonPageLayout({
           />
         </div>
 
-        <div className="relative flex h-14 w-full items-center justify-between px-3 sm:px-4 lg:px-6">
+        <div className={`relative flex h-14 w-full items-center justify-between px-3 sm:px-4 lg:px-6 ${embeddedDashboard ? "gap-2" : ""}`}>
           {/* Left Brand + Lessons Drawer Toggle */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 z-10">
-            <Link
+            {!embeddedDashboard && <Link
               href="/"
               className="flex shrink-0 items-center text-indigo-800 hover:opacity-80 transition-opacity"
               aria-label="Home"
@@ -1628,7 +1634,7 @@ export default function AcademyLessonPageLayout({
                 className="h-8 w-8 object-contain"
                 priority
               />
-            </Link>
+            </Link>}
             <Link
               href={subjectIndexHref}
               data-reader-toolbar-control
@@ -1636,7 +1642,7 @@ export default function AcademyLessonPageLayout({
               title={`Back to chapters: ${subjectDisplayName(subject)} (${gradeLabel})`}
               className="inline-flex h-8 w-8 xl:w-auto xl:px-2 xl:gap-1 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#121212] text-slate-700 dark:text-neutral-300 hover:border-slate-400 hover:text-[#0F172A] hover:bg-slate-50 dark:hover:bg-[#1C1C1C] dark:hover:text-white transition-colors shadow-2xs"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span><span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Back to chapters</span>
+              {embeddedDashboard ? <ArrowLeft size={17} aria-hidden="true" /> : <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span>}<span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Back to chapters</span>
             </Link>
             {!(guidedReader && activeTab === "lecture") && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
@@ -1651,15 +1657,13 @@ export default function AcademyLessonPageLayout({
               }`}
               aria-label={leftNavOpen ? "Close lessons drawer" : "Open lessons drawer"}
             >
-              <span className="material-symbols-outlined text-[16px] text-slate-500">
-                menu
-              </span>
+              {embeddedDashboard ? <Menu size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[16px] text-slate-500">menu</span>}
               <span>Lessons</span>
             </button></>}
           </div>
 
           {/* Center Segmented Reader Tabs (Desktop xl+) */}
-          <div className="hidden xl:flex items-center justify-center min-w-0 flex-1 px-3">
+          <div className={`${embeddedDashboard ? "hidden" : "hidden xl:flex"} items-center justify-center min-w-0 flex-1 px-3`}>
             <nav
               className="flex items-center gap-1 rounded-xl bg-slate-100/90 dark:bg-[#121212] p-1 border border-slate-200/80 dark:border-[#222222] shrink-0 shadow-2xs pointer-events-auto max-w-full overflow-x-auto scrollbar-none"
               aria-label="Learning modes"
@@ -1747,13 +1751,13 @@ export default function AcademyLessonPageLayout({
                 title="Reading Display & Theme"
                 aria-label="Reading appearance settings"
               >
-                <span className="material-symbols-outlined text-[17px]">
+                {embeddedDashboard ? <Palette size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[17px]">
                   {theme === "midnight"
                     ? "dark_mode"
                     : theme === "sepia"
                       ? "auto_stories"
                       : "palette"}
-                </span>
+                </span>}
               </button>
 
               {appearanceOpen ? (
@@ -1859,9 +1863,7 @@ export default function AcademyLessonPageLayout({
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
             >
-              <span className="material-symbols-outlined text-[17px]">
-                center_focus_strong
-              </span>
+              {embeddedDashboard ? <Focus size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[17px]">center_focus_strong</span>}
             </button>
 
             {/* Split Screen Textbook Companion Button */}
@@ -1882,9 +1884,7 @@ export default function AcademyLessonPageLayout({
                       : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
             >
-              <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
-                menu_book
-              </span>
+              {embeddedDashboard ? <BookOpen size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">menu_book</span>}
               <span className="hidden lg:inline">{splitTextbookOpen ? "Close Split" : "Split Textbook"}</span>
             </button>
 
@@ -1900,9 +1900,7 @@ export default function AcademyLessonPageLayout({
               title={rightTocOpen ? "Close Outline" : "Open Page Outline"}
               aria-label={rightTocOpen ? "Close outline drawer" : "Open page outline"}
             >
-              <span className="material-symbols-outlined text-[17px] text-slate-600">
-                toc
-              </span>
+              {embeddedDashboard ? <ListTree size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[17px] text-slate-600">toc</span>}
               {currentToc.length > 0 ? (
                 <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0F172A] px-1 text-[9px] font-bold text-[#00D2B4] shadow-2xs">
                   {currentToc.length}
@@ -1914,7 +1912,7 @@ export default function AcademyLessonPageLayout({
 
         {/* Responsive Sub-Header Mode Tabs (< xl: tablet, split-screen, mobile) */}
         <div
-          className={`flex xl:hidden h-11 items-center gap-1.5 overflow-x-auto px-3 sm:px-4 border-t scrollbar-none ${
+          className={`flex ${embeddedDashboard ? "" : "xl:hidden"} h-11 items-center gap-1.5 overflow-x-auto px-3 sm:px-4 border-t scrollbar-none ${
             theme === "sepia"
               ? "border-[#e5d8be] bg-[#f5ebd6]/60 text-[#292524]"
               : theme === "midnight"
@@ -1974,7 +1972,7 @@ export default function AcademyLessonPageLayout({
         {/* Left Drawer Backdrop (Mobile only) */}
         {leftNavOpen && !(guidedReader && activeTab === "lecture") ? (
           <div
-            className="fixed inset-0 top-[56px] z-40 bg-black/5 lg:hidden"
+            className={`${embeddedDashboard ? "absolute inset-0" : "fixed inset-0 top-[56px] lg:hidden"} z-40 bg-black/5`}
             onClick={() => updateLeftNavOpen(false)}
             aria-hidden="true"
           />
@@ -1982,7 +1980,7 @@ export default function AcademyLessonPageLayout({
 
         {/* Left Navigation Sidebar / Drawer */}
         <aside
-          className={`${readerSidebarTint} fixed lg:absolute left-0 top-[56px] lg:top-0 z-50 lg:z-30 flex h-[calc(100vh-56px)] lg:h-full flex-col justify-between border-r transition-transform duration-200 ease-in-out shrink-0 overflow-hidden ${
+          className={`${readerSidebarTint} ${embeddedDashboard ? "absolute left-0 top-0 h-full" : "fixed lg:absolute left-0 top-[56px] lg:top-0 h-[calc(100vh-56px)] lg:h-full"} z-50 lg:z-30 flex flex-col justify-between border-r transition-transform duration-200 ease-in-out shrink-0 overflow-hidden ${
             zenMode || guidedReader && activeTab === "lecture" ? "hidden!" : compactChapterOutline && !hasRightSplitPane ? (genericGuided ? "lg:hidden" : "xl:hidden") : ""
           } ${
             theme === "sepia"
@@ -2137,7 +2135,7 @@ export default function AcademyLessonPageLayout({
             </nav>
 
             {/* Bottom Quick Links (not in the compact Chapter 5 text reader) */}
-            {!guidedReader ? <div className="mt-auto shrink-0 space-y-1 px-4 py-3 border-t border-slate-100 dark:border-slate-800">
+            {!guidedReader && !embeddedDashboard ? <div className="mt-auto shrink-0 space-y-1 px-4 py-3 border-t border-slate-100 dark:border-slate-800">
               <Link
                 href="/academy/exam-prep"
                 className="flex items-center gap-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
@@ -2884,7 +2882,7 @@ export default function AcademyLessonPageLayout({
         {/* Right Drawer Backdrop (Mobile only) */}
         {rightTocOpen && !compactChapterOutline ? (
           <div
-            className="fixed inset-0 top-[100px] z-40 bg-black/5 lg:hidden"
+            className={`${embeddedDashboard ? "absolute inset-0" : "fixed inset-0 top-[100px] lg:hidden"} z-40 bg-black/5`}
             onClick={() => setRightTocOpen(false)}
             aria-hidden="true"
           />
@@ -2892,7 +2890,7 @@ export default function AcademyLessonPageLayout({
 
         {/* Right Dynamic Outline Drawer (TOC) */}
         {compactChapterOutline ? null : <aside
-          className={`${readerSidebarTint} fixed lg:relative right-0 top-[100px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-100px)] lg:h-full flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
+          className={`${readerSidebarTint} ${embeddedDashboard ? "absolute right-0 top-0 h-full lg:relative" : "fixed lg:relative right-0 top-[100px] lg:top-0 h-[calc(100vh-100px)] lg:h-full"} z-50 lg:z-10 flex flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
             theme === "sepia"

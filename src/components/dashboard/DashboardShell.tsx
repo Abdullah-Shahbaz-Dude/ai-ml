@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { dashboardToolHref, type StudentSection, type StudyScope } from "@/lib/dashboard/toolRoutes";
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { LayoutDashboard, GraduationCap, BrainCircuit, Sparkles, Timer, ClipboardCheck, CircleHelp, FlaskConical, Layers, FunctionSquare, CircleAlert, FileCheck, LibraryBig, Cpu, Code2, Route, BookOpen, BookText, UsersRound, UserRoundPlus, ClipboardList, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, GraduationCap, BrainCircuit, Sparkles, Timer, ClipboardCheck, CircleHelp, FlaskConical, Layers, FunctionSquare, CircleAlert, FileCheck, LibraryBig, Cpu, Code2, Route, BookOpen, BookText, UsersRound, UserRoundPlus, ClipboardList, ArrowUpRight, type LucideIcon } from "lucide-react";
 import type { DashboardRole } from "@/lib/dashboard/roles";
 
 const icons: Record<string, LucideIcon> = { dashboard: LayoutDashboard, school: GraduationCap, psychology: BrainCircuit, auto_awesome: Sparkles, timer: Timer, fact_check: ClipboardCheck, quiz: CircleHelp, science: FlaskConical, style: Layers, functions: FunctionSquare, error_outline: CircleAlert, rate_review: FileCheck, library_books: LibraryBig, memory: Cpu, code: Code2, account_tree: Route, menu_book: BookOpen, import_contacts: BookText, family_restroom: UsersRound, groups: UsersRound, person_add: UserRoundPlus, assignment: ClipboardList };
@@ -23,7 +23,6 @@ const studentGroups = [
     ["Parent report", "#parent-sharing", "family_restroom"],
   ]},
   { title: "Quick access", items: [
-    ["TOI", "/ai-tutor", "auto_awesome"],
     ["Focus Rooms", "/focus-rooms", "timer"],
     ["Board Test Session", "/test-session", "fact_check"],
     ["Mistake Bank", "/mistakes", "error_outline"],
@@ -33,12 +32,17 @@ const studentGroups = [
 const parentGroups = [{ title: "Family", items: [["Weekly report", "/dashboard", "family_restroom"], ["Academy", "/academy", "school"]] }];
 const teacherGroups = [{ title: "Classroom", items: [["Class overview", "/dashboard", "dashboard"], ["Class roster", "#class-roster", "groups"], ["Class management", "#class-management", "person_add"], ["Assignments", "#class-assignments", "assignment"], ["Board test session", "/test-session", "fact_check"], ["Academy", "/academy", "school"], ["Paper grader", "/paper-grader", "rate_review"]] }];
 
-export default function DashboardShell({ role, guest, name, children, initialSection = "overview", fullBleed = false, scope, isPreview = false }: { role: DashboardRole; guest: boolean; name?: string; children: ReactNode; initialSection?: StudentSection; fullBleed?: boolean; scope?: StudyScope; isPreview?: boolean }) {
+export default function DashboardShell({ role, guest, name, children, initialSection = "overview", fullBleed = false, scope, isPreview = false, studySubject }: { role: DashboardRole; guest: boolean; name?: string; children: ReactNode; initialSection?: StudentSection; fullBleed?: boolean; scope?: StudyScope; isPreview?: boolean; studySubject?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tutorSidebarTarget,setTutorSidebarTarget] = useState<HTMLDivElement | null>(null);
   const [section, setSection] = useState<StudentSection>(initialSection)
   const pathname = usePathname();
   const isTool = pathname !== "/dashboard";
+  const academySubject = pathname.match(/^\/dashboard\/tools\/academy\/(?:punjab|fbise)\/(?:9th|10th|11th|12th)\/(physics|math|computer|chemistry|biology)(?:\/|$)/)?.[1];
+  const assistantSubject = academySubject ?? studySubject;
+  const assistantUrl = dashboardToolHref("/ai-tutor", !guest, scope);
+  const assistantHref = assistantSubject ? assistantUrl + (assistantUrl.includes("?") ? "&" : "?") + new URLSearchParams({subject:assistantSubject}) : assistantUrl;
+
   const contentRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => { if (contentRef.current) contentRef.current.scrollTop = 0; }, [section, pathname]);
   const settingsHref=guest ? "/login?tab=signup&redirect=/dashboard/account" : isPreview ? "/dashboard/account?" + new URLSearchParams({preview:role,...(scope ?? {})}).toString() : "/dashboard/account";
@@ -55,13 +59,29 @@ export default function DashboardShell({ role, guest, name, children, initialSec
               <div className="min-w-0"><p className="truncate text-sm font-bold">{guest ? "Guest preview" : name || "Your workspace"}</p><p className="text-xs capitalize text-slate-500 dark:text-slate-400">{guest ? "Explore for free" : role + " account"}</p>{role === "student" && scope && <p className="mt-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300">Class {scope.grade.replace("th","")} · {scope.board === "fbise" ? "FBISE" : "BISE"}</p>}</div>
             </div>
             <nav aria-label="Dashboard tools" className="space-y-5">
+              {role === "student" && <div>
+                <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Your study companion</p>
+                <Link
+                  href={assistantHref}
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="TOI"
+                  aria-current={pathname === "/dashboard/tools/ai-tutor" ? "page" : undefined}
+                  prefetch={false}
+                  className={`flex items-center gap-3 rounded-xl border p-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#00D2B4] ${pathname === "/dashboard/tools/ai-tutor" ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-[#00D2B4] dark:bg-[#00D2B4] dark:text-[#0F172A]" : "border-slate-200 bg-white text-[#0F172A] hover:border-[#00D2B4] dark:border-neutral-800 dark:bg-[#121212] dark:text-white"}`}
+                >
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${pathname === "/dashboard/tools/ai-tutor" ? "bg-white/10 text-[#00D2B4] dark:bg-[#0F172A] dark:text-[#00D2B4]" : "bg-[#0F172A] text-[#00D2B4]"}`}><Sparkles size={20} aria-hidden="true" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-sm font-black">TOI</span><span className={`block text-[11px] leading-snug ${pathname === "/dashboard/tools/ai-tutor" ? "text-slate-200 dark:text-[#0F172A]" : "text-slate-500 dark:text-slate-400"}`}>AI study assistant{scope ? ` · Class ${scope.grade.replace("th", "")}` : ""}</span></span>
+                  <ArrowUpRight size={16} aria-hidden="true" className={pathname === "/dashboard/tools/ai-tutor" ? "shrink-0" : "shrink-0 text-teal-700 dark:text-[#00D2B4]"} />
+                </Link>
+              </div>}
+
               {groups.map(group => <div key={group.title}>
                 <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{group.title}</p>
                 {group.items.map(([label, href, icon]) => {
                   const Icon = icons[icon];
                   const target = role === "student" ? sections[href] : undefined;
                   const destination = role === "student" ? dashboardToolHref(href, !guest, scope) : href;
-                  const active = target ? (!isTool && section === target) || (target === "parent" && pathname === "/dashboard/tools/parent-report") : pathname === destination.split(/[?#]/)[0];
+                  const active = target ? (!isTool && section === target) || (target === "parent" && pathname === "/dashboard/tools/parent-report") : pathname === destination.split(/[?#]/)[0] || (href === "/academy" && pathname.startsWith("/dashboard/tools/academy/"));
                   const brandTool = href === "/ai-tutor";
                   const style = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition ${active ? "bg-[#0F172A] text-white font-bold dark:bg-[#00D2B4] dark:text-[#0F172A]" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-neutral-800 dark:hover:text-white"}`;
                   const content = brandTool ? <><Icon size={19} strokeWidth={2.2} className={`shrink-0 ${active ? "text-[#00D2B4] dark:text-[#0F172A]" : "text-[#0F766E] dark:text-[#00D2B4]"}`} aria-hidden />{label}</> : <><Icon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden />{label}</>;
