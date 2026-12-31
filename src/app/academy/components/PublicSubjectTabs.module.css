@@ -21,3 +21,22 @@
 :global(.dark) .lessonList a,:global(.dark) .lessonList li>span{color:#cbd5e1;}
 :global(.dark) .lessonList a:hover{background:#1e293b;color:#94d8bf;}
 @media(max-width:767px){.header{padding:14px 16px;}.header h2{font-size:1.25rem;}.chapterRow{grid-template-columns:1fr;gap:6px;padding:12px 14px;}.lessonList{grid-template-columns:1fr;padding-left:32px;}}
+.resourceRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid #e2e8f0;min-width:0;color:#0f172a;text-decoration:none;}
+.resourceRow:last-child{border-bottom:0;}
+a.resourceRow:hover{background:#f8fafc;text-decoration:none;}
+a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
+.resourceInfo{min-width:0;flex:1;}
+.resourceTitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.resourceTitle h3{font-size:15px;font-weight:700;}
+.resourceTitle span{font-size:11px;color:#64748b;font-weight:600;}
+.resourceInfo p{font-size:14px;line-height:1.45;margin:4px 0;color:#475569;}
+.resourceInfo small{font-size:12px;color:#64748b;}
+.resourceReady,.resourcePending{font-size:12px;font-weight:700;white-space:nowrap;}
+.resourceReady{color:#0f766e;}
+.resourcePending{color:#92400e;}
+:global(.dark) .resourceRow{color:#e2e8f0;border-color:#303743;}
+:global(.dark) a.resourceRow:hover{background:#1e293b;}
+:global(.dark) .resourceInfo p,:global(.dark) .resourceInfo small,:global(.dark) .resourceTitle span{color:#cbd5e1;}
+:global(.dark) .resourceReady{color:#94d8bf;}
+:global(.dark) .resourcePending{color:#fcd34d;}
+@media(max-width:639px){.resourceRow{padding:14px;align-items:flex-start;gap:6px;flex-direction:column;}}
