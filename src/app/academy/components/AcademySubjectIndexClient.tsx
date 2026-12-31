@@ -745,7 +745,8 @@ export default function AcademySubjectIndexClient({
             ) : showLecturesGallery ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
                 <AcademyLecturesView
-                  modules={modules}
+                  compactPublic={boardGrade && baseHref === `/academy/${grade}/${subjectSlug}` && publicSubjectBooks.some(book => book.slug === subjectSlug)}
+                  modules={boardGrade && baseHref === `/academy/${grade}/${subjectSlug}` && publicSubjectBooks.some(book => book.slug === subjectSlug) ? allModules : modules}
                   videos={videos || { channelUrl: undefined, videos: {} }}
                   courseTitle={copy.title}
                   courseDescription={copy.description}

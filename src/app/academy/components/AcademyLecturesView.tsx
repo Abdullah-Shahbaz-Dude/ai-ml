@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
+import styles from "./PublicAcademyLectures.module.css";
 import type { CourseIndexModule } from "../../ai-ml/components/CourseIndexClient";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import AcademyVideoCard from "./AcademyVideoCard";
@@ -10,6 +12,7 @@ type Props = {
   videos: AcademyVideosFile;
   courseTitle: string;
   courseDescription: string;
+  compactPublic?: boolean;
 };
 
 function videoKeyFromHref(href: string): string {
@@ -26,6 +29,7 @@ export default function AcademyLecturesView({
   videos,
   courseTitle,
   courseDescription,
+  compactPublic = false,
 }: Props) {
   const channelUrl = videos.channelUrl?.trim() || null;
   const attachedCount = Object.values(videos.videos).filter((v) =>
@@ -38,6 +42,8 @@ export default function AcademyLecturesView({
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [selectedVideoKey, setSelectedVideoKey] = useState<string | null>(null);
+  const [videoCategory, setVideoCategory] = useState<"all" | "topic" | "example" | "exercise">("all");
 
   // Flatten all lesson items with metadata
   const allLessonItems = useMemo(() => {
@@ -47,7 +53,10 @@ export default function AcademyLecturesView({
         const entry = videos.videos[key];
         const youtubeId = String(entry?.youtubeId ?? "").trim() || null;
         const title = String(entry?.title ?? "").trim() || lesson.title;
+        const slug = key.split("/").at(-1) ?? "";
+        const category = /^(?:exercise-|review-exercise|questions-)/.test(slug) ? "exercise" as const : /^examples?/.test(slug) ? "example" as const : "topic" as const;
         return {
+          category,
           lesson,
           modIdx,
           moduleNumber: mod.numberLabel,
@@ -66,6 +75,7 @@ export default function AcademyLecturesView({
       if (selectedChapterIdx !== null && item.modIdx !== selectedChapterIdx) {
         return false;
       }
+      if (compactPublic && videoCategory !== "all" && item.category !== videoCategory) return false;
       if (onlyAvailable && !item.youtubeId) {
         return false;
       }
@@ -78,7 +88,78 @@ export default function AcademyLecturesView({
       }
       return true;
     });
-  }, [allLessonItems, selectedChapterIdx, onlyAvailable, searchQuery]);
+  }, [allLessonItems, selectedChapterIdx, onlyAvailable, searchQuery, compactPublic, videoCategory]);
+
+  if (compactPublic) {
+    const recordedCount = allLessonItems.filter(item => item.youtubeId).length;
+    const selected = filteredItems.find(item => item.key === selectedVideoKey) ?? filteredItems[0];
+    const selectedIndex = selected ? filteredItems.indexOf(selected) : -1;
+    const categories = [{ id: "all", label: "All material" }, { id: "topic", label: "Topics" }, { id: "example", label: "Examples" }, { id: "exercise", label: "Exercises" }] as const;
+    const categoryCounts = categories.map(category => ({ ...category, count: allLessonItems.filter(item => (selectedChapterIdx === null || item.modIdx === selectedChapterIdx) && (category.id === "all" || item.category === category.id)).length }));
+    return (
+      <section aria-label="Public video lectures" data-public-lectures className={styles.explorer}>
+        <header className={styles.header}>
+          <div className="min-w-0">
+            <h2>{courseTitle}</h2>
+            <p>{courseDescription}</p>
+            <p className={styles.counts}>{modules.length} chapters · {totalLessons} study items · {recordedCount} recordings available</p>
+          </div>
+          {channelUrl && <a className={styles.youtube} href={channelUrl} target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true">↗</span></a>}
+        </header>
+        <div className={styles.filters}>
+          <label className={styles.searchLabel}>
+            <span>Search topics</span>
+            <input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search lectures by topic or chapter" />
+          </label>
+          <label className={styles.chapterLabel}>
+            <span>Chapter</span>
+            <select aria-label="Filter lectures by chapter" value={selectedChapterIdx === null ? "all" : String(selectedChapterIdx)} onChange={event => { setSelectedChapterIdx(event.target.value === "all" ? null : Number(event.target.value)); setVideoCategory("all"); }}>
+              <option value="all">All chapters ({totalLessons})</option>
+              {modules.map((mod, idx) => <option key={idx} value={idx}>{mod.numberLabel} {mod.title} ({mod.lessons.length})</option>)}
+            </select>
+          </label>
+          {recordedCount > 0 && <button type="button" className={styles.recordedFilter} aria-pressed={onlyAvailable} onClick={() => setOnlyAvailable(!onlyAvailable)}>Only recorded ({recordedCount})</button>}
+        </div>
+        <nav className={styles.categories} aria-label="Lecture material categories">
+          {categoryCounts.filter(category => category.count > 0 || category.id === videoCategory).map(category => <button key={category.id} type="button" aria-pressed={videoCategory === category.id} disabled={category.count === 0} onClick={() => setVideoCategory(category.id)} className={styles[`category_${category.id}`]}>{category.label} <span>{category.count}</span></button>)}
+        </nav>
+        {selected && <div className={styles.watchLayout}>
+          <div className={styles.watchMain}>
+            <article className={styles.selectedVideo} aria-label="Selected lecture">
+              <div className={styles.selectedHeader}>
+                <div className="min-w-0"><h3>{selected.title}</h3><p>Chapter {selected.moduleNumber} · {selected.moduleTitle}</p></div>
+                <span className={styles.videoStatus}>{selected.youtubeId ? "Recorded" : "Not recorded"}</span>
+              </div>
+              {selected.youtubeId ? <AcademyVideoCard key={selected.key} variant="lesson" title={selected.title} youtubeId={selected.youtubeId} channelUrl={channelUrl} lessonHref={selected.lesson.href} /> : (
+                <div className={styles.pendingArea}><strong>No video recording available</strong><p>This topic has written lesson notes and practice instead.</p></div>
+              )}
+              <Link href={selected.lesson.href} prefetch={false} className={styles.readNotes}>Read written lesson <span aria-hidden="true">→</span></Link>
+            </article>
+            <nav className={styles.videoNav} aria-label="Lecture navigation">
+              <button type="button" disabled={selectedIndex <= 0} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex-1]?.key ?? null)}>← Previous</button>
+              <span>{selectedIndex + 1} of {filteredItems.length}</span>
+              <button type="button" disabled={selectedIndex >= filteredItems.length-1} onClick={() => setSelectedVideoKey(filteredItems[selectedIndex+1]?.key ?? null)}>Next →</button>
+            </nav>
+          </div>
+          <aside className={styles.playlist} aria-label="Lecture playlist">
+            <header><strong>{selectedChapterIdx === null ? "All chapters" : modules[selectedChapterIdx]?.title}</strong><span>{filteredItems.length} items</span></header>
+            <div className={styles.playlistRows}>
+              {filteredItems.map((item, index) => <button key={item.key} type="button" aria-pressed={item.key === selected.key} className={styles.playlistRow} onClick={() => setSelectedVideoKey(item.key)}>
+                <span className={styles.playlistIndex}>{index + 1}</span>
+                {item.youtubeId && <img loading="lazy" src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`} alt="" className={styles.thumb} />}
+                <span className={styles.playlistTitle}><strong>{item.title}</strong><small>{item.youtubeId ? "Recorded" : "Not recorded"} · Ch {item.moduleNumber}</small></span>
+              </button>)}
+            </div>
+          </aside>
+        </div>}
+        {filteredItems.length === 0 && <div className={styles.empty} role="status">
+          <h3>No matching topics</h3>
+          <p>Try another search or chapter.</p>
+          <button type="button" onClick={() => {setSearchQuery(""); setSelectedChapterIdx(null); setOnlyAvailable(false); setVideoCategory("all");}}>Reset filters</button>
+        </div>}
+      </section>
+    );
+  }
 
   return (
     <div className="w-full space-y-8 animate-[academy-video-in_0.4s_ease-out_both]">

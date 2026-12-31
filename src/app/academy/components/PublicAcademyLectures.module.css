@@ -1,0 +1,91 @@
+/* Public-only video explorer: use the approved chapter workspace brand and flat content rows. */
+.explorer { display:grid; gap:14px; min-width:0; color:#0f172a; font-family:var(--font-ui),system-ui,sans-serif; }
+.header { display:flex; align-items:center; justify-content:space-between; gap:14px; background:#0F172A; color:white; padding:18px 24px; border-radius:6px; }
+.header h2 { font-size:1.5rem; line-height:1.2; font-weight:700; margin:0; }
+.header p { font-size:13px; line-height:1.55; color:#cbd5e1; margin:5px 0 0; }
+.header .counts { color:#00D2B4; font-weight:600; }
+.youtube { color:#fff; border:1px solid #475569; border-radius:6px; padding:8px 12px; display:inline-flex; align-items:center; gap:10px; flex-shrink:0; font-size:13px; font-weight:600; text-decoration:none; }
+.youtube:hover { background:#1e293b; border-color:#00D2B4; text-decoration:none; }
+.filters { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; padding:0 2px; }
+.searchLabel,.chapterLabel { display:grid; gap:5px; font-size:12px; color:#475569; font-weight:600; min-width:0; }
+.searchLabel { flex:1 1 330px; }
+.chapterLabel { flex:0 1 360px; }
+.filters input,.filters select { min-width:0; width:100%; background:white; border:1px solid #cbd5e1; color:#0f172a; border-radius:6px; min-height:40px; padding:8px 11px; font-family:inherit; font-size:14px; font-weight:400; }
+.filters input:focus-visible,.filters select:focus-visible,.recordedFilter:focus-visible,.youtube:focus-visible,.pendingRow:focus-visible,.empty button:focus-visible { outline:2px solid #126450; outline-offset:2px; }
+.recordedFilter { border:1px solid #cbd5e1; border-radius:6px; background:white; min-height:40px; padding:8px 12px; font-size:13px; font-weight:600; color:#0f172a; cursor:pointer; }
+.recordedFilter[aria-pressed=true] { color:#fff; background:#0F172A; border-color:#0F172A; }
+/* Match the existing dashboard AcademicVideoLessons watch area and playlist. */
+.watchLayout { display:grid; grid-template-columns:minmax(0,1fr) minmax(245px,310px); gap:16px; align-items:start; }
+.watchMain { display:flex; min-width:0; flex-direction:column; gap:12px; }
+.selectedVideo { min-width:0; padding:18px 20px; border:1px solid #dce6df; border-radius:6px; background:#fff; }
+.selectedHeader { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.selectedHeader h3 { font-size:20px; font-weight:700; color:#126450; line-height:1.35; margin:0; }
+.selectedHeader p { font-size:13px; color:#62736d; margin:4px 0 0; }
+.videoStatus { flex:none; font-size:12px; font-weight:600; color:#62736d; background:#f2f7f3; border-radius:5px; padding:5px 8px; }
+.pendingArea { display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; gap:8px; min-height:230px; padding:22px; margin:16px 0 12px; background:#f2f7f3; border:1px solid #dce6df; border-radius:6px; color:#62736d; }
+.pendingArea strong { color:#172c33; font-size:17px; }
+.pendingArea p { font-size:13px; margin:0; }
+.readNotes { display:inline-block; color:#126450; font-size:13px; font-weight:700; margin-top:6px; text-decoration:none; }
+.readNotes:hover { text-decoration:underline; }
+.videoNav { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#62736d; font-size:13px; }
+.videoNav button { color:#126450; font-weight:650; cursor:pointer; }
+.videoNav button:disabled { opacity:.4; cursor:default; }
+.playlist { min-width:0; border:1px solid #dce6df; border-radius:6px; overflow:hidden; background:#f2f7f3; }
+.playlist header { display:flex; justify-content:space-between; align-items:baseline; gap:9px; border-bottom:1px solid #dce6df; padding:13px 15px; }
+.playlist header strong { color:#126450; font-size:14px; }
+.playlist header span { font-size:12px; color:#62736d; white-space:nowrap; }
+.playlistRows { max-height:min(45vh,430px); overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.playlistRow { width:100%; min-width:0; display:flex; align-items:flex-start; gap:10px; text-align:left; border-bottom:1px solid #dce6df; border-left:3px solid transparent; padding:11px 12px; color:#172c33; cursor:pointer; }
+.playlistRow:last-child { border-bottom:0; }
+.playlistRow:hover,.playlistRow[aria-pressed=true] { background:#deeee8; color:#126450; }
+.playlistRow[aria-pressed=true] { border-left-color:#126450; }
+.playlistRow:focus-visible,.videoNav button:focus-visible,.readNotes:focus-visible { outline:2px solid #126450; outline-offset:-2px; }
+.playlistIndex { flex:none; font-size:11px; color:#62736d; min-width:17px; font-variant-numeric:tabular-nums; padding-top:2px; }
+.playlistTitle { display:grid; flex:1; min-width:0; gap:3px; }
+.playlistTitle strong { font-size:13px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
+.playlistTitle small { font-size:11px; color:#62736d; }
+.thumb { width:76px; aspect-ratio:16/9; object-fit:cover; border-radius:5px; flex:none; }
+.empty { background:white; border:1px solid #e2e8f0; border-radius:8px; padding:20px; text-align:center; }
+.empty button { margin-top:10px; color:#126450; font-weight:700; font-size:13px; cursor:pointer; }
+ .empty h3 { color:#0f172a; font-size:16px; font-weight:700; margin:0; }
+.empty p { color:#64748b; font-size:13px; margin:0; }
+:global(.dark) .explorer,:global(.dark) .empty h3 { color:#f1f5f9; }
+:global(.dark) .searchLabel,:global(.dark) .chapterLabel,:global(.dark) .selectedHeader p,:global(.dark) .videoNav,:global(.dark) .playlist header span,:global(.dark) .playlistIndex,:global(.dark) .playlistTitle small,:global(.dark) .pendingArea p,:global(.dark) .empty p { color:#a5b5ae; }
+:global(.dark) .filters input,:global(.dark) .filters select,:global(.dark) .recordedFilter,:global(.dark) .selectedVideo,:global(.dark) .empty { background:#0d0d0d; border-color:#3c4a42; color:#edf3f0; }
+:global(.dark) .playlist,:global(.dark) .pendingArea,:global(.dark) .videoStatus { background:#29362f; border-color:#3c4a42; color:#a5b5ae; }
+:global(.dark) .playlist header,:global(.dark) .playlistRow { border-bottom-color:#3c4a42; }
+:global(.dark) .playlistRow,:global(.dark) .pendingArea strong { color:#edf3f0; }
+:global(.dark) .playlistRow:hover,:global(.dark) .playlistRow[aria-pressed=true] { background:#34473e; color:#94d8bf; }
+:global(.dark) .playlistRow[aria-pressed=true] { border-left-color:#94d8bf; }
+:global(.dark) .readNotes,:global(.dark) .videoNav button,:global(.dark) .selectedHeader h3,:global(.dark) .playlist header strong,:global(.dark) .empty button { color:#94d8bf; }
+@media(max-width:767px) { .watchLayout { grid-template-columns:minmax(0,1fr); } .playlistRows { max-height:300px; } }
+@media(max-width:639px) {
+ .header { align-items:flex-start; flex-direction:column; padding:14px 16px; }
+ .header h2 { font-size:1.25rem; }
+ .filters { gap:8px; }
+ .searchLabel,.chapterLabel { flex:1 1 100%; }
+ .selectedVideo { padding:14px; }
+ .selectedHeader h3 { font-size:17px; }
+ .pendingArea { min-height:180px; padding:14px; }
+}
+/* Dashboard-consistent material categories: use actual study item classes. */
+.categories { display:flex; gap:8px 14px; flex-wrap:wrap; border-bottom:1px solid #dce6df; }
+.categories button { display:inline-flex; gap:7px; align-items:center; padding:7px 4px 8px; border-bottom:2px solid transparent; color:#126450; font-size:13px; font-weight:700; cursor:pointer; }
+.categories button span { background:#f2f7f3; padding:2px 5px; border-radius:4px; font-size:11px; }
+.categories button.category_example { color:#2364aa; }
+.categories button.category_example span { background:#e9f2fc; }
+.categories button.category_exercise { color:#326b36; }
+.categories button.category_exercise span { background:#ecf8e8; }
+.categories button[aria-pressed=true] { border-color:currentColor; }
+.categories button:disabled { opacity:.45; cursor:default; }
+.categories button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+:global(.dark) .categories { border-color:#3c4a42; }
+:global(.dark) .categories button { color:#94d8bf; }
+:global(.dark) .categories button span { background:#29362f; }
+:global(.dark) .categories button.category_example { color:#b9dafe; }
+:global(.dark) .categories button.category_example span { background:#17334d; }
+:global(.dark) .categories button.category_exercise { color:#c2e6b5; }
+:global(.dark) .categories button.category_exercise span { background:#233b2a; }
+/* Recognizable YouTube red, darkened sufficiently for white label contrast. */
+.youtube { background:#CC0000; border-color:#CC0000; color:#fff; }
+.youtube:hover { background:#B00000; border-color:#B00000; }
