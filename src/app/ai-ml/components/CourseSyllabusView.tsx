@@ -78,7 +78,7 @@ function NodeChip({ node }: { node: SyllabusNode }) {
 }
 
 function FlowArrow({ publicBrand = false, direction = "down" }: { publicBrand?: boolean; direction?: "down" | "right" } = {}) {
-  if (publicBrand) return <svg aria-hidden="true" className={direction === "right" ? publicStyles.roadmapRight : publicStyles.roadmapDown} width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 1v24m-5-5 5 6 5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  if (publicBrand) return <svg aria-hidden="true" className={direction === "right" ? publicStyles.roadmapRight : publicStyles.roadmapDown} width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 3v24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><circle cx="15" cy="15" r="2" fill="currentColor"/></svg>;
   return (
     <span
       className="material-symbols-outlined shrink-0 text-slate-400"

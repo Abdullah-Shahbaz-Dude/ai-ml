@@ -104,3 +104,12 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 :global(.dark) .syllabusWireframe .roadmapChapter{background:#0f172a;border-color:#303743;}
 :global(.dark) .roadmapChapter>h3{border-color:#303743;}
 @media(max-width:639px){.roadmapArt{width:min(35%,120px);height:44px;}.roadmapChapter>h3{gap:7px;}}
+/* Quiet roadmap connectors: connected topic titles rather than repeated arrow icons. */
+.roadmapDown,.roadmapRight{width:19px;height:19px;color:#94a3b8;}
+.roadmapNodes{gap:5px 0;}
+.roadmapStep{gap:0;}
+.syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{padding:6px 9px;line-height:1.4;font-weight:500;}
+.syllabusWireframe .roadmapChapter{padding:11px 14px;}
+.roadmapChapter>h3{padding-bottom:7px;margin-bottom:8px;}
+:global(.dark) .roadmapDown,:global(.dark) .roadmapRight{color:#64748b;}
+@media(max-width:639px){.roadmapRight{width:17px;height:17px;}.roadmapArt{height:40px;}}
