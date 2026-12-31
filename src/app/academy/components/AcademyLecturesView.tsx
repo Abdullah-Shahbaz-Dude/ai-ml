@@ -57,6 +57,7 @@ export default function AcademyLecturesView({
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [selectedVideoKey, setSelectedVideoKey] = useState<string | null>(null);
   const [videoCategory, setVideoCategory] = useState<"all" | "topic" | "example" | "exercise">("all");
+  const effectiveChapterIdx = compactPublic && modules.length > 0 ? selectedChapterIdx ?? 0 : selectedChapterIdx;
 
   // Flatten all lesson items with metadata
   const allLessonItems = useMemo(() => {
@@ -87,7 +88,7 @@ export default function AcademyLecturesView({
   // Filter items based on active chapter, search query, and availability
   const filteredItems = useMemo(() => {
     return allLessonItems.filter((item) => {
-      if (selectedChapterIdx !== null && item.modIdx !== selectedChapterIdx) {
+      if (effectiveChapterIdx !== null && item.modIdx !== effectiveChapterIdx) {
         return false;
       }
       if (compactPublic && videoCategory !== "all" && item.category !== videoCategory) return false;
@@ -103,14 +104,14 @@ export default function AcademyLecturesView({
       }
       return true;
     });
-  }, [allLessonItems, selectedChapterIdx, onlyAvailable, searchQuery, compactPublic, videoCategory]);
+  }, [allLessonItems, effectiveChapterIdx, onlyAvailable, searchQuery, compactPublic, videoCategory]);
 
   if (compactPublic) {
     const recordedCount = allLessonItems.filter(item => item.youtubeId).length;
     const selected = filteredItems.find(item => item.key === selectedVideoKey) ?? filteredItems[0];
     const selectedIndex = selected ? filteredItems.indexOf(selected) : -1;
-    const categories = [{ id: "all", label: "All material" }, { id: "topic", label: "Topics" }, { id: "example", label: "Examples" }, { id: "exercise", label: "Exercises" }] as const;
-    const categoryCounts = categories.map(category => ({ ...category, count: allLessonItems.filter(item => (selectedChapterIdx === null || item.modIdx === selectedChapterIdx) && (category.id === "all" || item.category === category.id)).length }));
+    const categories = [{ id: "topic", label: "Topics" }, { id: "example", label: "Examples" }, { id: "exercise", label: "Exercises" }] as const;
+    const categoryCounts = categories.map(category => ({ ...category, count: allLessonItems.filter(item => (effectiveChapterIdx === null || item.modIdx === effectiveChapterIdx) && item.category === category.id).length }));
     return (
       <section aria-label="Public video lectures" data-public-lectures className={styles.explorer}>
         <header className={styles.header}>
@@ -124,19 +125,18 @@ export default function AcademyLecturesView({
         <div className={styles.filters}>
           <label className={styles.searchLabel}>
             <span>Search topics</span>
-            <input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search lectures by topic or chapter" />
+            <input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search topics in this chapter" />
           </label>
           <details className={styles.chapterChooser}>
-            <summary><span>{selectedChapterIdx === null ? "Select Chapter" : modules[selectedChapterIdx] ? publicModuleLabel(modules[selectedChapterIdx]) : "Select Chapter"}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary><span>{effectiveChapterIdx !== null && modules[effectiveChapterIdx] ? publicModuleLabel(modules[effectiveChapterIdx]) : "Select Chapter"}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div aria-label="Choose a chapter" className={styles.chapterChoices}>
-              <button type="button" aria-pressed={selectedChapterIdx === null} onClick={event => { setSelectedChapterIdx(null); setVideoCategory("all"); setSelectedVideoKey(null); event.currentTarget.closest("details")?.removeAttribute("open"); }}>Whole subject ({totalLessons})</button>
-              {modules.map((module, index) => <button key={index} type="button" aria-pressed={selectedChapterIdx === index} onClick={event => { setSelectedChapterIdx(index); setVideoCategory("all"); setSelectedVideoKey(null); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{publicModuleLabel(module)} ({module.lessons.length})</button>)}
+              {modules.map((module, index) => <button key={index} type="button" aria-pressed={effectiveChapterIdx === index} onClick={event => { setSelectedChapterIdx(index); setVideoCategory("all"); setSelectedVideoKey(null); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{publicModuleLabel(module)} ({module.lessons.length})</button>)}
             </div>
           </details>
           {recordedCount > 0 && <button type="button" className={styles.recordedFilter} aria-pressed={onlyAvailable} onClick={() => setOnlyAvailable(!onlyAvailable)}>Only recorded ({recordedCount})</button>}
         </div>
         <nav className={styles.categories} aria-label="Lecture material categories">
-          {categoryCounts.filter(category => category.count > 0 || category.id === videoCategory).map(category => <button key={category.id} type="button" aria-pressed={videoCategory === category.id} disabled={category.count === 0} onClick={() => setVideoCategory(category.id)} className={styles[`category_${category.id}`]}>{category.label} <span>{category.count}</span></button>)}
+          {categoryCounts.filter(category => category.count > 0 || category.id === videoCategory).map(category => <button key={category.id} type="button" aria-pressed={videoCategory === category.id} disabled={category.count === 0} onClick={() => setVideoCategory(videoCategory === category.id ? "all" : category.id)} className={styles[`category_${category.id}`]}>{category.label} <span>{category.count}</span></button>)}
         </nav>
         {selected && <div className={styles.watchLayout}>
           <div className={styles.watchMain}>
@@ -157,7 +157,7 @@ export default function AcademyLecturesView({
             </nav>
           </div>
           <aside className={styles.playlist} aria-label="Lecture playlist">
-            <header><strong>{selectedChapterIdx === null ? "Lecture playlist" : modules[selectedChapterIdx] ? publicModuleLabel(modules[selectedChapterIdx]) : "Lecture playlist"}</strong><span>{filteredItems.length} items</span></header>
+            <header><strong>{effectiveChapterIdx !== null && modules[effectiveChapterIdx] ? publicModuleLabel(modules[effectiveChapterIdx]) : "Lecture playlist"}</strong><span>{filteredItems.length} items</span></header>
             <div className={styles.playlistRows}>
               {filteredItems.map((item, index) => <button key={item.key} type="button" aria-pressed={item.key === selected.key} className={styles.playlistRow} onClick={() => setSelectedVideoKey(item.key)}>
                 <span className={styles.playlistIndex}>{index + 1}</span>
