@@ -173,3 +173,11 @@
 
 /* Row hover/focus retains the original academic blue/green surfaces, without underline or layout shift. */
 .editorial :is(.exampleList,.exerciseList) [data-curriculum-item]:focus-visible { background:var(--drawer-bg); outline:2px solid var(--drawer-accent); outline-offset:2px; text-decoration:none; }
+/* Full-width row highlights retain the previous text inset, not a white strip. */
+.editorial [data-curriculum-drawer] { --drawer-inline:1rem; padding-inline:0; }
+.editorial [data-curriculum-drawer=example] > div:first-child,
+.editorial :is(.exampleList,.exerciseList) > li > a:not([data-curriculum-item]) { padding-inline:var(--drawer-inline); }
+.editorial :is(.exampleList,.exerciseList) [data-curriculum-item] > :first-child { margin-inline-start:var(--drawer-inline); }
+.editorial :is(.exampleList,.exerciseList) [data-curriculum-item] > :last-child { margin-inline-end:var(--drawer-inline); }
+.editorial :is(.exampleList,.exerciseList) [data-curriculum-item]:focus-visible { outline-offset:-2px; }
+@media(max-width:639px) { .editorial [data-curriculum-drawer] { --drawer-inline:.875rem; } }
