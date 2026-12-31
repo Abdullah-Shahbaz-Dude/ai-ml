@@ -2,6 +2,70 @@
 title: "2.2 Profiling & Performance"
 description: "Subtopics: timeit & cProfile, Common Bottlenecks and Choosing Data Structures."
 order: 2
-reference: "Beyond the books"
 subtopics: ["timeit & cProfile", "Common Bottlenecks", "Choosing Data Structures"]
 ---
+
+## Introduction
+
+A library repeatedly searches its catalogue for a title. Should you optimize the printing routine or measure the actual search first?
+
+![Visual question: List scan, Set lookup, faster?](/images/ai-ml/python-oop-advanced/advanced-python-2-2-profiling-and-performance.svg)
+
+### 2.2.1 timeit & cProfile
+
+`timeit` runs short code repeatedly and measures elapsed time. Use matching inputs and equivalent work; focus on repeatable comparisons rather than a single reading. `cProfile` records calls and cumulative time to help locate expensive regions in a program. Profiling adds overhead, so treat results as guidance, not exact production latency.
+
+### 2.2.2 Common Bottlenecks
+
+Common bottlenecks include repeated work inside loops, copying large containers, excessive I/O and inefficient long-running operations. First establish the correct output and measure a representative workload. Improve one thing at a time and repeat the measurement. Avoid optimizing a tiny task that rarely runs.
+
+### 2.2.3 Choosing Data Structures
+
+A list is useful for ordered items and indexing. A set is useful for membership when items are hashable; membership is typically average constant time, but it uses memory and does not preserve an indexing position. A dictionary maps keys to values. Building a set costs time, so repeated queries can make that trade-off worthwhile.
+
+### Example 1: Predict the result
+
+Which structure is a reasonable candidate for thousands of repeated membership checks?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-2-2-profiling-and-performance-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+A set, after measuring the conversion and lookup trade-off. Do not assume it is best for one lookup.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+from timeit import timeit
+import cProfile
+
+titles = list(range(2000))
+catalogue = set(titles)
+target = 1999
+
+def scan():
+    return target in titles
+
+def lookup():
+    return target in catalogue
+
+assert scan() == lookup() == True
+assert timeit(scan, number=20) >= 0
+assert timeit(lookup, number=20) >= 0
+profile = cProfile.Profile()
+assert profile.runcall(scan) is True
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+Suppose the catalogue has only five entries and a single query. Must converting it into a set be faster overall?
+
+**Solution**
+
+No. Constructing the set itself takes work; measure the entire use case.

@@ -4,19 +4,15 @@ description: "Why a group of models often beats its best member (the wisdom of t
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Ensemble Learning and Random Forests", "Voting Classifiers"). Written in our own words.
-
 ## Introduction
 
-Ask one person to guess the number of sweets in a jar and they'll probably be quite far off. Ask a thousand people and average their guesses, and the result is often **amazingly close** — closer than almost every individual guess. This is the **wisdom of the crowd**.
+![Three model probabilities 0.95, 0.40, 0.45 with threshold 0.50.](/images/ai-ml/ml-classic/3-1-concept.svg)
 
-**Ensemble learning** applies the same idea to ML: combine the predictions of several models (an **ensemble**) to get a better prediction than any single one. Ensembles regularly win machine learning competitions, and random forests and gradient boosting — the stars of this chapter — are ensembles of decision trees.
-
-We start with the simplest ensemble: letting different models **vote**.
+A single prediction can be wrong. If classifiers make different errors while predicting the same object, combining their outputs can reduce mistakes. A voting classifier is the simplest way to try this, but it still needs testing.
 
 ### 3.1.1 Wisdom of the Crowd
 
-Suppose you've trained a few different classifiers — a logistic regression, an SVM, a random forest, a k-NN — each about 80% accurate. Combine them by **majority vote**, and the ensemble is often **more accurate than the best individual model**. Even if each model is only a **weak learner** (slightly better than random guessing), a large enough ensemble of them can be a **strong learner**.
+Suppose you've trained a few different classifiers — a logistic regression, an SVM, a random forest, a k-NN — each about 80% accurate. Combine them by **majority vote**, and a sufficiently diverse ensemble may be more accurate than any individual model. Even if each model is only a **weak learner** (slightly better than random guessing), a large enough ensemble of them can be a **strong learner**.
 
 Why? The **law of large numbers**. Imagine a slightly biased coin that lands heads 51% of the time:
 
@@ -26,23 +22,23 @@ Why? The **law of large numbers**. Imagine a slightly biased coin that lands hea
 
 If each of 1,000 classifiers is right 51% of the time **independently**, a majority vote would be right about 73% of the time.
 
-**The big catch: the models must make different, independent mistakes.** If they're all trained the same way on the same data, they'll make the **same** errors, and voting won't help. Ways to get diversity:
+**The big catch: independence is a simplifying assumption of the coin example; useful diversity need not be exact independence.** If they're all trained the same way on the same data, they'll make the **same** errors, and voting won't help. Ways to get diversity:
 
 - use **different algorithms** (they make different kinds of mistakes);
 - train on **different subsets** of the data (bagging — next topic);
 - use **different features** (random subspaces).
 
-> 🎬 **Animation idea:** five model "voters" look at the same test example; three raise a "cat" card and two a "dog" card. Over many examples, a tally shows the ensemble's accuracy climbing above every individual voter's.
-
-#### Example 1: Majority vote
+### Example 3.1.1: Majority vote
 
 Five classifiers predict for an image: cat, dog, cat, cat, rabbit. What does a hard-voting ensemble predict?
+
+:::question-visual{src="/images/ai-ml/ml-classic/3-1-example-setup.svg" alt="Votes cat, dog, cat, cat, rabbit."}
 
 **Solution**
 
 Votes: cat 3, dog 1, rabbit 1 → **cat** (the majority).
 
-#### Example 2: When voting fails
+### Example 3.1.2: When voting fails
 
 Three models are all variations of the same decision tree trained on the same data. On a test set, all three misclassify exactly the same 50 examples. Will voting help?
 
@@ -54,9 +50,9 @@ Three models are all variations of the same decision tree trained on the same da
 
 **Hard voting** — each model votes for a class; the class with the most votes wins. Simple and works with any classifier.
 
-**Soft voting** — each model gives **class probabilities**; average them and pick the class with the highest **average probability**. This gives more weight to **confident** votes, and usually performs **better** than hard voting. It requires every model to provide probabilities (`predict_proba`); for `SVC`, set `probability=True`.
+**Soft voting** — each model gives **class probabilities**; average them and pick the class with the highest **average probability**. This gives more weight to **confident** votes, and can outperform hard voting when probabilities are appropriately calibrated. It requires every model to provide probabilities (`predict_proba`); for SVMs, use a compatible probability-calibration wrapper.
 
-#### Example 3: Hard vs soft disagree
+### Example 3.1.3: Hard vs soft disagree
 
 Three models give the probability of "spam": 0.95, 0.40, 0.45. What do hard voting (threshold 0.5) and soft voting predict?
 
@@ -73,6 +69,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import VotingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
+from sklearn.calibration import CalibratedClassifierCV
 
 X, y = make_moons(n_samples=500, noise=0.30, random_state=42)
 X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
@@ -80,7 +77,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
 voting = VotingClassifier(estimators=[
     ("lr", LogisticRegression(random_state=42)),
     ("rf", RandomForestClassifier(random_state=42)),
-    ("svc", SVC(probability=True, random_state=42)),   # probability=True needed for soft voting
+    ("svc", CalibratedClassifierCV(SVC(random_state=42))),   # calibrated probabilities for soft voting
 ], voting="hard")
 voting.fit(X_train, y_train)
 
@@ -99,9 +96,22 @@ For regression, `VotingRegressor` simply **averages** the predictions of several
 
 > ✅ **Check yourself:** Why does soft voting usually beat hard voting?
 >
-> *Answer:* It uses **how confident** each model is, not just its final choice. A model that's 99% sure counts more than one that's 51% sure, so strong evidence isn't drowned out by weak opinions.
+> *Answer:* It uses **how confident** each model is, not just its final choice. A model reporting 99% contributes a larger probability than one reporting 51%. This is useful only when those probabilities are reliable.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from collections import Counter
+votes=["cat","dog","cat","cat","rabbit"]
+assert Counter(votes).most_common(1)[0]==("cat",3)
+probabilities=[.95,.40,.45]
+assert round(sum(probabilities)/3,2)==.60
+print(Counter(votes))
+```
 
 > **Key takeaways**
 > - **Ensembles** combine several models; the "wisdom of the crowd" often beats the best single model.
-> - It works only if members make **diverse, independent** errors — use different algorithms, data subsets or features.
+> - It is most useful when members make different errors — use different algorithms, data subsets or features.
 > - **Hard voting:** majority of predicted classes. **Soft voting:** average the probabilities — usually better.

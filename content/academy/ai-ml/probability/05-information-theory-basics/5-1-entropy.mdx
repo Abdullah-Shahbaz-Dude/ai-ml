@@ -4,11 +4,11 @@ description: "Self-information, Shannon entropy as average surprise, and the uni
 order: 1
 ---
 
-> **Book reference:** Beyond MML Part I — standard information theory used throughout modern ML (cross-entropy losses, KL divergence, mutual information).
-
 ## Introduction
 
-How much "information" does an outcome carry? A rare event is surprising and tells you a lot; a near-certain one tells you almost nothing. **Information theory** turns this intuition into numbers. Its central quantity, **entropy**, measures the uncertainty of a distribution — and leads directly to the **cross-entropy loss** used to train almost every classifier and language model.
+A fair coin is harder to predict than a coin that almost always lands heads. Entropy measures this uncertainty on average.
+
+![Entropy in bits](/images/ai-ml/math-probability/5-1-concept.svg)
 
 ### 5.1.1 Self-Information
 
@@ -22,9 +22,11 @@ $$
 - $p \to 0$ → $I \to \infty$: extremely surprising.
 - Independent events add: $-\log(p_1p_2) = -\log p_1 - \log p_2$.
 
-#### Example 1: Surprise of outcomes
+### Example 1: Surprise of outcomes
 
 How many bits of information are in a fair coin landing heads, and in rolling a 6 on a fair die?
+
+:::question-visual{src="/images/ai-ml/math-probability/5-1-example-1.svg" alt="Outcome probabilities"}
 
 **Solution**
 
@@ -48,11 +50,11 @@ For a Bernoulli($\mu$) variable, $H(\mu) = -\mu\log\mu - (1 - \mu)\log(1 - \mu)$
 
 For continuous variables, the analogue is **differential entropy** $h(X) = -\int p(x)\log p(x)\,dx$ (which can be negative). A Gaussian has $h = \tfrac12\log(2\pi e\sigma^2)$, and among all distributions with a given variance, the Gaussian has the **highest** entropy.
 
-> 🎬 **Animation idea:** a bar chart with draggable bars for a 4-outcome distribution, and an entropy gauge. Flatten the bars and entropy climbs to 2 bits; concentrate them on one outcome and it drops to 0.
-
-#### Example 2: Entropy of a biased coin
+### Example 2: Entropy of a biased coin
 
 Compare the entropy of a fair coin with a coin that lands heads 90% of the time.
+
+:::question-visual{src="/images/ai-ml/math-probability/5-1-example-2.svg" alt="Coin probabilities"}
 
 **Solution**
 
@@ -62,9 +64,11 @@ Biased: $H = -0.9\log_20.9 - 0.1\log_20.1 \approx 0.9(0.152) + 0.1(3.322) \appro
 
 The biased coin is more predictable, so each toss carries less information.
 
-#### Example 3: Maximum entropy
+### Example 3: Maximum entropy
 
 What is the entropy of a uniform distribution over 8 classes? Over a 50,000-token vocabulary?
+
+:::question-visual{src="/images/ai-ml/math-probability/5-1-example-3.svg" alt="Uniform distributions"}
 
 **Solution**
 

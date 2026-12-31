@@ -2,6 +2,72 @@
 title: "2.3 Bitwise, Identity & Membership"
 description: "Subtopics: Bitwise Operators, Identity Operators and Membership Operators."
 order: 3
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Bitwise Operators", "Identity Operators", "Membership Operators"]
 ---
+
+## Start with a question
+
+![0101; 0011; Bit positions](/images/ai-ml/python-data-types/2-3-bitwise-identity-and-membership-concept.svg)
+
+Two devices send settings as binary digits. How do we compare bits, distinguish objects or find items?
+
+Think about the information in the picture before trying to write any code.
+
+### 2.3.1 Bitwise Operators
+
+Bitwise operators operate on integer binary digits. &amp; produces 1 when both bits are 1; | when either is 1; ^ when they differ. ~n equals -n-1 in Python's unlimited signed integer model. Shifting left n &lt;&lt; k multiplies by 2**k; shifting right n &gt;&gt; k floors division by 2**k. Binary literals start with 0b. Bitwise operations are not logical and/or.
+
+### 2.3.2 Identity Operators
+
+is checks if two references point to the same object; is not checks distinct identity. == compares values. Separate lists can have equal contents but different identity. Use is None for the None sentinel and do not rely on implementation reuse of small numbers or strings.
+
+### 2.3.3 Membership Operators
+
+in and not in test membership. Strings check substrings, collections check items, dictionaries check keys by default. Use mapping.values() if you want to look for a dictionary value.
+
+### Example 2.3.1: Read bit patterns
+
+Find AND, OR, XOR of 0101 and 0011.
+
+:::question-visual{src="/images/ai-ml/python-data-types/2-3-bitwise-identity-and-membership-example-1.svg" alt="0101; 0011; AND / OR / XOR?"}
+
+**Solution**
+
+Common set bits yield 0001; either set bit yields 0111; differing bits yield 0110.
+
+```python
+a = 0b0101
+b = 0b0011
+assert a & b == 0b0001
+assert a | b == 0b0111
+assert a ^ b == 0b0110
+assert a << 1 == 10
+assert a >> 1 == 2
+assert ~a == -6
+```
+
+### Example 2.3.2: Same or equal?
+
+A and B are separate lists [4,8]. C is another name for A. Check equality, identity and membership.
+
+:::question-visual{src="/images/ai-ml/python-data-types/2-3-bitwise-identity-and-membership-example-2.svg" alt="A: [4, 8]; B: [4, 8]; C refers to A"}
+
+**Solution**
+
+A and B have equal contents but distinct identities. C refers to A, and 8 is a member.
+
+```python
+a = [4, 8]
+b = [4, 8]
+c = a
+assert a == b
+assert a is not b
+assert a is c
+assert 8 in a
+assert 'age' in {'age': 17}
+assert 'WP' in 'BWP'
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

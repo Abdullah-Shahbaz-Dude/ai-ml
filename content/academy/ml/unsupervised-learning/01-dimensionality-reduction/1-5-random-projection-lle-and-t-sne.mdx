@@ -4,9 +4,11 @@ description: "Three more dimensionality-reduction tools: random projection for v
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("Random Projection", "LLE", "Other Dimensionality Reduction Techniques"). Written in our own words.
-
 ## Introduction
+
+![Random projections preserve distances approximately; LLE preserves local relations; t-SNE visualises similar points.](/images/ai-ml/ml-unsupervised/reduction-methods.svg)
+
+Imagine trying to fit a very wide spreadsheet onto a smaller screen. You can approximate distances, preserve local neighbours, or create a picture for inspection. These goals are different, so the same reduction does not necessarily serve them all.
 
 PCA is the workhorse, but other tools are better for particular jobs:
 
@@ -20,9 +22,9 @@ PCA is the workhorse, but other tools are better for particular jobs:
 
 It sounds too simple to work: project the data onto a **random** lower-dimensional space — a matrix of random numbers — instead of carefully computing principal components.
 
-Yet a mathematical result, the **Johnson–Lindenstrauss lemma**, guarantees that a random projection **roughly preserves the distances between points**, as long as the target dimension is large enough. Remarkably, the number of dimensions you need depends on the **number of examples** and the **tolerance** for distortion — **not** on the original number of features.
+Yet a mathematical result, the **Johnson–Lindenstrauss lemma**, guarantees that a random projection **roughly preserves the distances between points**, with high probability when the target dimension is large enough. Remarkably, the number of dimensions you need depends on the **number of examples** and the **tolerance** for distortion — **not** on the original number of features.
 
-- scikit-learn's `johnson_lindenstrauss_min_dim(n_samples, eps)` tells you the minimum dimension: for 5,000 examples with ε = 0.1 (distances preserved within about ±10%), it's about **7,300** dimensions.
+- scikit-learn's `johnson_lindenstrauss_min_dim(n_samples, eps)` tells you a conservative sufficient dimension: for 5,000 examples with ε = 0.1 (squared distances preserved within about ±10%), it's about **7,300** dimensions.
 - That's only worth it when the original data have **many more** features — e.g. 20,000+ (text with huge vocabularies, image features, genomics).
 
 Two flavours:
@@ -33,13 +35,15 @@ Two flavours:
 **Pros:** extremely fast, no training needed beyond drawing the random matrix, works on huge data.
 **Cons:** needs a fairly high target dimension; doesn't find the "best" directions, so it isn't great for visualisation.
 
-#### Example 1: Is random projection worth it?
+### Example 1.5.1: Is random projection worth it?
 
 You have 10,000 documents with 500,000 word features. With ε = 0.1, the Johnson–Lindenstrauss bound says you need about 7,900 dimensions. Is random projection useful here?
 
+:::question-visual{src="/images/ai-ml/ml-unsupervised/random-projection-setup.svg" alt="Given 500000 original word features and about 7900 projected features, compare the sizes."}
+
 **Solution**
 
-Yes — going from **500,000 to ~7,900** features is a ~63× reduction, computed almost instantly, while roughly preserving distances. (For a dataset with only 1,000 features it would be pointless: the target dimension would exceed the original.)
+Yes — going from **500,000 to ~7,900** features is a ~63× reduction, computed using an efficient sparse matrix multiplication, while roughly preserving distances. (For a dataset with only 1,000 features it would be pointless: the target dimension would exceed the original.)
 
 ### 1.5.2 LLE
 
@@ -56,13 +60,11 @@ Limitations:
 - sensitive to the number of neighbours `n_neighbors`;
 - distances between points far apart on the manifold may be distorted.
 
-> 🎬 **Animation idea:** a Swiss roll where each point is connected by thin lines to its few nearest neighbours; the roll slowly unwinds into a flat rectangle while every little neighbourhood keeps its shape.
-
 ### 1.5.3 t-SNE for Visualization
 
-**t-SNE** (*t-distributed Stochastic Neighbor Embedding*) is designed for one purpose: **visualising high-dimensional data in 2-D or 3-D**, so that **similar examples end up close together** and **dissimilar ones far apart**.
+**t-SNE** (*t-distributed Stochastic Neighbor Embedding*) is designed for one purpose: **visualising high-dimensional data in 2-D or 3-D**, so that **similar examples tend to remain close together**. Large distances in the map do not reliably measure dissimilarity in the original data.
 
-Applied to MNIST, t-SNE produces a striking map with **ten clearly separated islands**, one per digit, with confusable digits (like 4 and 9) sitting near each other.
+Applied to MNIST, t-SNE can reveal potential groupings; they need not correspond perfectly to digit classes, and the layout changes with settings.
 
 How it works, roughly:
 
@@ -80,7 +82,7 @@ Important cautions:
 
 Other techniques worth knowing: **MDS** (preserves distances), **Isomap** (preserves distances measured along the manifold), **LDA** (Linear Discriminant Analysis — a **supervised** projection that maximises class separation; a good preprocessing step for classification).
 
-#### Example 2: Choose a tool
+### Example 1.5.2: Choose a tool
 
 Match each goal with a tool: (a) show a stakeholder a 2-D plot of 20,000 customer embeddings, coloured by segment; (b) cut 1,000,000 sparse text features down before training a linear model; (c) flatten a Swiss-roll-shaped dataset of 2,000 points to see its true 2-D structure.
 
@@ -88,13 +90,17 @@ Match each goal with a tool: (a) show a stakeholder a 2-D plot of 20,000 custome
 
 (a) **t-SNE** (after PCA to ~50 dims) or **UMAP**. (b) **Sparse random projection**. (c) **LLE** (or Isomap).
 
-#### Example 3: Reading a t-SNE plot
+### Example 1.5.3: Reading a t-SNE plot
 
 A t-SNE plot shows cluster A as a large, spread-out blob and cluster B as a tight dot far away from it. Can you conclude that A is more diverse than B and that they're very different?
 
 **Solution**
 
-**No.** t-SNE distorts sizes and between-cluster distances. You can trust that points **within** an island are similar and that the islands are **distinct groups**, but not their sizes or relative distances. Check such claims in the original space (e.g. compute the actual spread of each group).
+**No.** t-SNE distorts sizes and between-cluster distances. Neighbourhoods in the map are clues, not proof of discrete groups. Check similarity, group membership, sizes and relative positions in the original space. Check such claims in the original space (e.g. compute the actual spread of each group).
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 from sklearn.datasets import load_digits
@@ -110,12 +116,24 @@ X_lle = LocallyLinearEmbedding(n_components=2, n_neighbors=10, random_state=42).
 X_tsne = TSNE(n_components=2, perplexity=30, init="pca", random_state=42).fit_transform(
     PCA(n_components=30).fit_transform(X))                        # PCA first speeds t-SNE up
 print(X_rp.shape, X_lle.shape, X_tsne.shape)
-print("Plot X_tsne coloured by y to see ten digit 'islands'.")
+print("Plot X_tsne coloured by y to inspect digit neighbourhoods.")
 ```
 
 > ✅ **Check yourself:** Why can't you use t-SNE as a preprocessing step before a classifier in production?
 >
-> *Answer:* t-SNE has no way to place **new** examples into an existing map — it only embeds the data it was run on. A production model needs a transformation it can apply to every new input (like PCA or UMAP).
+> *Answer:* scikit-learn’s t-SNE estimator does not provide a `transform` method to place new examples into an existing map — it only embeds the data it was run on. A production model needs a transformation it can apply to every new input (like PCA or UMAP).
+
+## Try it with Python
+
+The conservative sizing bound is smaller when more distance distortion is tolerated.
+
+```python
+from math import log
+def jl_bound(n, eps):
+    return int(4 * log(n) / (eps**2/2 - eps**3/3))
+print(jl_bound(5_000, 0.1), jl_bound(5_000, 0.2))
+assert jl_bound(5000, 0.2) < jl_bound(5000, 0.1)
+```
 
 > **Key takeaways**
 > - **Random projection** roughly preserves distances (Johnson–Lindenstrauss); very fast; useful for extremely high-dimensional data.

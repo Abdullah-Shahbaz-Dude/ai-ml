@@ -2,6 +2,68 @@
 title: "2.3 Reshaping & Pivoting"
 description: "Subtopics: stack & unstack, pivot and melt."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 8"
 subtopics: ["stack & unstack", "pivot", "melt"]
 ---
+
+## Start with a question
+
+![Student / Math / Physics; Ali / 72 / 81; Sara / 65 / 70](/images/ai-ml/dh-cleaning-wrangling/2-3-reshaping-and-pivoting-concept.svg)
+
+A teacher has a row per student with separate Math and Physics columns. The analysis needs one row per student and subject. How does the information change shape?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 2.3.1 stack & unstack
+
+stack moves one or more column-index levels into the row index, creating a Series or a DataFrame depending on remaining column levels. unstack moves a row-index level to columns. For a simple matrix these are closely related transformations; missing combinations may appear and ordering may change. Give axes meaningful names and inspect results before assuming a round trip preserves every dtype.
+
+### 2.3.2 pivot
+
+pivot turns a long table into a wide one using unique row/column combinations. Specify index, columns and values. If the same index/column pair occurs more than once, pivot raises an error. Use pivot_table with an explicit aggfunc (such as sum or mean) only when aggregating duplicate observations is appropriate. Missing combinations remain missing unless an intentional fill value is justified.
+
+### 2.3.3 melt
+
+melt converts wide columns to long rows. id_vars identifies fields that stay in each record; value_vars selects the measurement columns. var_name and value_name give the output meaningful labels. Long format often helps grouping, plotting and model preparation; wide format may be more convenient for reports. Reshaping does not inherently change measured values.
+
+### Example 2.3.1: Change marks into long form
+
+Ali has Math 72 and Physics 81, Sara has Math 65 and Physics 70. Produce one row per student and subject.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-3-reshaping-and-pivoting-example-1.svg" alt="Student / Math / Physics; Ali / 72 / 81; Sara / 65 / 70"}
+
+**Solution**
+
+Keep the student as the ID, melt the subject columns into one subject column and place marks in one value column. Four rows result.
+
+```python
+import pandas as pd
+marks = pd.DataFrame({'student':['Ali','Sara'],'Math':[72,65],'Physics':[81,70]})
+long = marks.melt(id_vars='student', value_vars=['Math','Physics'], var_name='subject', value_name='mark')
+assert len(long) == 4
+assert long.query("student == 'Ali' and subject == 'Physics'")['mark'].iloc[0] == 81
+wide = long.pivot(index='student', columns='subject', values='mark')
+assert wide.loc['Sara','Math'] == 65
+```
+
+### Example 2.3.2: Stack and unstack
+
+A report stores Mon and Tue sales for North and South. Move day from columns to row labels, then restore it.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-3-reshaping-and-pivoting-example-2.svg" alt="Campus / Mon / Tue; North / 20 / 22; South / 18 / 19"}
+
+**Solution**
+
+Named axes become levels in the stacked series. Unstack day for the original grid; values stay unchanged.
+
+```python
+import pandas as pd
+wide = pd.DataFrame({'Mon':[20,18], 'Tue':[22,19]}, index=['North','South']).rename_axis(index='campus', columns='day')
+stacked = wide.stack()
+assert stacked.loc[('North','Tue')] == 22
+restored = stacked.unstack('day')
+pd.testing.assert_frame_equal(restored, wide)
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

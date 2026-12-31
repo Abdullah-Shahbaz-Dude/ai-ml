@@ -4,11 +4,12 @@ description: "What an inverse is, the 2×2 formula, singular matrices, and the r
 order: 4
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.2.2 (Definition 2.3).
 
 ## Introduction
 
-For numbers, dividing by $a$ is the same as multiplying by $a^{-1}$, and it only works when $a \neq 0$. Matrices have the same idea: the **inverse** $A^{-1}$ "undoes" what $A$ does. Some matrices, like the number 0, cannot be undone — they are called **singular**.
+Imagine stretching a drawing and then trying to restore its original shape. A matrix inverse reverses a transformation if no information was lost. A flattened picture cannot, in general, be restored uniquely.
+
+![Visual question for 2.4 ](/images/ai-ml/math-linear-core/2-4-concept.svg)
 
 ### 2.4.1 Definition
 
@@ -18,13 +19,15 @@ $$
 AA^{-1} = A^{-1}A = I_n
 $$
 
-- Only square matrices can have an inverse.
+- Only square matrices can have a two-sided inverse; rectangular matrices may have a one-sided inverse or pseudoinverse.
 - If it exists, the inverse is **unique**.
 - With an inverse, the system $A\mathbf{x} = \mathbf{b}$ has exactly one solution: $\mathbf{x} = A^{-1}\mathbf{b}$.
 
-#### Example 1: Check an inverse
+### Example 2.4.1: Check an inverse
 
 Show that $B = \begin{bmatrix}1 & -1\\0 & 1\end{bmatrix}$ is the inverse of $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-4-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -44,9 +47,11 @@ $$
 
 Recipe: **swap** $a$ and $d$, **negate** $b$ and $c$, **divide** by $ad - bc$. The number $ad - bc$ is the **determinant** of $A$ (studied in Chapter 9).
 
-#### Example 2: Invert a 2×2
+### Example 2.4.2: Invert a 2×2
 
 Find $A^{-1}$ for $A = \begin{bmatrix}4 & 7\\2 & 6\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-4-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -72,7 +77,6 @@ The second column is twice the first, so every output $S\mathbf{x}$ lies on the 
 
 In ML, near-singular matrices cause **numerical instability** — e.g. $X^\top X$ in linear regression when two features are almost copies of each other. Regularization ($X^\top X + \lambda I$) is the standard fix.
 
-> 🎬 **Animation idea:** a 2×2 matrix with a slider on one entry; as the determinant shrinks to 0, the transformed grid flattens onto a line and the "inverse" button greys out.
 
 ### 2.4.4 Inverse & Transpose Rules
 

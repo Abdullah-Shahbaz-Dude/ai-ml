@@ -2,6 +2,82 @@
 title: "2.2 Divide & Conquer"
 description: "Subtopics: Divide, Conquer, Combine, Maximum Subarray and Matrix Multiplication."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 4"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Divide, Conquer, Combine", "Maximum Subarray", "Matrix Multiplication"]
 ---
+
+## Start with a question
+
+To find the tallest student in a long line, split the class in half, find each half's tallest student and compare the two winners. That is divide and conquer.
+
+![2.2 algorithm illustration](/images/ai-ml/dsa-core/foundations-2-2-concept.svg)
+
+### 2.2.1 Divide, Conquer, Combine
+
+Divide the input into smaller subproblems, solve them recursively, then combine partial results. The base case handles the smallest input. To find a maximum, split by index, recursively find each half's maximum, and compare them. The recurrence is T(n)=2T(n/2)+Θ(1) for balanced splits, yielding Θ(n). Using indices avoids copying slices.
+
+```python
+def maximum(a):
+    if not a:raise ValueError("empty")
+    def rec(lo,hi):
+        if hi-lo==1:return a[lo]
+        mid=(lo+hi)//2
+        return max(rec(lo,mid),rec(mid,hi))
+    return rec(0,len(a))
+assert maximum([3,7,2,4,9,1,5,6])==9
+```
+
+### 2.2.2 Maximum Subarray
+
+Find the largest sum over a nonempty contiguous segment. The optimal segment is left of the midpoint, right of it, or crosses it. For the crossing case, scan outward for the best suffix and prefix; combine them. This gives Θ(n log n) time. Initialize sums from actual values or negative infinity so all-negative arrays work. Kadane's algorithm is a later linear-time alternative.
+
+```python
+def max_sub(a):
+    if not a:raise ValueError("empty")
+    def rec(lo,hi):
+        if hi-lo==1:return a[lo]
+        mid=(lo+hi)//2
+        s=0; left=float("-inf")
+        for i in range(mid-1,lo-1,-1):
+            s+=a[i];left=max(left,s)
+        s=0; right=float("-inf")
+        for i in range(mid,hi):
+            s+=a[i];right=max(right,s)
+        return max(rec(lo,mid),rec(mid,hi),left+right)
+    return rec(0,len(a))
+assert max_sub([-3,4,-1,3,-5])==6
+assert max_sub([-4,-2,-7])==-2
+```
+
+### 2.2.3 Matrix Multiplication
+
+For square matrices, divide into four equal blocks (pad or handle irregular sizes). Each result block sums two block products: C11=A11B11+A12B21, and likewise for other positions. Ordinary block multiplication makes eight recursive products and Θ(n²) additions, giving Θ(n³) time. Strassen reduces the recursive products to seven with extra additions, but numerical and practical trade-offs matter.
+
+```python
+def multiply(A,B):
+    if not A or not B or len(A[0])!=len(B):
+        raise ValueError("incompatible")
+    return [[sum(x*y for x,y in zip(row,col)) for col in zip(*B)] for row in A]
+assert multiply([[1,2],[3,4]],[[2,0],[1,2]])==[[4,4],[10,8]]
+# For rectangular, regular dense inputs, this computes the same block result directly.
+```
+
+### Example 2.2.1: Apply what you learned
+
+For [-2, 5, -1, 3, -6], find the maximum contiguous sum. Split after the second entry.
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-2-2-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Left maximum is 5. Right maximum is 3. Crossing uses the best left suffix 5 and right prefix −1+3=2, giving 7. The optimal segment is [5,-1,3].
+
+```python
+a=[-2,5,-1,3,-6]
+best=max(sum(a[i:j]) for i in range(len(a)) for j in range(i+1,len(a)+1))
+assert best==7
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

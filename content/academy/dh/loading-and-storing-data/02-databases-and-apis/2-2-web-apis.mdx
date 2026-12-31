@@ -2,6 +2,71 @@
 title: "2.2 Web APIs"
 description: "Subtopics: Requesting JSON, Pagination & Rate Limits and Turning Responses into DataFrames."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 6"
+reference: "https://pandas.pydata.org/docs/user_guide/io.html"
 subtopics: ["Requesting JSON", "Pagination & Rate Limits", "Turning Responses into DataFrames"]
 ---
+
+A weather service returns ten records per page. How can Python gather all permitted pages without making unnecessary requests?
+
+![GET page 1 / items: 22, 23 / next: second](/images/ai-ml/data-loading/2-2-concept.svg)
+
+### 2.2.1 Requesting JSON
+
+An HTTP API exposes a contract: method, path, parameters, authentication and response. GET commonly reads data. A successful response can contain JSON, but check the status and content type before parsing. Real clients need a timeout, approved credentials stored securely, and appropriate error handling. Never put an API key in published code. This lab uses a simulated JSON response without any network traffic.
+
+```python
+import json
+
+status = 200
+body = '{"records":[{"city":"Bahawalpur","temperature":22}]}'
+assert status == 200
+data = json.loads(body)
+assert data["records"][0]["temperature"] == 22
+```
+
+### 2.2.2 Pagination & Rate Limits
+
+Servers often return a portion of a large collection. The response may provide a next cursor, page number or next link. Follow the documented next token until no more results remain; use a bounded loop and detect repeated tokens. Respect quotas and Retry-After when applicable; do not bypass rate limits. Below the page map simulates two responses, so no real request is made.
+
+```python
+pages = {
+    "start": {"items": [22, 23], "next": "second"},
+    "second": {"items": [24], "next": None},
+}
+token = "start"
+seen = set()
+values = []
+while token is not None:
+    if token in seen:
+        raise ValueError("Repeated page")
+    seen.add(token)
+    response = pages[token]
+    values.extend(response["items"])
+    token = response["next"]
+assert values == [22, 23, 24]
+```
+
+### 2.2.3 Turning Responses into DataFrames
+
+Find the list of records in the response, rather than blindly converting the whole envelope into columns. Validate required keys and types. For repeated pages, collect rows or process incrementally if they are large. A missing field must not automatically mean zero.
+
+```python
+import pandas as pd
+
+response = {"items": [{"city": "Bahawalpur", "temperature": 22},
+                       {"city": "Multan", "temperature": 24}],
+            "next": None}
+df = pd.DataFrame(response["items"])
+df["temperature"] = pd.to_numeric(df["temperature"], errors="raise")
+assert df["temperature"].mean() == 23
+```
+
+### Example 2.2.1
+
+The first response contains 22 and 23 and a next token; the second contains 24 and next is null. How many records should the collector return?
+
+:::question-visual{src="/images/ai-ml/data-loading/2-2-setup.svg" alt="GET page 1 / items: 22, 23 / next: second"}
+
+**Solution**
+
+Follow the next token once, append 24, then stop when next is null. The collection has three records.

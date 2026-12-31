@@ -2,6 +2,59 @@
 title: "4.1 Planning a Project"
 description: "Subtopics: Choosing a Project, Project Structure and Tooling."
 order: 1
-reference: "Beyond the books"
 subtopics: ["Choosing a Project", "Project Structure", "Tooling"]
 ---
+
+## Introduction
+
+You want to track the temperatures recorded in a small school laboratory. What is the smallest useful version of the program?
+
+![Visual question: Measurements, Program, summary?](/images/ai-ml/python-oop-advanced/advanced-python-4-1-planning-a-project.svg)
+
+### 4.1.1 Choosing a Project
+
+A good project starts with a specific user and a measurable problem. A lab assistant wants an average and a count of readings. A first version can take already supplied numeric data and produce a summary, without accounts, a database, a website or a complicated framework. Define acceptance cases including no readings before building.
+
+### 4.1.2 Project Structure
+
+Separate reusable calculations from input/output. One possible project contains a `measurements.py` module, a `tests` folder and a README. The calculation should return its result instead of printing it so the same function can later work with a CLI, graphical app or API. Keep the first version small enough to test manually.
+
+### 4.1.3 Tooling
+
+Use an isolated virtual environment where external packages are required, a version-control repository and a short README explaining inputs and outputs. A small stdlib project need not depend on extra packages. `unittest` can provide initial tests; record the Python version requirements and add dependencies deliberately. Do not commit credentials or private measurement files.
+
+### Example 1: Predict the result
+
+Should the first version include login, notifications and a database?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-4-1-planning-a-project-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+Not unless the actual requirements demand them. First verify that the small measurement summary solves the stated problem.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+def summarize(values):
+    if not values:
+        return {"count": 0, "mean": None}
+    return {"count": len(values), "mean": sum(values) / len(values)}
+
+assert summarize([18, 20, 22]) == {"count": 3, "mean": 20}
+assert summarize([]) == {"count": 0, "mean": None}
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+Write one acceptance case for exactly one temperature measurement.
+
+**Solution**
+
+For `[21]`, expect `{'count': 1, 'mean': 21}`. The project need not build a UI to verify it.

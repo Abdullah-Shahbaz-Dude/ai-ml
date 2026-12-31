@@ -4,27 +4,25 @@ description: "Create diverse models from one algorithm by training each on a dif
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Bagging and Pasting", "Out-of-Bag Evaluation", "Random Patches and Random Subspaces"). Written in our own words.
-
 ## Introduction
 
-The last topic said ensembles need **diverse** models. One way is to use different algorithms. Another, often more powerful way: use the **same algorithm** many times, but give each copy a **different random sample of the training data**. Each model sees a slightly different picture of the world, so each makes slightly different mistakes — and averaging cancels them out.
+![Original A through E, followed by bootstrap sample B,D,B,E,A.](/images/ai-ml/ml-classic/3-2-concept.svg)
 
-It's like asking ten students to each study a different random selection of past exam papers, then combining their answers. Each student has gaps, but they're in different places.
+Train several copies of the same model, but let each see a different sample. With replacement, a record may be drawn repeatedly. Without replacement, each appears at most once. Combining the learners can reduce instability.
 
 ### 3.2.1 Sampling With/Without Replacement
 
 Two ways to draw each model's training sample:
 
-- **Bagging** (short for *bootstrap aggregating*): sample **with replacement**. Each model's sample is the same size as the training set, but some examples appear **several times** and others **not at all**. (Sampling with replacement is called **bootstrapping** in statistics.)
-- **Pasting**: sample **without replacement** — every example appears at most once in each sample, so samples must be smaller than the full training set.
+- **Bagging** (short for *bootstrap aggregating*): sample **with replacement**. A model's sample is often the same size as the training set, but some examples appear **several times** and others **not at all**. (Sampling with replacement is called **bootstrapping** in statistics.)
+- **Pasting**: sample **without replacement** — every example appears at most once in each sample, so samples cannot be larger than the full training set; smaller samples introduce diversity.
 
 Then:
 
 1. train one model (often a decision tree) on each sample — this can be done **in parallel** on many CPU cores;
 2. combine their predictions: **majority vote** (or average probabilities) for classification, **average** for regression.
 
-What does this achieve? Each individual model is trained on a sample, so it has slightly **higher bias** than a model trained on all the data. But the averaging dramatically **reduces variance**. The net result is usually a model with **similar bias and much lower variance** — exactly what unstable, high-variance models like deep decision trees need (topic 2.5).
+What does this achieve? Each individual model is trained on a sample, which can increase bias than a model trained on all the data. But the averaging dramatically **reduces variance**. The net result can be a model with similar bias and lower variance — exactly what unstable, high-variance models like deep decision trees need (topic 2.5).
 
 | | Bagging | Pasting |
 |---|---|---|
@@ -33,17 +31,17 @@ What does this achieve? Each individual model is trained on a sample, so it has 
 | individual models | slightly worse | slightly better |
 | usually | **preferred** (lower ensemble variance) | worth trying if you have time |
 
-> 🎬 **Animation idea:** a bag of 10 numbered balls. For each of four models, balls are drawn one at a time and put back, giving samples like [3, 7, 7, 1, 9, 3, 2, 5, 5, 8]; balls never drawn glow as "out-of-bag". Four trees grow from the four samples, then their predictions are averaged.
-
-#### Example 1: A bootstrap sample
+### Example 3.2.1: A bootstrap sample
 
 From the training set {A, B, C, D, E}, a bootstrap sample of size 5 is drawn: [B, D, B, E, A]. Which examples are duplicated, and which are left out?
+
+:::question-visual{src="/images/ai-ml/ml-classic/3-2-example-setup.svg" alt="Which observations repeat or are omitted?"}
 
 **Solution**
 
 **B** appears twice. **C** never appears — it is **out-of-bag** for this model.
 
-#### Example 2: Bagged regression
+### Example 3.2.2: Bagged regression
 
 Four bagged regression trees predict a house price of $250k, $280k, $230k and $270k. What does the ensemble predict?
 
@@ -61,9 +59,9 @@ The ~37% of examples a model **didn't** see are its **out-of-bag (OOB)** example
 2. combine those predictions and compare with the true label;
 3. average over all examples → the **OOB score**.
 
-The OOB score is a good estimate of how the ensemble will do on new data — **without** setting aside a separate validation set. In scikit-learn, set `oob_score=True`.
+The OOB score can estimate of how the ensemble will do on new data — **without** setting aside a separate validation set. In scikit-learn, set `oob_score=True`.
 
-#### Example 3: OOB fraction
+### Example 3.2.3: OOB fraction
 
 Each of 100 bagged models is trained on a bootstrap sample of 1,000 examples. Roughly how many examples is each model **not** trained on? Roughly how many models give an OOB prediction for any one example?
 
@@ -90,8 +88,8 @@ X, y = make_moons(n_samples=500, noise=0.30, random_state=42)
 X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
 
 tree = DecisionTreeClassifier(random_state=42).fit(X_train, y_train)
-bag = BaggingClassifier(DecisionTreeClassifier(), n_estimators=500, max_samples=100,
-                        bootstrap=True, oob_score=True, n_jobs=-1, random_state=42)
+bag = BaggingClassifier(DecisionTreeClassifier(), n_estimators=50, max_samples=100,
+                        bootstrap=True, oob_score=True, n_jobs=1, random_state=42)
 bag.fit(X_train, y_train)
 
 print("single tree", tree.score(X_test, y_test))
@@ -104,6 +102,20 @@ print("bagging test", bag.score(X_test, y_test))      # usually close to the OOB
 > ✅ **Check yourself:** Why does bagging lower variance but not bias?
 >
 > *Answer:* Averaging many models cancels out their **random**, sample-specific errors (variance). But if every model is systematically wrong in the same way (bias), the average is wrong in that same way.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from collections import Counter
+records=set("ABCDE")
+sample=list("BDBEA")
+duplicates=[k for k,v in Counter(sample).items() if v>1]
+missing=records-set(sample)
+assert duplicates==["B"] and missing=={"C"}
+print(duplicates,missing)
+```
 
 > **Key takeaways**
 > - **Bagging** trains copies of one algorithm on bootstrap samples (with replacement); **pasting** samples without replacement.

@@ -4,11 +4,11 @@ description: "The exponential family form, sufficient statistics, and the common
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.6.2 and §6.6.3.
-
 ## Introduction
 
-Bernoulli, Binomial, Categorical, Poisson, Gaussian, Beta, Gamma… it looks like a zoo. In fact almost all of them share **one template**: the **exponential family**. Knowing this template explains why they all have conjugate priors, why maximum likelihood for them only needs a few summary numbers, and why generalised linear models (logistic and Poisson regression) look the way they do.
+A coin has one unknown chance of heads. Counting heads and tails provides the information needed for fitting it. Exponential-family distributions share a mathematical template.
+
+![Natural parameter and sigmoid](/images/ai-ml/math-probability/4-2-concept.svg)
 
 ### 4.2.1 Definition
 
@@ -25,9 +25,11 @@ $$
 
 The log-density is **linear in $\boldsymbol{\theta}$** apart from $A$. A neat property: derivatives of $A$ give moments, e.g. $\nabla_{\boldsymbol{\theta}}A(\boldsymbol{\theta}) = \mathbb{E}[\boldsymbol{\phi}(\mathbf{x})]$.
 
-#### Example 1: Bernoulli in exponential-family form
+### Example 1: Bernoulli in exponential-family form
 
 Write $\operatorname{Ber}(x \mid \mu) = \mu^x(1 - \mu)^{1 - x}$ in exponential-family form.
+
+:::question-visual{src="/images/ai-ml/math-probability/4-2-example-1.svg" alt="Bernoulli"}
 
 **Solution**
 
@@ -55,9 +57,11 @@ $$
 
 — set the model's expected statistics equal to the observed averages.
 
-#### Example 2: Gaussian sufficient statistics
+### Example 2: Gaussian sufficient statistics
 
 What are the sufficient statistics of a 1-D Gaussian with unknown mean and variance, and what is the MLE?
+
+:::question-visual{src="/images/ai-ml/math-probability/4-2-example-2.svg" alt="Gaussian statistics"}
 
 **Solution**
 
@@ -79,8 +83,6 @@ Not members: the uniform distribution with unknown range, the Student-$t$, and m
 
 - Every exponential family has a **conjugate prior**, of the form $p(\boldsymbol{\theta}) \propto \exp(\boldsymbol{\theta}^\top\boldsymbol{\alpha} - \lambda A(\boldsymbol{\theta}))$.
 - **Generalised linear models** set the natural parameter to $\mathbf{w}^\top\mathbf{x}$: Gaussian → linear regression, Bernoulli → logistic regression, Categorical → softmax regression, Poisson → Poisson regression. All have convex negative log-likelihoods.
-
-> 🎬 **Animation idea:** a "template" card $h(x)\exp(\theta\phi(x) - A(\theta))$; selecting a distribution from a menu fills in each slot with its specific $h$, $\phi$, $\theta$, $A$.
 
 ```python
 import numpy as np

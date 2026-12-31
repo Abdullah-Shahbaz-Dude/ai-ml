@@ -2,6 +2,61 @@
 title: "2.3 NumPy Bridge"
 description: "Subtopics: Why NumPy, Arrays vs Lists and Vectorised Thinking."
 order: 3
-reference: "Beyond the books"
 subtopics: ["Why NumPy", "Arrays vs Lists", "Vectorised Thinking"]
 ---
+
+## Introduction
+
+Four temperature measurements must each be increased by two. Can the same operation be applied to the entire group?
+
+![Visual question: 18, 20, 22, 24, +2?](/images/ai-ml/python-oop-advanced/advanced-python-2-3-numpy-bridge.svg)
+
+### 2.3.1 Why NumPy
+
+NumPy is a separate numerical library that stores arrays with a shape and data type and offers many operations implemented in efficient native code. It is widely used for numerical computing and model input preparation. Installing it is a separate step; ordinary loops remain useful. The runnable example below uses only Python to show the idea first.
+
+### 2.3.2 Arrays vs Lists
+
+An ordinary list can hold mixed Python objects and `+` between two lists concatenates them. An ndarray usually stores values of a common dtype in array memory; numeric `+` means elementwise addition with compatible shapes. An ndarray has shape and axes. Array slices may share data as views, unlike list slicing, so check copying behavior before editing.
+
+### 2.3.3 Vectorised Thinking
+
+Vectorised thinking means expressing a consistent transformation on a whole collection rather than writing one Python loop for each operation. If NumPy is installed, `np.array([18, 20, 22, 24]) + 2` gives the same values as the list comprehension below. Broadcasting aligns compatible shapes, not arbitrary dimensions. Incompatible shapes require a deliberate reshape or new operation; do not assume every vectorised operation is faster.
+
+### Example 1: Predict the result
+
+If temperatures are in a Python list, does `temperatures + [2]` increase each measurement?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-2-3-numpy-bridge-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. It appends the element 2 to a new concatenated list. Use a comprehension, or a NumPy numeric array with scalar addition.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+temperatures = [18, 20, 22, 24]
+corrected = [value + 2 for value in temperatures]
+assert corrected == [20, 22, 24, 26]
+assert temperatures + [2] == [18, 20, 22, 24, 2]
+
+# A two-row measurement grid:
+grid = [[1, 2], [3, 4]]
+scaled = [[value * 10 for value in row] for row in grid]
+assert scaled == [[10, 20], [30, 40]]
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+Scale the grid `[[1,2],[3,4]]` by five. What are the rows?
+
+**Solution**
+
+The first row is [5,10] and the second is [15,20]. The nested comprehension performs the same scalar transformation for every value.

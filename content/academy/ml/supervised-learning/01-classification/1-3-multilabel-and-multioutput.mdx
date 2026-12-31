@@ -4,9 +4,11 @@ description: "When one example can belong to several classes at once (multilabel
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Multilabel Classification", "Multioutput Classification"). Written in our own words.
-
 ## Introduction
+
+Imagine a student photo with a bicycle and a backpack. We might want to label both objects in the same photo, and also predict whether it was taken indoors.
+
+![A multilabel target may contain more than one positive value.](/images/ai-ml/ml-supervised/1-3-multilabel-and-multioutput.svg)
 
 So far, every example belonged to exactly **one** class: a digit is a 5 **or** a 3, never both. But many real problems aren't like that:
 
@@ -48,7 +50,7 @@ y_odd = (y % 2 == 1)
 y_multilabel = np.c_[y_large, y_odd]        # two yes/no labels per image
 
 knn = KNeighborsClassifier().fit(X, y_multilabel)
-print(knn.predict([X[9]]), y[9])            # digit 9 -> [[ True  True]] (large AND odd)
+print(knn.predict([X[9]]), y[9])            # demonstration on a training example, not test accuracy
 ```
 
 #### Evaluating multilabel models
@@ -58,17 +60,17 @@ Compute a score (such as the F1 score from topic 2.2) **for each label**, then a
 - **macro average** — every label counts equally;
 - **weighted average** — labels count in proportion to how often they appear (useful if some labels are rare but you care about common ones more, or vice versa).
 
-> 🎬 **Animation idea:** a photo with three toggle lights labelled Alice, Bob, Charlie. As different photos slide in, several lights can switch on at once — unlike the multiclass digit display, where exactly one digit lights up.
-
-#### Example 1: Write the label vector
+### Example 1.3.1: Write the label vector
 
 A film-tagging model uses the labels [action, comedy, romance, horror]. Write the target for a romantic comedy with no action or horror.
+
+:::question-visual{src="/images/ai-ml/ml-supervised/1-3-multilabel-and-multioutput-setup.svg" alt="Four empty output positions for the film-tagging example."}
 
 **Solution**
 
 **[0, 1, 1, 0]** — comedy and romance are "yes", the others "no".
 
-#### Example 2: Macro vs weighted average
+### Example 1.3.2: Macro vs weighted average
 
 A multilabel model has F1 scores of 0.90 for "cat" (appears in 800 images) and 0.50 for "fox" (appears in 200 images). Compute the macro and weighted averages.
 
@@ -105,7 +107,7 @@ cleaned = knn.predict(X_noisy[1500:1501])        # 64 outputs, one per pixel
 print(np.abs(cleaned - y_clean[1500:1501]).mean())   # small average pixel error
 ```
 
-#### Example 3: Classify the problem type
+### Example 1.3.3: Classify the problem type
 
 Classify each as binary, multiclass, multilabel or multioutput: (a) predict the 3 most likely topics of an article from a list of 20, as yes/no for each topic; (b) predict the grade (A–F) for each of 5 subjects of a student; (c) predict whether a loan is approved.
 
@@ -119,7 +121,25 @@ Classify each as binary, multiclass, multilabel or multioutput: (a) predict the 
 >
 > *Answer:* The labels are **related**: if a photo is tagged "beach", "sea" and "sand" become much more likely. A chain lets later classifiers use earlier predictions, while independent classifiers ignore these relationships.
 
+
+
+### Example 1.3.4: Represent two tags independently
+
+A photo contains tree and river, but not mountain. Encode these tags in order mountain, river, tree.
+
+**Solution**
+
+The target vector is [0, 1, 1].
+
+```python
+tags = ["mountain", "river", "tree"]
+observed = {"tree", "river"}
+target = [int(tag in observed) for tag in tags]
+assert target == [0, 1, 1]
+print(target)
+```
+
 > **Key takeaways**
 > - **Multilabel:** several yes/no labels per example (e.g. who is in a photo); evaluate per label, then macro- or weighted-average.
 > - **Multioutput:** several labels, each with many possible values (e.g. denoising every pixel).
-> - k-NN, trees, forests and neural nets handle these directly; otherwise use one classifier per label or a classifier chain.
+> - Many k-NN, tree and forest estimators support multioutput targets; neural networks can use separate output heads. Otherwise wrap a suitable estimator per label or use a classifier chain.

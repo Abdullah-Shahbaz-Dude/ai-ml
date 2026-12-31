@@ -4,9 +4,11 @@ description: "Deriving the orthogonal projection onto a line, its projection mat
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.8 and §3.8.1.
-
 ## Introduction
+
+![A lamp shines straight down onto a slanted rail. Which point on the rail is closest to the object?](/images/ai-ml/math-linear-algebra-geometry/8-1-projection-onto-a-line-concept.svg)
+
+A lamp shines straight down onto a slanted rail. Which point on the rail is closest to the object?
 
 A **projection** finds the closest point in a subspace to a given vector — like the shadow of a stick cast straight down onto the ground. Projections are how we compress data (PCA), fit models (least squares) and remove unwanted components. We start with the simplest case: projecting onto a line through the origin.
 
@@ -34,8 +36,6 @@ $$
 - If $\|\mathbf{b}\| = 1$, then simply $\lambda = \mathbf{b}^\top\mathbf{x}$.
 - The length of the projection is $\frac{|\mathbf{b}^\top\mathbf{x}|}{\|\mathbf{b}\|} = \|\mathbf{x}\|\,|\cos\omega|$.
 
-> 🎬 **Animation idea:** drag $\mathbf{x}$ around; its shadow on the line moves with it, a dashed segment shows the (always perpendicular) error, and a meter shows that this error is the shortest possible.
-
 ### 8.1.2 Projection Matrix
 
 Rewrite using $\mathbf{b}^\top\mathbf{x}$ being a scalar:
@@ -52,9 +52,11 @@ The **projection matrix** $P_\pi = \frac{\mathbf{b}\mathbf{b}^\top}{\mathbf{b}^\
 
 ### 8.1.3 Worked Example
 
-#### Example 1: Project onto a line
+### Example 8.1.1: Project onto a line
 
 Project $\mathbf{x} = [1, 1, 1]^\top$ onto the line spanned by $\mathbf{b} = [1, 2, 2]^\top$. Give the projection matrix, the projection, and verify the error is orthogonal.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-1-projection-onto-a-line-example-1.svg" alt="Given input for Project onto a line"}
 
 **Solution**
 
@@ -72,9 +74,11 @@ $$
 
 Error: $\mathbf{x} - \pi_U(\mathbf{x}) = [4/9,\, -1/9,\, -1/9]^\top$. Check: $\mathbf{b}^\top(\text{error}) = \tfrac{4 - 2 - 2}{9} = 0$ ✓.
 
-#### Example 2: Distance from a point to a line
+### Example 8.1.2: Distance from a point to a line
 
 How far is $\mathbf{x} = [1, 1, 1]^\top$ from the line in Example 1?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-1-projection-onto-a-line-example-2.svg" alt="Given input for Distance from a point to a line"}
 
 **Solution**
 

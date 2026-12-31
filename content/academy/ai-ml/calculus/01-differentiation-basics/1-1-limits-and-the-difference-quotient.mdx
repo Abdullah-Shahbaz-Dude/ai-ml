@@ -4,11 +4,11 @@ description: "Slopes of secant lines, the idea of a limit, and the definition of
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.1 (Definitions 5.1 and 5.2).
-
 ## Introduction
 
-Training a model means changing its parameters so the loss goes **down**. To know which way is down, we need the **rate of change** of the loss — its derivative. This topic builds the derivative from scratch: start with the slope between two points, then let the points move together.
+A cyclist records distance at different times. Between two measurements, distance divided by time gives average speed. But what is the speed at one instant? Bring the two measurement times closer together. The slope they give approaches a new quantity: the derivative.
+
+![A distance curve with a wide secant and shorter secant approaching its tangent](/images/ai-ml/math-calculus/01-intro.svg)
 
 ### 1.1.1 Secant Slope
 
@@ -20,9 +20,11 @@ $$
 
 It is the slope of the **secant line** through the points $(x, f(x))$ and $(x + \delta x, f(x + \delta x))$ — the average rate of change of $f$ over that interval.
 
-#### Example 1: Average rate of change
+### Example 1.1.1: Average rate of change
 
 For $f(x) = x^2$, compute the secant slope between $x = 1$ and $x = 3$, then between $x = 1$ and $x = 1.1$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/01-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -54,8 +56,6 @@ We need limits because the difference quotient at $\delta x = 0$ is $\frac{0}{0}
 | 0.001 | 2.001 |
 | $\to 0$ | $\to 2$ |
 
-> 🎬 **Animation idea:** a parabola with two points; drag the second point toward the first and watch the secant line rotate until it becomes the tangent, while its slope readout converges.
-
 ### 1.1.3 Derivative Definition
 
 The **derivative** of $f$ at $x$ is the limit of the difference quotient:
@@ -70,9 +70,11 @@ Geometrically, $f'(x)$ is the slope of the **tangent line** at $x$; it points in
 
 Not every function is differentiable everywhere: $|x|$ has a corner at $0$ (left slope $-1$, right slope $+1$). ReLU has the same kink — in practice, deep-learning libraries just pick a value (usually 0) at that point.
 
-#### Example 2: Derivative from the definition
+### Example 1.1.2: Derivative from the definition
 
 Use the definition to find the derivative of $f(x) = x^2$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/01-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -82,9 +84,11 @@ $$
 
 At $x = 1$, $f'(1) = 2$ — matching the table above.
 
-#### Example 3: Derivative of a power
+### Example 1.1.3: Derivative of a power
 
 Find the derivative of $f(x) = x^3$ from the definition.
+
+:::question-visual{src="/images/ai-ml/math-calculus/01-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

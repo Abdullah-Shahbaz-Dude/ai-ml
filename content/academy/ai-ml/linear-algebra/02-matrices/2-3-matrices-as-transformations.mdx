@@ -4,11 +4,12 @@ description: "A matrix moves vectors: scaling, rotation, shear, reflection, and 
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.7 (linear mappings and transformation matrices) — developed fully in Chapter 5 of this tab.
 
 ## Introduction
 
-So far a matrix has been a table of numbers. The deeper view: **a matrix is a machine that moves vectors**. Feed in $\mathbf{x}$, get out $A\mathbf{x}$. Applied to every point of the plane at once, a matrix stretches, rotates, shears or flips the whole grid. This picture is the key to understanding eigenvectors, SVD and neural networks.
+Think of a map drawn on a square grid. A rule can stretch the whole map, rotate it, or slant it. A matrix describes how the two unit arrows change, which determines how every other arrow moves.
+
+![Visual question for 2.3 ](/images/ai-ml/math-linear-core/2-3-concept.svg)
 
 ### 2.3.1 Matrix × Vector as a Mapping
 
@@ -26,11 +27,12 @@ So the columns tell you everything:
 
 **Recipe for building a transformation matrix:** decide where the unit vectors $\mathbf{e}_1, \mathbf{e}_2$ should go and write those as the columns.
 
-> 🎬 **Animation idea:** show the grid with $\mathbf{e}_1$ (red) and $\mathbf{e}_2$ (green). The user types a 2×2 matrix; the grid smoothly morphs, and the red/green arrows end exactly at the two columns.
 
-#### Example 1: Column view
+### Example 2.3.1: Column view
 
 Compute $A\mathbf{x}$ for $A = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$ and $\mathbf{x} = [4, 2]^\top$ using columns.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-3-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -58,9 +60,11 @@ $$
 
 Rotations keep lengths and angles unchanged.
 
-#### Example 2: Rotate by 90°
+### Example 2.3.2: Rotate by 90°
 
 Rotate $\mathbf{x} = [3, 1]^\top$ by $90^\circ$ counter-clockwise.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-3-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -102,9 +106,11 @@ Read products **right to left**. This is why matrix multiplication is defined th
 
 A neural network without activation functions is a chain of matrices $W_3W_2W_1\mathbf{x}$ — which collapses into one matrix. The non-linear activations between layers are what stop that collapse.
 
-#### Example 3: Compose two transformations
+### Example 2.3.3: Compose two transformations
 
 First scale by $S = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$, then rotate by $90^\circ$ with $R = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$. Find the single combined matrix and apply it to $[1, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-3-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

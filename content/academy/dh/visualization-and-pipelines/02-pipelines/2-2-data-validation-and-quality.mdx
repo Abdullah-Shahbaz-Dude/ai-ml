@@ -2,6 +2,56 @@
 title: "2.2 Data Validation & Quality"
 description: "Subtopics: Schema Checks, Data Quality Rules and Validation Tools."
 order: 2
-reference: "Beyond the book"
 subtopics: ["Schema Checks", "Data Quality Rules", "Validation Tools"]
 ---
+
+## Start with a familiar question
+
+A shop receives order records from several counters. One price is negative, and an order number appears twice. A report can be beautifully plotted and still be wrong. Inspect the records before computing totals.
+
+![quality gates](/images/ai-ml/data-viz-pipelines/quality-gates.svg)
+
+### 2.2.1 Schema Checks
+
+Check that each required column exists and has the expected data type. Schema rules describe structure. For example, an order ID is integer-like, a price is numeric and an item name is text. Reject or explicitly convert invalid types; do not silently reinterpret unknown formats.
+
+### 2.2.2 Data Quality Rules
+
+Check nullability, allowed ranges, uniqueness, consistency and other business rules. A duplicate order number may be valid if rows are line items; define the correct grain before rejecting it. Keep failing records and a reason rather than silently deleting them.
+
+### 2.2.3 Validation Tools
+
+Small scripts can use assertions or boolean masks. Larger projects benefit from explicit schema definitions, tests and validation libraries such as Pandera. Record validation results and stop processing when critical rules fail; warn for non-critical checks and track drift.
+
+### Example 2.2.1: Try it with a small dataset
+
+Check IDs and nonnegative prices; identify every row that fails either rule.
+
+:::question-visual{src="/images/ai-ml/data-viz-pipelines/quality-gates-setup.svg" alt="Inspect the order records"}
+
+**Solution**
+
+Create independent masks, combine them with logical OR and inspect the rejected rows. Do not silently lose failing data.
+
+```python
+import pandas as pd
+
+orders = pd.DataFrame({"id":[41,42,41,43], "price":[20,-8,20,30]})
+assert {"id","price"}.issubset(orders.columns)
+assert pd.api.types.is_integer_dtype(orders["id"])
+bad_price = orders["price"].lt(0) | orders["price"].isna()
+duplicate_id = orders["id"].duplicated(keep=False)
+invalid = bad_price | duplicate_id
+rejected = orders[invalid].copy()
+accepted = orders[~invalid].copy()
+assert rejected.index.tolist() == [0,1,2]
+assert accepted["id"].tolist() == [43]
+```
+
+### Example 2.2.2: Check your understanding
+
+A missing price is automatically replaced with zero. Is this always correct?
+
+**Solution**
+
+No. Zero is a genuine amount; missing is unknown. Choose and document a domain-specific policy.

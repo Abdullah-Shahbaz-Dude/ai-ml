@@ -2,6 +2,91 @@
 title: "1.2 Aggregate & Transform"
 description: "Subtopics: agg, transform and apply."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 10"
 subtopics: ["agg", "transform", "apply"]
 ---
+
+## Introduction
+
+A delivery log records parcel weights for two couriers. A supervisor wants both the average load per courier and each parcel's difference from its courier's average. Those are two different output shapes. Which calculation produces a short summary, and which preserves every parcel?
+
+![A delivery log records parcel weights for two couriers. A supervisor wants both the average load per courier and each parcel's difference from its courier's average. Those are two different output shapes. Which calculation produces a short summary, and which preserves every parcel?](/images/ai-ml/dh-aggregation-time/1-2-aggregate-and-transform.svg)
+
+### 1.2.1 agg
+
+An aggregation reduces each group to one value per selected operation. `agg` accepts several operations such as sum, mean or maximum. Named aggregation makes readable output columns using the pair `(source_column, operation)`. Aggregation is appropriate for a management summary. The resulting row count normally equals the number of groups, not the number of original records. Be explicit about which columns are summarized; nonnumeric fields may not support a mean.
+
+### Example 1: Understand the calculation
+
+Courier A delivered parcels weighing 2 and 6 kg. Courier B delivered 4 and 8 kg. Find the total and mean per courier.
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-2-aggregate-and-transform-example-1.svg" alt="Courier A delivered parcels weighing 2 and 6 kg. Courier B delivered 4 and 8 kg. Find the total and mean per courier."}
+
+**Solution**
+
+A total 8 kg, mean 4 kg. B total 12 kg, mean 6 kg. Both weights are included in each group's calculation.
+
+```python
+import pandas as pd
+parcels = pd.DataFrame({"courier":["A","B","A","B"],
+                        "kg":[2,4,6,8]})
+summary = parcels.groupby("courier").agg(
+    total_kg=("kg","sum"),
+    mean_kg=("kg","mean")
+)
+assert summary["total_kg"].to_dict() == {"A":8,"B":12}
+assert summary["mean_kg"].to_dict() == {"A":4.0,"B":6.0}
+```
+
+### 1.2.2 transform
+
+A transformation returns values aligned with the original rows. For a group-specific mean, `transform('mean')` repeats the group's mean for every member, making it possible to subtract the mean from each individual observation. This is different from joining a smaller aggregation table manually. A custom transformation must return a compatible shape or a value that can be broadcast to the group. Use known built-in operations first.
+
+### Example 2: Work through the records
+
+What is the difference between each parcel's actual weight and its courier's average, in the original record order 2, 4, 6, 8?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-2-aggregate-and-transform-example-2.svg" alt="What is the difference between each parcel&#x27;s actual weight and its courier&#x27;s average, in the original record order 2, 4, 6, 8?"}
+
+**Solution**
+
+Group means in row order are 4, 6, 4, 6 kg; subtract to obtain −2, −2, +2, +2 kg.
+
+```python
+import pandas as pd
+parcels = pd.DataFrame({"courier":["A","B","A","B"],"kg":[2,4,6,8]})
+parcels["group_mean"] = parcels.groupby("courier")["kg"].transform("mean")
+parcels["difference"] = parcels["kg"] - parcels["group_mean"]
+assert parcels["group_mean"].tolist() == [4,6,4,6]
+assert parcels["difference"].tolist() == [-2,-2,2,2]
+assert parcels.groupby("courier")["difference"].sum().eq(0).all()
+```
+
+### 1.2.3 apply
+
+`apply` is useful when the calculation needs a custom function that returns a scalar, Series or DataFrame. Pandas combines those results, and the shape depends on what the function returns. It is often less efficient and less predictable than `agg` or `transform`; choose narrower methods first. Current pandas versions do not pass the grouping columns into the selected Series function; here selecting `kg` makes the input unambiguous. Do not mutate group objects inside the function. A custom range can also be implemented by `agg`, illustrating why `apply` is not always necessary.
+
+### Example 3: Check an important distinction
+
+How wide is the range of parcel weights within each courier group? Which simpler aggregation produces the same result?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-2-aggregate-and-transform-example-3.svg" alt="How wide is the range of parcel weights within each courier group? Which simpler aggregation produces the same result?"}
+
+**Solution**
+
+Both groups have a range of 4 kg: maximum minus minimum. A custom `agg` function expresses this scalar reduction clearly.
+
+```python
+import pandas as pd
+parcels = pd.DataFrame({"courier":["A","B","A","B"],"kg":[2,4,6,8]})
+def spread(group):
+    return group.max() - group.min()
+weights = parcels.groupby("courier")["kg"]
+custom = weights.apply(spread)
+narrow = weights.agg(spread)
+assert custom.to_dict() == {"A":4,"B":4}
+pd.testing.assert_series_equal(custom, narrow)
+```
+
+## Key takeaway
+
+Use aggregation for shorter group summaries, transformation to preserve the original row alignment, and flexible apply only when needed.

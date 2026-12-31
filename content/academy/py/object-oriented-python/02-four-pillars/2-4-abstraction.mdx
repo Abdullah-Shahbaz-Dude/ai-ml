@@ -2,134 +2,67 @@
 title: "2.4 Abstraction"
 description: "Subtopics: Abstraction and The abc Module."
 order: 4
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 13"
 subtopics: ["Abstraction", "The abc Module"]
 ---
 
-> **Book reference:** Ramalho, *Fluent Python* (2nd ed.), Ch. 13. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A science class uses two thermometers with different internal mechanisms. What common operation should the lesson need from either sensor?
+
+![Visual question: Sensor A, Sensor B, reading?](/images/ai-ml/python-oop-advanced/object-oriented-python-2-4-abstraction.svg)
 
 ### 2.4.1 Abstraction
 
-#### Abstraction (Python OOP)
+Abstraction exposes the operations needed by the caller while hiding implementation details. A caller asks a sensor for its temperature without knowing how that sensor obtains its reading. This separates a stable interface from replaceable implementations. Keep the abstraction small and specific to the task.
 
-**Abstraction** means: _show only what is necessary, hide the complicated parts._
+### 2.4.2 The abc Module
 
-In real life:
+The `abc` module supplies abstract base classes. A method decorated with `@abstractmethod` declares an operation for subclasses to implement. Python prevents instantiation of an abstract class with unimplemented abstract methods. This checks presence of implementations, not whether their meaning is correct; tests still matter.
 
-- When you use an ATM, you see buttons like **Withdraw** and **Check Balance**.
-- You do **not** see how the bank database works internally.
+### Example 1: Predict the result
 
-In programming:
+Can the program create a bare `Sensor()` with no reading implementation?
 
-- You design classes so other people (or future-you) can use them easily.
-- The user of a class calls a few clear methods and doesn’t need to know the internal details.
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-2-4-abstraction-setup.svg" alt="Given objects and input values; the result is not shown."}
 
----
+**Solution**
 
-#### Why Abstraction Matters
+No. The class has an abstract method. A concrete subclass must implement it before it can be instantiated.
 
-- **Simpler code to use**: fewer things to think about.
-- **Fewer mistakes**: users can’t accidentally use internal steps in the wrong order.
-- **Easier changes**: you can improve the internal implementation without changing how others use it.
+### Example 2: Try the Python program
 
----
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
-#### Example 1: A Simple `EmailSender` Interface
-
-Imagine you want to send an email. The caller shouldn’t need to know about SMTP details.
-
-```python
-class EmailSender:
-    def __init__(self, smtp_host):
-        self.smtp_host = smtp_host
-
-    def send(self, to, subject, body):
-        self._connect()
-        self._authenticate()
-        self._send_message(to, subject, body)
-        self._disconnect()
-
-    def _connect(self):
-        print(f"Connecting to {self.smtp_host}...")
-
-    def _authenticate(self):
-        print("Authenticating...")
-
-    def _send_message(self, to, subject, body):
-        print(f"Sending to={to} subject={subject} body={body}")
-
-    def _disconnect(self):
-        print("Disconnected")
-
-
-sender = EmailSender("smtp.example.com")
-sender.send("user@example.com", "Hello", "Welcome!")
-```
-
-What’s abstract here?
-
-- The _public_ method is `send()`.
-- The internal steps are hidden behind “private-like” methods: `_connect()`, `_authenticate()`, etc.
-
----
-
-#### Example 2: Abstraction with an Abstract Base Class (ABC)
-
-Sometimes you want a common interface for different implementations.
-
-Example: You want to support multiple payment methods, but your app code should call them the same way.
+**Solution**
 
 ```python
 from abc import ABC, abstractmethod
 
-
-class PaymentMethod(ABC):
+class Sensor(ABC):
     @abstractmethod
-    def pay(self, amount):
+    def read_celsius(self):
         pass
 
+class FixedSensor(Sensor):
+    def read_celsius(self):
+        return 22.5
 
-class CardPayment(PaymentMethod):
-    def pay(self, amount):
-        return f"Paid {amount} using card"
-
-
-class CashPayment(PaymentMethod):
-    def pay(self, amount):
-        return f"Paid {amount} using cash"
-
-
-def checkout(payment_method, amount):
-    print(payment_method.pay(amount))
-
-
-checkout(CardPayment(), 500)
-checkout(CashPayment(), 500)
+sensor = FixedSensor()
+assert sensor.read_celsius() == 22.5
+try:
+    Sensor()
+except TypeError:
+    pass
+else:
+    raise AssertionError("abstract class was instantiated")
 ```
 
-Abstraction here means:
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-- Your app relies on the method name and signature: `pay(amount)`.
-- Each payment type can implement details however it wants.
+### Example 3: Apply the idea
 
----
+A subclass defines `read_celsius` but returns 'warm'. Does ABC alone catch this?
 
-#### Common Beginner Confusions
+**Solution**
 
-- **Abstraction vs Encapsulation**
-  - _Abstraction_ is about _designing a simple interface_.
-  - _Encapsulation_ is about _protecting/hiding data_ and controlling access.
-
-- **Underscore methods are not “truly private” in Python**
-  - `_method()` is a convention: “this is internal, please don’t call it directly.”
-
----
-
-#### Quick Practice
-
-Build a class called `MusicPlayer` with:
-
-- a public method `play(song_name)`
-- internal methods like `_load_song()` and `_start_audio_device()`
-
-Goal: code that uses your class should only need to call `play()`.
+No. The method exists, so the class may be instantiated. Tests or static checks must enforce a numeric reading contract.

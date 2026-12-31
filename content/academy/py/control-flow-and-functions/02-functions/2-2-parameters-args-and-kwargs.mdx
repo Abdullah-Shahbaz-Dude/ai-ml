@@ -2,64 +2,78 @@
 title: "2.2 Parameters, *args & **kwargs"
 description: "Subtopics: Positional & Keyword Arguments, Default Values and *args & **kwargs."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 8"
+reference: "Python 3 documentation"
 subtopics: ["Positional & Keyword Arguments", "Default Values", "*args & **kwargs"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 8. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+A café wants a flexible order function: a drink, optional cup size, any number of extra toppings, and named preferences. How does Python match those arguments?
+
+![2.2 visual explanation](/images/ai-ml/python-control-flow/2-2-concept.svg)
+
+### 2.2.1 Positional & Keyword Arguments
+
+An argument is the value supplied by a caller; a parameter is the name in the definition that receives it. Positional arguments bind from left to right. Keyword arguments use the parameter name and may arrive in a different order. Do not pass a parameter twice, or supply unrecognized keywords unless collected by **kwargs. A slash marks earlier parameters positional-only; a bare star marks later parameters keyword-only.
+
+```python
+def delivery(weight, distance, *, express=False):
+    return 10 + weight * 2 + distance + 5 * express
+
+assert delivery(3, 4) == 20
+assert delivery(distance=4, weight=3, express=True) == 25
+print(delivery(3, 4))
+```
+
+### 2.2.2 Default Values
+
+Defaults make some arguments optional. A default expression is evaluated when the function is defined, not each time it is called. A mutable default list can unintentionally be shared across calls. Use None as a sentinel and create a new list inside the function when independent storage is needed.
+
+```python
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+assert add_item("pen") == ["pen"]
+assert add_item("book") == ["book"]
+```
 
 ### 2.2.3 *args & **kwargs
 
-#### Introduction
+In a definition, *args collects remaining positional arguments in a tuple; **kwargs collects remaining named arguments in a dictionary. The names args and kwargs are conventions, not requirements. When calling, *sequence unpacks positional values and **mapping unpacks named values. Define normal parameters before these collectors and avoid overlapping keyword names.
 
-args and kwargs are used to pass arguments to a function. args is used to pass a variable number of positional arguments to a function, and kwargs is used to pass a variable number of keyword arguments to a function.
+```python
+def receipt(*prices, **labels):
+    return sum(prices), labels
 
-#### args
+values = [12, 8]
+metadata = {"cashier": "A", "paid": True}
+amount, details = receipt(*values, **metadata)
+assert amount == 20 and details["paid"]
+print(amount, details)
+```
 
-args is used to pass a variable number of positional arguments to a function. It is a tuple.
+### Example 2.2.1: Apply what you learned
 
-#### kwargs
+A delivery function receives parcel weights 2, 3 and 4. It also receives city='Lahore' and urgent=True. Collect the values, return their sum, and keep the metadata.
 
-kwargs is used to pass a variable number of keyword arguments to a function. It is a dictionary.
-
-#### Example 1
-
-Sketch and analyze $y = -x^2 - 2x + 3$.
-
-**Solution**
-
-$y$-intercept: $y = 3$ when $x = 0$.
-
-$x$-intercepts: solve $-x^2 - 2x + 3 = 0$, or $x^2 + 2x - 3 = 0$:
-
-$$
-(x + 3)(x - 1) = 0 \implies x = -3,\ x = 1
-$$
-
-Vertex:
-
-$$
-h = -\dfrac{b}{2a} = -\dfrac{-2}{2(-1)} = -1, \quad
-k = -(-1)^2 - 2(-1) + 3 = 4
-$$
-
-So the vertex $(-1, 4)$ is a maximum point. The function is increasing on $(-\infty, -1)$ and decreasing on $(-1, \infty)$.
-
-#### Finding Maximum and Minimum Values by Completing the Square
-
-Completing the square rewrites $f(x) = ax^2 + bx + c$ in vertex form. It is a dictionary.
-
-#### Example 3
-
-Find the maximum or minimum value of $f(x) = x^2 - 2x - 3$.
+:::question-visual{src="/images/ai-ml/python-control-flow/2-2-example.svg" alt="Given information for the worked example."}
 
 **Solution**
 
-Here $a = 1$, $b = -2$, $c = -3$:
+Use *weights for the tuple of weights and **metadata for the named values. Their sum is 9; the metadata remains a dictionary.
 
-$$
-h = -\dfrac{-2}{2(1)} = 1, \quad
-k = -3 - \dfrac{(-2)^2}{4(1)} = -4
-$$
+```python
+def parcel(*weights, **metadata):
+    return sum(weights), metadata
 
-Since $a = 1 > 0$, the minimum value of $f$ at $x = 1$ is $-4$.
+total, info = parcel(2, 3, 4, city="Lahore", urgent=True)
+assert total == 9 and info["city"] == "Lahore"
+print(total, info)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

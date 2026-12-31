@@ -4,9 +4,11 @@ description: "Designing online experiments for ML models, choosing sample size a
 order: 3
 ---
 
-> **Book reference:** Statistics extension — standard practice for evaluating ML systems in production.
-
 ## Introduction
+
+A website wants to compare two recommendation systems. Randomly divide users between the old and new versions, then compare the same outcome for both groups. How many users do we need, and how large is a meaningful improvement?
+
+![Random assignment: A or B](/images/ai-ml/math-stat-opt/statistics-3-3-ab-testing-for-ml.svg)
 
 Offline metrics (accuracy, AUC) don't guarantee that a new recommendation or ranking model will help real users. Companies decide by running **A/B tests**: show the old model (A) to some users and the new one (B) to others, then compare a business metric such as click-through or retention. It is hypothesis testing applied to live systems, with its own design choices and traps.
 
@@ -32,9 +34,11 @@ For $\alpha = 0.05$ and 80% power, $(1.96 + 0.84)^2 \approx 7.85$.
 
 Key point: $n$ grows like $1/\delta^2$ — **detecting half the effect needs four times the users**.
 
-#### Example 1: How many users?
+### Example 1: How many users?
 
 The current click-through rate is $p = 0.10$. You want to detect an absolute lift of $\delta = 0.01$ (10% → 11%) with $\alpha = 0.05$ and 80% power. Roughly how many users per group?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-3-3-ab-testing-for-ml-example-1.svg" alt="Planned absolute lift"}
 
 **Solution**
 
@@ -44,38 +48,47 @@ $$
 
 About 14,000 users per group — 28,000 in total.
 
-#### Example 2: Analysing the result
+### Example 2: Analysing the result
 
-After the test: A has 1,400 clicks from 14,000 users (10.0%); B has 1,568 clicks from 14,000 users (11.2%). Is B significantly better?
+After the test: A has 1,400 clicks from 14,000 users (10.0%); B has 1,568 clicks from 14,000 users (11.2%). Is the binary click outcome significantly higher in B, assuming users were independently randomized and each contributed one outcome?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-3-3-ab-testing-for-ml-example-2.svg" alt="Clicks observed in each group"}
 
 **Solution**
 
 Pooled rate $\hat p = \frac{2968}{28000} = 0.106$. $\;\operatorname{SE} = \sqrt{0.106\cdot0.894\cdot\left(\frac{2}{14000}\right)} \approx 0.00368$.
 
-$z = \frac{0.112 - 0.100}{0.00368} \approx 3.26$, two-sided $p \approx 0.001$ → significant. The lift is $1.2$ percentage points (95% CI roughly $0.5$ to $1.9$).
+$z = \frac{0.112 - 0.100}{0.00368} \approx 3.26$, two-sided $p \approx 0.001$ → significant. The lift is 1.2 percentage points (approximate 95% CI 0.48 to 1.92 points). Evaluate guardrails and the prespecified practical threshold separately before rollout.
 
 ### 3.3.3 Pitfalls
 
 - **Peeking:** checking the p-value every day and stopping as soon as $p < 0.05$ inflates false positives far above 5%. Fix the duration in advance, or use sequential testing methods designed for monitoring.
 - **Novelty and primacy effects:** users react to anything new at first; effects can fade or grow over weeks.
-- **Sample ratio mismatch:** if a 50/50 split produces 50,000 vs 48,500 users, randomisation or logging is broken — don't trust the result.
+- **Sample ratio mismatch:** if a 50/50 split produces 50,000 vs 48,500 users, investigate with a prespecified sample-ratio-mismatch test. A large discrepancy may reflect randomization or logging problems; do not automatically attribute it to a particular cause.
 - **Interference:** users influence each other (social networks, marketplaces), violating independence between groups.
 - **Many metrics or segments:** slicing results by country, device and age until something is significant is multiple testing.
 - **Offline–online gap:** a model can win offline and lose online because the offline metric doesn't capture what users value.
 
-> 🎬 **Animation idea:** two running conversion-rate lines for A and B with a p-value tracker below; the p-value dips below 0.05 several times early on and bounces back — a vivid demonstration of why peeking is dangerous.
-
 ```python
-import numpy as np
-from statsmodels.stats.proportion import proportions_ztest
-from statsmodels.stats.power import NormalIndPower
-from statsmodels.stats.proportion import proportion_effectsize
+import math
+from scipy.stats import norm
 
-stat, p = proportions_ztest([1568, 1400], [14000, 14000])
-print(stat, p)                                            # z ~ 3.26, p ~ 0.001
+a, b, n = 1400, 1568, 14000
+pa, pb = a / n, b / n
+pooled = (a + b) / (2 * n)
+se_null = math.sqrt(pooled * (1 - pooled) * 2 / n)
+z = (pb - pa) / se_null
+p_value = 2 * norm.sf(abs(z))
+se_diff = math.sqrt((pa * (1-pa) + pb * (1-pb)) / n)
+interval = (pb-pa-1.96*se_diff, pb-pa+1.96*se_diff)
 
-es = proportion_effectsize(0.11, 0.10)
-print(NormalIndPower().solve_power(es, alpha=0.05, power=0.8))   # ~14,700 per group
+required = math.ceil((norm.ppf(.975) + norm.ppf(.8))**2
+                     * 2*.1*.9 / .01**2)
+print(z, p_value, interval, required)
+assert 3.2 < z < 3.3
+assert .0009 < p_value < .0012
+assert interval[0] > 0
+assert 14_000 < required < 14_200
 ```
 
 > **Key takeaways**

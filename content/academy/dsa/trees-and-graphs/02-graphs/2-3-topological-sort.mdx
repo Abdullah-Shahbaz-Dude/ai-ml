@@ -2,6 +2,83 @@
 title: "2.3 Topological Sort"
 description: "Subtopics: DAGs, Kahn's Algorithm and DFS-Based Ordering."
 order: 3
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 20"
 subtopics: ["DAGs", "Kahn's Algorithm", "DFS-Based Ordering"]
 ---
+
+## Start with a question
+
+![You must finish some courses before taking later courses. How do you arrange them so every prerequisite is earlier?](/images/ai-ml/dsa-trees-graphs/2-3-topological-sort-concept.svg)
+
+You must finish some courses before taking later courses. How do you arrange them so every prerequisite is earlier?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 2.3.1 DAGs
+
+A directed acyclic graph (DAG) contains directed edges but no directed cycle. If u→v means u must happen before v, a topological ordering places u earlier than v for every edge. A DAG can have multiple valid orders. A directed cycle makes such an order impossible.
+
+### 2.3.2 Kahn's Algorithm
+
+Kahn's algorithm counts indegrees (incoming edges). Start with zero-indegree vertices, remove one, and decrement the indegree of its outgoing neighbours. The invariant is that every queued vertex has no remaining prerequisites. If fewer than V vertices are output, a directed cycle remains. With adjacency lists, time O(V+E), space O(V).
+
+### 2.3.3 DFS-Based Ordering
+
+A DFS-based order appends each vertex after exploring all descendants, then reverses the completion list. Use three states: unvisited, visiting (on current call stack), done. Encountering a visiting neighbour proves a directed cycle; encountering a done neighbour is allowed. Time O(V+E), auxiliary space O(V).
+
+### Example 2.3.1: Schedule courses
+
+Order Basics, Data, Python, Model, Deploy subject to the arrows.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-3-topological-sort-example-1.svg" alt="Order Basics, Data, Python, Model, Deploy subject to the arrows."}
+
+**Solution**
+
+Start Basics. Data and Python become ready; Model becomes ready only after both; Deploy follows Model.
+
+```python
+from collections import deque
+g={'Basics':['Data','Python'],'Data':['Model'],'Python':['Model'],'Model':['Deploy'],'Deploy':[]}
+deg=dict.fromkeys(g,0)
+for ns in g.values():
+    for v in ns: deg[v]+=1
+q=deque(v for v in g if deg[v]==0); order=[]
+while q:
+    u=q.popleft(); order.append(u)
+    for v in g[u]:
+        deg[v]-=1
+        if deg[v]==0: q.append(v)
+assert len(order)==len(g)
+assert all(order.index(u)<order.index(v) for u in g for v in g[u])
+```
+
+### Example 2.3.2: Detect a cycle
+
+Use DFS to order the DAG; then add Deploy→Basics and detect a cycle.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-3-topological-sort-example-2.svg" alt="Use DFS to order the DAG; then add Deploy→Basics and detect a cycle."}
+
+**Solution**
+
+Reverse finishing order for the DAG. The added edge returns to an active ancestor and invalidates the ordering.
+
+```python
+g={'Basics':['Data','Python'],'Data':['Model'],'Python':['Model'],'Model':['Deploy'],'Deploy':[]}
+def topo(g):
+    state={}; result=[]
+    def visit(u):
+        if state.get(u)==1: raise ValueError('cycle')
+        if state.get(u)==2: return
+        state[u]=1
+        for v in g[u]: visit(v)
+        state[u]=2; result.append(u)
+    for u in g: visit(u)
+    return result[::-1]
+assert all(topo(g).index(u)<topo(g).index(v) for u in g for v in g[u])
+g['Deploy'].append('Basics')
+try: topo(g); raise AssertionError('expected cycle')
+except ValueError: pass
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

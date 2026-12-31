@@ -4,15 +4,11 @@ description: "The large-margin idea behind support vector machines, what support
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Linear SVM Classification"). Written in our own words.
-
 ## Introduction
 
-A **support vector machine (SVM)** is a powerful and versatile model for classification, regression and even outlier detection. It shines on **small-to-medium datasets** (hundreds to tens of thousands of examples) and on complex but well-defined problems — text classification, image features, bioinformatics.
+![Two point classes with a separating line and nearest support vectors on their margin edges.](/images/ai-ml/ml-classic/1-1-concept.svg)
 
-The core idea is easy to picture. Imagine two groups of houses on either side of a valley, and you must build a **road** between them. Many roads would separate the two groups — but the safest one runs right down the middle, as **far as possible from the houses on both sides**. If a new house is built near the edge later, the wide road still leaves room for error.
-
-An SVM finds that **widest road**. This topic explains the idea; the next ones extend it to messy data, curved boundaries and regression.
+Imagine sorting two types of fruit by height and width. Several straight lines might separate the dots, but a line with more room on both sides is less fragile when a new fruit is slightly different. A support vector machine (SVM) balances the margin with classification errors.
 
 ### 1.1.1 Large-Margin Idea
 
@@ -36,24 +32,24 @@ The SVM finds the **widest possible street** — this is called **large margin c
 
 Why does a wide margin help? A boundary with a lot of room on both sides is **less sensitive** to small changes and noise in the data, so it tends to **generalise better** to new examples.
 
-> 🎬 **Animation idea:** two clusters of points; several possible separating lines are drawn, each with its "street" shaded. The street widths are compared, and the SVM's line — with the widest street — is highlighted.
-
 ### 1.1.2 Support Vectors
 
 Here's a surprising property: the street is determined **only by the points on its edges**. Those points are called the **support vectors** (they "support" the street, like poles holding up a tent).
 
 - Adding more training points **far away** from the street (off to the side) doesn't change the boundary at all.
-- Moving or removing a support vector **does** change it.
+- Moving or removing a support vector can change the optimum. Not every support vector is indispensable.
 
-This makes SVMs memory-efficient at prediction time — the model only needs the support vectors — and it explains their name.
+For kernel SVMs, predictions use support vectors and coefficients. Linear SVMs can use a single weight vector and bias.
 
-#### Example 1: Does this point matter?
+### Example 1.1.1: Does this point matter?
 
-An SVM has been trained on 500 points; 12 of them are support vectors. You add 50 new training points, all well inside their own class's region and far from the street. Does the decision boundary change?
+A fixed hard-margin linear SVM has 500 points and 12 support vectors. You add 50 correctly labeled observations strictly beyond its existing margin. With the same feature scaling and objective, must the boundary change?
+
+:::question-visual{src="/images/ai-ml/ml-classic/1-1-example-setup.svg" alt="500 original points, 12 support vectors and 50 new points far from the margin."}
 
 **Solution**
 
-**No.** Points that are outside the margin and correctly classified don't affect the street. Only points that land **on or inside** the margin (becoming new support vectors) could change it.
+No change is necessary. Under the fixed hard-margin objective, the existing optimum remains feasible after adding these nonbinding constraints. Only points that land **on or inside** the margin (becoming new support vectors) could change it.
 
 ### 1.1.3 Scaling Sensitivity
 
@@ -63,15 +59,15 @@ Suppose one feature is "income in dollars" (values in the tens of thousands) and
 
 **Always standardise features before training an SVM** (e.g. `StandardScaler` in a pipeline). After scaling, the street can be placed sensibly using all features.
 
-#### Example 2: The effect of scale
+### Example 1.1.2: The effect of scale
 
 Two features: x₁ ranges from 0 to 1, and x₂ from 0 to 1,000. Two points differ by 0.5 in x₁ and by 10 in x₂. Which feature dominates their distance before scaling, and what happens after standardising?
 
 **Solution**
 
-Before scaling, the distance is about √(0.5² + 10²) ≈ 10.01 — almost all from **x₂**, even though a difference of 10 on a 0–1,000 scale is tiny (1% of the range), while 0.5 in x₁ is half its range. After standardising both features to similar scales, the 0.5 difference in x₁ correctly becomes the larger contribution.
+Before scaling, the distance is about √(0.5² + 10²) ≈ 10.01 — almost all from **x₂**, even though a difference of 10 on a 0–1,000 scale is tiny (1% of the range), while 0.5 in x₁ is half its range. After standardizing, divide each difference by its training standard deviation. The exact contribution requires those standard deviations, not only ranges.
 
-#### Example 3: Classify with a linear SVM
+### Example 1.1.3: Classify with a linear SVM
 
 A trained linear SVM has the decision function $h = 2x_1 - x_2 - 1$. It predicts the positive class when $h \ge 0$. Classify the points (1, 0) and (0, 2). Which one is further from the boundary?
 
@@ -80,7 +76,7 @@ A trained linear SVM has the decision function $h = 2x_1 - x_2 - 1$. It predicts
 (1, 0): h = 2 − 0 − 1 = **1** → positive.
 (0, 2): h = 0 − 2 − 1 = **−3** → negative.
 
-|h| measures (up to a scaling factor) how far a point is from the boundary, so **(0, 2)** is further away — the model is more confident about it.
+|h| measures (up to a scaling factor) how far a point is from the boundary, so **(0, 2)** is further away — its score is farther from zero; a distance-like score is not a calibrated probability.
 
 ```python
 from sklearn.datasets import load_iris
@@ -100,13 +96,23 @@ svc = make_pipeline(StandardScaler(), SVC(kernel="linear", C=1)).fit(X, y)
 print(len(svc[-1].support_vectors_))                       # how many support vectors define the street
 ```
 
-Unlike logistic regression, SVMs output **scores**, not probabilities. (`SVC(probability=True)` can estimate probabilities with extra calibration, at some extra cost.)
+Unlike logistic regression, SVMs output **scores**, not probabilities. (`CalibratedClassifierCV(SVC())` can estimate probabilities with extra calibration, at some extra cost.)
 
 > 💡 **Common mistake:** forgetting to scale. An unscaled SVM can look mysteriously bad. Put `StandardScaler` in the pipeline every time.
 
 > ✅ **Check yourself:** Why might an SVM generalise better than a classifier that just finds *any* separating line?
 >
 > *Answer:* By maximising the margin, the SVM places the boundary as far as possible from both classes. New examples that differ slightly from the training data are then less likely to fall on the wrong side.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+scores = [2*1-0-1, 2*0-2-1]
+assert scores == [1,-3]
+print(["positive" if s>=0 else "negative" for s in scores])
+```
 
 > **Key takeaways**
 > - An SVM finds the **widest street** (largest margin) separating the classes; the boundary runs down its middle.

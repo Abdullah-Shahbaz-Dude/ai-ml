@@ -4,9 +4,11 @@ description: "Linear programs, quadratic programs, and how the support vector ma
 order: 4
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.3.1 and §7.3.2; Ch. 12 (support vector machines).
-
 ## Introduction
+
+A workshop sells chairs and tables, using limited wood and labour. More items can earn more profit, but only certain combinations fit the available resources. Which point in the feasible region is best?
+
+![Wood and labour constraints](/images/ai-ml/math-stat-opt/optimization-4-4-linear-and-quadratic-programming.svg)
 
 Two families of convex problems are so common that they have their own names and dedicated solvers. **Linear programs (LPs)** have a linear objective and linear constraints — used for scheduling, resource allocation and transport. **Quadratic programs (QPs)** have a quadratic objective — and the classic **support vector machine** is one.
 
@@ -22,11 +24,11 @@ $$
 
 **Dual LP:** $\max_{\boldsymbol\lambda \ge \mathbf{0}}\; -\mathbf{b}^\top\boldsymbol\lambda$ subject to $\mathbf{c} + A^\top\boldsymbol\lambda = \mathbf{0}$ — strong duality always holds for feasible, bounded LPs.
 
-> 🎬 **Animation idea:** a 2-D feasible polygon with a draggable cost direction $\mathbf{c}$; parallel lines of equal cost sweep across the polygon, and the last vertex they touch lights up as the optimum.
+### Example 1: A production problem
 
-#### Example 1: A production problem
+A workshop models production quantities of chairs ($x$) and tables ($y$) as continuous variables for this relaxation; integer units would require integer programming. Profit: 3 per chair, 5 per table. Wood: $x + 2y \le 14$. Labour: $3x + y \le 18$. Also $x, y \ge 0$. Maximise profit.
 
-A workshop makes chairs ($x$) and tables ($y$). Profit: 3 per chair, 5 per table. Wood: $x + 2y \le 14$. Labour: $3x + y \le 18$. Also $x, y \ge 0$. Maximise profit.
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-4-linear-and-quadratic-programming-example-1.svg" alt="Profit 3x+5y; x+2y≤14; 3x+y≤18"}
 
 **Solution**
 
@@ -53,9 +55,11 @@ Examples in ML and finance:
 - **Portfolio optimization**: minimise risk $\mathbf{w}^\top\Sigma\mathbf{w}$ subject to a target return and $\sum w_i = 1$;
 - **Support vector machines** (below).
 
-#### Example 2: A small QP
+### Example 2: A small QP
 
 Minimise $x^2 + y^2$ subject to $x + y \ge 2$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-4-linear-and-quadratic-programming-example-2.svg" alt="x²+y²; constraint x+y ≥ 2"}
 
 **Solution**
 
@@ -94,6 +98,6 @@ print(svm.coef_, svm.intercept_, svm.support_)  # w, b, indices of support vecto
 ```
 
 > **Key takeaways**
-> - LP: linear objective + linear constraints; the optimum sits at a vertex of a polyhedron.
+> - LP: linear objective + linear constraints; a nonempty bounded feasible polytope has an optimal vertex; an entire face may also be optimal.
 > - QP: convex quadratic objective + linear constraints; the optimum may be on a face or inside.
 > - The SVM is a QP: minimise $\tfrac12\|\mathbf{w}\|^2$ subject to margin constraints (soft margin = hinge loss).

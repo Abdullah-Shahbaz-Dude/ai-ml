@@ -2,6 +2,68 @@
 title: "3.2 Multiprocessing"
 description: "Subtopics: multiprocessing, Process Pools and Sharing Data."
 order: 2
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 19–20"
 subtopics: ["multiprocessing", "Process Pools", "Sharing Data"]
 ---
+
+## Introduction
+
+Two workers must calculate independent sums for two different groups of numbers. Could separate Python processes calculate each group?
+
+![Visual question: Worker A, Worker B, results?](/images/ai-ml/python-oop-advanced/advanced-python-3-2-multiprocessing.svg)
+
+### 3.2.1 multiprocessing
+
+A process has its own address space and Python runtime. `multiprocessing` and `ProcessPoolExecutor` can use independent processes, allowing CPU-bound Python work to run across cores. Process startup and communication have overhead; small tasks may be slower. Keep worker functions importable at module level.
+
+### 3.2.2 Process Pools
+
+A process pool reuses a limited number of workers. Call `map` to send independent jobs and collect results in input order. Always use the `if __name__ == '__main__':` guard for portable startup, and avoid creating a pool when a worker imports the module. The example explicitly uses spawn to make that model clear. Save and run it as a `.py` file, not an interactive shell.
+
+### 3.2.3 Sharing Data
+
+Processes do not share ordinary mutable Python variables in the same way threads do. Pass values as arguments and return results; they are usually serialized. For advanced shared data, queues, shared memory or synchronization primitives require careful design. Never deserialize untrusted pickle data; prefer trusted local workers only.
+
+### Example 1: Predict the result
+
+Does changing a normal list inside a child process automatically update the parent's list?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-3-2-multiprocessing-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. The process works in a separate address space. Return the result explicitly or use a deliberately designed sharing mechanism.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+
+def sum_squares(numbers):
+    return sum(n * n for n in numbers)
+
+def main():
+    groups = [[1, 2, 3], [4, 5]]
+    with ProcessPoolExecutor(
+        max_workers=2, mp_context=get_context("spawn")
+    ) as pool:
+        results = list(pool.map(sum_squares, groups))
+    assert results == [14, 41]
+
+if __name__ == "__main__":
+    main()
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+Why does the multiprocessing example put `main()` behind a guard?
+
+**Solution**
+
+Spawned workers import the main file. The guard prevents creation of another pool when they import it.

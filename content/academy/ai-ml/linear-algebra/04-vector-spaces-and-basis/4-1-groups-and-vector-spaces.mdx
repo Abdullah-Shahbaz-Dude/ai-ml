@@ -4,11 +4,12 @@ description: "Groups as the warm-up, the formal definition of a vector space, an
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.4.1 and §2.4.2.
 
 ## Introduction
 
-In Chapter 1 we said a vector is "anything you can add and scale". This topic makes that precise. We first look at **groups** — sets with one well-behaved operation — and then define a **vector space**: a set where addition and scaling follow a short list of rules. Everything later in linear algebra (basis, rank, projections, eigenvectors) is built on these rules.
+Imagine movements on a grid. You may add two movements, reverse one, or stay where you are. These simple rules are the starting point for defining groups and vector spaces mathematically.
+
+![Visual question for 4.1 ](/images/ai-ml/math-linear-core/4-1-concept.svg)
 
 ### 4.1.1 Groups
 
@@ -28,11 +29,13 @@ If additionally $x \otimes y = y \otimes x$ always, the group is **Abelian** (co
 | $(\mathbb{R}\setminus\{0\}, \cdot)$ | ✅ Abelian | neutral $1$, inverse $1/x$ |
 | $(\mathbb{R}, \cdot)$ | ❌ | $0$ has no inverse |
 | $(\mathbb{R}^n, +)$ | ✅ Abelian | neutral $\mathbf{0}$, inverse $-\mathbf{x}$ |
-| invertible $n\times n$ matrices, $\cdot$ | ✅ **not** Abelian | the *general linear group* $GL(n,\mathbb{R})$; $AB \ne BA$ |
+| invertible $n\times n$ matrices, $\cdot$ | ✅ non-Abelian for n ≥ 2 | the *general linear group* $GL(n,\mathbb{R})$; $AB \ne BA$ |
 
-#### Example 1: Is it a group?
+### Example 4.1.1: Is it a group?
 
 Is the set of $2\times2$ matrices with **all** real entries, under matrix multiplication, a group?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-1-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -56,7 +59,6 @@ such that:
 
 Elements of $V$ are called **vectors**; the real numbers are **scalars**. Note that a vector space has **no** built-in way to multiply two vectors together — that requires extra structure (like an inner product, see Chapter 6).
 
-> 🎬 **Animation idea:** a checklist of the axioms; pick a candidate set (arrows, polynomials, positive numbers…) and watch each rule tick green or turn red with a counter-example.
 
 ### 4.1.3 Examples
 
@@ -70,9 +72,11 @@ Non-examples:
 - Vectors in $\mathbb{R}^2$ with **positive** entries only: $-1 \cdot [1, 1]^\top$ leaves the set.
 - Polynomials of degree **exactly** 2: $(x^2 + x) + (-x^2) = x$ has degree 1.
 
-#### Example 2: Matrices as a vector space
+### Example 4.1.2: Matrices as a vector space
 
 Explain why the set of $2\times3$ matrices is a vector space, and give its zero vector.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-1-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

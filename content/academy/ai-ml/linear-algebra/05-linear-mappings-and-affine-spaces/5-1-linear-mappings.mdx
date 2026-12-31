@@ -4,11 +4,12 @@ description: "What makes a map linear, injective/surjective/bijective maps, and 
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.7 and §2.7.1.
 
 ## Introduction
 
-In topic 2.3 we saw matrices move vectors. Now we turn it around: start from any **function between vector spaces** that respects addition and scaling — a **linear mapping** — and show that, once we choose bases, it is always a matrix. This is why matrices are the universal language of linear algebra.
+A rule doubles every distance from the origin. If we add two arrows first and double afterward, is the result the same as doubling them first and adding? A linear mapping preserves both addition and scaling.
+
+![Visual question for 5.1 ](/images/ai-ml/math-linear-core/5-1-concept.svg)
 
 ### 5.1.1 Linearity
 
@@ -20,7 +21,7 @@ $$
 
 Equivalently: $\Phi(\mathbf{x} + \mathbf{y}) = \Phi(\mathbf{x}) + \Phi(\mathbf{y})$ **and** $\Phi(\lambda\mathbf{x}) = \lambda\Phi(\mathbf{x})$. A consequence: $\Phi(\mathbf{0}) = \mathbf{0}$ always.
 
-**Geometric test:** grid lines stay **straight, parallel and evenly spaced**, and the origin does not move.
+**Geometric intuition:** an invertible linear transformation keeps parallel grid lines straight and evenly spaced, fixing the origin. A singular linear transformation may collapse lines or the entire grid. The addition and scaling equations are the decisive test.
 
 | Map | Linear? |
 |---|---|
@@ -30,9 +31,11 @@ Equivalently: $\Phi(\mathbf{x} + \mathbf{y}) = \Phi(\mathbf{x}) + \Phi(\mathbf{y
 | translation $\mathbf{x} \mapsto \mathbf{x} + \mathbf{c}$, $\mathbf{c} \ne \mathbf{0}$ | ❌ moves the origin |
 | $x \mapsto x^2$, $\mathbf{x} \mapsto \|\mathbf{x}\|$, ReLU | ❌ |
 
-#### Example 1: Check linearity
+### Example 5.1.1: Check linearity
 
 Is $\Phi\left(\begin{bmatrix}x\\y\end{bmatrix}\right) = \begin{bmatrix}2x - y\\ 3y\end{bmatrix}$ linear? Is $\Psi\left(\begin{bmatrix}x\\y\end{bmatrix}\right) = \begin{bmatrix}x + 1\\ y\end{bmatrix}$?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-1-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -57,7 +60,7 @@ Special names for linear maps:
 | endomorphism | linear map $V \to V$ |
 | automorphism | bijective endomorphism |
 
-**Big theorem:** finite-dimensional spaces $V$ and $W$ are isomorphic exactly when $\dim V = \dim W$. So every $n$-dimensional vector space — polynomials, matrices, signals — "is" $\mathbb{R}^n$ once you pick a basis. That is why studying $\mathbb{R}^n$ is enough.
+**Big theorem:** finite-dimensional real vector spaces $V$ and $W$ are isomorphic exactly when $\dim V = \dim W$. So every $n$-dimensional real vector space — polynomials, matrices, signals — "is" $\mathbb{R}^n$ once you pick a basis. That is why studying $\mathbb{R}^n$ is enough.
 
 ### 5.1.3 Transformation Matrix
 
@@ -73,13 +76,14 @@ $$
 \hat{\mathbf{y}} = A_\Phi\,\hat{\mathbf{x}}
 $$
 
-Because a linear map is fully determined by what it does to a basis, **every linear map between finite-dimensional spaces is a matrix**.
+Because a linear map is fully determined by what it does to a basis, **every linear map between finite-dimensional real spaces can be represented by a matrix once bases are chosen**.
 
-> 🎬 **Animation idea:** show the basis vectors before and after the map side by side; as each $\Phi(\mathbf{b}_j)$ appears, its coordinates drop into column $j$ of a matrix being built on screen.
 
-#### Example 2: Derivative as a matrix
+### Example 5.1.2: Derivative as a matrix
 
 Find the matrix of the derivative $D(p) = p'$ on polynomials of degree $\le 2$, using the basis $(1, x, x^2)$ for both input and output.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-1-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

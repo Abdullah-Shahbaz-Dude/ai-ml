@@ -2,6 +2,68 @@
 title: "1.1 Series & DataFrame"
 description: "Subtopics: Series, DataFrame and Index Objects."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 5"
+reference: "pandas documentation"
 subtopics: ["Series", "DataFrame", "Index Objects"]
 ---
+
+## Start with a question
+
+A shop records product names, quantities and prices. Instead of memorizing positions, pandas allows you to label each column and row.
+
+![pandas-essentials 1.1 visual explanation](/images/ai-ml/data-foundations/pandas-essentials-1-1-concept.svg)
+
+The code in this lesson uses pandas (install pandas in your project environment).
+
+### 1.1.1 Series
+
+A Series is one-dimensional data with an index of labels. It has a dtype and optional name. Arithmetic between Series aligns labels, not just positions, which becomes important when data arrives in different orders. Use loc for explicit labels and iloc for explicit positions. A Series can hold missing values; pandas dtypes determine how absence is represented.
+
+```python
+import pandas as pd
+qty=pd.Series([3,2,1],index=["P1","P2","P3"],name="qty")
+assert qty.loc["P2"]==2
+assert qty.iloc[0]==3
+```
+
+### 1.1.2 DataFrame
+
+A DataFrame has labeled rows and columns, with potentially different dtypes in different columns. Construct it from a dictionary of equal-length sequences, records, or indexed Series. Selecting a single column normally gives a Series, while a list of columns gives a DataFrame. Think in terms of one observation per row and one variable per column.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"name":["Pen","Book","Bag"],"qty":[3,2,1],"price":[5,20,100]},index=["P1","P2","P3"])
+assert df.shape==(3,3)
+assert isinstance(df["qty"],pd.Series)
+assert isinstance(df[["qty"]],pd.DataFrame)
+```
+
+### 1.1.3 Index Objects
+
+An Index stores labels for an axis and is generally immutable. Duplicate labels can exist, so not every label necessarily identifies one row. RangeIndex is the usual default. set_index moves a column into row labels; reset_index restores a sequential index unless specified otherwise. Check uniqueness when labels represent identifiers.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"code":["P1","P2"],"qty":[3,2]}).set_index("code")
+assert df.index.is_unique and df.index.name=="code"
+assert df.reset_index()["code"].tolist()==["P1","P2"]
+```
+
+### Example 1.1.1: Apply what you learned
+
+Create a table for two products: codes A and B, quantities 4 and 2, prices 3 and 10. Find the cost of each product's quantity.
+
+:::question-visual{src="/images/ai-ml/data-foundations/pandas-essentials-1-1-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+After creating a DataFrame indexed by code, multiply the qty and price columns elementwise. Costs are A=12, B=20.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"qty":[4,2],"price":[3,10]},index=["A","B"])
+assert (df["qty"]*df["price"]).to_dict()=={"A":12,"B":20}
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

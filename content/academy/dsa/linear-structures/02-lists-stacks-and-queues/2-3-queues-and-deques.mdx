@@ -2,6 +2,80 @@
 title: "2.3 Queues & Deques"
 description: "Subtopics: Queues, Circular Buffers and Deques."
 order: 3
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 10"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Queues", "Circular Buffers", "Deques"]
 ---
+
+## Start with a question
+
+People waiting for a bus are served in arrival order. A queue removes the oldest item first; a deque allows both ends to be used.
+
+![2.3 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-2-3-concept.svg)
+
+### 2.3.1 Queues
+
+A FIFO queue supports enqueue at the back and dequeue at the front. A list pop(0) shifts items in O(n); collections.deque supports efficient O(1) end operations. Empty popleft raises IndexError. Queue ordering is useful for scheduling and breadth-first search; thread-safe communication may need queue.Queue instead.
+
+```python
+from collections import deque
+q=deque(["Ali","Mina"])
+q.append("Sara")
+assert q.popleft()=="Ali"
+assert list(q)==["Mina","Sara"]
+```
+
+### 2.3.2 Circular Buffers
+
+A fixed-size buffer can wrap indices modulo capacity instead of shifting data. Keep head and count, compute tail=(head+count)%capacity. count distinguishes full from empty even when head equals tail. Decide whether a full buffer rejects additions or overwrites old entries. Both add/remove can use O(1) work.
+
+```python
+class Ring:
+    def __init__(self,k):
+        if k<=0:raise ValueError
+        self.a=[None]*k;self.head=self.count=0
+    def push(self,x):
+        if self.count==len(self.a):raise OverflowError
+        self.a[(self.head+self.count)%len(self.a)]=x;self.count+=1
+    def pop(self):
+        if not self.count:raise IndexError
+        x=self.a[self.head];self.a[self.head]=None
+        self.head=(self.head+1)%len(self.a);self.count-=1
+        return x
+q=Ring(2);q.push("A");q.push("B");assert q.pop()=="A"
+q.push("C");assert [q.pop(),q.pop()]==["B","C"]
+```
+
+### 2.3.3 Deques
+
+A double-ended queue supports insertion and removal at both ends. Python deque offers append, appendleft, pop and popleft. Indexing near the middle is O(n), so use a list when random indexing is frequent. A bounded deque with maxlen discards from the opposite end when full, suitable for recent history if overwriting is acceptable.
+
+```python
+from collections import deque
+d=deque([2,3])
+d.appendleft(1);d.append(4)
+assert d.pop()==4 and d.popleft()==1
+history=deque([1,2],maxlen=2);history.append(3)
+assert list(history)==[2,3]
+```
+
+### Example 2.3.1: Apply what you learned
+
+Queue [A,B,C]. Serve one person, then D arrives; serve the next. What remains?
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-2-3-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Serve A, append D at the back, then serve B. The queue remains [C,D].
+
+```python
+from collections import deque
+q=deque("ABC")
+assert q.popleft()=="A"
+q.append("D")
+assert q.popleft()=="B" and list(q)==["C","D"]
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

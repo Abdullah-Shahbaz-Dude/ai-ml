@@ -4,9 +4,11 @@ description: "A tour of agglomerative (hierarchical) clustering, mean-shift, spe
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Other Clustering Algorithms"). Written in our own words.
-
 ## Introduction
+
+![Two pairs merge at heights 1 and 2, then join at height 5; a cut at height 3 leaves two groups.](/images/ai-ml/ml-unsupervised/dendrogram.svg)
+
+There are several ways to group related observations. For a hierarchy, think of assembling small teams first and then combining them into larger teams. For other goals, use a notion of density or a neighbourhood graph instead.
 
 k-means and DBSCAN cover many situations, but there's no single best clustering algorithm — each makes different assumptions about what a "cluster" is. scikit-learn offers several more, and knowing their strengths helps you choose quickly.
 
@@ -43,11 +45,11 @@ How "close" two clusters are depends on the **linkage**:
 
 With a **connectivity matrix** (e.g. each point connected only to its k nearest neighbours), agglomerative clustering scales to larger datasets and respects the data's local structure.
 
-> 🎬 **Animation idea:** points start as individual dots; the two closest merge into a bubble, then the next two, and so on, while a dendrogram grows beside the plot. A horizontal "cut" line slides up and down the dendrogram, changing how many coloured clusters appear.
-
-#### Example 1: Merge by hand
+### Example 2.4.1: Merge by hand
 
 1-D points: 1, 2, 6, 7, 15. Using single linkage, list the first three merges.
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/hierarchy-setup.svg" alt="Given five points; no merge order shown."}
 
 **Solution**
 
@@ -73,7 +75,7 @@ Distances between neighbours: 1–2 = 1, 2–6 = 4, 6–7 = 1, 7–15 = 8.
 
 **Affinity propagation** lets points "send messages" to each other to elect **exemplars** — representative points — and each point joins its exemplar's cluster. It doesn't need k, but it's slow (quadratic in the number of examples), so it's limited to small datasets.
 
-#### Example 2: Choose an algorithm
+### Example 2.4.2: Choose an algorithm
 
 Pick an algorithm for each: (a) build a family tree of 300 species from similarity measurements, viewing groupings at several levels; (b) cluster 20 million rows with 6 features quickly; (c) separate two interlocking rings in 2,000 points when you know there are 2 clusters.
 
@@ -81,13 +83,17 @@ Pick an algorithm for each: (a) build a family tree of 300 species from similari
 
 (a) **Agglomerative clustering** — the dendrogram gives the hierarchy. (b) **BIRCH** (or mini-batch k-means). (c) **Spectral clustering** (or DBSCAN).
 
-#### Example 3: Linkage matters
+### Example 2.4.3: Linkage matters
 
 You use agglomerative clustering with **single** linkage on data with two clear blobs connected by a thin trail of noise points. What might happen, and which linkage would avoid it?
 
 **Solution**
 
-Single linkage can **chain** along the noise trail and merge the two blobs into one cluster early ("chaining effect"). **Ward** or **complete** linkage measures distances more globally and would keep the blobs separate.
+Single linkage can **chain** along the noise trail and merge the two blobs into one cluster early ("chaining effect"). **Ward** or **complete** linkage may avoid this early merge; inspect the hierarchy.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -103,7 +109,7 @@ for model in (AgglomerativeClustering(n_clusters=4, linkage="ward"),
 
 Xc, yc = make_circles(n_samples=600, factor=0.5, noise=0.05, random_state=0)
 sc = SpectralClustering(n_clusters=2, affinity="nearest_neighbors", random_state=0)
-print(round(adjusted_rand_score(yc, sc.fit_predict(Xc)), 2))     # close to 1.0: the rings are separated
+print(round(adjusted_rand_score(yc, sc.fit_predict(Xc)), 2))     # larger ARI indicates better agreement with the known synthetic labels
 ```
 
 (`adjusted_rand_score` compares a clustering with known labels: 1.0 = perfect agreement, ~0 = random. It's handy for testing algorithms on data where you know the answer.)
@@ -111,6 +117,21 @@ print(round(adjusted_rand_score(yc, sc.fit_predict(Xc)), 2))     # close to 1.0:
 > ✅ **Check yourself:** What does a dendrogram let you do that k-means doesn't?
 >
 > *Answer:* It records the **whole hierarchy** of merges, so you can choose the number of clusters **after** training by cutting at different heights, and see how small groups combine into larger ones.
+
+## Try it with Python
+
+Single linkage merges groups that contain the closest pair of members.
+
+```python
+groups = [[0],[2],[7],[8]]
+while len(groups)>1:
+    i,j = min(((i,j) for i in range(len(groups)) for j in range(i+1,len(groups))),
+              key=lambda ij: min(abs(a-b) for a in groups[ij[0]] for b in groups[ij[1]]))
+    distance=min(abs(a-b) for a in groups[i] for b in groups[j])
+    print(groups[i], groups[j], distance)
+    groups[i] += groups.pop(j)
+assert sorted(groups[0]) == [0,2,7,8]
+```
 
 > **Key takeaways**
 > - **Agglomerative** clustering merges the closest clusters step by step into a **dendrogram**; linkage (ward, complete, average, single) changes the result.

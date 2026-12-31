@@ -4,9 +4,11 @@ description: "Two main approaches to reducing dimensions: projecting data onto a
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("Main Approaches for Dimensionality Reduction"). Written in our own words.
-
 ## Introduction
+
+![A diagonal cloud can project to a line; spiral neighbours require care because a flat shadow may overlap layers.](/images/ai-ml/ml-unsupervised/projection-manifold.svg)
+
+Imagine viewing a bent strip of paper from above. If the strip overlaps itself, nearby points in the image may come from quite different parts of the strip. A useful reduction should preserve the relationships that matter, not merely delete coordinates.
 
 How do you squeeze data with many dimensions into fewer, without losing what matters? There are two main ideas:
 
@@ -24,20 +26,13 @@ In most real datasets, examples aren't spread evenly across all dimensions. Many
 
 Example: 3-D data shaped like a slightly fuzzy, tilted pancake. Almost all the points lie near one plane. If we **project** every point perpendicularly onto that plane (drop each point straight onto it, like a shadow), we get a 2-D dataset that keeps nearly all the structure.
 
-```
-  3-D points near a tilted plane        →        2-D coordinates on the plane
-      ·  · ·                                       ·  · ·
-    ·  ·  ·  ·    (shadows dropped                ·  ·  ·  ·
-      ·   ·  ·     perpendicularly)                 ·   ·  ·
-```
-
 Projection is what **PCA** (next topic) does — finding the best flat surface to project onto.
 
-> 🎬 **Animation idea:** a 3-D cloud of points shaped like a tilted pancake slowly rotates until we're looking straight down on the plane; perpendicular "shadow" lines drop each point onto the plane, and the view flattens into a clean 2-D scatter.
-
-#### Example 1: Project onto a line
+### Example 1.2.1: Project onto a line
 
 The 2-D points (1, 1.1), (2, 1.9), (3, 3.2) lie close to the line y = x. If you project them onto that line, roughly where do they land, and how many numbers describe each point afterwards?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/projection-setup.svg" alt="The three given points and the target line y=x; projected points are intentionally omitted."}
 
 **Solution**
 
@@ -54,7 +49,7 @@ A **manifold** is a shape that **locally looks flat** (like a lower-dimensional 
 
 The **manifold hypothesis** says that most real-world high-dimensional data lie close to a much lower-dimensional manifold. For example, the set of images that look like handwritten digits is a tiny, curved region of all possible 784-pixel images: the "degrees of freedom" of a handwritten digit (which digit, slant, thickness, size…) are few.
 
-**Manifold learning** algorithms (like LLE, Isomap, t-SNE and UMAP — topic 1.5) try to model this curved structure and unfold it.
+**Manifold learning** algorithms (like LLE, Isomap, t-SNE and UMAP — topic 1.5) emphasize different forms of neighbourhood geometry; none guarantees a faithful unfolding.
 
 ### 1.2.3 When Each Works
 
@@ -70,7 +65,7 @@ Two caveats about the manifold hypothesis:
 - It often comes with a second assumption: that the task (e.g. classification) becomes **simpler** in the unrolled space. That's **not always true**. Sometimes the decision boundary is simple in the original space and complicated after unrolling.
 - So **dimensionality reduction doesn't always improve accuracy** — test it with cross-validation.
 
-#### Example 2: Choose an approach
+### Example 1.2.2: Choose an approach
 
 (a) You want to speed up a classifier on 10,000 numeric features from sensors, many highly correlated. (b) You want a 2-D picture showing how 5,000 handwritten digits group by shape. Which approach fits each?
 
@@ -78,13 +73,17 @@ Two caveats about the manifold hypothesis:
 
 (a) **Projection (PCA)** — fast, removes redundancy from correlated features, and can transform new data at prediction time. (b) **Manifold learning (e.g. t-SNE or UMAP)** — designed to reveal curved structure and clusters in a 2-D visualisation.
 
-#### Example 3: Where projection fails
+### Example 1.2.3: Where projection fails
 
 Points lie on a circle of radius 1 in 2-D. Can a projection onto a single line represent them faithfully? What one number would?
 
 **Solution**
 
 No — projecting onto a line maps opposite points of the circle onto the same position (e.g. (0, 1) and (0, −1) both land on 0 when projecting onto the x-axis). But the **angle** around the circle is a single number that describes every point uniquely — the circle is a **1-D manifold**.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment where those packages are installed. Compare the reported results with the concepts above rather than assuming every stochastic result will match exactly.
 
 ```python
 from sklearn.datasets import make_swiss_roll
@@ -100,12 +99,23 @@ X_lle = LocallyLinearEmbedding(n_components=2, n_neighbors=10,
 import numpy as np
 for name, Z in (("PCA", X_pca), ("LLE", X_lle)):        # how well does each 2-D result track position along the roll?
     print(name, [abs(np.corrcoef(Z[:, i], t)[0, 1]).round(2) for i in range(2)])
-print("Plot X_pca and X_lle coloured by t: PCA overlaps the layers, LLE spreads them out.")
+print("Plot X_pca and X_lle coloured by t: PCA overlaps the layers, LLE may separate roll layers; inspect the actual plots.")
 ```
 
 > ✅ **Check yourself:** Why is the Earth's surface a good example of a manifold?
 >
 > *Answer:* Locally, it looks like a flat 2-D plane — you can use a flat map of your town. Globally, it curves into a sphere in 3-D. A manifold is exactly this: locally low-dimensional and flat, globally curved.
+
+## Try it with Python
+
+Project a small two-feature dataset onto the diagonal. Each new point lies on y = x.
+
+```python
+points = [(1, 1.4), (2, 1.7), (3, 3.4)]
+projected = [((x+y)/2, (x+y)/2) for x,y in points]
+print(projected)
+assert projected[0] == (1.2, 1.2)
+```
 
 > **Key takeaways**
 > - **Projection** flattens data onto the best lower-dimensional flat subspace — works when data lie near such a subspace.

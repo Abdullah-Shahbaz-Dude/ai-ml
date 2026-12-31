@@ -2,6 +2,75 @@
 title: "3.2 Packages, pip & Virtual Environments"
 description: "Subtopics: Packages, pip and Virtual Environments."
 order: 2
-reference: "Lutz, Learning Python (5th ed.), Ch. 24"
+reference: "Python 3 documentation"
 subtopics: ["Packages", "pip", "Virtual Environments"]
 ---
+
+## Start with a question
+
+Two Python projects need different versions of a library. Installing everything globally can make one project break when the other is updated. How can each project keep its own dependencies?
+
+![3.2 visual explanation](/images/ai-ml/python-control-flow/3-2-concept.svg)
+
+### 3.2.1 Packages
+
+A package is an importable module namespace that can contain submodules and packages. A regular package directory normally contains __init__.py; namespace packages may omit it. A distribution is what a packaging tool installs and may include several import packages. Distribution names and import names can differ. Organize related code in packages instead of one oversized file.
+
+```python
+import email
+from email.message import EmailMessage
+
+msg = EmailMessage()
+msg["Subject"] = "Practice"
+assert msg["Subject"] == "Practice"
+assert hasattr(email, "__path__")
+```
+
+### 3.2.2 pip
+
+pip installs and manages Python distributions. Use python -m pip to target the interpreter you intend to use. A requirements file can list dependency versions; pin versions for reproducible environments when appropriate, and review dependencies before installing. pip installation may execute package build logic, so install trusted packages and use current security practices. These are terminal examples (do not paste them into Python): python -m pip --version, python -m pip list, python -m pip install -r requirements.txt. The last command installs project dependencies only when you intentionally run it inside your environment.
+
+```python
+from importlib.metadata import version, PackageNotFoundError
+
+try:
+    installed = version("pip")
+except PackageNotFoundError:
+    installed = None
+assert installed is None or isinstance(installed, str)
+print(installed)
+```
+
+### 3.2.3 Virtual Environments
+
+A virtual environment gives a project its own package directory and Python launcher, while using a base Python installation. In a terminal, create it with python -m venv .venv. Activate on Linux/macOS with source .venv/bin/activate; PowerShell uses .venv\\Scripts\\Activate.ps1. To avoid activation entirely, run the environment's Python directly. Use deactivate to leave it. Confirm sys.executable and sys.prefix; typically sys.prefix differs from sys.base_prefix inside venv. Keep the .venv directory out of version control and recreate it from dependency files.
+
+```python
+import sys
+from pathlib import Path
+
+assert Path(sys.executable).name
+print("Interpreter:", sys.executable)
+print("In a venv:", sys.prefix != sys.base_prefix)
+```
+
+### Example 3.2.1: Apply what you learned
+
+Project A already uses Package X version 1 and project B needs version 2. What setup lets you work on both without upgrading A?
+
+:::question-visual{src="/images/ai-ml/python-control-flow/3-2-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Create and activate an environment for each project separately; install each project's requirements in its own interpreter. Verify which interpreter is running before installing anything. Do not upgrade a shared global package just to satisfy one project. The code below only checks environment prefixes, not installation.
+
+```python
+import sys
+assert isinstance(sys.prefix, str)
+assert isinstance(sys.base_prefix, str)
+print(sys.prefix, sys.base_prefix)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

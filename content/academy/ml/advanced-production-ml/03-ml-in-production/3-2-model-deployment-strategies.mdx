@@ -4,9 +4,11 @@ description: "Serve predictions in batches or in real time, and release new mode
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Serving a TensorFlow Model", "Deploying a new model version"). Written in our own words.
-
 ## Introduction
+
+When a quiz scoring model is improved, a school should compare the new version with the current one before making it the default. A safe release has a way to turn the candidate off quickly.
+
+![A small canary fraction goes to a candidate model; most requests stay with the current model. Monitoring and rollback remain available.](/images/ai-ml/ml-production/3-2-model-deployment-strategies.svg)
 
 A trained model is just a file until it's **serving predictions** to users or other systems. **Deployment** is about two questions:
 
@@ -31,10 +33,10 @@ A common hybrid: **precompute** predictions in batch for most cases and fall bac
 #### Online serving in practice
 
 - Wrap the model in a web service: **REST** (simple, JSON over HTTP) or **gRPC** (faster, binary, good for internal services).
-- Tools: FastAPI/Flask for simple services; **TensorFlow Serving**, **TorchServe**, **NVIDIA Triton**, **BentoML**, **KServe**, and cloud endpoints (Vertex AI, SageMaker).
+- Tools: FastAPI/Flask for simple services; **NVIDIA Triton**, **BentoML**, **KServe**, or a suitable PyTorch-compatible runtime, and cloud endpoints (Vertex AI, SageMaker).
 - Watch **latency** (especially the slowest requests, like the 99th percentile), **throughput** and **cost**. Tricks include **batching** requests on the server, caching frequent predictions, and smaller/quantized models (topic 3.6).
 
-#### Example 1: Batch or online?
+### Example 1: Batch or online?
 
 Which serving mode suits each case? (a) A weekly email with 5 recommended articles for each subscriber. (b) Deciding in real time whether to block a card payment. (c) Flagging insurance claims for review, reviewed by staff the next morning.
 
@@ -67,49 +69,57 @@ A new model can look great offline and still fail in production (different data,
 | blue-green | all at once, with instant switch-back | fast, simple releases & rollbacks |
 | A/B test | a fixed random split | measure the business impact |
 
-> 🎬 **Animation idea:** a stream of request dots flowing to "Model v1". In shadow mode, each dot is duplicated to "Model v2", whose answers fall into a bin unused. In canary mode, a slider sends a growing fraction of dots to v2 while an error gauge for v2 is watched; if it turns red, all dots snap back to v1.
-
-#### Example 2: Choose a release strategy
+### Example 2: Choose a release strategy
 
 A bank has a new fraud model. A wrong decision could block thousands of legitimate payments. Outline a safe rollout.
 
 **Solution**
 
 1. **Shadow** it for a week or two: compare its decisions, latency and error rates with the current model on live traffic.
-2. **Canary**: let it decide for ~1% of payments, with alerts on false blocks and latency; widen gradually.
+2. **Canary**: after suitable risk approval, let it handle a small controlled subset, with alerts on false blocks and latency; widen gradually.
 3. Keep a **one-click rollback** to the old model, and run an **A/B test** to confirm it actually reduces fraud losses without hurting customers.
 
-#### Example 3: Spot the risk
+### Example 3: Spot the risk
 
 A team deploys a new model directly to 100% of traffic on Friday evening, without shadow or canary testing, and with no way to switch back quickly. List two risks.
+
+:::question-visual{src="/images/ai-ml/ml-production/3-2-model-deployment-strategies-setup.svg" alt="Identify the operational risk before replacing the current model."}
 
 **Solution**
 
 (1) Any bug, latency problem or data mismatch hits **all users at once**. (2) **No quick rollback** — users suffer until someone rebuilds and redeploys the old version (on a weekend, no less). Use canary or blue-green releases with automated rollback.
 
+## Try it in Python: Simulate a deterministic, reversible canary
+
+This standalone example tests routing for synthetic learner IDs. The stable hash makes assignment repeatable. The two scoring rules are explicit toy functions; no files, network calls or services are used.
+
 ```python
-from fastapi import FastAPI                      # pip install fastapi uvicorn
-import joblib, random
+import hashlib
 
-app = FastAPI()
-model_v1 = joblib.load("model_v1.pkl")           # current production pipeline
-model_v2 = joblib.load("model_v2.pkl")           # candidate
-CANARY_SHARE = 0.05                              # 5% of requests go to v2
-
-@app.post("/predict")
-def predict(features: dict):
-    x = [list(features.values())]
-    use_v2 = random.random() < CANARY_SHARE
-    model = model_v2 if use_v2 else model_v1
-    pred = model.predict(x)[0]
-    return {"prediction": float(pred), "model_version": "v2" if use_v2 else "v1"}   # log the version!
+def route(learner, share=5, enabled=True):
+    bucket = int(hashlib.sha256(learner.encode()).hexdigest()[:8], 16) % 100
+    return 'v2' if enabled and bucket < share else 'v1'
+users = [f'learner-{i}' for i in range(1000)]
+counts = {v: sum(route(u)==v for u in users) for v in ('v1','v2')}
+assert sum(counts.values()) == len(users)
+assert all(route(u, enabled=False) == 'v1' for u in users)
+assert route(users[0]) == route(users[0])
+print(counts)
 ```
+
 
 (In real systems the traffic split usually lives in the serving platform or load balancer, and every prediction is logged with its model version so the two can be compared.)
 
-> ✅ **Check yourself:** What's the difference between a shadow deployment and a canary deployment?
->
-> *Answer:* In **shadow** mode the new model's predictions are computed but **never shown** to users — zero user risk. In a **canary**, real users (a small share) **do** receive the new model's predictions, so problems can affect them, but only a few.
+### Example 4: Quick practice
+
+What's the difference between a shadow deployment and a canary deployment?
+
+**Solution**
+
+In **shadow** mode the new model's predictions are computed but **never shown** to users — zero user risk. In a **canary**, real users (a small share) **do** receive the new model's predictions, so problems can affect them, but only a few.
+
+
+**What to check in practice:** Validate input schema and feature order in real services. Rollback means switching traffic to a known-good, compatible version.
 
 > **Key takeaways**
 > - **Batch serving** precomputes predictions on a schedule; **online serving** answers requests in real time via an API.

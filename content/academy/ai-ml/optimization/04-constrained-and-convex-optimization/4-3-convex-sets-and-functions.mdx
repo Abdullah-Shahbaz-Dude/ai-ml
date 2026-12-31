@@ -4,11 +4,13 @@ description: "Convex sets, convex functions and how to recognise them, and why c
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.3.
-
 ## Introduction
 
-Some optimization problems are easy and some are hopeless. The dividing line is usually **convexity**. For convex problems, every local minimum is a global minimum, so gradient descent can't get stuck in a bad valley and solvers can certify optimality. Linear regression, logistic regression, SVMs and lasso are all convex — which is why they are so reliable.
+A rubber band stretched between two points inside a circular region stays inside. A band stretched across a crescent may leave the region. This simple line-segment test helps explain why convex optimization is easier.
+
+![Segment test](/images/ai-ml/math-stat-opt/optimization-4-3-convex-sets-and-functions.svg)
+
+Optimization problems vary considerably in difficulty. An important structural distinction is **convexity**. For convex problems, every local minimum is a global minimum, so gradient descent can't get stuck in a bad valley and solvers can certify optimality. Linear regression, logistic regression, SVMs and lasso are all convex — which is why they are so reliable.
 
 ### 4.3.1 Convex Sets
 
@@ -38,7 +40,7 @@ $$
 Ways to recognise convexity:
 
 - **First-order:** the tangent lies below the graph: $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x})$.
-- **Second-order:** the Hessian is positive semi-definite everywhere; in 1-D, $f''(x) \ge 0$.
+- **Second-order:** for a twice differentiable function on a convex domain, the Hessian is positive semidefinite everywhere; in 1-D, $f''(x) \ge 0$.
 - **Building blocks:** non-negative sums of convex functions are convex; $f(A\mathbf{x} + \mathbf{b})$ is convex if $f$ is; the maximum of convex functions is convex.
 
 $f$ is **concave** if $-f$ is convex. Linear functions are both.
@@ -54,11 +56,11 @@ $f$ is **concave** if $-f$ is convex. Linear functions are both.
 
 **Not convex:** neural-network losses as functions of the weights, $\sin x$, $x^3$.
 
-> 🎬 **Animation idea:** drag two points along a curve; the chord between them is green if it stays above the curve everywhere and red where it dips below. Switch between $x^2$, $|x|$, $\sin x$ and a neural-net-like wiggly loss.
-
-#### Example 1: Check convexity
+### Example 1: Check convexity
 
 Are $f(x) = x^4$, $g(x) = x^3$ and $h(x, y) = x^2 + xy + y^2$ convex?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-3-convex-sets-and-functions-example-1.svg" alt="Compare x⁴, x³ and x²+xy+y²"}
 
 **Solution**
 
@@ -76,13 +78,15 @@ Why: if a local minimum $\mathbf{x}$ weren't global, there'd be a lower point $\
 
 A **convex optimization problem** minimises a convex function over a convex set (convex inequality constraints, affine equality constraints). These can be solved reliably and efficiently, with guarantees.
 
-#### Example 2: Logistic regression is convex
+### Example 2: Logistic regression is convex
 
-Why does gradient descent on logistic regression always reach the best solution (given enough steps and a suitable learning rate)?
+Why does convexity mean a finite stationary point of logistic regression is globally optimal?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-3-convex-sets-and-functions-example-2.svg" alt="Illustration: convex loss versus parameter"}
 
 **Solution**
 
-Each example's loss $\log(1 + e^{-y\,\mathbf{w}^\top\mathbf{x}})$ is a convex function ($\log(1 + e^t)$ is convex) of an affine function of $\mathbf{w}$, so it is convex; the sum over examples (plus an L2 penalty) is convex. Hence any point with zero gradient is a global minimum and there are no bad local minima.
+Each example's loss $\log(1 + e^{-y\,\mathbf{w}^\top\mathbf{x}})$ is a convex function ($\log(1 + e^t)$ is convex) of an affine function of $\mathbf{w}$, so it is convex; the sum over examples (plus an L2 penalty) is convex. Hence any finite stationary point is globally optimal. Convergence requires suitable algorithms and learning rates. With perfectly separable data and no regularization, unregularized logistic loss may approach its infimum without attaining it at finite weights.
 
 ```python
 import numpy as np

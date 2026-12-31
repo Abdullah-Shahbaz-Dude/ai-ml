@@ -2,6 +2,52 @@
 title: "2.3 Cost of ML Operations"
 description: "Subtopics: Matrix Multiplication Cost, Attention Complexity and Big-O for Training & Inference."
 order: 3
-reference: "Beyond the book"
 subtopics: ["Matrix Multiplication Cost", "Attention Complexity", "Big-O for Training & Inference"]
 ---
+
+## Start with a familiar problem
+
+A model has to perform many small calculations. If we double the input size, will work double or quadruple? Count the operations rather than guessing from the number of lines in code.
+
+![cost](/images/ai-ml/dsa-advanced/cost-intro.svg)
+
+### 2.3.1 Matrix Multiplication Cost
+
+For dense classical multiplication of an m×k matrix by a k×n matrix, each of mn output cells combines k input pairs. There are mkn scalar multiplications and mn(k−1) additions (for k≥1): Theta(mkn). The output stores mn entries. Faster algorithms and hardware optimizations may alter constants or asymptotic counts; storage is not the same as arithmetic.
+
+### 2.3.2 Attention Complexity
+
+In standard dense self-attention, n tokens with head width d produce n×n query–key scores. Computing and applying them uses Theta(n²d) arithmetic per head; storing the explicit score matrix needs Theta(n²) entries. Fused exact attention kernels can avoid materializing the full score matrix and reduce intermediate memory traffic, while the general dense arithmetic remains quadratic in n. Different sparse/linear attention methods have different assumptions.
+
+### 2.3.3 Big-O for Training & Inference
+
+For E epochs and N samples, if a training pass costs C per sample, a rough arithmetic count is O(ENC), with backpropagation and optimizer work included in C. Inference lacks parameter-gradient updates; an autoregressive model can reuse past key/value tensors in a KV cache. Prefill over n prompt tokens involves dense attention interactions; each cached new token attends to earlier keys in roughly O(nd) work per head. Memory for cached keys/values grows with sequence length. Count actual shape, batch size, layers and device constraints before estimating performance.
+
+### Example 2.3.1: Work through a small case
+
+Five tokens create an attention score matrix. How many entries are needed at length 5 and 10? Verify matrix multiplication counts for 2×3 by 3×2.
+
+:::question-visual{src="/images/ai-ml/dsa-advanced/cost-setup.svg" alt="Given input for the example."}
+
+**Solution**
+
+Five squared is 25; ten squared is 100, four times as many. Multiplication requires four output cells with three products each, twelve scalar multiplications.
+
+```python
+def dense_matmul_counts(m,k,n):
+    return m*n*k, m*n*max(0,k-1)
+
+assert dense_matmul_counts(2,3,2)==(12,8)
+def attention_scores(n):
+    return n*n
+assert attention_scores(5)==25
+assert attention_scores(10)==4*attention_scores(5)
+```
+
+### Example 2.3.2: Think a little further
+
+Does doubling hidden width always double total model cost?
+
+**Solution**
+
+No. Projection matrices can have width×width parameters, so some operations grow quadratically. Analyze specific tensor shapes.

@@ -2,6 +2,70 @@
 title: "2.3 Recurrences & the Master Theorem"
 description: "Subtopics: Writing Recurrences, Recursion Trees and Master Theorem."
 order: 3
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 4"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Writing Recurrences", "Recursion Trees", "Master Theorem"]
 ---
+
+## Start with a question
+
+A task splits into two equal jobs and needs a short combining step. At each level the jobs get smaller but there are more of them. How much work is done overall?
+
+![2.3 algorithm illustration](/images/ai-ml/dsa-core/foundations-2-3-concept.svg)
+
+### 2.3.1 Writing Recurrences
+
+A recurrence expresses the cost of a recursive algorithm in terms of smaller input costs. For merge sort, T(n)=2T(n/2)+Θ(n) with T(1)=Θ(1): two halves plus linear merging. Binary search has one half plus constant comparison work. Include base cases, size assumptions and the cost outside recursive calls.
+
+```python
+def merge_work(n):
+    if n<=1:return 1
+    return merge_work(n//2)+merge_work(n-n//2)+n
+assert merge_work(8)==32
+assert merge_work(1)==1
+```
+
+### 2.3.2 Recursion Trees
+
+Draw one node for each call, label it by work done outside recursion, and sum costs level by level. In balanced merge sort powers of two, level i has 2^i calls processing n/2^i items each. Every internal level costs n, there are log₂ n levels, and leaves cost n. Thus total Θ(n log n). Uneven splits need a different analysis.
+
+```python
+n=16
+sizes=[n//(2**i) for i in range(5)]
+costs=[(2**i)*sizes[i] for i in range(5)]
+assert costs==[16]*5
+assert sum(costs)==80
+```
+
+### 2.3.3 Master Theorem
+
+For T(n)=aT(n/b)+f(n), with a≥1, b>1, regular shrinkage and nonnegative f(n), compare f(n) to n^(log_b a). If polynomially smaller, T=Θ(n^(log_b a)); if Θ of the same power, T=Θ(n^(log_b a) log n). If polynomially larger and a f(n/b)≤c f(n) for some c<1 eventually, T=Θ(f(n)). These are classic cases; unequal subproblem sizes or borderline factors can require other methods.
+
+```python
+import math
+a,b=8,2
+critical=math.log(a,b)
+assert critical==3
+# 8T(n/2)+Theta(n^2) is dominated by leaf growth n^3.
+assert 2<critical
+```
+
+### Example 2.3.1: Apply what you learned
+
+For T(n)=4T(n/2)+n², identify the critical exponent and growth order.
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-2-3-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+log₂4=2, so both recursive leaf growth and the combining function have order n². Case 2 gives Θ(n² log n). Each internal level costs n².
+
+```python
+import math
+assert math.log2(4)==2
+n=8
+assert [4**i*(n//2**i)**2 for i in range(4)]==[64]*4
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

@@ -2,6 +2,73 @@
 title: "4.2 Building the Capstone"
 description: "Subtopics: Building Step by Step, Testing & Packaging and Sharing Your Project."
 order: 2
-reference: "Beyond the books"
 subtopics: ["Building Step by Step", "Testing & Packaging", "Sharing Your Project"]
 ---
+
+## Introduction
+
+Three recorded temperatures arrive at the laboratory desk. How can we turn them into a reusable program and know that its summary is correct?
+
+![Visual question: 18,20,22, Missing input, summary?](/images/ai-ml/python-oop-advanced/advanced-python-4-2-building-the-capstone.svg)
+
+### 4.2.1 Building Step by Step
+
+Implement one working path from supplied readings to a summary. Define a result for empty input, then add formatting as a separate function so presentation is independent of calculation. Handle malformed readings at the boundary if accepting text. Do not invent data for missing values; decide how the user should interpret them.
+
+### 4.2.2 Testing & Packaging
+
+Test normal values, empty input and boundary cases. This standalone example uses the standard library's `unittest`. For a reusable distribution, start with documented modules and add `pyproject.toml` describing project metadata and the build system when needed. Install or build in an isolated environment and test the packaged project rather than assuming a successful import proves everything.
+
+### 4.2.3 Sharing Your Project
+
+A useful README explains the problem, supported Python version, how to run tests and a sample input/output without private data. Tag a known tested version and include a license if sharing publicly. Do not publish secrets or user records. Collect feedback for the next small release instead of adding unrelated features.
+
+### Example 1: Predict the result
+
+What should an empty list display instead of trying to divide by zero?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-4-2-building-the-capstone-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+A deliberate message, `No readings`. The test checks this behavior and would catch a regression.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+import unittest
+
+def summarize(values):
+    return (len(values), sum(values) / len(values)) if values else (0, None)
+
+def display(result):
+    count, mean = result
+    if mean is None:
+        return "No readings"
+    return f"{count} readings, mean {mean:.1f}"
+
+class SummaryTests(unittest.TestCase):
+    def test_normal(self):
+        self.assertEqual(display(summarize([18, 20, 22])),
+                         "3 readings, mean 20.0")
+
+    def test_empty(self):
+        self.assertEqual(display(summarize([])), "No readings")
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+If the mean were calculated with `sum(values)` alone, which test would fail?
+
+**Solution**
+
+The normal three-value test expects 20 rather than 60. The empty-input test separately guards the missing-data path.

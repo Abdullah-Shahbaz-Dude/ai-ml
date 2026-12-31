@@ -2,6 +2,96 @@
 title: "2.3 Knapsack & Sequences"
 description: "Subtopics: 0/1 Knapsack, Longest Common Subsequence and Longest Increasing Subsequence."
 order: 3
-reference: "Bhargava, Grokking Algorithms, Ch. 9"
 subtopics: ["0/1 Knapsack", "Longest Common Subsequence", "Longest Increasing Subsequence"]
 ---
+
+## Introduction
+
+A school trip backpack has a limited weight capacity, and each item has a different value. Picking the most valuable single item may leave unused space or prevent a better combination. How can we compare combinations systematically?
+
+![Capacity 5 kg](/images/ai-ml/dsa-algorithm-design/2-3-knapsack-and-sequences.svg)
+
+### 2.3.1 0/1 Knapsack
+
+Each item may be chosen once or not at all. State dp[i][c] gives maximum value using the first i items within integer capacity c. For weight w and value v, either skip the item or take it and add v to the best solution with c−w using only earlier items. In a one-dimensional table update capacities downwards, so dp[c−w] still refers to earlier items; ascending order would incorrectly reuse the same item. O(nC) time and O(C) memory, pseudo-polynomial in capacity C. Here inputs have positive integer weights, nonnegative values.
+
+### Example 1: Work out the result
+
+Capacity 5, items (weight,value)=(2,3),(3,4),(4,5). Which combination maximizes value?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-3-knapsack-and-sequences-example-1.svg" alt="Capacity 5"}
+
+**Solution**
+
+Take the weight-2 and weight-3 items for value 7. Taking the weight-4 item alone gives only 5.
+
+```python
+def knapsack(items,C):
+    if C<0 or any(w<=0 or v<0 for w,v in items):raise ValueError("invalid")
+    dp=[0]*(C+1)
+    for w,v in items:
+        for c in range(C,w-1,-1):
+            dp[c]=max(dp[c],v+dp[c-w])
+    return dp[C]
+assert knapsack([(2,3),(3,4),(4,5)],5)==7
+assert knapsack([(2,3)],4)==3 # no repetition
+assert knapsack([],5)==0
+```
+
+### 2.3.2 Longest Common Subsequence
+
+A subsequence keeps relative order but may skip characters. Let dp[i][j] be the longest common subsequence length for prefixes a[:i] and b[:j]. Empty prefixes yield zero. If final characters match, one plus the smaller diagonal state is optimal; otherwise choose the longer answer from skipping the last character of either prefix. Store predecessor information if actual sequence is required. O(mn) time, O(mn) table space or O(min(m,n)) for length only.
+
+### Example 2: Work out the result
+
+For ACE and ABCDE, what common subsequence has maximum length?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-3-knapsack-and-sequences-example-2.svg" alt="Order stays fixed; skipping is allowed"}
+
+**Solution**
+
+ACE is itself a subsequence of ABCDE, so its length is three. No common subsequence can exceed the shorter input's length.
+
+```python
+def lcs_length(a,b):
+    dp=[[0]*(len(b)+1) for _ in range(len(a)+1)]
+    for i,x in enumerate(a,1):
+        for j,y in enumerate(b,1):
+            dp[i][j]=1+dp[i-1][j-1] if x==y else max(dp[i-1][j],dp[i][j-1])
+    return dp[-1][-1]
+assert lcs_length("ACE","ABCDE")==3
+assert lcs_length("ABC","BAC")==2
+assert lcs_length("","A")==0
+```
+
+### 2.3.3 Longest Increasing Subsequence
+
+Given numbers in order, state dp[i] is the length of the longest strictly increasing subsequence ending at i. Start each at 1. For each earlier j with a[j] < a[i], consider appending the current value to the best subsequence ending at j. The overall maximum is the answer, or 0 for empty input. This DP costs O(n²) time and O(n) space. To obtain just the length faster, maintain sorted minimum tail values and use binary search in O(n log n); the tails array need not itself be an actual subsequence.
+
+### Example 3: Work out the result
+
+Numbers 3, 1, 2, 5, 4. Find a longest strictly increasing subsequence.
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-3-knapsack-and-sequences-example-3.svg" alt="Find a strictly increasing subsequence"}
+
+**Solution**
+
+1, 2, 4 or 1, 2, 5, each of length three. The elements keep their original order.
+
+```python
+from bisect import bisect_left
+def lis(values):
+    tails=[]
+    for x in values:
+        i=bisect_left(tails,x)
+        if i==len(tails):tails.append(x)
+        else:tails[i]=x
+    return len(tails)
+assert lis([3,1,2,5,4])==3
+assert lis([1,1,1])==1
+assert lis([])==0
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

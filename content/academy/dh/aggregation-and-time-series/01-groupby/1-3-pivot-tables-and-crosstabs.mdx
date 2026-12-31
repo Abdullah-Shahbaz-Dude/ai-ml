@@ -2,6 +2,92 @@
 title: "1.3 Pivot Tables & Crosstabs"
 description: "Subtopics: pivot_table, crosstab and Margins."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 10"
 subtopics: ["pivot_table", "crosstab", "Margins"]
 ---
+
+## Introduction
+
+A stationery shop records which branch sold each item and how many units were sold. In the long list, it is difficult to compare branches against each product. Can the same information be rearranged into rows for branches and columns for products?
+
+![A stationery shop records which branch sold each item and how many units were sold. In the long list, it is difficult to compare branches against each product. Can the same information be rearranged into rows for branches and columns for products?](/images/ai-ml/dh-aggregation-time/1-3-pivot-tables-and-crosstabs.svg)
+
+### 1.3.1 pivot_table
+
+A pivot table turns a long dataset into a summary grid. Give `index` for row categories, `columns` for column categories, `values` for the measurements and `aggfunc` for the calculation. `pivot_table` handles repeated branch-item combinations by aggregating; plain `pivot` would reject duplicate combinations. Specify `aggfunc` rather than relying on its default mean. `fill_value=0` fills missing output cells; use zero only when absence genuinely represents zero sales, not unknown data.
+
+### Example 1: Understand the calculation
+
+North sells 2 pens, 1 pen again, and 4 books. South sells 5 pens and 3 books. Find the total units per branch and product.
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-3-pivot-tables-and-crosstabs-example-1.svg" alt="North sells 2 pens, 1 pen again, and 4 books. South sells 5 pens and 3 books. Find the total units per branch and product."}
+
+**Solution**
+
+North: pens 3, books 4. South: pens 5, books 3. Repeated sales records for North pens combine using sum.
+
+```python
+import pandas as pd
+sales = pd.DataFrame({"branch":["North","North","North","South","South"],
+                      "item":["pen","pen","book","pen","book"],
+                      "units":[2,1,4,5,3]})
+table = sales.pivot_table(index="branch", columns="item",
+                          values="units", aggfunc="sum", fill_value=0)
+assert table.loc["North","pen"] == 3
+assert table.loc["South","book"] == 3
+print(table)
+```
+
+### 1.3.2 crosstab
+
+A crosstab usually counts observations across two categorical variables. It does not automatically sum a separate measurement column. For totals of units use pivot_table, or pass values and an aggregation function to crosstab explicitly. The normalization option `normalize='index'` converts the counts within each row to proportions; that helps compare groups with different numbers of records. Watch for missing combinations and verify whether the row is a count of transactions, students or some other unit.
+
+### Example 2: Work through the records
+
+How many transactions (not units) were for pens in North? How many book transactions occurred in South?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-3-pivot-tables-and-crosstabs-example-2.svg" alt="How many transactions (not units) were for pens in North? How many book transactions occurred in South?"}
+
+**Solution**
+
+North had two pen transactions, even though the total was three pens. South had one book transaction, involving three books.
+
+```python
+import pandas as pd
+sales = pd.DataFrame({"branch":["North","North","North","South","South"],
+                      "item":["pen","pen","book","pen","book"],
+                      "units":[2,1,4,5,3]})
+counts = pd.crosstab(sales["branch"], sales["item"])
+assert counts.loc["North","pen"] == 2
+assert counts.loc["South","book"] == 1
+proportions = pd.crosstab(sales["branch"], sales["item"], normalize="index")
+assert abs(proportions.loc["North","pen"] - 2/3) < 1e-10
+```
+
+### 1.3.3 Margins
+
+Margins add totals or other aggregates across the row and column categories. With sums, total sales from the complete table reconcile to the overall sum. With means, margins recompute from underlying observations; they are not simply an unweighted average of group means. A `margins_name` labels the additional row and column. Missing data and categorical inclusion affect which rows contribute, so inspect source coverage when reconciling results.
+
+### Example 3: Check an important distinction
+
+Find the row total for North and the grand total of all units across the two branches.
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-3-pivot-tables-and-crosstabs-example-3.svg" alt="Find the row total for North and the grand total of all units across the two branches."}
+
+**Solution**
+
+North sells 3 + 4 = 7 units. South sells 5 + 3 = 8 units. The grand total is 15 units.
+
+```python
+import pandas as pd
+sales = pd.DataFrame({"branch":["North","North","North","South","South"],
+                      "item":["pen","pen","book","pen","book"],
+                      "units":[2,1,4,5,3]})
+report = sales.pivot_table(index="branch", columns="item",
+    values="units", aggfunc="sum", margins=True, margins_name="Total")
+assert report.loc["North","Total"] == 7
+assert report.loc["Total","Total"] == sales["units"].sum() == 15
+```
+
+## Key takeaway
+
+Decide whether your grid counts transactions or sums units; reconcile totals when the statistic allows it.

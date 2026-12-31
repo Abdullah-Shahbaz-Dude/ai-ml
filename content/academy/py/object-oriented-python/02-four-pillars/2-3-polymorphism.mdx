@@ -2,125 +2,62 @@
 title: "2.3 Polymorphism"
 description: "Subtopics: Polymorphism and Duck Typing."
 order: 3
-reference: "Ramalho, Fluent Python (2nd ed.)"
 subtopics: ["Polymorphism", "Duck Typing"]
 ---
 
-> **Book reference:** Ramalho, *Fluent Python* (2nd ed.). Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A classroom can send a notice to a display or a printed slip. Can one loop send the notice without checking each device's exact type?
+
+![Visual question: Display, Printer, notice?](/images/ai-ml/python-oop-advanced/object-oriented-python-2-3-polymorphism.svg)
 
 ### 2.3.1 Polymorphism
 
-#### Polymorphism (Python OOP)
+Polymorphism means that a common operation can behave differently for different objects. Give both devices a `send` operation, and the caller can use the same expression. Each device handles its own result. The important contract is the meaning of the operation, not just its spelling.
 
-**Polymorphism** means “many forms”.
+### 2.3.2 Duck Typing
 
-In Python OOP, it usually means:
+Duck typing emphasizes the behavior an object supports rather than its ancestry. A useful interface can be implemented without inheriting from a common base class. A runtime error may still occur if a caller supplies an unsuitable object, so tests and static protocols can make the expected contract clearer.
 
-- Different classes can have the **same method name**.
-- You can call that method without caring about the exact class.
+### Example 1: Predict the result
 
-This makes code flexible and easy to extend.
+Can a new device that has a compatible `send` method join the list without changing `notify`?
 
----
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-2-3-polymorphism-setup.svg" alt="Given objects and input values; the result is not shown."}
 
-#### Real-Life Analogy
+**Solution**
 
-If you say “**open**”:
+Yes. The loop relies on the behavior of `send`, not on a particular parent class.
 
-- A door opens one way.
-- A file opens in another way.
+### Example 2: Try the Python program
 
-Same word, different behavior.
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
----
-
-#### Example 1: Same Method, Different Classes
+**Solution**
 
 ```python
-class Dog:
-    def speak(self):
-        return "Woof"
+class Display:
+    def send(self, message):
+        return "SCREEN: " + message
 
+class Printer:
+    def send(self, message):
+        return "PAPER: " + message
 
-class Cat:
-    def speak(self):
-        return "Meow"
+def notify(devices, message):
+    return [device.send(message) for device in devices]
 
-
-def make_animal_speak(animal):
-    # We don't check type. We just call speak().
-    print(animal.speak())
-
-
-make_animal_speak(Dog())
-make_animal_speak(Cat())
+assert notify([Display(), Printer()], "Class at 9") == [
+    "SCREEN: Class at 9", "PAPER: Class at 9"
+]
 ```
 
-This is polymorphism using Python’s style called **duck typing**:
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-- “If it has a `speak()` method, treat it like an animal.”
+### Example 3: Apply the idea
 
----
+Write a class `Speaker` whose send returns 'VOICE: ' plus the message. Can it be used with existing notify?
 
-#### Example 2: Polymorphism with Inheritance
+**Solution**
 
-```python
-class Shape:
-    def area(self):
-        raise NotImplementedError
-
-
-class Rectangle(Shape):
-    def __init__(self, w, h):
-        self.w = w
-        self.h = h
-
-    def area(self):
-        return self.w * self.h
-
-
-class Circle(Shape):
-    def __init__(self, r):
-        self.r = r
-
-    def area(self):
-        return 3.14159 * self.r * self.r
-
-
-shapes = [Rectangle(3, 4), Circle(2)]
-for s in shapes:
-    print(s.area())
-```
-
-Same method call: `s.area()`.
-
-Different results depending on object type.
-
----
-
-#### Why Polymorphism Is Powerful
-
-- **Easy to extend**: add a new class (`Triangle`) and implement `area()`.
-- Existing code that loops over shapes will continue to work.
-
----
-
-#### Common Beginner Mistakes
-
-- **Using too many `if type(...)` checks**
-  - Usually you don’t need them. Let polymorphism do the work.
-
-- **Forgetting to implement the method in a child class**
-  - You’ll get errors (or wrong behavior). That’s a sign the interface is not followed.
-
----
-
-#### Quick Practice
-
-Create three classes:
-
-- `EmailNotification` with method `send(message)`
-- `SMSNotification` with method `send(message)`
-- `PushNotification` with method `send(message)`
-
-Write a function `notify_all(notifiers, message)` that loops and calls `send()`.
+Yes. It has the required compatible method. Verify `notify([Speaker()], 'Hello')` returns `['VOICE: Hello']`.

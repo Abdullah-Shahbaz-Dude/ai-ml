@@ -2,6 +2,82 @@
 title: "1.3 break, continue & Nested Loops"
 description: "Subtopics: break & continue, Loop else and Nested Loops."
 order: 3
-reference: "Lutz, Learning Python (5th ed.), Ch. 13"
+reference: "Python 3 documentation"
 subtopics: ["break & continue", "Loop else", "Nested Loops"]
 ---
+
+## Start with a question
+
+Suppose you check parcels one by one. Skip a damaged parcel, but stop when you find your own parcel. How can a loop do both?
+
+![1.3 visual explanation](/images/ai-ml/python-control-flow/1-3-concept.svg)
+
+### 1.3.1 break & continue
+
+break ends the nearest enclosing loop immediately; continue skips the rest of the current iteration and starts the next one. They are useful for search and filtering respectively. In a while loop, ensure a continue does not bypass the change that makes the condition eventually false.
+
+```python
+seen = []
+for parcel in ["damaged", "other", "mine", "later"]:
+    if parcel == "damaged":
+        continue
+    seen.append(parcel)
+    if parcel == "mine":
+        break
+assert seen == ["other", "mine"]
+print(seen)
+```
+
+### 1.3.2 Loop else
+
+The else attached to a for or while loop runs when the loop finishes normally, even if there were no iterations. It does not run if that loop exits via break. It is particularly useful for searches: break when you find the item; otherwise the else reports no match. An early return or exception also skips the else.
+
+```python
+items = ["pen", "ruler"]
+for item in items:
+    if item == "eraser":
+        print("Found")
+        break
+else:
+    missing = True
+assert missing
+```
+
+### 1.3.3 Nested Loops
+
+A nested loop is one loop inside another. With two shelves and three positions per shelf, the inner loop repeats three times for each shelf. The two independent lengths multiply for the total number of pairs. break changes only the nearest loop, not both. A helper function with return can exit a multi-loop search cleanly.
+
+```python
+pairs = []
+for shelf in range(2):
+    for position in range(3):
+        pairs.append((shelf, position))
+assert len(pairs) == 6
+print(pairs)
+```
+
+### Example 1.3.1: Apply what you learned
+
+A rack has rows A and B, each with slots 1 and 2. Create all slot labels, skipping B2.
+
+:::question-visual{src="/images/ai-ml/python-control-flow/1-3-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+The outer loop visits rows, the inner loop visits slots. A1, A2 and B1 are collected; continue skips B2.
+
+```python
+labels = []
+for row in ["A", "B"]:
+    for slot in [1, 2]:
+        label = f"{row}{slot}"
+        if label == "B2":
+            continue
+        labels.append(label)
+assert labels == ["A1", "A2", "B1"]
+print(labels)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

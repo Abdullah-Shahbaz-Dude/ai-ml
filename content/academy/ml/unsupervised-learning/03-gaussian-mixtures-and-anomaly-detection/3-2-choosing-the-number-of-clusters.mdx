@@ -4,11 +4,13 @@ description: "Pick how many components a Gaussian mixture needs using the AIC an
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Selecting the Number of Clusters", "Bayesian Gaussian Mixture Models"). Written in our own words.
-
 ## Introduction
 
-Like k-means, a Gaussian mixture needs to know **how many clusters** to look for. For k-means we used inertia and silhouette scores, but those assume round clusters, so they're unreliable for the elliptical, overlapping clusters that GMMs model.
+![Illustrative AIC and BIC curves can favour different model sizes; lower is preferred.](/images/ai-ml/ml-unsupervised/aic-bic-curve.svg)
+
+Imagine choosing between a model with three bell-shaped components and one with ten. More components can describe small details but may simply follow noise. Ask whether the extra improvement justifies the added parameters.
+
+Like k-means, a Gaussian mixture needs to know **how many clusters** to look for. Inertia uses squared distances to centres; silhouette is sensitive to geometric separation. AIC and BIC directly compare likelihood-based GMMs with a parameter penalty.
 
 Because a GMM is a **probability model**, we can use more principled tools:
 
@@ -17,7 +19,7 @@ Because a GMM is a **probability model**, we can use more principled tools:
 
 ### 3.2.1 AIC & BIC
 
-A model with more clusters always fits the training data a little better, just like a polynomial with a higher degree. To choose fairly, we need a score that balances **fit** against **complexity** — a version of **Occam's razor**: prefer the simplest explanation that fits.
+At a global optimum in a comparably constrained family, adding components cannot reduce achievable likelihood, just like a polynomial with a higher degree. To choose fairly, we need a score that balances **fit** against **complexity** — a version of **Occam's razor**: prefer a parsimonious model that describes the observed data well.
 
 The two standard scores:
 
@@ -42,19 +44,19 @@ In plain words:
 | tends to choose | slightly more clusters (better fit) | **simpler** models |
 | often | — | preferred when you want the "true" number of clusters |
 
-They usually agree; when they don't, BIC's choice is more conservative.
+Criteria can disagree; BIC applies a larger penalty when sample count exceeds seven.
 
-> 🎬 **Animation idea:** two curves (AIC and BIC) plotted against the number of components 1–10, each falling then rising; a marker drops onto the lowest point of each, and the corresponding GMM ellipses are drawn over the data.
-
-#### Example 1: Pick the number of components
+### Example 3.2.1: Pick the number of components
 
 BIC values for k = 1…6: 8,190; 7,420; 6,250; 6,270; 6,330; 6,410. Which k does BIC choose?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/bic-setup.svg" alt="Six BIC scores plotted without highlighting the minimum."}
 
 **Solution**
 
 The lowest BIC is **6,250 at k = 3**. Adding more components improves the fit a little, but not enough to pay the complexity penalty.
 
-#### Example 2: Count parameters
+### Example 3.2.2: Count parameters
 
 A 2-D GMM with full covariance has, per component: 1 weight, 2 mean values and 3 covariance values (a symmetric 2×2 matrix). How many parameters does a 3-component model have? (The weights must sum to 1, so one weight isn't free.)
 
@@ -70,18 +72,22 @@ How? It puts a **prior** (Math for AI → Statistics, topic 2.2) on the cluster 
 
 ```
  component weights after fitting a Bayesian GMM with 10 components:
- [0.40, 0.35, 0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]   → 3 real clusters
+ [0.40, 0.35, 0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]   → 3 components with appreciable weight
 ```
 
 It still assumes the clusters are **Gaussian (elliptical)**. For clusters with strange shapes, GMMs (Bayesian or not) can approximate them with **several** Gaussians each — which may not match what you'd call one cluster.
 
-#### Example 3: Interpret a Bayesian GMM
+### Example 3.2.3: Interpret a Bayesian GMM
 
 A Bayesian GMM with 8 components ends with weights [0.31, 0.29, 0.22, 0.17, 0.01, 0.00, 0.00, 0.00]. How many clusters did it find, and how would you treat the fifth component?
 
 **Solution**
 
 About **4** clear clusters. The fifth component (1% of the data) is tiny — possibly a small real group or a few outliers. Inspect the points it covers before deciding whether it's meaningful.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -93,15 +99,27 @@ X, _ = make_blobs(n_samples=1500, centers=[(-4, 0), (0, 3), (4, 0)],
 
 for k in range(1, 7):
     gm = GaussianMixture(n_components=k, n_init=5, random_state=42).fit(X)
-    print(k, round(gm.aic(X)), round(gm.bic(X)))        # both should be lowest at k = 3
+    print(k, round(gm.aic(X)), round(gm.bic(X)))        # compare the minima; finite samples and local optima can change the selected count
 
 bgm = BayesianGaussianMixture(n_components=10, n_init=5, max_iter=500, random_state=42).fit(X)
-print(bgm.weights_.round(2))                             # about three non-negligible weights
+print(bgm.weights_.round(2))                             # inspect weights; the number of substantial components may vary
 ```
 
 > ✅ **Check yourself:** Why can't we just choose the number of components with the highest likelihood?
 >
-> *Answer:* The likelihood **always** improves (or stays the same) with more components — eventually each point could get its own tiny Gaussian. AIC and BIC add a penalty for the extra parameters, so they stop rewarding complexity that doesn't really help.
+> *Answer:* The best achievable likelihood improves or stays the same with more components, although finite EM fits may end in local optima — eventually each point could get its own tiny Gaussian. AIC and BIC add a penalty for the extra parameters, so they stop rewarding complexity that doesn't really help.
+
+## Try it with Python
+
+Compare AIC and BIC for two hypothetical models from their log-likelihoods.
+
+```python
+from math import log
+n = 100
+for p, ll in [(5,-140), (8,-130)]:
+    print(p, round(2*p-2*ll,2), round(p*log(n)-2*ll,2))
+assert 8*log(n)+260 < 5*log(n)+280
+```
 
 > **Key takeaways**
 > - Don't use inertia or silhouette for GMMs; use **information criteria**.

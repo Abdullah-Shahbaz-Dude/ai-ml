@@ -2,6 +2,111 @@
 title: "3.1 Backtracking"
 description: "Subtopics: Choose–Explore–Unchoose, Permutations & Subsets and N-Queens."
 order: 1
-reference: "Beyond the book"
 subtopics: ["Choose–Explore–Unchoose", "Permutations & Subsets", "N-Queens"]
 ---
+
+## Introduction
+
+You are arranging students into a small team under constraints. Try one choice, check whether it can lead to a valid arrangement, and if it cannot, undo that choice and explore a different one. This is systematic backtracking, not random guessing.
+
+![Try a choice, explore the branch, then undo](/images/ai-ml/dsa-algorithm-design/3-1-backtracking.svg)
+
+### 3.1.1 Choose–Explore–Unchoose
+
+Backtracking explores the search tree of possible decisions depth-first. Maintain an invariant that the partial solution satisfies all constraints checked so far. Choose a candidate, explore recursively, and undo the change before trying another candidate. If a partial assignment violates a constraint that cannot be repaired, prune it immediately. The algorithm must visit every feasible completion unless a valid pruning rule excludes a branch. Worst-case search can be exponential; pruning reduces work in favorable cases.
+
+### Example 1: Work out the result
+
+Find all two-letter strings from A and B with no identical adjacent letters. What branches should be rejected?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-1-backtracking-example-1.svg" alt="Reject equal adjacent letters"}
+
+**Solution**
+
+AA and BB are invalid. AB and BA remain. After trying A first, undo A and explore B first.
+
+```python
+def strings(n):
+    result=[];path=[]
+    def explore():
+        if len(path)==n:
+            result.append("".join(path));return
+        for c in "AB":
+            if path and path[-1]==c:continue
+            path.append(c);explore();path.pop()
+    if n<0:raise ValueError("negative length")
+    explore();return result
+assert strings(2)==["AB","BA"]
+assert strings(0)==[""]
+```
+
+### 3.1.2 Permutations & Subsets
+
+Permutations order all distinct elements; each depth chooses an unused element, and a used-marker or set maintains distinct positions. For n distinct items there are n! permutations, with O(n) copying time per output. Subsets choose include or exclude each element in original order, giving 2^n subsets and O(n·2^n) worst-case output time. Duplicate input values require explicit duplicate-handling rules; these examples use distinct items. Copy the current path when recording an answer so later undo operations do not mutate previous results.
+
+### Example 2: Work out the result
+
+For [A,B], list the permutations and subsets. Why are their counts different?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-1-backtracking-example-2.svg" alt="Ordering versus inclusion"}
+
+**Solution**
+
+Permutations are AB, BA (two orders). Subsets are empty, A, B, AB (four choices of membership).
+
+```python
+def permutations(items):
+    out=[];path=[];used=[False]*len(items)
+    def visit():
+        if len(path)==len(items):
+            out.append(tuple(path));return
+        for i,x in enumerate(items):
+            if not used[i]:
+                used[i]=True;path.append(x)
+                visit();path.pop();used[i]=False
+    visit();return out
+def subsets(items):
+    out=[];path=[]
+    def visit(i):
+        if i==len(items):out.append(tuple(path));return
+        visit(i+1)
+        path.append(items[i]);visit(i+1);path.pop()
+    visit(0);return out
+assert set(permutations(["A","B"]))=={("A","B"),("B","A")}
+assert set(subsets(["A","B"]))=={(),("A",),("B",),("A","B")}
+assert permutations([])==[()] and subsets([])==[()]
+```
+
+### 3.1.3 N-Queens
+
+Place one queen in each row of an n×n board. A queen attacks another sharing a column or either diagonal. Across rows, two positions share diagonals when r−c or r+c are equal. Track three sets of occupied columns, descending diagonals, and ascending diagonals. At each row try columns not in any set; undo the markings on return. This prunes conflicts before filling a complete board. There are at most n! distinct column permutations to consider; each search node checks up to n columns, so a loose time bound is O(n·n!), excluding output. The path and sets use O(n) space between solutions.
+
+### Example 3: Work out the result
+
+On a 4×4 board, a queen is already at row 0 column 1. Which columns in row 1 are illegal?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-1-backtracking-example-3.svg" alt="Possible locations in the second row?"}
+
+**Solution**
+
+Columns 0 and 2 share diagonals; column 1 shares its column. Only column 3 is available in row 1.
+
+```python
+def queens(n):
+    if n<0:raise ValueError("negative size")
+    solutions=[];path=[];cols=set();d1=set();d2=set()
+    def visit(r):
+        if r==n:solutions.append(tuple(path));return
+        for c in range(n):
+            if c in cols or r-c in d1 or r+c in d2:continue
+            path.append(c);cols.add(c);d1.add(r-c);d2.add(r+c)
+            visit(r+1)
+            path.pop();cols.remove(c);d1.remove(r-c);d2.remove(r+c)
+    visit(0);return solutions
+assert set(queens(4))=={(1,3,0,2),(2,0,3,1)}
+assert queens(2)==[] and queens(1)==[(0,)]
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

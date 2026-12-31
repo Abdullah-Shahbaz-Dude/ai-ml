@@ -4,11 +4,11 @@ description: "Marginalization, conditional probability, Bayes' theorem, and the 
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.3.
-
 ## Introduction
 
-All of probabilistic machine learning rests on two rules — the **sum rule** and the **product rule** — and their famous consequence, **Bayes' theorem**. With them you can get any marginal or conditional probability from a joint distribution, and you can update beliefs when data arrive.
+Record weather and umbrella use. We can combine rows for all rainy days, or restrict attention to the umbrella days. These are different probability questions.
+
+![Joint probabilities](/images/ai-ml/math-probability/1-3-concept.svg)
 
 ### 1.3.1 Marginalization
 
@@ -20,7 +20,7 @@ $$
 
 $p(x)$ is then called the **marginal** distribution. In a table, marginals are the row and column totals.
 
-#### Example 1: Marginals from a table
+### Example 1: Marginals from a table
 
 Using the weather/umbrella table:
 
@@ -30,6 +30,8 @@ Using the weather/umbrella table:
 | rain | 0.30 | 0.10 |
 
 find $P(\text{rain})$ and $P(U = \text{yes})$.
+
+:::question-visual{src="/images/ai-ml/math-probability/1-3-example-1.svg" alt="Joint probabilities"}
 
 **Solution**
 
@@ -51,9 +53,11 @@ $$
 
 Conditioning **restricts the world** to the cases where $y$ happened, then renormalizes.
 
-#### Example 2: Conditioning
+### Example 2: Conditioning
 
 From the same table, find $P(\text{rain} \mid U = \text{yes})$.
+
+:::question-visual{src="/images/ai-ml/math-probability/1-3-example-2.svg" alt="Joint probabilities"}
 
 **Solution**
 
@@ -73,9 +77,11 @@ $$
 
 Bayes' theorem **inverts** a conditional: from "how likely is the evidence given the cause" to "how likely is the cause given the evidence".
 
-#### Example 3: A medical test
+### Example 3: A medical test
 
 A disease affects 1% of people. A test detects it 95% of the time when present, and gives a false positive 5% of the time when absent. Someone tests positive. How likely are they to have the disease?
+
+:::question-visual{src="/images/ai-ml/math-probability/1-3-example-3.svg" alt="Screening test"}
 
 **Solution**
 
@@ -107,8 +113,6 @@ $$
 - **Evidence** $p(\mathcal{D}) = \int p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})\,d\boldsymbol{\theta}$: normalizer; useful for comparing models, often hard to compute.
 
 Maximum likelihood picks the $\boldsymbol{\theta}$ that maximizes the likelihood; MAP maximizes the posterior; fully Bayesian methods keep the whole posterior. A **Naive Bayes** classifier is Bayes' theorem with a simplifying independence assumption.
-
-> 🎬 **Animation idea:** a population of 1000 dots; colour the 1% with the disease, then highlight everyone who tests positive. The fraction of highlighted dots that are truly sick is the posterior — visibly small.
 
 ```python
 p_d, sens, fpr = 0.01, 0.95, 0.05

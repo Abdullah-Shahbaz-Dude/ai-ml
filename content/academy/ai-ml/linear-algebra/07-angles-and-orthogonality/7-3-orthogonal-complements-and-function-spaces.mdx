@@ -4,9 +4,11 @@ description: "Orthogonal complements, normal vectors and hyperplanes, and inner 
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.6 and §3.7.
-
 ## Introduction
+
+![A line separates two groups of points. Which direction takes the shortest route to the boundary?](/images/ai-ml/math-linear-algebra-geometry/7-3-orthogonal-complements-and-function-spaces-concept.svg)
+
+A line separates two groups of points. Which direction takes the shortest route to the boundary?
 
 Given a subspace, everything perpendicular to it forms another subspace — its **orthogonal complement**. This splits space into two non-overlapping parts and explains why a plane or hyperplane can be described by a single **normal vector**, the way linear classifiers describe their decision boundary. We finish by extending inner products from lists of numbers to **functions**.
 
@@ -29,9 +31,11 @@ To check $\mathbf{v} \in U^\perp$ it is enough to test against a **basis** of $U
 
 A neat matrix fact: for any $A$, the null space of $A$ is the orthogonal complement of its **row space** (each equation $\mathbf{r}_i^\top\mathbf{x} = 0$ says $\mathbf{x}$ is perpendicular to row $i$).
 
-#### Example 1: Complement of a line
+### Example 7.3.1: Complement of a line
 
 In $\mathbb{R}^3$, find $U^\perp$ for $U = \operatorname{span}[\,[1, 2, 2]^\top]$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-3-orthogonal-complements-and-function-spaces-example-1.svg" alt="Given input for Complement of a line"}
 
 **Solution**
 
@@ -48,13 +52,13 @@ $$
 
 One vector describes the whole $(n-1)$-dimensional surface.
 
-**In ML:** a linear classifier (logistic regression, perceptron, linear SVM) predicts the class from the **sign** of $\mathbf{w}^\top\mathbf{x} + b$. The decision boundary is the hyperplane, $\mathbf{w}$ points toward the positive class, and $\frac{|\mathbf{w}^\top\mathbf{x} + b|}{\|\mathbf{w}\|}$ is the distance of $\mathbf{x}$ from the boundary — the **margin** that SVMs maximize.
+**In ML:** a linear classifier (logistic regression, perceptron, linear SVM) predicts the class from the **sign** of $\mathbf{w}^\top\mathbf{x} + b$. The decision boundary is the hyperplane, $\mathbf{w}$ points toward the positive class, and $\frac{|\mathbf{w}^\top\mathbf{x} + b|}{\|\mathbf{w}\|}$ is the distance of $\mathbf{x}$ from the boundary — the geometric distance from the boundary. A hard-margin SVM maximizes the minimum such distance for correctly separated training examples; a soft-margin SVM allows violations.
 
-> 🎬 **Animation idea:** a 2-D point cloud with two classes and a rotatable normal vector $\mathbf{w}$; the boundary line stays perpendicular to $\mathbf{w}$, and points are coloured by the sign of $\mathbf{w}^\top\mathbf{x} + b$.
-
-#### Example 2: Distance to a decision boundary
+### Example 7.3.2: Distance to a decision boundary
 
 A classifier has $\mathbf{w} = [3, 4]^\top$, $b = -5$. Which side is $\mathbf{x} = [3, 2]^\top$ on, and how far is it from the boundary?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-3-orthogonal-complements-and-function-spaces-example-2.svg" alt="Given input for Distance to a decision boundary"}
 
 **Solution**
 
@@ -62,7 +66,7 @@ $\mathbf{w}^\top\mathbf{x} + b = 9 + 8 - 5 = 12 > 0$ → positive class. Distanc
 
 ### 7.3.3 Inner Product of Functions
 
-Functions on an interval $[a, b]$ form a vector space. Replace the sum in the dot product with an **integral**:
+Real continuous functions on a nondegenerate interval form an inner product space. More generally, square-integrable functions that agree almost everywhere are identified. Replace the sum in the dot product with an **integral**:
 
 $$
 \langle u, v\rangle = \int_a^b u(x)\,v(x)\,dx
@@ -72,9 +76,11 @@ This gives functions a length $\|u\| = \sqrt{\int u(x)^2dx}$ and a notion of ort
 
 **Example family:** on $[-\pi, \pi]$, the functions $1, \cos x, \cos 2x, \dots, \sin x, \sin 2x, \dots$ are **mutually orthogonal**. Expanding a function in this orthogonal basis is the **Fourier series** — the foundation of audio processing, and the inspiration for the sinusoidal **positional encodings** in Transformers.
 
-#### Example 3: sin and cos are orthogonal
+### Example 7.3.3: sin and cos are orthogonal
 
 Show that $\sin x \perp \cos x$ on $[-\pi, \pi]$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-3-orthogonal-complements-and-function-spaces-example-3.svg" alt="Given input for sin and cos are orthogonal"}
 
 **Solution**
 
@@ -88,9 +94,9 @@ $$
 import numpy as np
 
 xs = np.linspace(-np.pi, np.pi, 100_001)
-print(np.trapz(np.sin(xs) * np.cos(xs), xs))       # ~0  -> orthogonal
-print(np.trapz(np.sin(xs) * np.sin(2 * xs), xs))   # ~0
-print(np.trapz(np.sin(xs) ** 2, xs))               # pi -> squared length of sin
+print(np.trapezoid(np.sin(xs) * np.cos(xs), xs))       # ~0  -> orthogonal
+print(np.trapezoid(np.sin(xs) * np.sin(2 * xs), xs))   # ~0
+print(np.trapezoid(np.sin(xs) ** 2, xs))               # pi -> squared length of sin
 ```
 
 > **Key takeaways**

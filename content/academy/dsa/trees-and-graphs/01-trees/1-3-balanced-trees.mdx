@@ -2,6 +2,79 @@
 title: "1.3 Balanced Trees"
 description: "Subtopics: Why Balance Matters, AVL Trees and Red-Black Trees."
 order: 3
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 13"
 subtopics: ["Why Balance Matters", "AVL Trees", "Red-Black Trees"]
 ---
+
+## Start with a question
+
+![Inserting sorted keys can turn a search tree into a long staircase. How can rotations restore short paths?](/images/ai-ml/dsa-trees-graphs/1-3-balanced-trees-concept.svg)
+
+Inserting sorted keys can turn a search tree into a long staircase. How can rotations restore short paths?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 1.3.1 Why Balance Matters
+
+A search tree is fast when its height grows logarithmically rather than linearly. A plain BST can become a chain. A rotation is a local rearrangement that preserves the inorder sequence while changing height. Balanced trees enforce rules after insertion or deletion so search and updates remain O(log n) in the worst case.
+
+### 1.3.2 AVL Trees
+
+An AVL tree keeps the height difference between left and right subtrees at each node in −1, 0, or 1. Maintain heights when a path changes. A right-heavy right-child case uses a left rotation; the opposite uses right rotation. If the heavy child leans inward, rotate the child first, then the node (double rotation). Rotations preserve key ordering; recompute heights bottom-up.
+
+### 1.3.3 Red-Black Trees
+
+A red-black tree marks each node red or black. The root and conceptual empty leaves are black, no red node has a red child, and all paths from a node to empty leaves have the same count of black nodes. Repairs recolor and rotate around ancestors, preserving BST ordering. These rules give height at most 2 log₂(n+1), ensuring O(log n) search and updates.
+
+### Example 1.3.1: Rotate a three-node chain
+
+Start with 10 → 20 → 30. Perform a left rotation at 10.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-3-balanced-trees-example-1.svg" alt="Start with 10 → 20 → 30. Perform a left rotation at 10."}
+
+**Solution**
+
+20 becomes the root, with 10 and 30 as children. The sorted sequence is unchanged.
+
+```python
+class Node:
+    def __init__(self,x,l=None,r=None): self.x=x; self.left=l; self.right=r
+def rotate_left(a):
+    b=a.right
+    a.right=b.left
+    b.left=a
+    return b
+def inorder(t): return inorder(t.left)+[t.x]+inorder(t.right) if t else []
+a=Node(10,None,Node(20,None,Node(30)))
+b=rotate_left(a)
+assert b.x==20 and b.left.x==10 and b.right.x==30
+assert inorder(b)==[10,20,30]
+```
+
+### Example 1.3.2: Check a red-black configuration
+
+Consider a black root 20 with red leaves 10 and 30. Check equal black height and absence of adjacent red nodes.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-3-balanced-trees-example-2.svg" alt="Consider a black root 20 with red leaves 10 and 30. Check equal black height and absence of adjacent red nodes."}
+
+**Solution**
+
+Each root-to-empty-leaf path has one internal black node plus the black empty leaf. No red has a red child.
+
+```python
+class Node:
+    def __init__(self,key,color,l=None,r=None): self.key=key; self.color=color; self.left=l; self.right=r
+def check(t):
+    if t is None: return 1
+    if t.color=='R':
+        assert not (t.left and t.left.color=='R')
+        assert not (t.right and t.right.color=='R')
+    a,b=check(t.left),check(t.right)
+    assert a==b
+    return a+(t.color=='B')
+root=Node(20,'B',Node(10,'R'),Node(30,'R'))
+assert root.color=='B' and check(root)==2
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

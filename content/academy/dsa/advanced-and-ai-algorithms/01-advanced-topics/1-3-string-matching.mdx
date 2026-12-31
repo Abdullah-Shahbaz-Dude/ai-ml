@@ -2,6 +2,69 @@
 title: "1.3 String Matching"
 description: "Subtopics: Naive Matching, KMP and Rabin-Karp."
 order: 3
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 32"
 subtopics: ["Naive Matching", "KMP", "Rabin-Karp"]
 ---
+
+## Start with a familiar problem
+
+A student wants to find every occurrence of a short word in a long note, even when occurrences overlap. We can move the pattern from one position to the next, but some earlier comparisons can help us skip repeated work.
+
+![strings](/images/ai-ml/dsa-advanced/strings-intro.svg)
+
+### 1.3.1 Naive Matching
+
+Try the pattern at every valid start and compare characters until a mismatch or complete match. With text length n and pattern length m, worst-case comparisons are O(nm). The last valid start is n−m. Decide how to handle empty patterns; this lesson returns every boundary.
+
+### 1.3.2 KMP
+
+Knuth–Morris–Pratt preprocesses the pattern into a prefix table: for each prefix ending at i, store the length of its longest proper prefix that is also a suffix. A mismatch falls back to that shorter match without rereading earlier text. Each text character advances or causes bounded fallback, giving O(n+m) time and O(m) auxiliary space. After a full match, fall back to the longest proper border to preserve overlaps.
+
+### 1.3.3 Rabin-Karp
+
+A rolling hash summarizes a window and supports updating as the window slides. Compare hashes first, then verify actual characters because distinct strings can collide. With a well-behaved hash and few collisions expected time can be near O(n+m), but worst-case verification may be O(nm). The hash does not prove equality by itself.
+
+### Example 1.3.1: Work through a small case
+
+Find all occurrences of ABA in ABABABA, including overlapping starts.
+
+:::question-visual{src="/images/ai-ml/dsa-advanced/strings-setup.svg" alt="Given input for the example."}
+
+**Solution**
+
+Build a prefix table for the pattern, then reuse the matched border after each full match.
+
+```python
+def kmp(text, pattern):
+    if not pattern:
+        return list(range(len(text)+1))
+    prefix = [0]*len(pattern)
+    j = 0
+    for i in range(1,len(pattern)):
+        while j and pattern[j] != pattern[i]:
+            j = prefix[j-1]
+        if pattern[j] == pattern[i]:
+            j += 1
+        prefix[i] = j
+    result=[]; j=0
+    for i,c in enumerate(text):
+        while j and c != pattern[j]:
+            j = prefix[j-1]
+        if c == pattern[j]:
+            j += 1
+        if j == len(pattern):
+            result.append(i-j+1)
+            j = prefix[j-1]
+    return result
+
+assert kmp("ABABABA","ABA") == [0,2,4]
+assert kmp("hello","xyz") == []
+assert kmp("a","") == [0,1]
+```
+
+### Example 1.3.2: Think a little further
+
+Why verify the characters after a Rabin–Karp hash match?
+
+**Solution**
+
+A hash has a limited output range; distinct strings may have identical hashes. Verification avoids returning a false match.

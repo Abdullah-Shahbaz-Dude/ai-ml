@@ -4,15 +4,11 @@ description: "Instead of a simple vote, train a model (a blender) to learn the b
 order: 6
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Stacking"). Written in our own words.
-
 ## Introduction
 
-A voting classifier combines models with a fixed rule: majority vote or average. But maybe one model is very good for certain kinds of examples and another for others. Maybe one is always slightly too optimistic. A fixed vote can't learn any of that.
+![Base-model predictions become inputs to a combiner.](/images/ai-ml/ml-classic/3-6-concept.svg)
 
-**Stacking** (short for *stacked generalisation*) asks: **why not train a model to learn how to combine them?**
-
-Picture a manager with a team of advisors — an economist, an engineer and a lawyer. Over time, the manager learns *whose advice to trust for which kind of question*. The advisors are the **base models**; the manager is the **blender** (also called the **meta-learner**).
+A fixed vote combines models by a chosen rule. Stacking learns the combination from labeled data. Most importantly, the predictions used to train the combiner must come from models that did not fit those particular examples.
 
 ### 3.6.1 Blenders
 
@@ -44,20 +40,11 @@ Two ways to get clean predictions:
 
 You can even build **several layers** (a blender of blenders), though gains get smaller and complexity grows.
 
-> 🎬 **Animation idea:** three base models each output a probability for a new example; the probabilities flow as inputs into a small "manager" model that weighs them (e.g. trusting the forest more for this kind of example) and outputs the final answer.
+### Example 3.6.1: Build the blender's training data
 
-#### Example 1: Build the blender's training data
+Four emails have out-of-fold scores from the forest, SVM and k-NN and their true labels. In the setup data, what are the blender’s input features and target labels?
 
-Three base models give out-of-fold probabilities of "spam" for four training emails:
-
-| email | forest | SVM | k-NN | true label |
-|---|---|---|---|---|
-| 1 | 0.9 | 0.8 | 0.6 | spam |
-| 2 | 0.2 | 0.4 | 0.7 | ham |
-| 3 | 0.7 | 0.3 | 0.4 | spam |
-| 4 | 0.1 | 0.2 | 0.3 | ham |
-
-What are the blender's features and labels?
+:::question-visual{src="/images/ai-ml/ml-classic/3-6-example-setup.svg" alt="Four emails with three model scores and true labels."}
 
 **Solution**
 
@@ -79,11 +66,11 @@ It's less worth it when:
 
 Good practice:
 
-- use a **simple blender** (logistic regression or ridge regression) — it's hard to overfit and easy to interpret (its weights show how much it trusts each base model);
+- use a **simple blender** (logistic regression or ridge regression) — it's hard to overfit and easy to interpret (its coefficients may indicate learned associations; correlated inputs complicate interpretation);
 - give the blender **probabilities**, not hard labels, when possible;
 - compare the stack against the **best single model** and a plain **voting** ensemble with cross-validation — keep it only if it clearly wins.
 
-#### Example 2: Is stacking worth it?
+### Example 3.6.2: Is stacking worth it?
 
 Cross-validated accuracy: best single model 0.912, soft voting 0.918, stacking 0.920. Stacking needs 4 models in production instead of 1. What would you decide?
 
@@ -91,7 +78,7 @@ Cross-validated accuracy: best single model 0.912, soft voting 0.918, stacking 0
 
 The gain over voting (0.002) and even over the single model (0.008) is small. Unless that extra accuracy is very valuable, the **single model** (or voting) is probably the better engineering choice — simpler, faster and easier to maintain.
 
-#### Example 3: Spot the leak
+### Example 3.6.3: Spot the leak
 
 Someone trains base models on the full training set, then trains the blender on those models' predictions **on the same training set**. What's wrong?
 
@@ -106,10 +93,11 @@ from sklearn.ensemble import StackingClassifier, RandomForestClassifier, VotingC
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
+from sklearn.calibration import CalibratedClassifierCV
 
 X, y = make_moons(n_samples=1000, noise=0.30, random_state=42)
-base = [("rf", RandomForestClassifier(random_state=42)),
-        ("svc", SVC(probability=True, random_state=42)),
+base = [("rf", RandomForestClassifier(n_estimators=25, random_state=42)),
+        ("svc", CalibratedClassifierCV(SVC(random_state=42))),
         ("knn", KNeighborsClassifier(n_neighbors=15))]
 
 stack = StackingClassifier(estimators=base, final_estimator=LogisticRegression(), cv=5)   # out-of-fold internally
@@ -119,12 +107,25 @@ for name, model in [("stacking", stack), ("soft voting", vote)] + base:
     print(name, round(cross_val_score(model, X, y, cv=5).mean(), 3))
 
 stack.fit(X, y)
-print(stack.final_estimator_.coef_)   # how much the blender trusts each base model
+print(stack.final_estimator_.coef_)   # coefficients on the meta-features, not direct trust scores
 ```
 
 > ✅ **Check yourself:** Why is a simple model like logistic regression a good default blender?
 >
 > *Answer:* The blender has only a few inputs (one per base model) and limited training data. A simple model is unlikely to overfit those predictions, and its weights clearly show how much each base model contributes.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+rows=[(.9,.8,.6,"spam"),(.2,.4,.7,"ham"),
+      (.7,.3,.4,"spam"),(.1,.2,.3,"ham")]
+X=[row[:3] for row in rows]
+y=[row[3] for row in rows]
+assert X[0]==(.9,.8,.6) and y[0]=="spam"
+print(X,y)
+```
 
 > **Key takeaways**
 > - **Stacking** trains a **blender** to combine base models' predictions, instead of a fixed vote.

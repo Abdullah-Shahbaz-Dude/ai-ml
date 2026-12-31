@@ -4,11 +4,11 @@ description: "The Bernoulli, Binomial, Categorical and Poisson distributions and
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.2 and §6.6.1 (Bernoulli, Binomial). Categorical and Poisson are standard extensions.
-
 ## Introduction
 
-A handful of named distributions cover most discrete data in ML: yes/no outcomes, counts of successes, choices among classes, and counts of events. Each one is also the output layer of a familiar model — sigmoid for Bernoulli, softmax for Categorical.
+A shop tracks whether an order arrives, how many arrive on time, which category customers select, and how many customers visit per hour. Each question needs a suitable distribution.
+
+![Bernoulli prediction](/images/ai-ml/math-probability/3-1-concept.svg)
 
 ### 3.1.1 Bernoulli
 
@@ -24,9 +24,11 @@ $$
 
 **In ML:** binary classification. Logistic regression outputs $\mu = \sigma(\mathbf{w}^\top\mathbf{x})$, and the **binary cross-entropy** loss is exactly $-\log p(y \mid \mu)$.
 
-#### Example 1: Bernoulli log-likelihood
+### Example 1: Bernoulli log-likelihood
 
 A classifier predicts $\mu = 0.8$ that an email is spam. Find $p(y)$ and the loss $-\log p(y)$ if the email is spam ($y = 1$), and if it is not ($y = 0$).
+
+:::question-visual{src="/images/ai-ml/math-probability/3-1-example-1.svg" alt="Forecast"}
 
 **Solution**
 
@@ -46,9 +48,11 @@ $$
 
 $\binom{N}{m} = \frac{N!}{m!(N - m)!}$ counts the orderings.
 
-#### Example 2: Binomial probability
+### Example 2: Binomial probability
 
 A model is 90% accurate on each example, independently. On 10 examples, what is the probability it gets exactly 9 right? What is the expected number correct?
+
+:::question-visual{src="/images/ai-ml/math-probability/3-1-example-2.svg" alt="Binomial"}
 
 **Solution**
 
@@ -91,11 +95,11 @@ $$
 
 Examples: website visits per minute, defects per batch, words per document. It is the limit of $\operatorname{Bin}(N, \lambda/N)$ for large $N$. **Poisson regression** models count data.
 
-> 🎬 **Animation idea:** a bar chart that can switch between distributions with sliders for their parameters ($\mu$, $N$, $\boldsymbol{\pi}$, $\lambda$), showing the mean as a marker and the variance as a shaded band.
-
-#### Example 3: Poisson
+### Example 3: Poisson
 
 A server receives on average 3 requests per second. What is the probability of exactly 0 requests in a given second? Of exactly 5?
+
+:::question-visual{src="/images/ai-ml/math-probability/3-1-example-3.svg" alt="Poisson"}
 
 **Solution**
 

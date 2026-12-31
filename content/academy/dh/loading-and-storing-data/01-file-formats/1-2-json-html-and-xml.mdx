@@ -2,6 +2,62 @@
 title: "1.2 JSON, HTML & XML"
 description: "Subtopics: Reading JSON, Scraping HTML Tables and Parsing XML."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 6"
+reference: "https://pandas.pydata.org/docs/user_guide/io.html"
 subtopics: ["Reading JSON", "Scraping HTML Tables", "Parsing XML"]
 ---
+
+A student portal sends a nested profile, a web table, and an XML record. How can we turn each into usable rows?
+
+![student: Asha / marks: {math: 80} / physics: 75](/images/ai-ml/data-loading/1-2-concept.svg)
+
+### 1.2.1 Reading JSON
+
+JSON represents records with keys and values, arrays, and nested objects. A list of consistent records can become a table directly. Nested data may need a decision about which repeated array should define rows. pandas.json_normalize flattens nested objects using dotted column names.
+
+```python
+import json
+import pandas as pd
+
+raw = '[{"student":"Asha","marks":{"math":80,"physics":75}}]'
+records = json.loads(raw)
+df = pd.json_normalize(records)
+assert df.loc[0, "marks.math"] == 80
+```
+
+### 1.2.2 Scraping HTML Tables
+
+HTML describes page structure. A table usually includes rows and cells, but a layout may have several unrelated tables. pandas.read_html returns a list of DataFrames, not one table. It needs a supported parser, such as lxml. Read only permitted public or supplied data and avoid collecting unrelated personal data. Here the HTML is a tiny local string.
+
+```python
+from io import StringIO
+import pandas as pd
+
+html = "<table><tr><th>Subject</th><th>Marks</th></tr><tr><td>Math</td><td>80</td></tr></table>"
+tables = pd.read_html(StringIO(html))
+assert tables[0].iloc[0]["Marks"] == 80
+```
+
+### 1.2.3 Parsing XML
+
+XML uses tags and attributes in a tree. Identify the repeated element representing one record before flattening it. pandas.read_xml works with suitable tabular XML and may require a parser. The standard library ElementTree can parse a small, trusted document without extra packages. Do not treat untrusted XML as safe simply because it is text.
+
+```python
+import xml.etree.ElementTree as ET
+
+raw = "<scores><score><subject>Math</subject><marks>80</marks></score></scores>"
+root = ET.fromstring(raw)
+records = [{"subject": node.findtext("subject"),
+            "marks": int(node.findtext("marks"))}
+           for node in root.findall("score")]
+assert records == [{"subject": "Math", "marks": 80}]
+```
+
+### Example 1.2.1
+
+A JSON object contains student and a nested marks object. Which key stores the Mathematics value?
+
+:::question-visual{src="/images/ai-ml/data-loading/1-2-setup.svg" alt="student: Asha / marks: {math: 80} / physics: 75"}
+
+**Solution**
+
+The nested marks object's math key is 80. json_normalize can flatten it to a marks.math column.

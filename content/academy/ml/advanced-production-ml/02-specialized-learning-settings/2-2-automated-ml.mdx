@@ -4,9 +4,11 @@ description: "Let software search for the best model and hyperparameters: search
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Fine-Tune Your Model") and Ch. 10 ("Fine-Tuning Neural Network Hyperparameters") — extended here. Written in our own words.
-
 ## Introduction
+
+A learner wants to choose a good prediction model but has limited training time. Instead of testing every possible setting, the learner can compare a small set cheaply and spend the remaining time only on promising candidates.
+
+![Successive halving allocates more epochs to fewer candidates each round. Early scores help select candidates, not prove the final model's quality.](/images/ai-ml/ml-production/2-2-automated-ml.svg)
 
 Building a good model involves many choices: which algorithm, which preprocessing, which hyperparameter values. Trying them by hand is slow and tedious. **AutoML** (automated machine learning) hands much of this search to software.
 
@@ -47,21 +49,21 @@ Good habits when defining a space:
 |---|---|---|
 | **grid search** | try every combination | simple; explodes with many hyperparameters |
 | **random search** | try random combinations | surprisingly strong baseline; easy to parallelise |
-| **Bayesian optimization** | build a model of "settings → score" from past trials and pick the next settings that look most promising | far fewer trials needed; e.g. Gaussian processes, **TPE** (used by Optuna, Hyperopt) |
+| **Bayesian optimization** | build a model of "settings → score" from past trials and pick the next settings that look most promising | can improve sample efficiency; e.g. Gaussian processes, **TPE** (used by Optuna, Hyperopt) |
 | **successive halving / Hyperband** | try many settings **cheaply** (few epochs or a small data sample), keep the best fraction, give them more resources, repeat | saves lots of compute by dropping bad settings early |
 | **evolutionary search** | mutate and combine good settings, like natural selection | used in some NAS systems |
 
 The best tools combine ideas — e.g. **Bayesian optimization + early stopping of bad trials** (pruning).
 
-> 🎬 **Animation idea:** a 2-D map of hyperparameter values coloured by validation score. Random search drops dots evenly; Bayesian optimization starts with a few random dots, then clusters new dots around the bright, high-scoring region; Hyperband shows many tiny dots, most of which fade out early while a few grow larger.
-
-#### Example 1: Successive halving budget
+### Example 1: Successive halving budget
 
 You start 27 configurations, each trained for 1 epoch. After each round you keep the best third and triple their epochs. How many configurations reach the final round, and with how many epochs?
 
+:::question-visual{src="/images/ai-ml/ml-production/2-2-automated-ml-setup.svg" alt="Determine the surviving count and budget in each round."}
+
 **Solution**
 
-Round 1: 27 configs × 1 epoch. Round 2: 9 configs × 3 epochs. Round 3: 3 configs × 9 epochs. Round 4: **1 config × 27 epochs**. Bad settings are discarded after a single cheap epoch.
+Round 1: 27 configs × 1 epoch. Round 2: 9 configs × 3 epochs. Round 3: 3 configs × 9 epochs. Round 4: **1 config × 27 epochs**. Weak early candidates are discarded, including possibly slow-learning ones.
 
 ### 2.2.2 Tools & Limits
 
@@ -69,7 +71,7 @@ Round 1: 27 configs × 1 epoch. Round 2: 9 configs × 3 epochs. Round 3: 3 confi
 
 - **Optuna** — flexible Bayesian optimization (TPE) with pruning; works with any library;
 - **scikit-learn** — `GridSearchCV`, `RandomizedSearchCV`, `HalvingGridSearchCV`, `HalvingRandomSearchCV`;
-- **Keras Tuner** — hyperparameter search for neural networks (random, Bayesian, Hyperband);
+- **Optuna** — hyperparameter search that can be used with PyTorch training loops;
 - **AutoML suites** — auto-sklearn, FLAML, AutoGluon, H2O AutoML, TPOT: search models, preprocessing and ensembles automatically;
 - **cloud services** — Google Vertex AI, AWS SageMaker Autopilot, Azure AutoML.
 
@@ -83,7 +85,7 @@ Round 1: 27 configs × 1 epoch. Round 2: 9 configs × 3 epochs. Round 3: 3 confi
 
 Use AutoML to get a **strong baseline quickly** and to tune the final model — not as a replacement for understanding the problem.
 
-#### Example 2: Grid or something smarter?
+### Example 2: Grid or something smarter?
 
 You need to tune 6 hyperparameters, with about 5 candidate values each, and each training run takes 10 minutes. How long would a full grid take? What would you do instead?
 
@@ -91,39 +93,46 @@ You need to tune 6 hyperparameters, with about 5 candidate values each, and each
 
 5⁶ = 15,625 combinations × 10 minutes ≈ **108 days** (without cross-validation!). Use **random search** or **Bayesian optimization** with a budget (e.g. 100 trials ≈ 17 hours), ideally with **early pruning** of bad trials.
 
-#### Example 3: Suspicious result
+### Example 3: Suspicious result
 
 AutoML tried 3,000 configurations and the best scored 0.912 on the validation set. On the untouched test set it scores 0.884. Is something broken?
 
 **Solution**
 
-Not necessarily — it's the expected **optimism** from picking the best of 3,000 tries on one validation set. The test score (0.884) is the honest estimate. Using cross-validation during the search reduces this gap.
+Not necessarily — it's the expected **optimism** from picking the best of 3,000 tries on one validation set. An untouched representative test set estimates performance after selection. Cross-validation may improve selection, but cannot eliminate selection optimism.
+
+## Try it in Python: Pick a simple model setting without test leakage
+
+Use a small fixed validation set to select an offset for a rule. Only after selecting the offset do we measure its error on a separate test set.
 
 ```python
-import numpy as np
-from scipy.stats import loguniform, randint
-from sklearn.datasets import load_breast_cancer
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.experimental import enable_halving_search_cv  # noqa: F401  (enables HalvingRandomSearchCV)
-from sklearn.model_selection import HalvingRandomSearchCV, train_test_split
-
-X, y = load_breast_cancer(return_X_y=True)
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)
-
-space = {"learning_rate": loguniform(1e-3, 3e-1),       # log scale for the learning rate
-         "max_depth": randint(2, 10),
-         "min_samples_leaf": randint(5, 50)}
-search = HalvingRandomSearchCV(HistGradientBoostingClassifier(random_state=0), space,
-                               factor=3, resource="max_iter", max_resources=300,
-                               cv=5, random_state=0)
-search.fit(X_tr, y_tr)                                   # many cheap trials, few expensive ones
-print(search.best_params_, round(search.best_score_, 3))
-print("test accuracy:", round(search.score(X_te, y_te), 3))   # final, honest estimate
+from statistics import mean
+train = [(1, 3), (2, 5), (3, 7)]
+valid = [(4, 9), (5, 11)]
+test = [(6, 13), (7, 15)]
+# Training fits the intercept for each candidate slope.
+def fit(slope):
+    return mean(y - slope*x for x,y in train)
+def mae(slope, intercept, rows):
+    return mean(abs(y - (slope*x+intercept)) for x,y in rows)
+candidates = [(s, fit(s)) for s in [1, 2, 3]]
+best = min(candidates, key=lambda p: mae(*p, valid))
+assert best == (2, 1)
+assert mae(*best, test) == 0
+print('Winner:', best, 'test MAE:', mae(*best, test))
 ```
 
-> ✅ **Check yourself:** Why are learning rates usually searched on a log scale?
->
-> *Answer:* Their effect changes over **orders of magnitude**: going from 0.001 to 0.01 matters as much as going from 0.01 to 0.1. A log scale spreads trials evenly across those orders of magnitude instead of wasting most of them on large values.
+
+### Example 4: Quick practice
+
+Why are learning rates usually searched on a log scale?
+
+**Solution**
+
+Their effect changes over **orders of magnitude**: going from 0.001 to 0.01 matters as much as going from 0.01 to 0.1. A log scale spreads trials evenly across those orders of magnitude instead of wasting most of them on large values.
+
+
+**What to check in practice:** Select settings using validation data only. Fit the preprocessing and model on training data.
 
 > **Key takeaways**
 > - **AutoML** automates model selection, hyperparameter tuning, preprocessing choices and even architecture design.

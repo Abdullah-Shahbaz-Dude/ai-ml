@@ -1758,3 +1758,18 @@ a.caseRoadmapNode:hover,a.caseRoadmapNode:focus-visible{border-color:var(--case-
 .genericDesktopChapterOutline > :is([data-reader-sidebar-heading], a) {
   padding-inline: .5rem;
 }
+
+/* AI/ML learner view: preserve a fixed left clearance on laptop widths.
+   The chapter outline remains an overlay and toggling it never reflows the lesson. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .trackGuidedReading > .studio {
+    margin-inline-start: 224px;
+    margin-inline-end: auto;
+    width: calc(100% - 224px);
+  }
+}
+:global([data-track-reader]) .questionCard,
+:global([data-track-reader]) .questionSummary,
+:global([data-track-reader]) .questionCard[open] > .questionSummary {
+  border-radius: 0;
+}

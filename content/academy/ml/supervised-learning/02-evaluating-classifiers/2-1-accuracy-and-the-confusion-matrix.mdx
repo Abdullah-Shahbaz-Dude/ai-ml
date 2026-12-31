@@ -4,9 +4,11 @@ description: "Why accuracy can be dangerously misleading, and how the confusion 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Performance Measures", "Measuring Accuracy Using Cross-Validation", "Confusion Matrices"). Written in our own words.
-
 ## Introduction
+
+Imagine a teacher marks ten answers right or wrong. Some marks are correct, but some wrong answers were accepted and some right answers rejected. How do we count each mistake?
+
+![Rows identify real labels; columns identify model predictions.](/images/ai-ml/ml-supervised/2-1-accuracy-and-the-confusion-matrix.svg)
 
 Evaluating a classifier is often **trickier** than evaluating a regression model. With regression, an error of $5,000 is simply an error of $5,000. With classification, **not all mistakes are equal**:
 
@@ -41,13 +43,15 @@ dummy = DummyClassifier(strategy="most_frequent")
 print(cross_val_score(dummy, X, y, cv=5, scoring="accuracy").mean())   # ~0.63 without learning anything
 ```
 
-#### Example 1: Beat the baseline?
+### Example 2.1.1: Beat the baseline?
 
 In a dataset of 2,000 loan applications, 1,700 were repaid and 300 defaulted. Your model predicts default with 86% accuracy. Is that impressive?
 
+:::question-visual{src="/images/ai-ml/ml-supervised/2-1-accuracy-and-the-confusion-matrix-setup.svg" alt="An imbalanced dataset with 1,700 repaid and 300 defaulted applications."}
+
 **Solution**
 
-The baseline "always predict repaid" scores 1,700 / 2,000 = **85%**. Your model is only **1 percentage point** better — barely learning anything useful about defaults. You need to look at which defaults it actually catches.
+The baseline "always predict repaid" scores 1,700 / 2,000 = **85%**. Your model is only **1 percentage point** better. Only its accuracy margin over the trivial baseline is known. We cannot infer how many defaults it detects without examining the confusion matrix. Review which defaults it actually catches.
 
 ### 2.1.2 Reading a Confusion Matrix
 
@@ -91,14 +95,12 @@ from sklearn.linear_model import LogisticRegression
 
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 y_pred = cross_val_predict(model, X, y, cv=5)       # "clean" predictions: each made by a model that never saw that example
-print(confusion_matrix(y, y_pred))                  # [[TN FP] [FN TP]]
+print(confusion_matrix(y, y_pred, labels=[0, 1]))   # [[TN FP] [FN TP]] for class 1 as positive
 ```
 
 `cross_val_predict` is the right way to get predictions for **every** training example without cheating: each prediction comes from a model trained on the other folds. Use it for confusion matrices instead of predicting on the training data.
 
-> 🎬 **Animation idea:** emails fly into a 2 × 2 grid of bins. Correct predictions land in the green diagonal bins, mistakes in the red off-diagonal bins; counters tick up in each cell.
-
-#### Example 2: Fill in a confusion matrix
+### Example 2.1.2: Fill in a confusion matrix
 
 A COVID test was used on 500 people; 40 were actually infected. The test was positive for 36 of the infected and for 23 of the healthy people. Fill in TN, FP, FN, TP and compute accuracy.
 
@@ -111,7 +113,7 @@ A COVID test was used on 500 people; 40 were actually infected. The test was pos
 
 Accuracy = (437 + 36) / 500 = 473 / 500 = **94.6%**.
 
-#### Example 3: Which error is worse?
+### Example 2.1.3: Which error is worse?
 
 For each system, say whether false positives or false negatives are more costly: (a) a smoke alarm; (b) a filter that blocks videos unsafe for children; (c) a system that automatically rejects job applications.
 
@@ -122,6 +124,24 @@ For each system, say whether false positives or false negatives are more costly:
 > ✅ **Check yourself:** A classifier's confusion matrix has TN = 900, FP = 0, FN = 100, TP = 0. What's its accuracy, and what's it doing?
 >
 > *Answer:* Accuracy = 900 / 1,000 = **90%**, but TP = 0: it **never predicts the positive class**. It's the "always say no" model in disguise.
+
+
+
+### Example 2.1.4: Build a confusion matrix from paired labels
+
+Real labels are [1,0,1,0,1,0]. Predictions are [1,1,0,0,1,0]. Count TN, FP, FN and TP.
+
+**Solution**
+
+The matrix is [[2,1],[1,2]]: four predictions are correct.
+
+```python
+actual = [1,0,1,0,1,0]
+pred = [1,1,0,0,1,0]
+matrix = [[sum(a==i and p==j for a,p in zip(actual,pred)) for j in (0,1)] for i in (0,1)]
+assert matrix == [[2,1],[1,2]]
+print(matrix)
+```
 
 > **Key takeaways**
 > - Accuracy is misleading for **imbalanced** classes; always compare with a "most frequent class" baseline.

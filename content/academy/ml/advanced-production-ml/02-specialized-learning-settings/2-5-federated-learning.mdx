@@ -4,13 +4,15 @@ description: "Train a shared model across many phones or hospitals without colle
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 mentions federated learning briefly; this topic expands on it. Written in our own words.
-
 ## Introduction
+
+Three branches of a school use the same recommendation model while keeping their own learning records locally. Each branch can train a local update; the coordinator combines the resulting model parameters.
+
+![Three clients report number of examples and local weight values to a coordinator. Raw records stay at clients; model updates may still contain sensitive information.](/images/ai-ml/ml-production/2-5-federated-learning.svg)
 
 Your phone's keyboard gets better at predicting your next word. But the companies building these keyboards don't want to — and often legally can't — upload everything you type to their servers.
 
-**Federated learning (FL)** solves this: instead of bringing **the data to the model**, it brings **the model to the data**. Each device (or hospital, or bank branch) trains the model **locally** on its own data and sends back only **model updates** — never the raw data. A central server combines the updates into an improved shared model.
+**Federated learning (FL)** addresses part of this: instead of bringing **the data to the model**, it brings **the model to the data**. Each device (or hospital, or bank branch) trains the model **locally** on its own data and sends back only **model updates** rather than intentionally sending raw training examples. A central server combines the updates into an improved shared model.
 
 Where it's used:
 
@@ -42,11 +44,11 @@ Practical challenges:
 - **communication cost** — sending model updates over mobile networks is expensive; updates are compressed and rounds are kept few.
 - **evaluation** is harder, since the server can't see the data.
 
-> 🎬 **Animation idea:** a central server sends a model icon to several phones; each phone trains on its own private data (shown locked), sends back a small "update" arrow, and the server blends the arrows into a new model — the raw data never leave the phones.
-
-#### Example 1: Federated averaging
+### Example 1: Federated averaging
 
 Three clients return a single weight value after local training: client A (200 examples) → 0.50, client B (300 examples) → 0.80, client C (500 examples) → 0.60. Compute the FedAvg global weight.
+
+:::question-visual{src="/images/ai-ml/ml-production/2-5-federated-learning-setup.svg" alt="Weight each update by its number of examples."}
 
 **Solution**
 
@@ -62,21 +64,21 @@ Keeping raw data on the device is a big privacy improvement, but **model updates
 | **differential privacy (DP)** | clip each update's size and add carefully calibrated **noise**, giving a mathematical privacy guarantee | lower accuracy; needs many clients |
 | **minimal data / on-device processing** | send as little as possible; use fewer rounds | — |
 
-There's always a **trade-off triangle** between **privacy**, **accuracy** and **cost** (communication and computation). Stronger privacy (more noise) usually means lower accuracy unless you have many participants.
+There's always a **trade-off triangle** between **privacy**, **accuracy** and **cost** (communication and computation). Stronger differential privacy may reduce model utility; the actual trade-off depends on clipping, noise, sample sizes, participation and the learning task.
 
 Federated learning also doesn't solve everything: clients can be **malicious** and send poisoned updates (defences include robust aggregation and anomaly detection on updates), and fairness across very different clients needs attention.
 
-Frameworks: **Flower**, **TensorFlow Federated**, **PySyft**, **NVIDIA FLARE**.
+Frameworks: **Flower**, **PySyft**, **NVIDIA FLARE**.
 
-#### Example 2: Choose a privacy level
+### Example 2: Choose a privacy level
 
 Five hospitals want to train a cancer-detection model together. Each has a few thousand patients. Would you add strong differential-privacy noise to every update?
 
 **Solution**
 
-With only **five** participants, strong DP noise would hurt accuracy a lot (DP works best with many clients). A more common choice: **secure aggregation**, legal data-use agreements, and modest privacy noise — balancing protection with a model good enough to be useful.
+Client count alone cannot establish the right privacy mechanism. Assess the threat model, privacy unit, clipping, accounted privacy budget, consent and utility. Secure aggregation protects individual updates under specific assumptions; evaluate differential privacy separately.
 
-#### Example 3: Non-IID problem
+### Example 3: Non-IID problem
 
 In a federated keyboard model, the global model gets worse at predicting the English words of users in one country after rounds dominated by clients typing in another language. What's happening and one fix?
 
@@ -84,34 +86,29 @@ In a federated keyboard model, the global model gets worse at predicting the Eng
 
 **Non-IID data / client drift**: rounds dominated by one group pull the shared model toward their patterns. Fixes include sampling clients more evenly, using FedProx-style penalties, or **personalisation** (a shared base model plus a small local layer fine-tuned on each user's device).
 
+## Try it in Python: Weighted model aggregation
+
+We combine two model parameters from three simulated clients by weighting each client's full parameter vector by its reported sample count. This is the arithmetic step in FedAvg, not a private communication protocol.
+
 ```python
-import numpy as np
-from sklearn.linear_model import SGDClassifier
-from sklearn.datasets import make_classification
-
-X, y = make_classification(n_samples=3000, n_features=10, random_state=0)
-clients = np.array_split(np.arange(2400), 6)              # 6 clients, each keeps its own data
-X_test, y_test = X[2400:], y[2400:]
-
-global_coef, global_int = np.zeros((1, 10)), np.zeros(1)
-for rnd in range(10):                                      # federated rounds
-    coefs, ints, sizes = [], [], []
-    for idx in clients:
-        local = SGDClassifier(loss="log_loss", random_state=rnd)
-        local.fit(X[idx], y[idx], coef_init=global_coef, intercept_init=global_int)   # local training only
-        coefs.append(local.coef_); ints.append(local.intercept_); sizes.append(len(idx))
-    w = np.array(sizes) / sum(sizes)
-    global_coef = sum(wi * c for wi, c in zip(w, coefs))   # FedAvg: weighted average of client weights
-    global_int = sum(wi * b for wi, b in zip(w, ints))
-
-model = SGDClassifier(loss="log_loss").fit(X[:10], y[:10])  # just to create the object
-model.coef_, model.intercept_ = global_coef, global_int
-print("federated model accuracy:", round(model.score(X_test, y_test), 3))
+clients = [(200, (0.5, 1.0)), (300, (0.8, 1.5)), (500, (0.6, 2.0))]
+total = sum(n for n,_ in clients)
+combined = tuple(sum(n*w[j] for n,w in clients)/total for j in range(2))
+assert all(abs(a-b)<1e-12 for a,b in zip(combined, (0.64, 1.65)))
+print('Global weights:', tuple(round(v, 2) for v in combined))
 ```
 
-> ✅ **Check yourself:** If raw data never leave the devices, why do we still need secure aggregation or differential privacy?
->
-> *Answer:* The **model updates** themselves are computed from the private data and can leak information about it. Secure aggregation hides individual updates; differential privacy limits how much any single person's data can influence (and be inferred from) the model.
+
+### Example 4: Quick practice
+
+If raw data never leave the devices, why do we still need secure aggregation or differential privacy?
+
+**Solution**
+
+The **model updates** themselves are computed from the private data and can leak information about it. Secure aggregation hides individual updates; differential privacy limits how much any single person's data can influence (and be inferred from) the model.
+
+
+**What to check in practice:** Weight by participation and sample count as appropriate. Federated learning is not a privacy guarantee.
 
 > **Key takeaways**
 > - **Federated learning** trains a shared model across many clients without collecting their raw data.

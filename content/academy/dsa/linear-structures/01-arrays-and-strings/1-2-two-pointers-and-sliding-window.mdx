@@ -2,6 +2,83 @@
 title: "1.2 Two Pointers & Sliding Window"
 description: "Subtopics: Two Pointers, Fixed Windows and Variable Windows."
 order: 2
-reference: "Beyond the book"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Two Pointers", "Fixed Windows", "Variable Windows"]
 ---
+
+## Start with a question
+
+A sorted row of prices contains two items that together meet your budget. Instead of testing every pair, compare the cheapest and most expensive and decide which pointer to move.
+
+![1.2 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-1-2-concept.svg)
+
+### 1.2.1 Two Pointers
+
+Two indices track different positions in a sequence. For two-sum on a sorted list, start at opposite ends. If sum is too small, advance left because all smaller right choices cannot help that left value. If too large, move right. Stop when pointers meet or a match is found. Sorting first costs O(n log n) and loses original positions unless tracked.
+
+```python
+def pair_sorted(a,target):
+    l,r=0,len(a)-1
+    while l<r:
+        s=a[l]+a[r]
+        if s==target:return (l,r)
+        if s<target:l+=1
+        else:r-=1
+    return None
+assert pair_sorted([1,3,5,7,9],10)==(0,4)
+assert pair_sorted([],2) is None
+```
+
+### 1.2.2 Fixed Windows
+
+A window is a contiguous range. For fixed size k, compute the first sum, then slide one position: subtract the outgoing value and add the incoming value. There are n−k+1 windows. Validate 1≤k≤n; a maximum need not be positive. This reduces Θ(nk) repeated summation to Θ(n).
+
+```python
+def max_window(a,k):
+    if not 1<=k<=len(a):raise ValueError("invalid window")
+    total=sum(a[:k]);best=total
+    for i in range(k,len(a)):
+        total+=a[i]-a[i-k]
+        best=max(best,total)
+    return best
+assert max_window([2,1,5,3,2],3)==10
+assert max_window([-5,-3,-9],2)==-8
+```
+
+### 1.2.3 Variable Windows
+
+A variable window expands and shrinks according to a condition. For longest subarray with sum≤limit and nonnegative values, expand right, then advance left while sum exceeds limit. Nonnegativity ensures removing elements cannot increase the sum; arbitrary negatives break that argument. Both indices move at most n times, so work is O(n).
+
+```python
+def longest(a,limit):
+    if limit<0 or any(x<0 for x in a):raise ValueError("nonnegative only")
+    left=total=best=0
+    for right,x in enumerate(a):
+        total+=x
+        while total>limit:
+            total-=a[left];left+=1
+        best=max(best,right-left+1)
+    return best
+assert longest([2,1,3,1,1],5)==3
+assert longest([],4)==0
+```
+
+### Example 1.2.1: Apply what you learned
+
+Find the maximum sum over any three consecutive numbers in [3,1,4,2,5].
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-1-2-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+First window 3+1+4=8, second 1+4+2=7, third 4+2+5=11. The maximum is 11; sliding updates use outgoing and incoming values.
+
+```python
+a=[3,1,4,2,5];k=3
+sums=[sum(a[i:i+k]) for i in range(len(a)-k+1)]
+assert sums==[8,7,11] and max(sums)==11
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

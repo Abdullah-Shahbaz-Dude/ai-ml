@@ -2,6 +2,110 @@
 title: "2.4 DP on Trees & Graphs"
 description: "Subtopics: Tree DP, DAG Shortest Paths and Bitmask DP."
 order: 4
-reference: "Beyond the book"
 subtopics: ["Tree DP", "DAG Shortest Paths", "Bitmask DP"]
 ---
+
+## Introduction
+
+A school has a hierarchy of activity leaders, rooms and groups. Decisions for each part can depend on choices in its child branches. We can build solutions from the leaves upward, or use a known ordering in a directed acyclic dependency graph.
+
+![Decisions at a parent depend on child subtrees](/images/ai-ml/dsa-algorithm-design/2-4-dp-on-trees-and-graphs.svg)
+
+### 2.4.1 Tree DP
+
+A rooted tree has a unique parent for every non-root node, and disjoint child subtrees. Solve child states before the parent in postorder. For a maximum-weight independent set, adjacent nodes cannot both be picked. Define take(u)=weight(u)+sum(skip(child)), and skip(u)=sum(max(take(child),skip(child))). Each edge is processed once, giving O(n) time and O(n) storage/recursion in the worst case. This assumes a valid rooted tree, not a graph with repeated children or cycles. An iterative postorder is safer for extremely deep trees.
+
+### Example 1: Work out the result
+
+Root A has weight 6, with leaf children B weight 4 and C weight 5. Which choice gives the largest nonadjacent weight?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-4-dp-on-trees-and-graphs-example-1.svg" alt="Parent and children cannot both be selected"}
+
+**Solution**
+
+Skipping A allows both children: 4+5=9. Taking A prohibits its adjacent children and yields 6.
+
+```python
+def best_tree(weights,children,root):
+    def visit(u):
+        take,skip=weights[u],0
+        for v in children.get(u,[]):
+            a,b=visit(v);take+=b;skip+=max(a,b)
+        return take,skip
+    return max(visit(root))
+assert best_tree({"A":6,"B":4,"C":5},{"A":["B","C"]},"A")==9
+assert best_tree({"A":-2},{},"A")==0
+assert best_tree({"A":10,"B":4},{"A":["B"]},"A")==10
+```
+
+### 2.4.2 DAG Shortest Paths
+
+A directed acyclic graph has a topological ordering in which every edge goes from earlier to later. Initialize the source distance to zero and all other distances to infinity. Visit nodes in topological order and relax outgoing edges: replace dist[v] with min(dist[v],dist[u]+w). Once a node is processed, all its incoming predecessors were already considered, so its distance is final. Negative edges are allowed because cycles are absent. Computing the order and relaxing edges both cost O(V+E); reject graphs with cycles.
+
+### Example 2: Work out the result
+
+Edges A→B cost 2, A→C cost 5, B→C cost −1, C→D cost 3. What is the shortest distance from A to D?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-4-dp-on-trees-and-graphs-example-2.svg" alt="Shortest path from A to D"}
+
+**Solution**
+
+A→B→C→D costs 2−1+3=4. The alternative A→C→D costs 8.
+
+```python
+from collections import deque
+def dag_shortest(graph,source):
+    deg={u:0 for u in graph}
+    for edges in graph.values():
+        for v,w in edges:deg[v]+=1
+    q=deque(u for u in deg if deg[u]==0)
+    dist={u:float("inf") for u in graph};dist[source]=0
+    count=0
+    while q:
+        u=q.popleft();count+=1
+        for v,w in graph[u]:
+            dist[v]=min(dist[v],dist[u]+w)
+            deg[v]-=1
+            if deg[v]==0:q.append(v)
+    if count!=len(graph):raise ValueError("not a DAG")
+    return dist
+g={"A":[("B",2),("C",5)],"B":[("C",-1)],"C":[("D",3)],"D":[]}
+assert dag_shortest(g,"A")["D"]==4
+assert dag_shortest({"A":[],"B":[]},"A")["B"]==float("inf")
+```
+
+### 2.4.3 Bitmask DP
+
+For a small set of n elements, encode which are selected with an integer whose ith bit is 1 when element i is present. The mask serves as a complete state only when the remaining answer depends on that subset (and any additional state like the current position). For minimum assignment cost, assign workers in order; mask records occupied jobs and its bit count tells which worker is next. Try each unused job and update the mask with that bit set. O(n·2^n) time and O(2^n) space; for large n consider polynomial assignment algorithms instead.
+
+### Example 3: Work out the result
+
+Two workers can do either of two jobs. Costs are [[4,1],[2,5]]. What is the minimum total assignment cost?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-4-dp-on-trees-and-graphs-example-3.svg" alt="Assign distinct jobs"}
+
+**Solution**
+
+Worker 0 takes job 1 for 1, worker 1 takes job 0 for 2, total 3. Both jobs are used exactly once.
+
+```python
+def assignment(cost):
+    n=len(cost)
+    if any(len(row)!=n for row in cost):raise ValueError("square matrix required")
+    dp=[float("inf")]*(1<<n);dp[0]=0
+    for mask in range(1<<n):
+        worker=mask.bit_count()
+        if worker==n:continue
+        for j in range(n):
+            if not (mask>>j)&1:
+                new=mask|(1<<j)
+                dp[new]=min(dp[new],dp[mask]+cost[worker][j])
+    return dp[-1]
+assert assignment([[4,1],[2,5]])==3
+assert assignment([])==0
+assert assignment([[1]])==1
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

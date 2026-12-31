@@ -4,9 +4,11 @@ description: "Mean, median and mode; spread with variance, standard deviation an
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.4.2 (empirical means and covariances). Statistics is added beyond the book because ML and data-science work depends on it heavily.
-
 ## Introduction
+
+Seven workers receive monthly salaries. Six cluster between 3 and 7 thousand rupees, and one receives 50 thousand. Which number best describes a typical salary, and how can we show the spread?
+
+![Salary (thousands)](/images/ai-ml/math-stat-opt/statistics-1-1-summarizing-data.svg)
 
 Before training any model, you look at the data. **Descriptive statistics** squeeze a column of numbers into a few meaningful summaries: where the values sit, how spread out they are, and whether a few extreme values are distorting the picture. Getting this right catches data bugs early and decides how you preprocess features.
 
@@ -16,13 +18,15 @@ For data $x_1, \dots, x_N$:
 
 - **Mean** (average): $\bar{x} = \frac1N\sum_{n=1}^N x_n$ — the balance point; uses every value.
 - **Median**: the middle value after sorting (average of the two middle values if $N$ is even).
-- **Mode**: the most frequent value — the only one that works for categorical data.
+- **Mode**: the most frequent value — appropriate for categorical data and may have several tied values.
 
 The mean is **sensitive to outliers**; the median is **robust**. One billionaire moving into a small town raises the mean income enormously but barely moves the median.
 
-#### Example 1: Mean vs median
+### Example 1: Mean vs median
 
 Monthly salaries (in thousands): $3, 4, 4, 5, 6, 7, 50$. Find the mean, median and mode.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-1-1-summarizing-data-example-1.svg" alt="Salary (thousands)"}
 
 **Solution**
 
@@ -44,9 +48,11 @@ $$
 
 A **box plot** shows the median, the box from $Q_1$ to $Q_3$, and whiskers out to the data within $1.5\,\operatorname{IQR}$.
 
-#### Example 2: Variance and IQR
+### Example 2: Variance and IQR
 
 For $2, 4, 4, 4, 5, 5, 7, 9$, find the sample variance and the IQR.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-1-1-summarizing-data-example-2.svg" alt="Eight measurements"}
 
 **Solution**
 
@@ -58,8 +64,8 @@ Lower half $2, 4, 4, 4$ → $Q_1 = 4$; upper half $5, 5, 7, 9$ → $Q_3 = 6$. $\
 
 **Skewness** describes asymmetry:
 
-- **right-skewed** (long right tail — incomes, prices, response times): mean > median;
-- **left-skewed**: mean < median;
+- **right-skewed** (long right tail — incomes, prices, response times): often mean > median;
+- **left-skewed**: often mean < median;
 - symmetric: mean ≈ median.
 
 **Outliers** — points far from the rest. Two common rules:
@@ -72,11 +78,9 @@ Outliers might be errors (fix or drop them) or the most important points (fraud,
 **In ML preprocessing:**
 
 - **Standardise** features ($z$-scores) for gradient-based models and distance-based models like k-NN.
-- Apply a **log transform** to right-skewed features (prices, counts) so they look more symmetric.
+- A log transform can reduce positive skew for appropriately positive features; use a suitable transformation for zeros or negatives. Fit preprocessing on training data only.
 - Use **robust scaling** (median and IQR) when outliers are present.
 - Prefer **MAE** or Huber loss over MSE when targets have outliers.
-
-> 🎬 **Animation idea:** a dot plot with mean and median markers and a box plot underneath; dragging one point far to the right pulls the mean along while the median and box barely move, and the point turns red once it crosses the outlier fence.
 
 ```python
 import numpy as np
@@ -95,4 +99,4 @@ print(np.round(z, 2))
 > **Key takeaways**
 > - Mean uses every value but is pulled by outliers; median and IQR are robust.
 > - Sample variance divides by $N - 1$; IQR = $Q_3 - Q_1$.
-> - Right skew → mean > median; detect outliers with the IQR or z-score rule before deciding what to do.
+> - Right skew → often mean > median; detect outliers with the IQR or z-score rule before deciding what to do.

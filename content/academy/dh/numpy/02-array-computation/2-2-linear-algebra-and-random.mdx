@@ -2,6 +2,76 @@
 title: "2.2 Linear Algebra & Random"
 description: "Subtopics: Matrix Operations, numpy.linalg and Random Number Generation."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 4"
+reference: "NumPy documentation"
 subtopics: ["Matrix Operations", "numpy.linalg", "Random Number Generation"]
 ---
+
+## Start with a question
+
+A kiosk estimates cost from quantities and unit prices. A row-vector product computes one total; putting multiple customers into rows computes all totals together. NumPy also helps solve systems and sample synthetic data.
+
+![numpy 2.2 visual explanation](/images/ai-ml/data-foundations/numpy-2-2-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 2.2.1 Matrix Operations
+
+Matrix multiplication sums products across matching inner dimensions: an m×n matrix times n×p produces m×p. Use @ or np.matmul; * performs elementwise multiplication after broadcasting. A transpose exchanges rows and columns in 2D. Dot products of two 1D arrays return a scalar. Interpret rows and columns before calculating.
+
+```python
+import numpy as np
+A=np.array([[2,3],[4,1]])
+p=np.array([5,10])
+assert np.array_equal(A @ p,[40,30])
+assert np.array_equal(A*p,[[10,30],[20,10]])
+assert A.T[1,0]==3
+```
+
+### 2.2.2 numpy.linalg
+
+np.linalg.solve solves square full-rank systems Ax=b. Prefer solve over explicitly forming the inverse. For overdetermined or rank-deficient problems, least-squares returns a solution minimizing the squared residual norm. Norms measure sizes, and SVD decomposes a matrix into directions and singular values. Ill-conditioned inputs can amplify error; inspect the residual and condition number.
+
+```python
+import numpy as np
+A=np.array([[2.,1.],[1.,-1.]])
+b=np.array([7.,2.])
+x=np.linalg.solve(A,b)
+assert np.allclose(x,[3,1]) and np.allclose(A@x,b)
+assert np.isclose(np.linalg.norm([3,4]),5)
+u,s,vt=np.linalg.svd(A)
+assert np.allclose(u@np.diag(s)@vt,A)
+```
+
+### 2.2.3 Random Number Generation
+
+np.random.default_rng makes a Generator; a fixed seed supports reproducible demonstrations in the same implementation. integers draws integer values with exclusive upper bound by default; random draws uniform floats on [0,1); normal samples a Gaussian with selected mean and scale. These are pseudorandom simulations, not cryptographic randomness. Avoid making independent experiments share accidental correlated sequences.
+
+```python
+import numpy as np
+rng=np.random.default_rng(12)
+draws=rng.integers(1,7,size=8)
+assert draws.shape==(8,) and ((draws>=1)&(draws<=6)).all()
+assert np.array_equal(draws,np.random.default_rng(12).integers(1,7,size=8))
+```
+
+### Example 2.2.1: Apply what you learned
+
+Solve x+y=5 and 2x−y=1, then check the answer by multiplication.
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-2-2-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Add the equations to get 3x=6, so x=2. Substitute x into the first equation to get y=3. The matrix product confirms both equations.
+
+```python
+import numpy as np
+A=np.array([[1,1],[2,-1]])
+b=np.array([5,1])
+x=np.linalg.solve(A,b)
+assert np.allclose(x,[2,3]) and np.allclose(A@x,b)
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

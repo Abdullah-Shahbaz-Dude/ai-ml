@@ -4,11 +4,11 @@ description: "Finding the distribution of a transformed random variable: the dis
 order: 4
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.7.
-
 ## Introduction
 
-If $X$ has a known distribution and we compute $Y = g(X)$, what is the distribution of $Y$? This question is everywhere: standardising features, log-transforming prices, generating random numbers, and **normalizing flows** that turn simple noise into realistic data. Densities don't transform like values — they must be corrected by how much $g$ stretches space.
+Squaring a number between zero and one changes spacing: 0.5 becomes 0.25, and 1 stays 1. The transformed values crowd near zero. A density must account for this change.
+
+![Change of variables](/images/ai-ml/math-probability/3-4-concept.svg)
 
 ### 3.4.1 Distribution Function Technique
 
@@ -18,9 +18,11 @@ Work through the CDF, which is a probability and transforms simply:
 2. rewrite the event in terms of $X$ and use $F_X$;
 3. differentiate: $p_Y(y) = F_Y'(y)$.
 
-#### Example 1: Square of a uniform
+### Example 1: Square of a uniform
 
 $X \sim \operatorname{Uniform}(0, 1)$ and $Y = X^2$. Find $p_Y$.
+
+:::question-visual{src="/images/ai-ml/math-probability/3-4-example-1.svg" alt="Square inputs"}
 
 **Solution**
 
@@ -52,9 +54,11 @@ $$
 
 **Normalizing flows** stack many invertible layers $\mathbf{g} = \mathbf{g}_K \circ \dots \circ \mathbf{g}_1$ and compute exact log-likelihoods by summing $\log|\det J|$ terms, so each layer is designed to have a cheap determinant.
 
-#### Example 2: A linear transform
+### Example 2: A linear transform
 
 $X \sim \mathcal{N}(0, 1)$ and $Y = 3X + 2$. Use the formula to find $p_Y$.
+
+:::question-visual{src="/images/ai-ml/math-probability/3-4-example-2.svg" alt="Linear transform"}
 
 **Solution**
 
@@ -68,7 +72,7 @@ which is $\mathcal{N}(2, 9)$, as expected.
 
 ### 3.4.3 Inverse Transform Sampling
 
-How does a computer sample from an arbitrary distribution using only uniform random numbers? If $F$ is the CDF of the target distribution:
+How does a computer sample from a distribution using uniform random numbers? If $F$ is the CDF, use its generalized inverse (quantile function, the smallest value where the CDF reaches the requested probability):
 
 $$
 U \sim \operatorname{Uniform}(0, 1) \quad\Longrightarrow\quad X = F^{-1}(U) \text{ has CDF } F
@@ -76,13 +80,13 @@ $$
 
 Why: $P(F^{-1}(U) \le x) = P(U \le F(x)) = F(x)$.
 
-The reverse is the **probability integral transform**: $F(X)$ is uniform on $[0, 1]$ — used to check calibration of probabilistic predictions.
+For a continuous CDF, the reverse is the **probability integral transform**: $F(X)$ is uniform on $[0, 1]$ — used to check calibration of probabilistic predictions.
 
-> 🎬 **Animation idea:** uniform points drop onto the vertical axis of a CDF plot, travel horizontally to the curve and then down to the $x$-axis, where they pile up into a histogram matching the target density.
-
-#### Example 3: Sampling an exponential
+### Example 3: Sampling an exponential
 
 Generate samples from the exponential distribution with rate $\lambda$, which has CDF $F(x) = 1 - e^{-\lambda x}$.
+
+:::question-visual{src="/images/ai-ml/math-probability/3-4-example-3.svg" alt="Exponential CDF"}
 
 **Solution**
 

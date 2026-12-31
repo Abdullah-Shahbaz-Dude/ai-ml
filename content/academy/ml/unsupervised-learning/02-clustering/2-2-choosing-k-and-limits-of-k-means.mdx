@@ -4,9 +4,11 @@ description: "How to pick the number of clusters with the elbow method and silho
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Finding the optimal number of clusters", "Limits of k-means"). Written in our own words.
-
 ## Introduction
+
+![The curve drops quickly then flattens; the knee is a heuristic rather than proof of cluster count.](/images/ai-ml/ml-unsupervised/kmeans-elbow.svg)
+
+Imagine deciding how many groups should appear in a report. Extra groups can make the measurements inside each group more similar, but too many groups can make the report useless. Look for a reasonable stopping point and check the group quality.
 
 k-means needs you to say **how many clusters** to find. In real projects you rarely know. Five customer segments or eight? And even with the right k, k-means makes assumptions about the **shape** of clusters that real data don't always satisfy.
 
@@ -14,7 +16,7 @@ This topic gives you tools to choose k and an honest list of situations where k-
 
 ### 2.2.1 Elbow Method
 
-We can't simply pick the k with the lowest **inertia**, because inertia always drops as k grows. Instead, plot inertia against k and look for an **elbow**: the point where adding more clusters stops giving big improvements.
+We can't simply pick the k with the lowest **inertia**, because the best achievable inertia does not increase as k grows. Instead, plot inertia against k and look for an **elbow**: the point where adding more clusters stops giving big improvements.
 
 ```
  inertia
@@ -27,15 +29,15 @@ We can't simply pick the k with the lowest **inertia**, because inertia always d
      1  2  3  4  5  6  7  8
 ```
 
-Before the elbow, each extra cluster splits a real group and inertia falls sharply. After it, extra clusters just chop real groups into pieces, and the gain is small.
+Before a visible elbow inertia may fall sharply; after it marginal gain is small. This is a heuristic, not evidence any group is objectively real.
 
 The elbow is a rough guide — sometimes there's no clear bend.
 
-> 🎬 **Animation idea:** a scatter plot of five blobs, with k increasing from 1 to 8. The colouring changes at each k while an inertia curve draws itself beside it; at k = 5 the curve bends sharply and the colours match the blobs perfectly.
-
-#### Example 1: Find the elbow
+### Example 2.2.1: Find the elbow
 
 Inertia for k = 1…7: 1000, 520, 310, 140, 125, 112, 102. Where's the elbow?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/elbow-setup.svg" alt="The given inertia values are plotted without highlighting an elbow."}
 
 **Solution**
 
@@ -55,11 +57,11 @@ A more precise (but slower) method is the **silhouette score**. For each point:
 | close to **0** | point is near a boundary between clusters |
 | close to **−1** | point may be in the wrong cluster |
 
-The **silhouette score** is the average over all points. Compute it for several values of k and pick the **highest**.
+The **silhouette score** is the average over all points. Compare it for several valid counts (2 to n_samples−1) and inspect cluster usefulness; a high score often favours compact separated groups.
 
 A **silhouette diagram** goes further: for each k, it shows every point's coefficient, sorted and grouped by cluster, like a row of knives. It reveals whether some clusters are much worse than others, or very uneven in size.
 
-#### Example 2: Silhouette for one point
+### Example 2.2.2: Silhouette for one point
 
 A point's average distance to its own cluster is a = 2, and to the nearest other cluster b = 8. Compute its silhouette coefficient. What if a = 5 and b = 4?
 
@@ -68,7 +70,7 @@ A point's average distance to its own cluster is a = 2, and to the nearest other
 a = 2, b = 8: (8 − 2) / 8 = **0.75** — clearly well clustered.
 a = 5, b = 4: (4 − 5) / 5 = **−0.2** — it's closer, on average, to another cluster: possibly misassigned.
 
-#### Example 3: Choose k with silhouette scores
+### Example 2.2.3: Choose k with silhouette scores
 
 Silhouette scores: k = 2 → 0.60, k = 3 → 0.57, k = 4 → 0.69, k = 5 → 0.62. The elbow plot suggested 4 or 5. Which k would you pick?
 
@@ -93,10 +95,14 @@ k-means quietly assumes clusters are **round (spherical), similar in size, and s
 Better alternatives in those cases:
 
 - **Gaussian mixture models** (Chapter 03) — handle elliptical clusters of different sizes and orientations;
-- **DBSCAN / HDBSCAN** (next topic) — any shape, finds the number of clusters itself, labels outliers as noise;
+- **DBSCAN / HDBSCAN** (next topic) — can follow non-convex groups, derives cluster count from density settings, labels sparse observations as noise;
 - **agglomerative or spectral clustering** (topic 2.4).
 
 > 💡 Always **scale features** before k-means, and **look** at the clusters (plots, cluster summaries) rather than trusting a single score.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -119,8 +125,22 @@ print(round(agreement, 2))      # well below 1.0: k-means cuts the moons in the 
 >
 > *Answer:* k-means assigns points to the **nearest centroid**, which always produces boundaries that are straight lines between centroids. Curved, interlocking shapes can't be separated by such straight cuts.
 
+## Try it with Python
+
+Compare inertia drops separately from a one-point silhouette coefficient.
+
+```python
+inertias = [920, 510, 230, 190, 160]
+drops = [a-b for a,b in zip(inertias, inertias[1:])]
+print(drops)
+a, b = 3, 9
+s = (b-a)/max(a,b)
+print(round(s,3))
+assert round(s,3) == 0.667
+```
+
 > **Key takeaways**
 > - Don't pick k by inertia alone; use the **elbow** of the inertia curve as a rough guide.
-> - The **silhouette score** (−1 to 1) measures how well points sit in their clusters — pick the k with the highest score; silhouette diagrams show per-cluster quality.
+> - The **silhouette score** (−1 to 1) measures how well points sit in their clusters — use candidate scores as evidence alongside domain checks; silhouette diagrams show per-cluster quality.
 > - k-means assumes **round, similar-size, similar-density** clusters; it fails on elongated, uneven, curved data and is sensitive to outliers and scaling.
 > - Alternatives: Gaussian mixtures, DBSCAN/HDBSCAN, agglomerative or spectral clustering.

@@ -4,9 +4,11 @@ description: "Two complementary questions about a classifier — how trustworthy
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Precision and Recall"). Written in our own words.
-
 ## Introduction
+
+A spam filter finds eight emails to block. Five really are spam, while it also misses two spam messages. Two different questions matter: how many blocked emails were spam, and how much actual spam was caught?
+
+![Precision asks about the predictions; recall asks about the true cases.](/images/ai-ml/ml-supervised/2-2-precision-recall-and-f1.svg)
 
 The confusion matrix holds four numbers. That's informative but hard to compare between models. **Precision** and **recall** squeeze it into two numbers, each answering a simple question about the **positive** class:
 
@@ -63,9 +65,11 @@ Recall matters most when **missing a case is costly**:
 
 > 💡 You can get perfect recall cheaply too: flag **everything** as positive. You'll catch every real case — and drown in false alarms.
 
-#### Example 1: Compute precision and recall
+### Example 2.2.1: Compute precision and recall
 
 A fraud model flags 200 transactions; 150 of them are really fraud. In total there were 250 fraudulent transactions. Compute precision and recall.
+
+:::question-visual{src="/images/ai-ml/ml-supervised/2-2-precision-recall-and-f1-setup.svg" alt="Known counts needed to calculate precision and recall."}
 
 **Solution**
 
@@ -95,9 +99,7 @@ Spam filter: F1 = 2 × 0.857 × 0.80 / (0.857 + 0.80) ≈ **0.83**.
 
 F1 favours **balanced** classifiers. But sometimes you deliberately want imbalance (high recall for cancer screening, high precision for blocking accounts). Then report precision and recall separately — or use the **F-beta** score, which weights recall β times as much as precision (F2 favours recall, F0.5 favours precision).
 
-> 🎬 **Animation idea:** two sliders for precision and recall. A bar for their ordinary average and a bar for F1 sit side by side; pushing one slider toward 0 makes F1 collapse while the average only halves.
-
-#### Example 2: Compare two models with F1
+### Example 2.2.2: Compare two models with F1
 
 Model A: precision 0.95, recall 0.40. Model B: precision 0.75, recall 0.70. Which has the higher F1?
 
@@ -108,7 +110,7 @@ B: 2 × 0.75 × 0.70 / 1.45 = 1.05 / 1.45 ≈ **0.72**.
 
 **B** has the higher F1 — it's more balanced. (But if false alarms were extremely costly, A could still be the better choice.)
 
-#### Example 3: Which metric?
+### Example 2.2.3: Which metric?
 
 Choose whether to prioritise precision or recall: (a) an early-warning system for earthquakes; (b) a system that automatically emails customers "your payment is overdue"; (c) a first-stage cancer screening followed by more accurate tests.
 
@@ -133,6 +135,26 @@ print(classification_report(y_true, y_pred, target_names=["ham", "spam"]))
 > ✅ **Check yourself:** A model has recall 1.0 and precision 0.05 on a dataset where 5% of cases are positive. What is it probably doing?
 >
 > *Answer:* Predicting **positive for everything**. It catches every real case (recall 1.0), but only 5% of its alarms are right — exactly the share of positives in the data.
+
+
+
+### Example 2.2.4: Calculate precision, recall and F1
+
+There are 18 true positives, 6 false positives and 12 false negatives. Find precision, recall and F1.
+
+**Solution**
+
+Precision = 0.75; recall = 0.60; F1 ≈ 0.667.
+
+```python
+tp, fp, fn = 18, 6, 12
+precision = tp/(tp+fp)
+recall = tp/(tp+fn)
+f1 = 2*precision*recall/(precision+recall)
+assert abs(precision-.75)<1e-9 and abs(recall-.6)<1e-9
+assert abs(f1-2/3)<1e-9
+print(precision, recall, round(f1,3))
+```
 
 > **Key takeaways**
 > - **Precision** = TP / (TP + FP): how trustworthy the positive predictions are.

@@ -2,6 +2,65 @@
 title: "3.2 Tuples"
 description: "Subtopics: Tuples and Packing & Unpacking."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 4"
 subtopics: ["Tuples", "Packing & Unpacking"]
 ---
+
+## Start with a question
+
+![Floor 2; Room 5; Fixed pair](/images/ai-ml/python-data-types/3-2-tuples-concept.svg)
+
+A location is recorded as floor 2, room 5. How do we bundle this pair without allowing its positions to change?
+
+Think about the information in the picture before trying to write any code.
+
+### 3.2.1 Tuples
+
+A tuple is an ordered collection with fixed positions. Write (2,5), or pack comma-separated expressions. A one-item tuple uses a trailing comma: (2,), while (2) is an integer. Index and slice a tuple as with a list. A tuple can contain a mutable object, so immutable positions do not make nested values immutable.
+
+### 3.2.2 Packing & Unpacking
+
+Packing groups values. Unpacking assigns separate names: floor, room = location. Normally the number of names must match the number of items. Starred unpacking, first, *middle, last = values, gathers extra values in a list. Swap two names using a, b = b, a because the right-hand values are evaluated first.
+
+### Example 3.2.1: Read a location
+
+Unpack the floor and room from (2,5).
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-2-tuples-example-1.svg" alt="(2, 5); Floor?; Room?"}
+
+**Solution**
+
+The first item becomes floor=2 and the second room=5.
+
+```python
+location = (2, 5)
+floor, room = location
+assert floor == 2
+assert room == 5
+assert type((2,)) is tuple
+assert type((2)) is int
+```
+
+### Example 3.2.2: Unpack a route
+
+North, Park, Library, South are its stops. Separate first, middle and last.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-2-tuples-example-2.svg" alt="North; Park, Library; South"}
+
+**Solution**
+
+Starred unpacking places the two intermediate stops in a list.
+
+```python
+route = ('North', 'Park', 'Library', 'South')
+first, *middle, last = route
+assert first == 'North'
+assert middle == ['Park', 'Library']
+assert last == 'South'
+a, b = 3, 7
+a, b = b, a
+assert (a, b) == (7, 3)
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

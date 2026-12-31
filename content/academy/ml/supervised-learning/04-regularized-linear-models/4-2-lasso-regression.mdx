@@ -4,9 +4,11 @@ description: "L1 regularization pushes unimportant weights to exactly zero, givi
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Lasso Regression"). Written in our own words.
-
 ## Introduction
+
+A shop predicts order price using pages, colour, paper weight and the day of the week. If one input does not help, can a model learn to ignore it entirely?
+
+![An exact zero coefficient means the model no longer uses that feature directly.](/images/ai-ml/ml-supervised/4-2-lasso-regression.svg)
 
 Ridge **shrinks** weights. **Lasso** goes further: it can push the weights of unhelpful features to **exactly zero**, removing those features from the model entirely.
 
@@ -36,11 +38,11 @@ Geometrically, the Lasso penalty's "allowed region" is a **diamond** with sharp 
 
 A model in which many weights are zero is called **sparse**.
 
-> 🎬 **Animation idea:** a "regularization path" plot — each feature's weight drawn as a line while α increases from left to right. With Ridge, all lines bend smoothly toward zero; with Lasso, lines hit zero one after another and stay there.
-
-#### Example 1: Compare penalties
+### Example 4.2.1: Compare penalties
 
 Two weight vectors: A = [4, 0, 0] and B = [2, 2, 2]. Compute their L1 and L2 (squared) penalties. Which does each type of regularization prefer?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/4-2-lasso-regression-setup.svg" alt="Two vectors to calculate absolute and squared sums."}
 
 **Solution**
 
@@ -63,15 +65,15 @@ Things to know:
 - **Training:** the absolute value has a sharp corner at zero, so the cost isn't smooth there. Libraries handle this with special methods (coordinate descent); gradient descent can bounce around zero unless the learning rate shrinks over time.
 - **Choosing α:** use `LassoCV`. Larger α → more zeros → simpler model.
 
-#### Example 2: Read a Lasso result
+### Example 4.2.2: Read a Lasso result
 
 A Lasso model trained on 8 standardised features ends with weights [2.1, 0, 0, −0.7, 0, 0, 0.3, 0]. How many features does it use, and which matters most?
 
 **Solution**
 
-It uses **3** features (1st, 4th and 7th). The 1st has the largest absolute weight (2.1), so it matters most; the 4th pushes predictions down. The other five were judged not worth their cost.
+It uses **3** features (1st, 4th and 7th). The 1st has the largest absolute weight (2.1), so it matters most; the 4th pushes predictions down. The other five are unused by this fitted model; they may still carry information in another feature set or training sample.
 
-#### Example 3: Ridge or Lasso?
+### Example 4.2.3: Ridge or Lasso?
 
 Choose for each: (a) 20 features that are all likely to matter a little (e.g. house measurements); (b) 2,000 gene measurements, of which probably only ~30 are related to a disease.
 
@@ -81,7 +83,8 @@ Choose for each: (a) 20 features that are all likely to matter a little (e.g. ho
 
 ```python
 import numpy as np
-from sklearn.linear_model import Lasso, LassoCV, Ridge
+from sklearn.linear_model import Lasso, Ridge
+from sklearn.model_selection import GridSearchCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
@@ -94,8 +97,10 @@ ridge = make_pipeline(StandardScaler(), Ridge(alpha=10)).fit(X, y)
 print(np.round(lasso[-1].coef_, 2))   # mostly exact zeros except features 0 and 3
 print(np.round(ridge[-1].coef_, 2))   # small but non-zero everywhere
 
-lasso_cv = make_pipeline(StandardScaler(), LassoCV(cv=5, random_state=0)).fit(X, y)
-print(lasso_cv[-1].alpha_, (lasso_cv[-1].coef_ != 0).sum())   # chosen alpha, number of features kept
+lasso_pipe = make_pipeline(StandardScaler(), Lasso(max_iter=5000))
+lasso_cv = GridSearchCV(lasso_pipe, {"lasso__alpha": np.logspace(-3, 1, 9)},
+                       cv=5, scoring="neg_mean_squared_error").fit(X, y)
+print(lasso_cv.best_params_, (lasso_cv.best_estimator_[-1].coef_ != 0).sum())
 ```
 
 > 💡 **Common mistake:** treating Lasso's selected features as "the true causes." Lasso picks features that help **prediction** under its assumptions; with correlated features, a dropped one might be just as important in reality.
@@ -104,8 +109,25 @@ print(lasso_cv[-1].alpha_, (lasso_cv[-1].coef_ != 0).sum())   # chosen alpha, nu
 >
 > *Answer:* Lasso's penalty pushes with **constant** strength no matter how small the weight, so small, unhelpful weights get pushed all the way to zero. Ridge's push **fades** as the weight shrinks, so weights get small but rarely reach exactly zero.
 
+
+
+### Example 4.2.4: Compare absolute-weight sums
+
+Weights A=[5,0] and B=[2,3]. Compute their L1 penalties at alpha 1.
+
+**Solution**
+
+Both L1 sums equal 5. The penalty alone does not select between them.
+
+```python
+a,b=[5,0],[2,3]
+l1=lambda ws:sum(abs(w) for w in ws)
+assert l1(a)==l1(b)==5
+print(l1(a),l1(b))
+```
+
 > **Key takeaways**
 > - **Lasso** adds an α × (sum of absolute weights) penalty — **L1 regularization**.
-> - It produces **sparse** models: irrelevant features get weight exactly 0 → automatic feature selection.
+> - It can produce sparse models: weights set to zero stop contributing to predictions. A zero coefficient does not prove a feature has no relationship to the target.
 > - With correlated features it tends to keep one arbitrarily.
 > - Standardise features and choose α with `LassoCV`.

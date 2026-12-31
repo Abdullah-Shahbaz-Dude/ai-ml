@@ -4,11 +4,11 @@ description: "Gradients in deep networks, the backpropagation algorithm, and for
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.6.
-
 ## Introduction
 
-A deep network can have billions of parameters, and training needs the gradient of the loss with respect to **all** of them, at every step. Writing these gradients by hand is impossible, and computing them naively would be far too slow. **Backpropagation** computes all of them in roughly the cost of one extra forward pass, by applying the chain rule backwards and reusing intermediate results. **Automatic differentiation** generalises this to any program.
+A neural network makes a prediction in a series of steps. After comparing it with the real answer, we want to know which weights contributed most to the error. Backpropagation sends derivative information from the loss back through the steps.
+
+![Forward values through linear transform, activation, and loss](/images/ai-ml/math-calculus/09-intro.svg)
 
 ### 3.1.1 Gradients in Deep Nets
 
@@ -39,11 +39,11 @@ Each layer only needs its own local derivative and the $\boldsymbol{\delta}$ arr
 
 **Vanishing and exploding gradients:** $\boldsymbol{\delta}$ is multiplied by one Jacobian per layer. If those Jacobians typically shrink vectors (e.g. sigmoid derivatives $\le \tfrac14$), $\boldsymbol{\delta}$ vanishes; if they stretch them, it explodes. ReLU activations, careful initialization, normalization layers and residual connections exist largely to keep this product well-behaved.
 
-> 🎬 **Animation idea:** a 3-layer network; a pulse travels forward through the layers (values fill in), the loss lights up, then a second pulse travels backward, filling each weight with its gradient — with the shared $\boldsymbol{\delta}$ visibly reused at each step.
-
-#### Example 1: Backprop by hand
+### Example 3.1.1: Backprop by hand
 
 For the tiny network $z = wx + b$, $a = \sigma(z)$, $L = \tfrac12(a - y)^2$ with $x = 1$, $w = 0$, $b = 0$, $y = 1$, compute $\frac{\partial L}{\partial w}$ and $\frac{\partial L}{\partial b}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/09-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -72,9 +72,11 @@ For $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$, the chain rule's Jacobian produ
 
 Training is the extreme case of **many inputs** (all parameters) and **one output** (the scalar loss) — so deep learning uses **reverse mode**, which is backpropagation.
 
-#### Example 2: Choosing a mode
+### Example 3.1.2: Choosing a mode
 
 You need the full gradient of a scalar loss with respect to 10 million parameters. How many passes do forward and reverse mode need?
+
+:::question-visual{src="/images/ai-ml/math-calculus/09-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

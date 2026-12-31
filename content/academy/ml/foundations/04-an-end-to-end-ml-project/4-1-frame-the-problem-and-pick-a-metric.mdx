@@ -4,139 +4,56 @@ description: "Start an ML project the right way: understand the business goal, d
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Look at the Big Picture", "Frame the Problem", "Select a Performance Measure"). Written in our own words.
+## Plan a project from the user's problem
 
-## Introduction
+Our printing shop must decide how much paper and staff it needs tomorrow. The owner knows yesterday's demand, the day of the week and which branch is open. The owner wants a useful estimate of tomorrow's pages.
 
-This chapter walks through a complete machine learning project from start to finish. We'll use a classic example: **predicting the median house price of a neighbourhood (a "district") in California** from information such as income, house age, number of rooms and location.
+![Known features and the target for a printing-shop demand forecast.](/images/ai-ml/ml-foundations/project-target.svg)
 
-Before writing any code, professionals spend time on questions like *"What exactly are we trying to achieve?"* and *"How will we know if the model is good?"*. Skipping this is like starting to build a house without knowing who will live in it. A technically perfect model that solves the wrong problem is worthless.
+This is a synthetic learning project. We are not reporting actual shop data or promising a real forecast.
 
-Here is the full checklist we'll follow over the next topics:
+### 4.1.1 Define the business objective
 
-1. **Frame the problem and pick a metric** ← this topic
-2. Get the data and create a test set
-3. Explore and visualise the data
-4. Prepare the data
-5. Engineer features
-6. Train, fine-tune and evaluate models
-7. Launch, monitor and maintain the system
+A model is only one part of the solution. First ask what decision is needed, when the prediction must arrive, and how wrong predictions affect the owner. If a mistake produces a small cost, a simple baseline may be enough. If paper shortages are expensive, the error costs may be asymmetric.
 
-### 4.1.1 Business Objective
+### Example 4.1.1: Ask before building
 
-The first question is always: **how will the model's output be used?**
-
-Suppose a property company asks for the model. After talking to them you learn:
-
-- Today, experts estimate district prices **by hand**. It's slow and their estimates are often off by 30% or more.
-- The predicted price will be **one input** to another system that decides **which districts are worth investing in**.
-
-This tells us a lot:
-
-- The goal is to **beat the experts' 30% error** — that's our benchmark to beat.
-- The prediction feeds another system, so we need an **actual price**, not just "cheap / medium / expensive." (If the downstream system only needed categories, we could solve an easier problem.)
-- Mistakes cost money, so we care about **typical error size**, not just rough ranking.
-
-It's also worth finding out **what the current solution is** (here: manual estimates). It gives you a baseline to compare against and often hints at useful features.
-
-> 💡 **Ask before you build:** Who uses the output? What decision does it drive? What does a mistake cost? What's the current solution and how good is it? Answers to these questions shape every later choice.
-
-#### Example 1: Ask the right questions
-
-A supermarket asks you to "use AI to predict sales." List three questions you would ask before starting.
+The owner says, “Use AI for my shop.” What should we ask?
 
 **Solution**
 
-For example: (1) **What decision will the predictions drive** — ordering stock, staffing, pricing? (2) **At what level and horizon** — per product per store per day, one week ahead? (3) **How is it done today, and how accurate is it?** (Also useful: what does over- vs under-predicting cost — wasted fresh food or empty shelves?)
+What quantity should we estimate? When will the owner use it? Which inputs are known by that time? What does a costly error look like? These questions determine the prediction target, training data and evaluation metric.
 
-### 4.1.2 Choosing the Task Type
+### 4.1.2 Choose the task
 
-With the goal clear, decide what kind of ML problem it is (topic 1.2):
+Predicting the number of pages is **regression**, because the output is numeric. Predicting whether tomorrow's demand will exceed a capacity limit is **classification**. Grouping similar days without existing category labels is **clustering**. Do not choose a fashionable algorithm before choosing the actual task.
 
-- **Supervised, unsupervised or reinforcement?** We have past districts **with known prices** (labels) → **supervised**.
-- **Classification or regression?** We predict a **number** → **regression**.
-  - We predict one value per district from several features → *multiple regression*.
-  - We predict a single value (not several at once) → *univariate regression*.
-- **Batch or online?** The data don't arrive as a fast stream and fit in memory → **batch learning** is fine.
+### 4.1.3 Choose a metric
 
-#### Example 2: Frame these problems
+Mean absolute error (MAE) averages absolute mistakes. Its units are the same as the target. Root mean squared error (RMSE) squares each error, averages the squares, then takes the square root. This gives relatively greater weight to large mistakes. Choose in advance based on what matters.
 
-Frame each as supervised/unsupervised and classification/regression: (a) predict whether a machine will fail in the next 7 days; (b) estimate a used car's selling price; (c) group shoppers by buying behaviour with no existing groups.
+### Example 4.1.2: Compare predictions
 
-**Solution**
+Actual pages across four days are 100, 140, 90, 160; predictions are 110, 120, 90, 200. Calculate MAE and RMSE.
 
-(a) Supervised **classification** (fail / not fail). (b) Supervised **regression** (a price). (c) **Unsupervised** clustering.
-
-### 4.1.3 RMSE vs MAE
-
-Next, choose a **performance measure** — the single number that will say how good a model is. For regression, two are most common.
-
-**Mean Absolute Error (MAE):** the average size of the mistakes.
-
-$$
-\text{MAE} = \frac{1}{m}\sum_{i=1}^{m}\left|\hat{y}^{(i)} - y^{(i)}\right|
-$$
-
-**Root Mean Squared Error (RMSE):** square each mistake, average, then take the square root.
-
-$$
-\text{RMSE} = \sqrt{\frac{1}{m}\sum_{i=1}^{m}\left(\hat{y}^{(i)} - y^{(i)}\right)^2}
-$$
-
-In plain words:
-
-- $m$ is the number of districts we're testing on;
-- $y^{(i)}$ is the **true** price of district $i$; $\hat{y}^{(i)}$ ("y-hat") is the model's **prediction**;
-- $\hat{y}^{(i)} - y^{(i)}$ is the **error** for that district.
-
-Both are in the **same units as the target** (dollars), which makes them easy to explain: "on average, we're off by about $X."
-
-**The key difference:** squaring makes big errors count **much more**. An error of 10 contributes 100, while an error of 100 contributes 10,000.
-
-| | MAE | RMSE |
-|---|---|---|
-| treats big errors | proportionally | as extra bad |
-| sensitive to outliers | less | more |
-| use when | occasional big errors are acceptable, or data have many outliers | big errors are especially costly, and errors are roughly bell-shaped |
-
-(These correspond to the ℓ₁ and ℓ₂ norms from the Math for AI track.) RMSE is the usual default for regression; MAE is a good choice when outliers are common.
-
-> 🎬 **Animation idea:** five predictions with error bars. Drag one prediction far away from its true value; the MAE bar grows steadily while the RMSE bar shoots up — showing how RMSE punishes large errors.
-
-#### Example 3: Compute MAE and RMSE
-
-Four districts have true prices (in $1000s) 200, 300, 150, 400, and predictions 210, 280, 150, 460. Compute MAE and RMSE.
+:::question-visual{src="/images/ai-ml/ml-foundations/project-metric-pairs.svg" alt="Four pairs of actual and predicted page counts as given in the question."}
 
 **Solution**
 
-Errors: +10, −20, 0, +60.
-
-MAE $= \frac{10 + 20 + 0 + 60}{4} = \frac{90}{4} = 22.5$ → **$22,500**.
-
-RMSE $= \sqrt{\frac{100 + 400 + 0 + 3600}{4}} = \sqrt{1025} \approx 32.0$ → **about $32,000**.
-
-RMSE is larger because the single big error (60) dominates after squaring.
+Absolute errors are 10, 20, 0 and 40. MAE is 70/4 = 17.5 pages. Squared errors are 100, 400, 0 and 1600. RMSE is sqrt(2100/4), approximately 22.91 pages. RMSE is higher here because the largest error contributes more.
 
 ```python
-import numpy as np
-from sklearn.metrics import mean_absolute_error, mean_squared_error
-
-y_true = np.array([200, 300, 150, 400])
-y_pred = np.array([210, 280, 150, 460])
-print(mean_absolute_error(y_true, y_pred))             # 22.5
-print(np.sqrt(mean_squared_error(y_true, y_pred)))     # 32.0
+from math import sqrt
+actual = [100, 140, 90, 160]
+pred = [110, 120, 90, 200]
+errors = [p-a for p,a in zip(pred, actual)]
+mae = sum(abs(e) for e in errors) / len(errors)
+rmse = sqrt(sum(e*e for e in errors) / len(errors))
+assert mae == 17.5
+assert round(rmse, 2) == 22.91
+print(mae, rmse)
 ```
 
-#### Check your assumptions
+## Quick check
 
-Finally, **list and verify your assumptions** with the people who will use the model. For instance, if the downstream system actually converts prices into categories ("cheap / medium / expensive"), you'd be solving a classification problem instead — and much effort would be wasted on exact prices. Catching this on day one is far cheaper than after weeks of work.
-
-> ✅ **Check yourself:** A delivery company says being 10 minutes late is annoying but being 2 hours late loses the customer. For predicting delivery times, would you lean toward MAE or RMSE?
->
-> *Answer:* **RMSE**, because it punishes large errors much more heavily, matching the business cost of big misses.
-
-> **Key takeaways**
-> - Start with the **business objective**: how the output is used, what mistakes cost, and the current baseline.
-> - Frame the task: supervised / unsupervised, classification / regression, batch / online.
-> - For regression, **RMSE** penalises big errors more; **MAE** is more robust to outliers. Both are in the target's units.
-> - Write down and confirm your assumptions before building anything.
+Should we judge a forecast only by whether it uses an advanced model? No. Compare against simple reference predictions and choose the metric tied to the real decision.

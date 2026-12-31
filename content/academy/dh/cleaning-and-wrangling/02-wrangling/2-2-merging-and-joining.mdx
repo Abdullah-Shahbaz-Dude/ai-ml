@@ -2,6 +2,69 @@
 title: "2.2 Merging & Joining"
 description: "Subtopics: merge, join and concat."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 8"
 subtopics: ["merge", "join", "concat"]
 ---
+
+## Start with a question
+
+![Order / Product / Qty; 01 / P7 / 2; 02 / P9 / 1](/images/ai-ml/dh-cleaning-wrangling/2-2-merging-and-joining-concept.svg)
+
+A shop has separate orders and product-price tables. How can each order get the correct price without guessing from row position?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 2.2.1 merge
+
+merge combines rows by matching key values. An inner merge keeps matching keys only; left keeps every left row; right keeps every right row; outer keeps keys from either side. Specify on, left_on or right_on explicitly. Duplicate keys on both sides multiply rows, so validate='many_to_one' (or the appropriate cardinality) catches unintended matches. Unlike typical SQL joins, pandas can match null keys, so check missing identifiers first. indicator=True makes unmatched rows visible.
+
+### 2.2.2 join
+
+join is convenient for joining on an index. Set a unique product-code index on the reference table, then join with on='product' to match each row to that index. Choose the join type explicitly. Column name conflicts require suffixes. Do not assume identical index positions imply the same real-world entity.
+
+### 2.2.3 concat
+
+concat combines tables along an axis. With axis=0 it stacks rows, aligning column labels; ignore_index=True creates fresh sequential row labels. axis=1 aligns rows by index, not by their position in the file. Check schema compatibility and uniqueness before concatenating; optional verify_integrity detects duplicate labels where needed. concat does not join using a business key like merge.
+
+### Example 2.2.1: Price each order
+
+Orders use P7 and P9 and quantities 2 and 1. Product prices are P7=40, P9=100. Merge and compute totals.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-2-merging-and-joining-example-1.svg" alt="Order / Product / Qty; 01 / P7 / 2; 02 / P9 / 1"}
+
+**Solution**
+
+Left-merge on product with many-to-one validation. Multiply quantities by matched prices to get 80 and 100.
+
+```python
+import pandas as pd
+orders = pd.DataFrame({'product':['P7','P9'], 'qty':[2,1]})
+prices = pd.DataFrame({'product':['P7','P9'], 'price':[40,100]})
+merged = orders.merge(prices, on='product', how='left', validate='many_to_one', indicator=True)
+assert (merged['_merge'] == 'both').all()
+assert (merged['qty'] * merged['price']).tolist() == [80,100]
+joined = orders.join(prices.set_index('product'), on='product', validate='many_to_one')
+assert joined['price'].tolist() == [40,100]
+```
+
+### Example 2.2.2: Stack daily orders
+
+One file has orders A01 and A02; another has A03. Combine them in arrival order.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-2-merging-and-joining-example-2.svg" alt="File / Order; Mon / A01; Mon / A02; Tue / A03"}
+
+**Solution**
+
+Stack rows with concat and reset the labels. No matching price lookup is involved.
+
+```python
+import pandas as pd
+monday = pd.DataFrame({'order':['A01','A02']})
+tuesday = pd.DataFrame({'order':['A03']})
+all_orders = pd.concat([monday,tuesday], ignore_index=True)
+assert all_orders['order'].tolist() == ['A01','A02','A03']
+assert all_orders.index.is_unique
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

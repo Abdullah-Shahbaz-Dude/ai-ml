@@ -2,6 +2,86 @@
 title: "2.2 Resampling"
 description: "Subtopics: Frequencies & Offsets, Downsampling and Upsampling."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 11"
 subtopics: ["Frequencies & Offsets", "Downsampling", "Upsampling"]
 ---
+
+## Introduction
+
+A room sensor records a reading every 15 minutes. The teacher wants a summary every half hour. Another display wants updates every five minutes even though the sensor does not record that often. What changes when the reporting interval gets larger or smaller?
+
+![A room sensor records a reading every 15 minutes. The teacher wants a summary every half hour. Another display wants updates every five minutes even though the sensor does not record that often. What changes when the reporting interval gets larger or smaller?](/images/ai-ml/dh-aggregation-time/2-2-resampling.svg)
+
+### 2.2.1 Frequencies & Offsets
+
+Frequency describes spacing between time observations, for example `15min`, `h` for hours, `D` for days, or `ME` for month-end in recent pandas. A `DateOffset` may represent calendar-aware movement, for example one month; months do not all have the same number of days. A fixed elapsed duration like 30 minutes is distinct from a calendar step. `date_range` constructs equally spaced labels with a chosen frequency. Sort observations, check duplicate times and decide bin alignment before resampling.
+
+### Example 1: Understand the calculation
+
+Starting at 09:00, generate four labels spaced 15 minutes apart. Which clock reading appears last?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-2-resampling-example-1.svg" alt="Starting at 09:00, generate four labels spaced 15 minutes apart. Which clock reading appears last?"}
+
+**Solution**
+
+09:45, because the four labels are 09:00, 09:15, 09:30 and 09:45.
+
+```python
+import pandas as pd
+idx = pd.date_range("2027-01-08 09:00", periods=4, freq="15min")
+assert idx[-1] == pd.Timestamp("2027-01-08 09:45")
+assert idx[1] - idx[0] == pd.Timedelta(minutes=15)
+assert pd.Timestamp("2027-01-31") + pd.DateOffset(months=1) == pd.Timestamp("2027-02-28")
+```
+
+### 2.2.2 Downsampling
+
+Downsampling produces fewer time bins. `resample` groups rows according to time intervals, then applies a statistic. For units sold, sum may be meaningful. For temperature, mean is usually more informative than sum. Choose `closed` (which edge belongs to a bin) and `label` (which edge names the bin). Here left-closed bins include the start and exclude the end, with labels at the start. Always inspect empty bins and irregular sampling; a simple arithmetic mean of irregular measurements does not necessarily represent a time-weighted average.
+
+### Example 2: Work through the records
+
+Four readings at 09:00, 09:15, 09:30 and 09:45 are 20, 22, 24 and 26°C. What are the two half-hour means?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-2-resampling-example-2.svg" alt="Four readings at 09:00, 09:15, 09:30 and 09:45 are 20, 22, 24 and 26°C. What are the two half-hour means?"}
+
+**Solution**
+
+09:00 bin: (20 + 22) / 2 = 21°C. 09:30 bin: (24 + 26) / 2 = 25°C. The 09:30 reading belongs to the second bin.
+
+```python
+import pandas as pd
+idx = pd.date_range("2027-01-08 09:00",periods=4,freq="15min")
+sensor = pd.Series([20,22,24,26], index=idx)
+half_hours = sensor.resample("30min", closed="left", label="left").mean()
+assert half_hours.tolist() == [21,25]
+assert half_hours.index[1] == pd.Timestamp("2027-01-08 09:30")
+```
+
+### 2.2.3 Upsampling
+
+Upsampling creates a finer time grid, often with missing slots because new measurements were never observed. `asfreq` inserts the new labels without supplying observations. Forward fill carries the latest known reading forward; interpolation estimates between known points. They are assumptions, not newly recorded measurements. Interpolation can use future readings and therefore cause leakage when building predictions available in real time. Keep a flag marking observed versus estimated values.
+
+### Example 3: Check an important distinction
+
+The sensor reads 20°C at 09:00 and 26°C at 09:15. At 09:05, what is the forward-filled value? What is the time-interpolated estimate?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-2-resampling-example-3.svg" alt="The sensor reads 20°C at 09:00 and 26°C at 09:15. At 09:05, what is the forward-filled value? What is the time-interpolated estimate?"}
+
+**Solution**
+
+Forward fill gives 20°C. Linear time interpolation gives 22°C because five minutes is one third of the interval. Neither is a new observation.
+
+```python
+import pandas as pd
+idx = pd.date_range("2027-01-08 09:00",periods=2,freq="15min")
+sensor = pd.Series([20,26],index=idx,dtype=float)
+grid = sensor.resample("5min").asfreq()
+assert grid.isna().sum() == 2
+assert grid.ffill().iloc[1] == 20
+assert grid.interpolate(method="time").iloc[1] == 22
+observed = grid.notna()
+assert observed.tolist() == [True,False,False,True]
+```
+
+## Key takeaway
+
+Downsampling summarizes observations; upsampling creates unobserved time slots that must be marked honestly.

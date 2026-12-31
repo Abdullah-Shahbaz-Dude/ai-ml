@@ -4,11 +4,13 @@ description: "The singular value decomposition theorem, its geometric meaning, h
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.5.
-
 ## Introduction
 
-Eigendecomposition only works for some square matrices. The **singular value decomposition (SVD)** works for **every** matrix, of any shape. It says that any linear map is just a rotation, a scaling along the axes, and another rotation. It is often called the "fundamental theorem of linear algebra" in practice, and powers PCA, recommender systems, compression, pseudo-inverses and LoRA.
+![How can a rotation and an axis-by-axis stretch explain even a rectangular linear map?](/images/ai-ml/math-linear-algebra-geometry/11-1-the-svd-concept.svg)
+
+How can a rotation and an axis-by-axis stretch explain even a rectangular linear map?
+
+Eigendecomposition only works for some square matrices. The **singular value decomposition (SVD)** works for **every** matrix, of any shape. It says that any linear map is just a rotation, a scaling along the axes, and an orthogonal change of basis, potentially including reflection. It is widely used for PCA, recommender systems, compression, pseudo-inverses and LoRA.
 
 ### 11.1.1 SVD Theorem
 
@@ -40,8 +42,6 @@ Read $A\mathbf{x} = U\Sigma V^\top\mathbf{x}$ right to left:
 
 So $A$ maps the unit sphere to an **ellipsoid** whose semi-axes point along $\mathbf{u}_i$ with lengths $\sigma_i$, and $A\mathbf{v}_i = \sigma_i\mathbf{u}_i$. The largest singular value $\sigma_1$ is the most $A$ can stretch any unit vector: $\sigma_1 = \max_{\|\mathbf{x}\| = 1}\|A\mathbf{x}\|$ (the **spectral norm**).
 
-> 🎬 **Animation idea:** the unit circle passes through three stages — rotate by $V^\top$, stretch by $\Sigma$, rotate by $U$ — ending as the ellipse $A$ produces directly, with $\mathbf{v}_1, \mathbf{v}_2$ landing on the ellipse's axes.
-
 ### 11.1.3 Constructing the SVD
 
 The key link is to **symmetric** matrices built from $A$:
@@ -56,9 +56,11 @@ So:
 2. the **singular values** are $\sigma_i = \sqrt{\lambda_i(A^\top A)}$;
 3. the **left-singular vectors** are $\mathbf{u}_i = \frac{1}{\sigma_i}A\mathbf{v}_i$ (for $\sigma_i > 0$), completed to an ONB if needed.
 
-#### Example 1: SVD of a 2×2 matrix
+### Example 11.1.1: SVD of a 2×2 matrix
 
 Find the SVD of $A = \begin{bmatrix}3 & 0\\4 & 5\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/11-1-the-svd-example-1.svg" alt="Given input for SVD of a 2×2 matrix"}
 
 **Solution**
 
@@ -92,17 +94,19 @@ Check: $\mathbf{u}_1^\top\mathbf{u}_2 = \tfrac{3 - 3}{10} = 0$ ✓, and $\sigma_
 
 For a symmetric positive semi-definite matrix (like a covariance), SVD and eigendecomposition coincide.
 
-**In ML:** PCA is usually computed with the SVD of the centred data matrix $X = U\Sigma V^\top$ — the principal components are the columns of $V$, and the variances are $\sigma_i^2/N$. This avoids forming $X^\top X$ and is more stable. The pseudo-inverse is $A^+ = V\Sigma^+U^\top$ (invert the non-zero $\sigma_i$).
+**In ML:** PCA is usually computed with the SVD of the centred data matrix $X = U\Sigma V^\top$ — the principal components are the columns of $V$, and population-normalized variances are $\sigma_i^2/N$; sample covariance uses $N-1$. This avoids forming $X^\top X$ and is more stable. The pseudo-inverse is $A^+ = V\Sigma^+U^\top$ (invert the non-zero $\sigma_i$).
 
 ```python
 import numpy as np
+
+rng = np.random.default_rng(0)
 
 A = np.array([[3., 0.], [4., 5.]])
 U, s, Vt = np.linalg.svd(A)
 print(s, s**2)                                     # [6.708 2.236] [45. 5.]
 print(np.allclose(U @ np.diag(s) @ Vt, A))         # True
 
-X = np.random.randn(300, 5)
+X = rng.standard_normal((300, 5))
 X -= X.mean(axis=0)
 _, s, Vt = np.linalg.svd(X, full_matrices=False)
 print(Vt[0])                                       # first principal component

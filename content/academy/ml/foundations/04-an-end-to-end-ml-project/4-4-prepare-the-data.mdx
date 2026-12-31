@@ -4,184 +4,55 @@ description: "Turn raw data into model-ready numbers: handle missing values, enc
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Prepare the Data for Machine Learning Algorithms"). Written in our own words.
+## Give the model data it can use
 
-## Introduction
+Real datasets have blanks, mixed types and different numerical units. We must decide how to turn them into useful inputs, without using information from validation or test sets to learn preprocessing rules.
 
-Most ML algorithms are fussy eaters. They want **numbers only**, **no missing values**, and often **features on similar scales**. Real data rarely look like that. Preparing the data — often called **preprocessing** — is where a big share of real project time goes.
+### 4.4.1 Cleaning and imputation
 
-A key principle: **write the preparation steps as code, not as manual edits.** Then you can:
+![Example values 40, 60, missing, 80 and 100; the training median fills the blank with 70.](/images/ai-ml/ml-foundations/project-imputation.svg)
 
-- apply exactly the same steps to the test set and to future data in production;
-- try different options easily (e.g. median vs mean filling);
-- rerun everything when new data arrive.
+Imputation fills in missing feature values using a defined method. A common starting point is the training median for numeric features or a suitable most-frequent/unknown category for categorical features. Investigate why values are missing. An absent target is different from an absent input.
 
-In scikit-learn, each preparation step is a **transformer**: an object that **learns** something from the training data with `fit()` (like a median) and **applies** it with `transform()`. Many have `fit_transform()` to do both at once.
+### Example 4.4.1: Calculate an imputation value
 
-First, separate the features from the labels:
-
-```python
-from sklearn.datasets import fetch_california_housing
-from sklearn.model_selection import train_test_split
-
-df = fetch_california_housing(as_frame=True).frame
-train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
-X_train = train_set.drop(columns="MedHouseVal")   # features
-y_train = train_set["MedHouseVal"].copy()         # labels
-```
-
-### 4.4.1 Cleaning & Imputation
-
-Most models can't handle missing values. Three options:
-
-1. **Drop the rows** with missing values — simple, but you lose data.
-2. **Drop the whole column** — only if it's mostly empty or unimportant.
-3. **Fill in (impute)** the missing values — with the median, the mean, the most frequent value, or a value predicted from other features.
-
-Option 3 is usually best. The **median** is a safe default for numbers, because it isn't pulled around by outliers.
-
-```python
-from sklearn.impute import SimpleImputer
-
-imputer = SimpleImputer(strategy="median")
-imputer.fit(X_train)                 # learns each column's median from the TRAINING data
-print(imputer.statistics_)           # the medians it will use
-X_filled = imputer.transform(X_train)
-```
-
-Even if the training data have no missing values today, include the imputer: new data in production might.
-
-> 💡 **Never compute the fill-in values from the test set or the whole dataset.** Learn them from the training set and reuse them everywhere — otherwise information leaks from test to train.
-
-#### Example 1: Median imputation
-
-A training column has values 4, 7, missing, 5, 100, 6. What value replaces the missing one, using the median? Why not the mean?
+Training feature values are 4, 7, missing, 5, 100, 6. Use median imputation. What value fills the blank?
 
 **Solution**
 
-Valid values sorted: 4, 5, 6, 7, 100. The median is **6**. The mean would be 122 / 5 = 24.4, dragged up by the outlier 100 — a poor guess for a typical value.
-
-### 4.4.2 Categorical Attributes
-
-Text categories such as `"NEAR BAY"`, `"INLAND"`, `"NEAR OCEAN"` must be turned into numbers. (The scikit-learn copy of our dataset has no text columns, so we'll use a tiny example.)
-
-**Ordinal encoding** maps each category to an integer:
-
-| category | code |
-|---|---|
-| INLAND | 0 |
-| NEAR BAY | 1 |
-| NEAR OCEAN | 2 |
-
-Problem: the model may think NEAR OCEAN (2) is "twice" NEAR BAY (1), or that INLAND is "closer" to NEAR BAY than to NEAR OCEAN. That's only OK when categories have a **natural order** (e.g. "bad < average < good < excellent").
-
-**One-hot encoding** creates one yes/no column per category:
-
-| category | INLAND | NEAR BAY | NEAR OCEAN |
-|---|---|---|---|
-| INLAND | 1 | 0 | 0 |
-| NEAR OCEAN | 0 | 0 | 1 |
-
-No fake order is implied. This is the standard choice for unordered categories with a handful of values.
-
-For categories with **thousands** of values (like product IDs), one-hot creates too many columns; alternatives include grouping rare categories, replacing each category with a useful number (e.g. its average price), or learned **embeddings** (Deep Learning track).
+Sort the valid values 4, 5, 6, 7, 100. The middle value is 6. The mean would be influenced more strongly by 100. Investigate that observation before deciding whether it should stay.
 
 ```python
-import pandas as pd
-from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder
-
-cats = pd.DataFrame({"ocean": ["INLAND", "NEAR OCEAN", "NEAR BAY", "INLAND"],
-                     "quality": ["good", "bad", "excellent", "good"]})
-
-onehot = OneHotEncoder(handle_unknown="ignore")          # unseen categories -> all zeros
-print(onehot.fit_transform(cats[["ocean"]]).toarray())
-
-ordinal = OrdinalEncoder(categories=[["bad", "good", "excellent"]])   # we give the true order
-print(ordinal.fit_transform(cats[["quality"]]))
+from statistics import median
+values = [4, 7, None, 5, 100, 6]
+fill = median([x for x in values if x is not None])
+result = [fill if x is None else x for x in values]
+assert fill == 6 and result[2] == 6
+print(result)
 ```
 
-#### Example 2: Which encoding?
+### 4.4.2 Categorical attributes
 
-Choose an encoding for: (a) T-shirt size (S, M, L, XL); (b) city (Lahore, Karachi, Islamabad); (c) user ID (2 million unique values).
+Branch names are categories. One-hot encoding represents categories using indicator columns. An ordered category (small, medium, large) may support ordinal encoding, but the numbers do not automatically represent equal distances. Unseen categories need defined handling. Identifiers are not automatically useful or appropriate features.
 
-**Solution**
+### 4.4.3 Feature scaling
 
-(a) **Ordinal** — sizes have a natural order. (b) **One-hot** — no natural order, few categories. (c) Neither directly; too many values. Use grouping, a numeric summary, or embeddings — or drop it if it doesn't carry real information.
+![A raw page count and a day indicator have very different numeric magnitudes.](/images/ai-ml/ml-foundations/project-feature-scale.svg)
 
-### 4.4.3 Feature Scaling
+Scaling is important for methods that use distances or are sensitive to feature magnitudes. Standardization transforms a numeric value using training mean and training standard deviation. If the standard deviation is zero, handle that feature safely rather than dividing by zero. Some tree-based models do not require ordinary scaling.
 
-Many algorithms perform badly when features have very different ranges. In our data, `Population` goes up to tens of thousands while `AveBedrms` is around 1. Distance-based methods (k-NN), SVMs, linear models trained with gradient descent and neural networks will mostly "listen" to the large-number features.
+### Example 4.4.2: Standardize new values
 
-Two common scalers:
-
-**Min-max scaling (normalisation)** — squash values into [0, 1]:
-
-$$
-x_{\text{scaled}} = \frac{x - \min}{\max - \min}
-$$
-
-**Standardisation** — subtract the mean and divide by the standard deviation:
-
-$$
-x_{\text{scaled}} = \frac{x - \text{mean}}{\text{std}}
-$$
-
-| | Min-max | Standardisation |
-|---|---|---|
-| result | values in [0, 1] | mean 0, standard deviation 1 |
-| outliers | squash everything else into a tiny range | much less affected |
-| typical use | when a fixed range is needed (e.g. pixel values) | general default |
-
-Tree-based models (decision trees, random forests, gradient boosting) don't need scaling — they only compare values within one feature.
-
-#### Example 3: Standardise a value
-
-A feature has mean 50 and standard deviation 10 in the training set. Standardise the values 70 and 35.
+Training mean is 50, standard deviation 10. Transform 70 and 35.
 
 **Solution**
 
-$(70 - 50) / 10 = 2.0$ and $(35 - 50) / 10 = -1.5$. So 70 is "2 standard deviations above average", and 35 is "1.5 below".
+Use (value−mean)/standard deviation. For 70: (70−50)/10 = 2. For 35: (35−50)/10 = −1.5. A future value is transformed using the same training statistics.
 
 ### 4.4.4 Pipelines
 
-Doing each step by hand is error-prone. A **pipeline** chains transformers (and optionally a final model) into one object that you `fit` once:
+A pipeline combines preprocessing and prediction. In scikit-learn, a Pipeline can fit transformations and then an estimator. A ColumnTransformer supports different operations for numeric and categorical columns. Put the whole pipeline inside cross-validation so each fold fits its own preprocessing.
 
-```python
-from sklearn.pipeline import make_pipeline
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+## Quick check
 
-num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
-cat_pipeline = make_pipeline(SimpleImputer(strategy="most_frequent"),
-                             OneHotEncoder(handle_unknown="ignore"))
-
-num_cols = ["MedInc", "HouseAge", "AveRooms", "AveBedrms", "Population", "AveOccup",
-            "Latitude", "Longitude"]
-preprocessing = ColumnTransformer([
-    ("num", num_pipeline, num_cols),
-    # ("cat", cat_pipeline, ["ocean_proximity"]),   # add text columns here when your data have them
-])
-
-X_prepared = preprocessing.fit_transform(X_train)   # learns medians, means, stds from training data
-print(X_prepared.shape)
-```
-
-Why pipelines matter:
-
-- **No leakage:** inside cross-validation, the whole pipeline is re-fitted on each training fold.
-- **Consistency:** the same steps, with the same learned values, are applied to test data and production data.
-- **Tuning:** preprocessing choices (e.g. imputer strategy) can be tuned together with the model (topic 4.6).
-
-> 🎬 **Animation idea:** raw rows enter a factory line with three stations — "fill gaps", "encode categories", "scale". Each station first studies the training rows (fit), then stamps every row the same way (transform). Test rows later go through the very same stations without re-studying.
-
-> ✅ **Check yourself:** Why do we call `fit_transform` on the training set but only `transform` on the test set?
->
-> *Answer:* `fit` learns statistics (medians, means, categories) — that must come from training data only. The test set should be transformed with **those same** learned values, exactly as future production data will be.
-
-> **Key takeaways**
-> - Write preparation as code: transformers learn with `fit` and apply with `transform`.
-> - Impute missing values (median is a safe default); learn the values from training data only.
-> - One-hot encode unordered categories; use ordinal encoding only for naturally ordered ones.
-> - Scale features (standardisation by default) for distance- and gradient-based models.
-> - Chain everything into a **pipeline** with `ColumnTransformer` to avoid leakage and mistakes.
+When we deploy, should we compute a new median from every prediction request? No. Reuse the fitted training preprocessing unless a new version is deliberately trained and validated.

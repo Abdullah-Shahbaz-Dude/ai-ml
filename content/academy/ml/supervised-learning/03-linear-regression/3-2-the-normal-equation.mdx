@@ -4,13 +4,15 @@ description: "A direct formula that computes the best linear-regression paramete
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("The Normal Equation", "Computational Complexity"). Written in our own words. The geometry behind it is in Math for AI → Linear Algebra, topic 8.3.
-
 ## Introduction
+
+Imagine placing a ruler over dots representing recorded prices. Instead of guessing several lines, could we calculate the line that makes the squared errors as small as possible?
+
+![The normal equations solve for the least-squares line directly.](/images/ai-ml/ml-supervised/3-2-the-normal-equation.svg)
 
 For most models, finding the best parameters means a long search. Linear regression with MSE is special: there's a **formula** that gives the answer directly, like solving *2x = 6* by dividing both sides by 2 instead of guessing values of *x*.
 
-That formula is called the **Normal Equation**. This topic explains what it computes, how to use it, and when it's the wrong tool.
+That formula is called the **normal equation** when the columns of X are linearly independent. This topic explains what it computes, how to use it, and when it's the wrong tool.
 
 ### 3.2.1 Closed-Form Solution
 
@@ -33,9 +35,11 @@ You don't need to compute this by hand in practice, but it's worth knowing the i
 - The best line is the one where the errors are **perpendicular** ("orthogonal") to every feature column — no feature could be used to reduce the error any further.
 - Writing that condition as equations and solving them gives the formula above. (It's the same idea as **projecting** y onto the space of possible predictions — see the Math for AI track.)
 
-#### Example 1: Normal Equation by hand
+### Example 3.2.1: Normal Equation by hand
 
 Fit a line $\hat{y} = \theta_0 + \theta_1 x$ to the points (0, 1), (1, 2), (2, 4).
+
+:::question-visual{src="/images/ai-ml/ml-supervised/3-2-the-normal-equation-setup.svg" alt="Three observed points without an answer line."}
 
 **Solution**
 
@@ -73,19 +77,17 @@ from sklearn.linear_model import LinearRegression
 print(LinearRegression().fit(X, y).intercept_, LinearRegression().fit(X, y).coef_)
 ```
 
-scikit-learn's `LinearRegression` doesn't literally invert $\mathbf{X}^\top\mathbf{X}$. It uses a more robust method based on the **pseudo-inverse** (computed with the SVD), which still works when $\mathbf{X}^\top\mathbf{X}$ can't be inverted — for example when one feature is an exact copy of another, or there are more features than examples.
-
-> 🎬 **Animation idea:** a cloud of points with a randomly placed line; a "solve" button makes the line jump straight to the best fit in one move, with the squared-error boxes shrinking to their minimum — contrasted later with gradient descent's many small steps.
+scikit-learn's `LinearRegression` doesn't literally invert $\mathbf{X}^\top\mathbf{X}$. For ordinary dense inputs it calls a least-squares solver (which can use an SVD-based method); sparse inputs use a different solver. A least-squares solution still exists when $\mathbf{X}^\top\mathbf{X}$ can't be inverted — for example when one feature is an exact copy of another, or there are more features than examples.
 
 ### 3.2.2 Computational Cost
 
 The Normal Equation is elegant, but its cost grows quickly with the **number of features** $n$:
 
-- computing the inverse of the $(n+1) \times (n+1)$ matrix $\mathbf{X}^\top\mathbf{X}$ takes roughly $n^{2.4}$ to $n^{3}$ operations;
-- doubling the number of features makes it roughly **5–8 times slower**;
-- the SVD approach used by scikit-learn is about $n^2$ — better, but still painful with hundreds of thousands of features.
+- forming the normal matrix from m rows and n columns costs about O(m n²);
+- solving the dense n × n system typically costs about O(n³);
+- a dense least-squares method based on matrix factorization has cost about O(m n²) when m ≥ n.
 
-On the other hand, it scales **linearly** with the number of **examples** $m$ — twice the examples takes about twice the time — as long as the data fit in memory.
+The matrix-building term scales linearly with the number of examples for fixed feature count; the system-solving term does not. Real time depends on memory, sparsity and solver implementation.
 
 Once trained, **predictions are very fast**: just one dot product per example.
 
@@ -97,16 +99,16 @@ Once trained, **predictions are very fast**: just one dot product per example.
 | learning rate to tune | none | yes |
 | other models (logistic regression, neural nets) | ❌ no closed form | ✅ |
 
-#### Example 2: How does it scale?
+### Example 3.2.2: How does it scale?
 
-Fitting a model with 1,000 features takes 2 seconds with a method that scales like $n^3$. Roughly how long would 4,000 features take? And 2,000 features but 3× as many examples?
+Fitting a model with 1,000 features takes 2 seconds with a method that scales like $n^3$. Roughly how long would 4,000 features take? For comparison, if the matrix-building term is O(m n²), how does that term change with 2,000 features and three times as many examples?
 
 **Solution**
 
 4× the features → 4³ = 64× longer → about **128 seconds**.
-2× features and 3× examples → 2³ × 3 = 24× → about **48 seconds** (the cost grows only linearly with examples).
+For matrix building, 2× the features and 3× the examples gives 2² × 3 = **12×** that term. The original 2-second measurement for a cubic solver cannot be used to infer the total new running time.
 
-#### Example 3: Pick the method
+### Example 3.2.3: Pick the method
 
 Which approach would you choose: (a) 50,000 examples, 20 features; (b) 2 million examples, 200,000 features (text data); (c) a dataset that doesn't fit in memory?
 
@@ -120,8 +122,27 @@ Which approach would you choose: (a) 50,000 examples, 20 features; (b) 2 million
 >
 > *Answer:* So that the bias θ₀ gets multiplied by 1 and appears in the weighted sum. Without it, the line would be forced through the origin.
 
+
+
+### Example 3.2.4: Solve two least-squares parameters
+
+Find a line through (1,2),(2,4),(3,6). Compute slope using centered products.
+
+**Solution**
+
+The line is y = 2x. The intercept is zero.
+
+```python
+xs, ys = [1,2,3],[2,4,6]
+xbar, ybar = sum(xs)/len(xs), sum(ys)/len(ys)
+slope = sum((x-xbar)*(y-ybar) for x,y in zip(xs,ys))/sum((x-xbar)**2 for x in xs)
+intercept = ybar-slope*xbar
+assert (intercept,slope)==(0,2)
+print(intercept,slope)
+```
+
 > **Key takeaways**
 > - The **Normal Equation** $\hat{\boldsymbol{\theta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$ gives the best linear-regression parameters in one step.
 > - Libraries use a more stable pseudo-inverse (SVD) version that also handles redundant features.
-> - Cost grows fast with the number of **features** but only linearly with the number of **examples**; predictions are cheap.
+> - For dense normal equations, forming the matrix costs O(m n²) and solving it typically costs O(n³); predictions require a dot product.
 > - For many features, huge data, or other models, use **gradient descent**.

@@ -4,15 +4,15 @@ description: "Second derivatives, the Hessian matrix, and how curvature relates 
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.7.
-
 ## Introduction
 
-The gradient tells you which way is downhill; it doesn't tell you **how the slope itself changes** — whether you're in a narrow valley, on a flat plateau, or at a saddle. That information is in **second derivatives**, collected in the **Hessian** matrix. Curvature explains why some loss surfaces are hard to optimize and is the basis of Newton's method.
+A bowl, a dome and a saddle can each be flat at one point. The first derivative alone cannot tell them apart there. The second derivatives describe the way a surface curves around that point.
+
+![Three surfaces showing bowl, dome and saddle curvature](/images/ai-ml/math-calculus/10-intro.svg)
 
 ### 3.2.1 Second Derivatives
 
-For $f(x)$, the second derivative $f''(x)$ is the derivative of $f'$. It measures **curvature**:
+For $f(x)$, the second derivative $f''(x)$ is the derivative of $f'$. Its sign describes **concavity** for twice-differentiable functions:
 
 - $f'' > 0$: curving up (like a bowl) — a flat point here is a **minimum**;
 - $f'' < 0$: curving down — a flat point here is a **maximum**;
@@ -42,9 +42,11 @@ $$
 - It is the Jacobian of the gradient.
 - For a quadratic $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top A\mathbf{x} + \mathbf{b}^\top\mathbf{x}$ with symmetric $A$, the Hessian is the constant matrix $A$.
 
-#### Example 1: Compute a Hessian
+### Example 3.2.1: Compute a Hessian
 
 Find the Hessian of $f(x, y) = x^3 + 2xy^2 - y$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/10-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -65,19 +67,19 @@ The eigenvalues of the Hessian are the curvatures along its eigenvector directio
 | indefinite | mixed signs | **saddle point** |
 | semi-definite | some $= 0$ | inconclusive |
 
-A function whose Hessian is positive semi-definite **everywhere** is **convex** — every local minimum is a global minimum (see the Optimization tab).
+A twice continuously differentiable function on an open convex domain whose Hessian is positive semidefinite everywhere is convex — every local minimum is a global minimum (see the Optimization tab).
 
 **In deep learning:**
 
-- High-dimensional losses have far more **saddle points** than bad local minima; noise in SGD helps escape them.
+- High-dimensional losses can have saddle points. Stochastic updates may help escape some saddle regions, but there is no general guarantee for arbitrary nonconvex losses.
 - The **condition number** $\lambda_{\max}/\lambda_{\min}$ of the Hessian measures how stretched the valley is. Large values make gradient descent zig-zag, and motivate momentum and adaptive optimizers.
 - The largest Hessian eigenvalue limits the stable learning rate: roughly $\eta < 2/\lambda_{\max}$.
 
-> 🎬 **Animation idea:** a 3-D surface for $f(x, y) = ax^2 + by^2$ with sliders for $a, b$: both positive gives a bowl, both negative a dome, mixed signs a saddle. The Hessian's eigenvalues are shown next to the surface.
-
-#### Example 2: Classify critical points
+### Example 3.2.2: Classify critical points
 
 Find and classify the critical points of $f(x, y) = x^2 - y^2 + 2x$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/10-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -85,9 +87,11 @@ $\nabla f = [2x + 2,\; -2y] = \mathbf{0}$ gives $(x, y) = (-1, 0)$.
 
 $H = \begin{bmatrix}2 & 0\\0 & -2\end{bmatrix}$ has eigenvalues $2$ and $-2$ (mixed signs) → a **saddle point**: a minimum along $x$, a maximum along $y$.
 
-#### Example 3: A convex quadratic
+### Example 3.2.3: A convex quadratic
 
 Is $f(x, y) = 2x^2 + 2xy + y^2$ convex? Where is its minimum?
+
+:::question-visual{src="/images/ai-ml/math-calculus/10-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -110,4 +114,4 @@ print(torch.linalg.eigvalsh(H))   # mixed signs -> indefinite here
 > **Key takeaways**
 > - The Hessian holds all second partial derivatives; it is symmetric for smooth functions.
 > - At a critical point: positive definite → minimum, negative definite → maximum, mixed → saddle.
-> - Hessian PSD everywhere ⇔ convex; its condition number explains slow, zig-zagging gradient descent.
+> - For twice continuously differentiable functions on an open convex domain, Hessian PSD everywhere ⇔ convex; its condition number explains slow, zig-zagging gradient descent.

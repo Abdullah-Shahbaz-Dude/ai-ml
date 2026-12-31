@@ -2,22 +2,73 @@
 title: "2.3 Input, Output & f-Strings"
 description: "Subtopics: Input & Output, f-Strings and Formatting Output."
 order: 3
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 2 & 7"
 subtopics: ["Input & Output", "f-Strings", "Formatting Output"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 2 & 7. Original notes kept below; rewrite them in your own words.
+## A program can talk to a person
+
+A customer types their name or the number of pages. The program reads the information, calculates something and displays the result.
+
+![Read user input, work with it, then display a result](/images/ai-ml/python-foundations/input-output.svg)
+
+### 2.3.1 Input & Output
+
+Python's input function reads a line of text and returns a string. Even when the user types a number, it initially enters as characters. Convert numeric text using int when appropriate. Invalid text can raise ValueError; we will learn error handling later.
+
+Try this interactive example at your computer:
+
+```text
+name = input("Your name: ")
+print("Hello", name)
+```
+
+For an automatically repeatable example, we use a fixed value instead of requiring keyboard input.
+
+```python
+pages_text = "4"
+pages = int(pages_text)
+assert pages == 4
+print(pages * 2)
+```
 
 ### 2.3.2 f-Strings
 
-F-String is a string literal that allows you to embed variables directly in the string.
+An f-string begins with f before the opening quote. Curly braces allow values or expressions to be placed within the text.
+
+### Example 2.3.1: Format an order
+
+What text appears when the given code is run?
+
+:::question-visual{src="/images/ai-ml/python-foundations/input-output-setup.svg" alt="Given instructions and inputs for this example, with the answer not shown."}
+
+**Solution**
+
+The expressions inside braces are replaced with their values.
 
 ```python
-name = "John"
-age = 30
-print(f"My name is {name} and I am {age} years old.")
+name = "Amina"
+pages = 4
+message = f"{name}: {pages}"
+assert message == "Amina: 4"
+print(message)
 ```
 
-#### F-String
+### 2.3.3 Formatting Output
 
-F-String is a string literal that allows you to embed variables directly in the string.
+After a colon in an f-string format field, specify how the value appears. A format of .2f displays two decimal places for a decimal number. It changes the displayed string, not the original number.
+
+### Example 2.3.2: Print a neat receipt
+
+Display a total of 12.5 rupees with two decimal places.
+
+**Solution**
+
+```python
+total = 12.5
+receipt = f"Total: Rs. {total:.2f}"
+assert receipt == "Total: Rs. 12.50"
+assert total == 12.5
+print(receipt)
+```
+
+Practice: Ask for the number of pages, calculate the price, and print a formatted receipt. Later, add input validation.

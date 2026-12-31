@@ -4,11 +4,12 @@ description: "Adding, scaling and subtracting vectors, linear combinations, and 
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, Ch. 2 introduction (vectors as objects that can be added and scaled).
 
 ## Introduction
 
-Two operations define everything in linear algebra: **adding** vectors and **scaling** them. In this topic we do both by hand and in pictures, then combine them into *linear combinations* — the single most important idea of the whole subject.
+A person walks two steps east, then three north. How do we combine the journeys into one movement? Vector addition joins movements, while scaling changes their lengths and sometimes directions.
+
+![Visual question for 1.2 ](/images/ai-ml/math-linear-core/1-2-concept.svg)
 
 ### 1.2.1 Addition
 
@@ -25,11 +26,12 @@ $$
 
 Properties: $\mathbf{x}+\mathbf{y} = \mathbf{y}+\mathbf{x}$ (commutative) and $(\mathbf{x}+\mathbf{y})+\mathbf{z} = \mathbf{x}+(\mathbf{y}+\mathbf{z})$ (associative).
 
-> 🎬 **Animation idea:** slide arrow $\mathbf{y}$ so its tail sits on the tip of $\mathbf{x}$, then draw the resulting sum and the completed parallelogram.
 
-#### Example 1: Adding vectors
+### Example 1.2.1: Adding vectors
 
 Compute $\mathbf{a} + \mathbf{b}$ for $\mathbf{a} = [2, -1, 4]^\top$ and $\mathbf{b} = [3, 5, -4]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/1-2-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -66,9 +68,11 @@ $$
 
 **Geometric meaning:** $\mathbf{x} - \mathbf{y}$ is the arrow that goes **from the tip of $\mathbf{y}$ to the tip of $\mathbf{x}$**. That is why distances between data points are measured with $\mathbf{x}-\mathbf{y}$.
 
-#### Example 2: Difference of two points
+### Example 1.2.2: Difference of two points
 
 Two cities are at $\mathbf{p} = [4, 1]^\top$ and $\mathbf{q} = [1, 5]^\top$. Which vector takes you from $\mathbf{q}$ to $\mathbf{p}$?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/1-2-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -90,9 +94,11 @@ The numbers $\lambda_i$ are called **weights** or **coefficients**.
 
 This is exactly what a single neuron computes before its activation: a weighted sum of its inputs. It is also how we describe a whole dataset as mixtures of a few "basis patterns" (the idea behind PCA).
 
-#### Example 3: A linear combination
+### Example 1.2.3: A linear combination
 
 Compute $2\mathbf{u} - 3\mathbf{w}$ for $\mathbf{u} = [1, 0, 2]^\top$ and $\mathbf{w} = [0, 1, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/1-2-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -127,7 +133,6 @@ print(u + w)          # addition
 print(2 * u - 3 * w)  # linear combination -> [ 2 -3  1]
 ```
 
-> 🎬 **Animation idea:** two arrows with sliders for $\lambda_1, \lambda_2$; the combination's tip leaves a trail that slowly fills the whole plane — unless the arrows are parallel, in which case it only traces a line.
 
 > **Key takeaways**
 > - Add and scale component by component; vectors must have the same dimension to be added.

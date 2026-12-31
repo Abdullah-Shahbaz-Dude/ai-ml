@@ -353,7 +353,8 @@ export default function AcademyLessonPageLayout({
 }: Props) {
   const { resolvedTheme } = useTheme();
   const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
-  const academicReader = chapter5Academic || isNationalBoardReader(grade, subject, categorySlug);
+  const trackReader = baseHref.startsWith("/ai-ml/");
+  const academicReader = trackReader || chapter5Academic || isNationalBoardReader(grade, subject, categorySlug);
   const genericGuided = academicReader && !chapter5Academic && initialTab !== "exercise" && !!chapterTopics?.some(topic => topic.slug === initialTopicSlug);
   const localChapterNavigation = genericGuided || (chapter5Academic && initialTab !== "exercise" && isChapter5Guided(grade, subject, categorySlug, initialTopicSlug));
   const [selectedChapterSlug, setSelectedChapterSlug] = useState(initialTopicSlug);
@@ -370,7 +371,7 @@ export default function AcademyLessonPageLayout({
   const meta = chapterBundle ? topicsInCategory.find(topic => topic.slug === chapterBundle.slug) : initialMeta;
   const specialChapter5Guided = initialTab !== "exercise" && isChapter5Guided(grade, subject, categorySlug, currentTopicSlug) && splitChapter5Guide(currentTopicSlug, markdown).length > 0;
   const guidedReader = specialChapter5Guided || genericGuided;
-  const identity = { gradeLabel: grade.replace(/\D/g, ""), subject: subjectDisplayName(subject), chapter: titleFromSlug(categorySlug) };
+  const identity = { gradeLabel: grade.replace(/\D/g, ""), subject: subjectDisplayName(subject), chapter: titleFromSlug(categorySlug), trackLabel: trackReader ? gradeLabel : undefined };
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
   const [notesPreviewOpen, setNotesPreviewOpen] = useState(false);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
@@ -572,7 +573,7 @@ export default function AcademyLessonPageLayout({
       if (!guidedReader) cachedAcademyLeftNavOpen = next;
       try {
         if (!guidedReader || window.innerWidth >= 1024) {
-          localStorage.setItem(specialChapter5Guided ? "academy_chapter5_left_nav_open" : genericGuided ? "academy_academic_left_nav_open" : "academy_left_nav_open", String(next));
+          localStorage.setItem(specialChapter5Guided ? "academy_chapter5_left_nav_open" : genericGuided ? (trackReader ? "academy_ai_ml_left_nav_open" : "academy_academic_left_nav_open") : "academy_left_nav_open", String(next));
         }
       } catch {}
       return next;
@@ -619,8 +620,8 @@ export default function AcademyLessonPageLayout({
   useEffect(() => {
     if (!localChapterNavigation) return;
     const title = topicsInCategory.find(topic => topic.slug === currentTopicSlug)?.frontmatter.title;
-    if (title) document.title = `${title} – Class ${grade.replace(/\D/g, "")} ${subjectDisplayName(subject)} | Theory of Intelligence`;
-  }, [localChapterNavigation, currentTopicSlug, topicsInCategory]);
+    if (title) document.title = trackReader ? `${title} – ${subjectDisplayName(subject)} | ${gradeLabel}` : `${title} – Class ${grade.replace(/\D/g, "")} ${subjectDisplayName(subject)} | Theory of Intelligence`;
+  }, [localChapterNavigation, currentTopicSlug, topicsInCategory, trackReader, gradeLabel, grade, subject]);
   const appearanceRef = useRef<HTMLDivElement>(null);
 
   const displayTitle = normalizeExerciseTitle(
@@ -1070,7 +1071,7 @@ export default function AcademyLessonPageLayout({
       if (savedCompleted) {
         setCompletedMap(JSON.parse(savedCompleted));
       }
-      const savedNav = localStorage.getItem(specialChapter5Guided ? "academy_chapter5_left_nav_open" : genericGuided ? "academy_academic_left_nav_open" : "academy_left_nav_open");
+      const savedNav = localStorage.getItem(specialChapter5Guided ? "academy_chapter5_left_nav_open" : genericGuided ? (trackReader ? "academy_ai_ml_left_nav_open" : "academy_academic_left_nav_open") : "academy_left_nav_open");
       if (guidedReader) {
         setLeftNavOpen(window.innerWidth >= 1024 && savedNav !== "false");
       } else if (savedNav !== null) {
@@ -2197,13 +2198,14 @@ export default function AcademyLessonPageLayout({
         >
           <div
             data-chapter5-mode={guidedReader ? activeTab : undefined}
+            data-track-reader={trackReader || undefined}
             style={{ fontFamily: 'var(--font-cosmo), "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
-            className={`${genericGuided && activeTab === "unified" && !hasRightSplitPane && !zenMode ? readingStyles.centeredGenericLesson : ""} mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16  ${compactChapterOutline ? (genericGuided ? "min-w-0 lg:flex-1 lg:px-4 xl:px-6 2xl:px-8" : "min-w-0 xl:flex-1") : ""} ${guidedReader && activeTab === "lecture" ? readingStyles.videoDashboardContent : ""}`}
+            className={`${genericGuided && activeTab === "unified" && !hasRightSplitPane && !zenMode ? readingStyles.centeredGenericLesson : ""} ${trackReader && genericGuided && activeTab === "unified" && !hasRightSplitPane && !zenMode ? readingStyles.trackGuidedReading : ""} mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16  ${compactChapterOutline ? (genericGuided ? "min-w-0 lg:flex-1 lg:px-4 xl:px-6 2xl:px-8" : "min-w-0 xl:flex-1") : ""} ${guidedReader && activeTab === "lecture" ? readingStyles.videoDashboardContent : ""}`}
           >
             {/* ARTICLE HEADER */}
             {!(guidedReader && (activeTab === "unified" || activeTab === "exercise" || activeTab === "lecture")) ? <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-4 mb-6">
               <div className="flex items-center gap-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2780e3] dark:text-[#6ea8fe]">
-                <span>{subjectDisplayName(subject)} • Class {gradeLabel.toUpperCase()}</span>
+                <span>{subjectDisplayName(subject)} • {trackReader ? gradeLabel : `Class ${gradeLabel.toUpperCase()}`}</span>
               </div>
 
               <h1 className="text-[2rem] font-normal text-[#373a3c] dark:text-[#f8f9fa] leading-[1.2] tracking-normal m-0">

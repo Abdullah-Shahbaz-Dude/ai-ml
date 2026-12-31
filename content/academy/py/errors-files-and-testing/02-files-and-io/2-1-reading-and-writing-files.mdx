@@ -2,6 +2,68 @@
 title: "2.1 Reading & Writing Files"
 description: "Subtopics: Opening Files, Reading and Writing & Appending."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 10"
+reference: "https://docs.python.org/3/tutorial/inputoutput.html"
 subtopics: ["Opening Files", "Reading", "Writing & Appending"]
 ---
+
+Will your shopping list still exist when Python closes?
+
+![list.txt — rice — write w — append a — milk — read after restart](/images/ai-ml/python-errors-files/2-1-concept.svg)
+
+### 2.1.1 Opening Files
+
+Variables normally disappear when a process ends. A file stores bytes for later use. Open a file with a path, mode, and text encoding. Mode r reads an existing file, w starts a new version by truncating existing content, and a appends at the end. Prefer UTF-8 for text.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "list.txt"
+    with open(path, "w", encoding="utf-8") as file:
+        file.write("rice\n")
+    assert path.exists()
+```
+
+### 2.1.2 Reading
+
+The read method returns the remaining text. Iterating over an open file reads lines one at a time, useful for large files. A line usually includes a newline character. Remove only the newline if spaces are significant.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "list.txt"
+    path.write_text("rice\nmilk\n", encoding="utf-8")
+    with path.open(encoding="utf-8") as file:
+        items = [line.rstrip("\n") for line in file]
+    assert items == ["rice", "milk"]
+```
+
+### 2.1.3 Writing & Appending
+
+Write mode replaces existing contents. Append mode retains the previous contents and adds new text. Neither inserts a newline automatically. Using with closes the file when the block finishes.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "list.txt"
+    with path.open("w", encoding="utf-8") as file:
+        file.write("rice\n")
+    with path.open("a", encoding="utf-8") as file:
+        file.write("milk\n")
+    assert path.read_text(encoding="utf-8") == "rice\nmilk\n"
+```
+
+### Example 2.1.1
+
+Your list already contains rice. Which mode adds milk without removing rice?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/2-1-setup.svg" alt="list.txt — rice"}
+
+**Solution**
+
+Use a to append. Mode w would truncate existing contents.

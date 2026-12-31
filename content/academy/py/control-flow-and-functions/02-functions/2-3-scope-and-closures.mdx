@@ -2,6 +2,96 @@
 title: "2.3 Scope & Closures"
 description: "Subtopics: The LEGB Rule, global & nonlocal and Closures."
 order: 3
-reference: "Lutz, Learning Python (5th ed.), Ch. 17"
+reference: "Python 3 documentation"
 subtopics: ["The LEGB Rule", "global & nonlocal", "Closures"]
 ---
+
+## Start with a question
+
+A shop has a general discount, but a cashier can use a special discount for a particular sale. Which discount does a function read, and how can it remember its own count?
+
+![2.3 visual explanation](/images/ai-ml/python-control-flow/2-3-concept.svg)
+
+### 2.3.1 The LEGB Rule
+
+Python looks for a name in Local, Enclosing function, Global module, and Built-in scopes. This describes ordinary function name lookup; class bodies have special rules. Assignment inside a function normally creates a local name. Reading a local name before assigning it can cause UnboundLocalError even if a global with that name exists. Prefer explicit parameters for dependencies.
+
+```python
+discount = 5
+def outer():
+    discount = 10
+    def inner():
+        return discount
+    return inner()
+
+assert outer() == 10
+assert discount == 5
+```
+
+### 2.3.2 global & nonlocal
+
+global means assignment targets a name in the current module. nonlocal means assignment targets a name already bound in the closest enclosing function scope. They affect binding, not ordinary reading. They are useful for controlled state, but many functions are easier to test when inputs and returned values are explicit.
+
+```python
+visits = 0
+def visit():
+    global visits
+    visits += 1
+
+def outer():
+    count = 0
+    def increment():
+        nonlocal count
+        count += 1
+        return count
+    return increment()
+
+visit()
+assert visits == 1 and outer() == 1
+```
+
+### 2.3.3 Closures
+
+A closure is a function that carries references to variables from its enclosing function scope, even after that outer call returns. Each call to an outer factory can create independent state. Closures capture bindings, not frozen snapshots: functions created in a loop can all see its final loop value. A default argument can bind the current value when appropriate.
+
+```python
+def make_counter():
+    count = 0
+    def tick():
+        nonlocal count
+        count += 1
+        return count
+    return tick
+
+a = make_counter()
+b = make_counter()
+assert (a(), a(), b()) == (1, 2, 1)
+```
+
+### Example 2.3.1: Apply what you learned
+
+Alice and Bilal each need an independent ticket counter starting at zero. Alice takes two tickets, then Bilal takes one. What are the ticket numbers?
+
+:::question-visual{src="/images/ai-ml/python-control-flow/2-3-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Each call of make_counter creates its own enclosed count. The returned closures update separate bindings. Alice receives 1 and 2; Bilal receives 1.
+
+```python
+def make_counter():
+    count = 0
+    def take():
+        nonlocal count
+        count += 1
+        return count
+    return take
+
+alice = make_counter()
+bilal = make_counter()
+assert [alice(), alice(), bilal()] == [1, 2, 1]
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

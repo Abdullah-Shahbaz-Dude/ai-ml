@@ -2,6 +2,61 @@
 title: "3.2 pytest"
 description: "Subtopics: Writing Tests, Fixtures and Parametrize."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 11"
+reference: "https://docs.pytest.org/en/stable/"
 subtopics: ["Writing Tests", "Fixtures", "Parametrize"]
 ---
+
+How can you check several inputs using one test function?
+
+![0 pages — 2 pages — 5 pages — one test — expected values — individual results](/images/ai-ml/python-errors-files/3-2-concept.svg)
+
+### 3.2.1 Writing Tests
+
+pytest is a third-party test runner. In a project environment install pytest, save tests in test_*.py, and run python -m pytest. A test function can use a plain assert; pytest reports useful differences on failure. Here is the same assertion logic as a runnable standard-library demonstration.
+
+```python
+def price(pages):
+    return 20 + 2 * pages
+
+def test_price():
+    assert price(2) == 24
+
+test_price()
+```
+
+### 3.2.2 Fixtures
+
+Fixtures prepare reusable test resources. Decorate a function with @pytest.fixture, then request it by name in the test's arguments. Fixtures can return data or yield a resource and clean up afterward. The built-in tmp_path fixture gives a test a temporary directory. This standard-library lab demonstrates similarly isolated setup and cleanup.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    note = Path(folder) / "note.txt"
+    note.write_text("hello", encoding="utf-8")
+    assert note.read_text(encoding="utf-8") == "hello"
+assert not note.exists()
+```
+
+### 3.2.3 Parametrize
+
+Parametrization runs a function separately for each input and expected result. In pytest add @pytest.mark.parametrize("pages,expected", [(0,20),(2,24),(5,30)]) above test_price(pages, expected), which asserts price(pages) == expected. Each row receives a separate result. The equivalent standard-library loop demonstrates the test expectations.
+
+```python
+def price(pages):
+    return 20 + 2 * pages
+
+for pages, expected in [(0, 20), (2, 24), (5, 30)]:
+    assert price(pages) == expected
+```
+
+### Example 3.2.1
+
+A test accepts 0, 2 or 5 pages. Why parametrize?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/3-2-setup.svg" alt="0 pages — 2 pages"}
+
+**Solution**
+
+One definition checks three separate cases. Expected prices are 20, 24 and 30. pytest reports each case separately.

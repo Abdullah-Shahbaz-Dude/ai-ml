@@ -2,62 +2,65 @@
 title: "3.3 asyncio"
 description: "Subtopics: async & await, Tasks & gather and Async I/O."
 order: 3
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 21"
 subtopics: ["async & await", "Tasks & gather", "Async I/O"]
 ---
 
-> **Book reference:** Ramalho, *Fluent Python* (2nd ed.), Ch. 21. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+Two classroom timers count down independently. Can one coordinator wait for both without blocking while each timer is running?
+
+![Visual question: Timer A, Timer B, done?](/images/ai-ml/python-oop-advanced/advanced-python-3-3-asyncio.svg)
 
 ### 3.3.1 async & await
 
-Ordinary Python waits for each slow call to finish before it starts the next one. That is fine for CPU work. It wastes time when the program is mostly **waiting** — network responses, disk, timers.
+`async def` defines a coroutine function. Calling it returns a coroutine object; `await` allows it to suspend until another awaitable completes. `asyncio.run` runs a top-level coroutine from a synchronous script. An event loop coordinates progress; `await` does not make blocking functions asynchronous.
 
-`asyncio` lets one thread pause a task at an `await` and run another task that is ready. This is **cooperative concurrency**, not multiple CPU cores.
+### 3.3.2 Tasks & gather
 
-#### Coroutines
+`asyncio.create_task` schedules a coroutine to run concurrently with other tasks on the event loop. `asyncio.gather` waits for multiple awaitables and returns their successful results in input order, not completion order. Handle exceptions and cancellation intentionally. A task group is another structured option on recent Python releases.
 
-A function defined with `async def` is a **coroutine function**. Calling it does not run the body; it returns a coroutine object. Something must **await** it, usually the event loop.
+### 3.3.3 Async I/O
+
+Asynchronous I/O is useful when many tasks spend time waiting on libraries that cooperate with the event loop. A blocking `time.sleep` inside an async function would stop the loop from advancing other tasks; use `await asyncio.sleep` to simulate nonblocking waiting. For real CPU-heavy work, consider an appropriate executor rather than blocking an event loop.
+
+### Example 1: Predict the result
+
+Timer B finishes first. Does gather return B before A?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-3-3-asyncio-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. `gather(a, b)` returns results in the order of its arguments, even when tasks complete in another order.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
 
 ```python
 import asyncio
 
-async def fetch_title(url: str) -> str:
-    await asyncio.sleep(0.2)  # stand-in for a network call
-    return url.rsplit("/", 1)[-1]
+async def timer(name, delay):
+    await asyncio.sleep(delay)
+    return name
 
-async def main() -> None:
-    titles = await asyncio.gather(
-        fetch_title("https://example.com/a"),
-        fetch_title("https://example.com/b"),
-        fetch_title("https://example.com/c"),
-    )
-    print(titles)
+async def main():
+    a = asyncio.create_task(timer("A", 0.02))
+    b = asyncio.create_task(timer("B", 0.01))
+    result = await asyncio.gather(a, b)
+    assert result == ["A", "B"]
 
 asyncio.run(main())
 ```
 
-`asyncio.gather` starts the three fetches together. Total wait is about 0.2 s, not 0.6 s.
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-#### Rules of thumb
+### Example 3: Apply the idea
 
-- Use `await` only inside `async def`.
-- Do not call blocking functions (`time.sleep`, ordinary `requests.get`) inside a coroutine. They freeze the whole loop. Use `asyncio.sleep` and async HTTP clients instead.
-- CPU-heavy work (big loops, image processing) does not get faster with `async`. Use processes or a thread pool for that.
+What if `timer('B',...)` finishes after A instead?
 
-#### Tasks
+**Solution**
 
-`asyncio.create_task` schedules a coroutine to run in the background of the current loop:
-
-```python
-async def main() -> None:
-    task = asyncio.create_task(fetch_title("https://example.com/x"))
-    print("started")
-    title = await task
-    print(title)
-```
-
-Await the task before the program ends, or the work may be cancelled.
-
-#### When to stay synchronous
-
-If you write a script that calls one API once, a normal function is clearer. Reach for async when you have **many** independent I/O waits — scraping many URLs, talking to several services, or a network server that must stay responsive.
+The gather output order remains ['A','B']. Completion order does not determine output order.

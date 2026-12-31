@@ -4,11 +4,12 @@ description: "Affine subspaces as shifted subspaces, parametric lines and planes
 order: 4
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.8.
 
 ## Introduction
 
-Subspaces must pass through the origin, but most lines and planes in real life don't. **Affine spaces** are subspaces shifted away from the origin, and **affine maps** are linear maps followed by a shift. A neural-network layer before its activation, $W\mathbf{x} + \mathbf{b}$, is an affine map — so this is the last piece needed to read a network as linear algebra.
+A delivery road might not pass through the town center. It still has a direction, but it begins at a shifted location. Affine spaces use a starting point plus directions; affine maps add a shift after a linear transformation.
+
+![Visual question for 5.4 ](/images/ai-ml/math-linear-core/5-4-concept.svg)
 
 ### 5.4.1 Affine Subspaces
 
@@ -35,9 +36,11 @@ $$
 
 A hyperplane in $\mathbb{R}^n$ can also be written with a single equation $\mathbf{w}^\top\mathbf{x} = c$ — the form used for **decision boundaries** of linear classifiers and SVMs.
 
-#### Example 1: A line through two points
+### Example 5.4.1: A line through two points
 
 Write the line through $\mathbf{p} = [1, 2, 0]^\top$ and $\mathbf{q} = [3, 1, 4]^\top$ in parametric form.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-4-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -49,9 +52,11 @@ $$
 
 $\lambda = 0$ gives $\mathbf{p}$, $\lambda = 1$ gives $\mathbf{q}$, and $\lambda = 0.5$ gives the midpoint $[2, 1.5, 2]^\top$.
 
-#### Example 2: From equation to parametric form
+### Example 5.4.2: From equation to parametric form
 
 Write the plane $x + 2y - z = 4$ in $\mathbb{R}^3$ in parametric form.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-4-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -86,11 +91,12 @@ $$
 
 This is how graphics engines and the "add a column of ones for the bias" trick in linear regression work.
 
-> 🎬 **Animation idea:** a grid transformed by $W\mathbf{x}$ (origin fixed), then a slider adds $\mathbf{b}$ and the whole grid slides. A second panel applies ReLU afterwards and shows the grid fold.
 
-#### Example 3: Apply an affine map
+### Example 5.4.3: Apply an affine map
 
 Compute $\phi(\mathbf{x}) = W\mathbf{x} + \mathbf{b}$ for $W = \begin{bmatrix}1 & 2\\0 & -1\end{bmatrix}$, $\mathbf{b} = [1, 3]^\top$, $\mathbf{x} = [2, 1]^\top$. Is $\phi(\mathbf{0}) = \mathbf{0}$?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-4-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

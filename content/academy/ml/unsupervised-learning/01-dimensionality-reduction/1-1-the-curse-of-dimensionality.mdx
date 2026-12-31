@@ -4,11 +4,13 @@ description: "Why spaces with many features behave strangely — data become spa
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("The Curse of Dimensionality"). Written in our own words.
-
 ## Introduction
 
-Many real datasets have **lots of features**: a 28 × 28 image has 784, a customer profile might have 500, a gene-expression sample 20,000. Each feature is a **dimension**. We're used to thinking in 2 or 3 dimensions, but high-dimensional spaces behave in ways that defy intuition — and these surprises cause real problems for ML. Together they're called the **curse of dimensionality**.
+![Four intervals per feature form 4, 16 and 64 cells in one, two and three dimensions.](/images/ai-ml/ml-unsupervised/dim-grid.svg)
+
+Imagine making a catalogue with four price ranges, then adding four colour groups. The number of possible combinations is no longer just four: each extra feature multiplies the number of cases you need to see. The diagram illustrates why adding features can make learning harder.
+
+Many real datasets have **lots of features**: a 28 × 28 image has 784, a customer profile might have 500, a gene-expression sample 20,000. Each feature is a **dimension**. We are familiar with two- or three-dimensional spaces, but high-dimensional spaces can behave differently — and these surprises cause real problems for ML. Together they're called the **curse of dimensionality**.
 
 The good news: the next topics show how to **reduce the number of dimensions** while keeping most of the information, which speeds up training, helps visualisation, and sometimes improves accuracy.
 
@@ -24,9 +26,9 @@ Imagine sampling points to "cover" a space with a grid of spacing 0.1:
 | 2 | 100 |
 | 3 | 1,000 |
 | 10 | 10,000,000,000 |
-| 100 | 10¹⁰⁰ (more than atoms in the universe) |
+| 100 | 10¹⁰⁰ |
 
-The number of examples needed to fill the space **grows exponentially** with the number of dimensions. With any realistic dataset, a high-dimensional space is **almost entirely empty**.
+The number of examples needed to fill the space **grows exponentially** with the number of dimensions. With any realistic dataset, a high-dimensional space is **almost entirely unrepresented at this grid resolution**.
 
 **2. Everything is far from everything.**
 
@@ -34,17 +36,17 @@ Pick two random points in a unit square: their average distance is about 0.52. I
 
 **3. Distances become similar.**
 
-In high dimensions, the distance to a point's **nearest** neighbour is often barely smaller than the distance to its **farthest** neighbour. When all distances look alike, "closest" stops meaning "most similar" — bad news for k-NN, clustering and anything distance-based.
+In high dimensions, for broadly distributed independent features, the distance to a point's **nearest** neighbour can be only slightly smaller than the distance to its **farthest** neighbour, depending on the dataset. When all distances look alike, "closest" stops meaning "most similar" — bad news for k-NN, clustering and anything distance-based.
 
 **4. Most of the volume is near the edges.**
 
 In a 2-D unit square, only about 0.4% of random points lie within 0.001 of an edge. In a 10,000-dimensional hypercube, that's **more than 99.999999%** — almost every point is "extreme" in at least one dimension.
 
-> 🎬 **Animation idea:** a dimension slider from 1 to 100. A histogram of pairwise distances between 500 random points starts wide and spreads out, then, as dimensions grow, slides to the right and squeezes into a narrow spike — all distances becoming nearly equal.
-
-#### Example 1: Data needed
+### Example 1.1.1: Data needed
 
 You want about 10 training examples per "cell", where each feature is split into 5 ranges. How many examples would you need for 2 features? For 10 features?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/dim-grid-setup.svg" alt="Each feature has five ranges with ten examples per cell; calculate two-dimensional and ten-dimensional requirements."}
 
 **Solution**
 
@@ -55,7 +57,7 @@ You want about 10 training examples per "cell", where each feature is split into
 
 Because the training data are spread so thinly:
 
-- **new examples are likely far from any training example**, so predictions rely on much bigger extrapolations;
+- **new examples can be far from training examples**, making local evidence less useful;
 - models **overfit more easily** — with many features, it's easy to find coincidental patterns;
 - distance-based methods (k-NN, k-means, RBF kernels) degrade;
 - training gets **slower** and needs more memory.
@@ -73,21 +75,25 @@ There's a trade-off: reducing dimensions **loses some information**, so it can a
 
 Luckily, real data usually aren't spread evenly across all dimensions. Images of digits, for example, occupy a tiny, structured region of the 784-dimensional space — most random pixel combinations look like noise, not digits. The next topics show two ways to exploit this structure: **projection** and **manifold learning**.
 
-#### Example 2: Is reduction worth it?
+### Example 1.1.2: Is reduction worth it?
 
 A k-NN classifier on 3,000 features takes 20 minutes per prediction batch and gets 82% accuracy. After PCA to 100 features, it takes 40 seconds and gets 84%. What happened?
 
 **Solution**
 
-Dimensionality reduction made it **30× faster** and slightly **more accurate**: many of the 3,000 features were noise or redundant, which hurt distance comparisons. Removing them helped both speed and quality.
+Dimensionality reduction made it **30× faster** and slightly **more accurate**: this result suggests the original features may have been noisy or redundant, although a separate analysis is needed to establish why. Removing them helped both speed and quality.
 
-#### Example 3: Spot the curse
+### Example 1.1.3: Spot the curse
 
 A clustering algorithm on a dataset with 5,000 features puts almost every point in its own small cluster or all in one big cluster, whatever settings you try. What might be wrong?
 
 **Solution**
 
-With 5,000 dimensions, distances between points are probably all very similar, so the algorithm can't tell "close" from "far". Reduce dimensions first (e.g. PCA), or select the most relevant features, then cluster.
+With 5,000 dimensions, distances between points may be very similar, so the algorithm can't tell "close" from "far". Reduce dimensions first (e.g. PCA), or select the most relevant features, then cluster.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment where those packages are installed. Compare the reported results with the concepts above rather than assuming every stochastic result will match exactly.
 
 ```python
 import numpy as np
@@ -105,8 +111,20 @@ for d in (2, 10, 100, 1000):
 >
 > *Answer:* Each irrelevant feature adds random differences to every distance. With many of them, these random parts dominate, so the "nearest" neighbours are no longer the truly similar examples.
 
+## Try it with Python
+
+For four equal bins, each feature multiplies the number of cells by four. The last column is root-mean-square distance for independent uniform coordinates.
+
+```python
+from math import sqrt
+for d in (1, 2, 3, 10):
+    cells = 4 ** d
+    print(d, cells, round(sqrt(d / 6), 3))
+assert 4 ** 3 == 64
+```
+
 > **Key takeaways**
-> - High-dimensional spaces are **mostly empty**, points are **far apart**, and distances become **similar**.
+> - High-dimensional spaces are often sparsely sampled, distances grow, and relative distances can become similar.
 > - Data needed to cover the space grows **exponentially** with dimensions → sparse data, more overfitting, weaker distance-based methods.
 > - **Dimensionality reduction** speeds up training, helps visualisation and compression, and sometimes improves accuracy — at the cost of some information.
 > - Real data usually lie in a much smaller, structured region of the space, which reduction methods exploit.

@@ -4,20 +4,11 @@ description: "Build a decision tree classifier on the iris dataset, draw it, and
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("Training and Visualizing a Decision Tree"). Written in our own words.
-
 ## Introduction
 
-Think of the game **"20 Questions"**: one person thinks of an animal, and the other asks yes/no questions — *"Does it live in water?"*, *"Is it bigger than a cat?"* — narrowing down the answer with each question.
+![Two-question tree predicts iris classes, with class counts.](/images/ai-ml/ml-classic/2-1-concept.svg)
 
-A **decision tree** is a model that plays this game with data. It learns a sequence of yes/no questions about the features — *"Is the petal length ≤ 2.45 cm?"* — that leads to a prediction.
-
-Decision trees are:
-
-- **easy to understand** — you can draw the model and follow it with your finger;
-- **versatile** — they handle classification, regression and multi-output tasks;
-- **low-maintenance** — no feature scaling needed;
-- the building block of **random forests** and **gradient boosting**, some of the most powerful algorithms for tabular data (Chapter 03).
+Suppose you sort objects by asking simple yes/no questions. Each answer narrows the possibilities until you make a choice. A decision tree learns those questions and thresholds from measurements and labels.
 
 ### 2.1.1 Building a Tree
 
@@ -35,7 +26,7 @@ tree_clf = DecisionTreeClassifier(max_depth=2, random_state=42)
 tree_clf.fit(X_iris, y_iris)
 ```
 
-`max_depth=2` limits the tree to **two levels of questions**, so it stays small enough to read. (Without limits, a tree keeps asking questions until it fits the training data perfectly — usually overfitting, see topic 2.4.)
+`max_depth=2` limits the tree to **two levels of questions**, so it stays small enough to read. (Without limits, a tree may grow until leaves are pure or no further valid split is possible — usually overfitting, see topic 2.4.)
 
 Notice what we **didn't** do: no scaling, no centring. Trees ask "is this feature above or below a threshold?", which isn't affected by the feature's scale.
 
@@ -49,7 +40,7 @@ from sklearn.tree import plot_tree, export_text
 
 plt.figure(figsize=(8, 5))
 plot_tree(tree_clf, feature_names=["petal length", "petal width"],
-          class_names=iris.target_names, filled=True, rounded=True)
+          class_names=list(iris.target_names), filled=True, rounded=True)
 plt.show()
 print(export_text(tree_clf, feature_names=["petal length", "petal width"]))   # text version
 ```
@@ -79,7 +70,7 @@ Every box is a **node**. What the numbers mean:
 |---|---|
 | the question (e.g. *petal length ≤ 2.45*) | the test this node applies; "yes" goes left, "no" goes right |
 | **samples** | how many training examples reach this node |
-| **value** | how many of those belong to each class (setosa, versicolor, virginica) |
+| **value** | class counts or proportions depending on the display/version; here we use counts |
 | **gini** | the node's **impurity**: 0 = all one class ("pure"); higher = more mixed (topic 2.2) |
 | **class** | the majority class — the prediction if a new example ends here |
 
@@ -90,17 +81,17 @@ Vocabulary:
 - **leaf nodes** — nodes with no children; they give the final prediction;
 - **depth** — how many questions down from the root.
 
-> 🎬 **Animation idea:** a new flower drops into the root of the tree and slides left or right at each question, its petal measurements shown alongside; it lands in a leaf, which lights up with the predicted species.
-
-#### Example 1: Read the root node
+### Example 2.1.1: Read the root node
 
 At the root, value = [50, 50, 50]. What does that mean, and why does the left child have gini = 0?
+
+:::question-visual{src="/images/ai-ml/ml-classic/2-1-example-setup.svg" alt="Root contains 50 flowers of each class."}
 
 **Solution**
 
 All 150 training flowers start at the root: **50 of each species**. The question "petal length ≤ 2.45" sends exactly the 50 setosa flowers left — so the left node contains **only one class**, which is perfectly "pure": gini = **0**.
 
-#### Example 2: Follow a path
+### Example 2.1.2: Follow a path
 
 Using the tree above, predict the species of a flower with petal length 5.0 cm and petal width 1.5 cm.
 
@@ -108,13 +99,13 @@ Using the tree above, predict the species of a flower with petal length 5.0 cm a
 
 Root: is 5.0 ≤ 2.45? **No** → go right. Next: is 1.5 ≤ 1.75? **Yes** → go left. That leaf predicts **versicolor**.
 
-#### Example 3: How sure is a leaf?
+### Example 2.1.3: How sure is a leaf?
 
 The bottom-left leaf has value = [0, 49, 5]. What fraction of its training flowers were versicolor? What does that suggest about predictions landing there?
 
 **Solution**
 
-49 / 54 ≈ **91%** versicolor (and 5 / 54 ≈ 9% virginica). Predictions in this leaf are usually right, but about 1 in 11 training flowers there was actually virginica — the region is a bit mixed.
+49 / 54 ≈ **91%** versicolor (and 5 / 54 ≈ 9% virginica). On this training sample, the leaf's majority predictions are often right; held-out observations need not match that rate, but about 1 in 11 training flowers there was actually virginica — the region is a bit mixed.
 
 #### Why trees are called "white box" models
 
@@ -127,6 +118,20 @@ By contrast, random forests and neural networks are often called **black boxes**
 > ✅ **Check yourself:** Why don't decision trees need feature scaling?
 >
 > *Answer:* Each question only compares **one feature with a threshold** ("is x ≤ 2.45?"). Multiplying a feature by 1,000 would simply multiply the threshold by 1,000 too — the tree's decisions stay the same.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+def classify(length,width):
+    if length<=2.45:
+        return "setosa"
+    return "versicolor" if width<=1.75 else "virginica"
+assert classify(5.,1.5)=="versicolor"
+assert classify(1.8,.5)=="setosa"
+print(classify(5.,1.5))
+```
 
 > **Key takeaways**
 > - A decision tree predicts by asking a sequence of **yes/no questions** about features.

@@ -4,9 +4,11 @@ description: "Three popular alternatives to Gaussian mixtures for spotting anoma
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Other Algorithms for Anomaly and Novelty Detection"). Written in our own words.
-
 ## Introduction
+
+![Random cuts, local density relative to neighbours, and a boundary highlight different outlier concepts.](/images/ai-ml/ml-unsupervised/anomaly-methods.svg)
+
+An isolated dot may be easy to separate from other observations, unusually sparse compared with its local neighbours, or outside the learned normal region. Different detectors formalize these different kinds of evidence.
 
 Gaussian mixtures detect anomalies well when the normal data form elliptical clusters. Real data are often messier: high-dimensional, oddly shaped, with clusters of different densities. scikit-learn offers several other detectors, each built on a different intuition of what makes a point "anomalous":
 
@@ -18,13 +20,13 @@ Gaussian mixtures detect anomalies well when the normal data form elliptical clu
 | (also) **Elliptic Envelope / Fast-MCD** | fit one robust Gaussian; points far from it are outliers |
 | (also) **PCA reconstruction error** | anomalies are badly reconstructed (topic 3.3) |
 
-All of them follow a similar API: `fit`, then `predict` (returns **+1 for normal, −1 for anomaly**) and a score method (`decision_function` or `score_samples`).
+Most estimators use `fit`, then `predict` with +1 for inlier and −1 for outlier. Default LOF instead uses `fit_predict`; for unseen-data inference choose `novelty=True` and apply its novelty methods only to new observations.
 
 ### 3.4.1 Isolation Forest
 
 **Isolation Forest** is fast, scales well and works nicely in high dimensions — often a great first choice.
 
-The idea: build many **random trees**, where each split picks a **random feature** and a **random threshold**. Keep splitting until every point is alone in its own leaf.
+The idea: build many **random trees**, where each split picks a **random feature** and a **random threshold**. Keep splitting until isolation, a depth limit or a terminal node is reached.
 
 - A **normal** point sits among many similar points, so it takes **many** random cuts to separate it from them.
 - An **anomaly** is far from the others, so a few random cuts **isolate** it quickly.
@@ -38,15 +40,15 @@ So the **average depth** at which a point gets isolated (over many trees) is its
 
 Key hyperparameters: `n_estimators` (number of trees), `max_samples` (how many points each tree uses), and `contamination` (the expected fraction of anomalies, used to set the threshold).
 
-> 🎬 **Animation idea:** a cloud of points with one far-away point. Random vertical and horizontal lines are drawn one at a time; the lonely point ends up in its own box after two cuts, while a point in the middle of the cloud needs many more. A counter shows each point's number of cuts.
+### Example 3.4.1: Path lengths
 
-#### Example 1: Path lengths
+Averaged over many trees, point A is isolated after 3.1 splits, point B after 9.8 splits, and the typical point after about 9 splits. Which is the stronger anomaly candidate?
 
-Averaged over many trees, point A is isolated after 3.1 splits, point B after 9.8 splits, and the typical point after about 9 splits. Which looks anomalous?
+:::question-visual{src="/images/ai-ml/ml-unsupervised/isolation-path-setup.svg" alt="Given average split counts for A, B and typical points; no anomaly label."}
 
 **Solution**
 
-**Point A** — it's isolated far faster than normal points, which means it lies away from the bulk of the data. B behaves like a normal point.
+**Point A** is the stronger candidate because it is isolated much faster than the typical points. B has a depth similar to typical points; these are indications, not ground-truth labels.
 
 ### 3.4.2 Local Outlier Factor
 
@@ -59,22 +61,22 @@ The "local" part is the key advantage: LOF handles datasets with clusters of **d
 
 LOF is mainly for **outlier detection** on a fixed dataset; set `novelty=True` to use it on new data.
 
-#### Example 2: LOF scores
+### Example 3.4.2: LOF scores
 
 Point A's local density is 0.2 while its neighbours' average density is 0.25. Point B's local density is 0.02 while its neighbours' is 0.30. Roughly what are their LOF scores, and which is an outlier?
 
 **Solution**
 
-LOF ≈ neighbours' density ÷ own density: A ≈ 0.25 / 0.2 = **1.25** (roughly normal); B ≈ 0.30 / 0.02 = **15** → **B is an outlier**: it sits in a far emptier spot than its neighbours.
+Using local reachability density, LOF is the mean of neighbours' density divided by the point's own density: A ≈ 0.25 / 0.2 = **1.25** (comparatively similar); B ≈ 0.30 / 0.02 = **15** → **B is a strong anomaly candidate**: it sits in a far emptier spot than its neighbours.
 
 ### 3.4.3 One-Class SVM
 
-The **One-Class SVM** learns a boundary that encloses **most of the normal data**, using a kernel (typically RBF) so the boundary can be curved. Anything outside the boundary is flagged.
+The **One-Class SVM** learns a boundary that encloses **most of the normal data**, using a kernel (typically RBF) so the boundary can be curved. Points outside the learned decision boundary are flagged by the fitted rule.
 
 Conceptually, it separates the data from the origin in a high-dimensional kernel space, with as large a margin as possible (SVM ideas from the Classic Algorithms tab).
 
 - Good for **novelty detection** when the training data are clean.
-- Key hyperparameters: `nu` (an upper bound on the fraction of training points treated as outliers) and `gamma` (how tight and wiggly the boundary is).
+- Key hyperparameters: `nu` (an upper bound on the fraction of training errors and lower bound on support-vector fraction) and `gamma` (how tight and wiggly the boundary is).
 - Like other kernel SVMs, it **doesn't scale** well to very large datasets; `SGDOneClassSVM` is a faster linear alternative.
 
 ### 3.4.4 Choosing a Detector
@@ -89,13 +91,17 @@ Conceptually, it separates the data from the origin in a high-dimensional kernel
 
 In practice, try two or three and compare them on any labelled anomalies you have (precision@k, recall at an acceptable alert rate).
 
-#### Example 3: Pick a detector
+### Example 3.4.3: Pick a detector
 
 (a) Network logs: 50 million rows, 80 features. (b) City sensor readings where dense downtown areas and sparse suburbs are both normal. (c) 5,000 images of perfect products, to flag new defective ones. Which detector would you try first for each?
 
 **Solution**
 
 (a) **Isolation Forest** — fast and scalable. (b) **LOF** — handles different local densities. (c) **One-Class SVM** (novelty detection on clean data), with Isolation Forest as an alternative.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -126,8 +132,20 @@ for name, det in detectors.items():
 >
 > *Answer:* Random cuts are more likely to fall in the **empty space** around an isolated point than inside a dense crowd. A far-away point gets separated by the first cut or two, while a point surrounded by similar points needs many cuts.
 
+## Try it with Python
+
+With local reachability densities, compare the neighbour-to-own density ratio used by LOF.
+
+```python
+own_density = [0.5, 0.08]
+neighbor_density = [0.6, 0.4]
+ratios=[b/a for a,b in zip(own_density,neighbor_density)]
+print([round(v,2) for v in ratios])
+assert abs(ratios[1]-5)<1e-9
+```
+
 > **Key takeaways**
 > - **Isolation Forest:** anomalies are isolated by few random splits — fast, scalable, good in high dimensions.
 > - **LOF:** compares a point's density with its neighbours' — handles clusters of different densities.
 > - **One-Class SVM:** learns a boundary around clean normal data — good for novelty detection on moderate data.
-> - Detectors return +1/−1 and a score; choose by data size, shape and density, and compare on any labelled anomalies.
+> - Most detectors return +1/−1 and a score; LOF has separate outlier and novelty APIs; choose by data size, shape and density, and compare on any labelled anomalies.

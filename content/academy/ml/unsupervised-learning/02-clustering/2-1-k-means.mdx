@@ -4,9 +4,11 @@ description: "The most popular clustering algorithm: how k-means alternates betw
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Clustering Algorithms: k-means and DBSCAN", "k-means", "The k-means algorithm", "Centroid initialization methods"). Written in our own words.
-
 ## Introduction
+
+![Illustrative points and centroid crosses illustrate the two-step process.](/images/ai-ml/ml-unsupervised/kmeans-steps.svg)
+
+Imagine sorting unlabelled customer measurements into a few groups. Place example centres, assign each observation to the closest one, and recalculate the centre of each group. Repeat to make each group more compact.
 
 Imagine walking through a park and noticing that the flowers naturally fall into a few groups by colour and size — without knowing their species names. Grouping similar things together without labels is **clustering**, the most common unsupervised task.
 
@@ -29,7 +31,7 @@ You choose **k**, the number of clusters. Each cluster is represented by a **cen
 1. **Assign:** give each point to its **nearest centroid**.
 2. **Update:** move each centroid to the **mean** (average position) of the points assigned to it.
 
-Repeat until the centroids **stop moving** (or move very little). The algorithm is guaranteed to converge, usually in a small number of iterations.
+Repeat until the centroids **stop moving** (or move very little). The standard algorithm cannot increase the objective during assignment and update, and stops at a stable solution or its iteration/tolerance limit.
 
 ```
  start: random centroids ✖     assign points             move centroids to the mean     … repeat
@@ -43,11 +45,11 @@ Two styles of output:
 - **hard clustering** — each point gets exactly **one** cluster label (`kmeans.labels_`, `kmeans.predict`);
 - **soft clustering** — each point gets a **score per cluster**, e.g. its distance to every centroid (`kmeans.transform`). Those distances can even be used as new features — a neat form of dimensionality reduction.
 
-> 🎬 **Animation idea:** grey points and three randomly placed centroid markers. Step 1 colours every point by its nearest centroid; step 2 slides each centroid to the middle of its coloured points; the two steps alternate until nothing changes.
-
-#### Example 1: One iteration by hand
+### Example 2.1.1: One iteration by hand
 
 1-D points: 1, 2, 3, 8, 9, 10. Start with centroids at 2 and 3 (k = 2). Do one assign-and-update step.
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/kmeans-setup.svg" alt="Points 1,2,3,8,9,10 and starting centres 2 and 3. No assignment or new means shown."}
 
 **Solution**
 
@@ -58,7 +60,7 @@ Next iteration: 1, 2, 3 → 1.5 (3 is 1.5 away vs 4.5); 8, 9, 10 → 7.5. Update
 
 ### 2.1.2 Centroid Initialization
 
-k-means is guaranteed to converge — but possibly to a **bad solution** (a *local optimum*), depending on where the centroids start. For example, two starting centroids inside the same real cluster can end up splitting it while merging two other clusters.
+k-means can converge to a **poorer solution** (a *local optimum*), depending on where the centroids start. For example, two starting centroids inside the same real cluster can end up splitting it while merging two other clusters.
 
 Fixes:
 
@@ -81,9 +83,9 @@ $$
 
 where $\boldsymbol{\mu}_{c^{(i)}}$ is the centroid of the cluster point $i$ belongs to. Lower inertia = tighter clusters. k-means is exactly trying to minimise this.
 
-But careful: inertia **always decreases as k increases** (with k = number of points, it's 0!). So inertia is good for comparing runs **with the same k**, but **not** for choosing k — that's the next topic.
+But careful: the minimum achievable inertia is non-increasing as k increases (with k = number of points, it's 0!). So inertia is good for comparing runs **with the same k**, but minimising it alone is not a sensible way to choose k — that's the next topic.
 
-#### Example 2: Compute inertia
+### Example 2.1.2: Compute inertia
 
 Clusters {1, 2, 3} with centroid 2 and {8, 9, 10} with centroid 9. Compute the inertia.
 
@@ -91,13 +93,17 @@ Clusters {1, 2, 3} with centroid 2 and {8, 9, 10} with centroid 9. Compute the i
 
 Cluster 1: (1−2)² + 0 + (3−2)² = 2. Cluster 2: 1 + 0 + 1 = 2. Inertia = **4**.
 
-#### Example 3: Compare two runs
+### Example 2.1.3: Compare two runs
 
 Two runs of k-means with k = 4 on the same data give inertias 1,820 and 2,950. Which do you keep?
 
 **Solution**
 
 The one with **1,820** — tighter clusters. The other run probably got stuck in a poorer local optimum (for example, two centroids sharing one real cluster).
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -121,9 +127,25 @@ print(round(mb.inertia_, 1))                     # a bit higher, but much faster
 
 > 💡 **Scale your features** before k-means — it uses Euclidean distances, so a feature with large numbers would dominate (just like k-NN).
 
-> ✅ **Check yourself:** Why does k-means need several runs (n_init) even though it always converges?
+> ✅ **Check yourself:** Why does k-means need several runs (n_init) despite its usual convergence behaviour?
 >
 > *Answer:* It converges to **a** solution, not necessarily the **best** one. Where it ends up depends on the starting centroids; several runs (and k-means++ starts) make it much more likely to find a good solution.
+
+## Try it with Python
+
+A single assign-and-update iteration on new one-dimensional observations.
+
+```python
+points = [1, 3, 5, 10, 12]
+centers = [2, 10]
+groups = [[], []]
+for point in points:
+    j = min(range(2), key=lambda i: abs(point-centers[i]))
+    groups[j].append(point)
+updated = [sum(g)/len(g) for g in groups]
+print(groups, updated)
+assert updated == [3.0, 11.0]
+```
 
 > **Key takeaways**
 > - **Clustering** groups similar unlabelled examples; uses include segmentation, analysis, anomaly detection and semi-supervised learning.

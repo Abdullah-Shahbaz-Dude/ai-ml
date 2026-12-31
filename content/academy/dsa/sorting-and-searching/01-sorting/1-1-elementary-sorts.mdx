@@ -5,3 +5,80 @@ order: 1
 reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 2"
 subtopics: ["Selection Sort", "Insertion Sort", "Bubble Sort"]
 ---
+
+Imagine arranging exam papers by their marks. Each exchange or insertion moves a paper nearer its correct place. Different sorting algorithms do this in different ways.
+
+![Algorithm trace](/images/ai-ml/dsa-sorting/1-1-concept.svg)
+
+### 1.1.1 Selection Sort
+
+Selection sort searches for the smallest item in the unsorted suffix and swaps it into the first available position. After pass i, positions 0 through i contain the smallest items in order. The remaining suffix need not be sorted.
+
+```python
+def selection_sort(values):
+    a = list(values)
+    for i in range(len(a)):
+        j = min(range(i, len(a)), key=a.__getitem__)
+        a[i], a[j] = a[j], a[i]
+    return a
+
+assert selection_sort([4, 2, 5, 1]) == [1, 2, 4, 5]
+assert selection_sort([]) == []
+```
+
+Finding each minimum scans the remaining items. Total comparisons grow as n(n-1)/2, so time is O(n²) even for sorted data. The algorithm needs O(1) extra working space if sorting in place, but the demonstration copies the input. Ordinary swapping can reverse equal keys, so selection sort is not generally stable.
+
+### 1.1.2 Insertion Sort
+
+Insertion sort builds a sorted prefix. Take the next item and shift larger prefix values right until there is a place for it. It resembles inserting a card into a sorted hand. Equal values are not shifted in this version, retaining their order.
+
+```python
+def insertion_sort(values):
+    a = list(values)
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > key:
+            a[j+1] = a[j]
+            j -= 1
+        a[j+1] = key
+    return a
+
+assert insertion_sort([4, 2, 5, 1]) == [1, 2, 4, 5]
+assert insertion_sort([3, 3, 1]) == [1, 3, 3]
+```
+
+A sorted list needs only one comparison per pass, giving O(n) best-case time. A reverse-sorted list may require O(n²) shifts. In-place insertion uses O(1) additional working storage.
+
+### 1.1.3 Bubble Sort
+
+Bubble sort compares neighbours and swaps an out-of-order pair. A left-to-right sweep brings the largest remaining item to the end. Finish early if a full pass makes no swaps.
+
+```python
+def bubble_sort(values):
+    a = list(values)
+    for end in range(len(a)-1, 0, -1):
+        changed = False
+        for i in range(end):
+            if a[i] > a[i+1]:
+                a[i], a[i+1] = a[i+1], a[i]
+                changed = True
+        if not changed:
+            break
+    return a
+
+assert bubble_sort([4, 2, 5, 1]) == [1, 2, 4, 5]
+assert bubble_sort([1, 2, 3]) == [1, 2, 3]
+```
+
+With early stopping the best case is O(n); the worst case remains O(n²). Swapping only strictly out-of-order neighbours makes this version stable. These simple algorithms teach useful invariants, though Python's built-in stable sort is usually preferable for production.
+
+### Example 1.1.1
+
+Run the first two selection-sort passes on [4, 2, 5, 1].
+
+:::question-visual{src="/images/ai-ml/dsa-sorting/1-1-setup.svg" alt="Input to the worked algorithm example"}
+
+**Solution**
+
+First select 1 and swap with 4: [1, 2, 5, 4]. The next minimum is already 2, so the second pass leaves the list unchanged.

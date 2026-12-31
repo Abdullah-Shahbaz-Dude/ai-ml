@@ -4,13 +4,15 @@ description: "Model data as a mix of several bell-shaped (Gaussian) clusters, ge
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Gaussian Mixtures"). Written in our own words. Gaussians are covered in Math for AI → Probability, Chapter 03.
-
 ## Introduction
+
+![Each component contributes its weighted density; the dark curve is their sum.](/images/ai-ml/ml-unsupervised/gaussian-density.svg)
+
+Suppose two customer groups have overlapping typical purchase values. A hard cluster label says every purchase belongs to exactly one group. A probability model can instead express uncertainty about which group generated a particular purchase.
 
 Imagine the heights of all the people in a large school: children in one grade cluster around one height, teenagers around another, adults around a third. Each group forms a **bell curve**, and the overall histogram is a **mixture** of those bells.
 
-A **Gaussian mixture model (GMM)** assumes the data were generated exactly like that: from **several Gaussian (bell-shaped) clusters**, each with its own centre, shape, size and orientation. Compared with k-means, a GMM:
+A **Gaussian mixture model (GMM)** models the data as if generated this way: from **several Gaussian (bell-shaped) clusters**, each with its own centre and, for full covariance, its own shape, size and orientation. Compared with k-means, a GMM:
 
 - handles **elliptical** clusters of **different sizes and orientations**;
 - gives **soft** memberships: "this point is 80% cluster A, 20% cluster B";
@@ -31,11 +33,11 @@ The story the model tells about how each data point was created:
 
 After training, for each point the GMM computes its **responsibilities**: the probability that each cluster generated it. That's **soft clustering**. For a hard assignment, just take the most responsible cluster.
 
-> 🎬 **Animation idea:** three tilted ellipses of different sizes over a scatter plot. Points near the centre of an ellipse are drawn solid in that ellipse's colour; points between two ellipses are drawn with blended colours, showing their split membership.
-
-#### Example 1: Responsibilities
+### Example 3.1.1: Responsibilities
 
 A point is three times as likely under cluster A's Gaussian as under cluster B's (density 0.30 vs 0.10). The cluster weights are 0.5 each. What are the responsibilities? What if A's weight were 0.2 and B's 0.8?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/gmm-responsibility-setup.svg" alt="The two densities and weight scenarios; no posterior membership shown."}
 
 **Solution**
 
@@ -62,7 +64,7 @@ We don't know which cluster generated each point **or** the clusters' parameters
 1. **Initialise** the clusters (often with k-means).
 2. **E-step (expectation):** for every point, compute its **responsibilities** — how likely each cluster is to have produced it, given the current parameters.
 3. **M-step (maximization):** update each cluster's weight, mean and covariance using **all** points, each **weighted by its responsibility** for that cluster.
-4. Repeat until the parameters stop changing.
+4. Repeat until the log-likelihood improvement becomes small or the iteration limit is reached.
 
 | | k-means | EM for GMM |
 |---|---|---|
@@ -70,11 +72,11 @@ We don't know which cluster generated each point **or** the clusters' parameters
 | update step | centroid = mean of its points | weights, means and **shapes** from weighted points |
 | cluster shapes | round | any ellipse |
 
-Like k-means, EM can get stuck in a poor solution, so run it several times (`n_init`) and keep the best. With many features and few points it can also produce degenerate, extremely thin clusters — constraining the covariance type helps.
+Like k-means, EM can get stuck in a poor solution, so run it several times (`n_init`) and keep the best. With many features and few points it can produce degenerate, extremely thin clusters; regularizing the covariance as well as constraining its type helps — constraining the covariance type helps.
 
 Since a GMM is a full probability model, you can also **sample** new points from it (`sample`) and get the **log-density** of any point (`score_samples`).
 
-#### Example 2: An M-step update
+### Example 3.1.2: An M-step update
 
 Three 1-D points 1, 2, 9 have responsibilities for cluster A of 0.9, 0.8 and 0.1. Compute cluster A's updated mean.
 
@@ -82,13 +84,17 @@ Three 1-D points 1, 2, 9 have responsibilities for cluster A of 0.9, 0.8 and 0.1
 
 Weighted mean = (0.9 × 1 + 0.8 × 2 + 0.1 × 9) / (0.9 + 0.8 + 0.1) = (0.9 + 1.6 + 0.9) / 1.8 = 3.4 / 1.8 ≈ **1.89**. Point 9 barely influences A because A is hardly responsible for it.
 
-#### Example 3: GMM or k-means?
+### Example 3.1.3: GMM or k-means?
 
 Clusters in your data are long, tilted ellipses of very different sizes. Which algorithm would you choose?
 
 **Solution**
 
-A **GMM with `covariance_type="full"`** — it models elliptical, tilted clusters of different sizes. k-means assumes round, similar clusters and would slice the ellipses incorrectly.
+A **GMM with `covariance_type="full"`** — it can model elliptical, tilted clusters of different sizes. k-means may slice those groups incorrectly.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -114,6 +120,19 @@ print(gm.score_samples(X[:3]).round(2))        # log-density at each point
 > ✅ **Check yourself:** How does a GMM's E-step differ from k-means' assignment step?
 >
 > *Answer:* k-means gives each point to exactly **one** cluster. The E-step gives each point a **probability for every cluster**, so points between clusters contribute partly to each when the clusters are updated.
+
+## Try it with Python
+
+Weight the component densities, then normalize to get probabilities.
+
+```python
+density = [0.4, 0.2]
+weights = [0.25, 0.75]
+joint = [p*w for p,w in zip(density,weights)]
+posterior=[j/sum(joint) for j in joint]
+print([round(v,2) for v in posterior])
+assert all(abs(a-b)<1e-9 for a,b in zip(posterior,[.4,.6]))
+```
 
 > **Key takeaways**
 > - A **GMM** models data as a weighted mix of Gaussian clusters, each with a mean and a covariance (shape).

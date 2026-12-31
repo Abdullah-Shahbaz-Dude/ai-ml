@@ -4,9 +4,11 @@ description: "Optimization problems with constraints, the Lagrangian, and the KK
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.2.
-
 ## Introduction
+
+A garden has only 20 metres of fencing available. A very large garden would be desirable, but the perimeter cannot exceed that limit. How can we find the best shape subject to a rule?
+
+![Perimeter fixed at 20](/images/ai-ml/math-stat-opt/optimization-4-1-lagrange-multipliers.svg)
 
 Many problems come with **rules**: probabilities must sum to 1, a budget can't be exceeded, a weight vector must have bounded norm, a classifier's margin must be at least 1. **Constrained optimization** finds the best point that satisfies the rules. **Lagrange multipliers** turn a constrained problem into an unconstrained one with extra variables — the technique behind PCA's derivation, maximum-entropy models, and support vector machines.
 
@@ -26,8 +28,6 @@ $$
 \nabla f(\mathbf{x}^*) = -\lambda\,\nabla h(\mathbf{x}^*)
 $$
 
-> 🎬 **Animation idea:** contour lines of $f$ and a constraint curve; a point slides along the curve while both gradient arrows are drawn. At the optimum the contour line just touches the curve and the two arrows line up.
-
 ### 4.1.2 The Lagrangian
 
 Combine objective and constraints into the **Lagrangian**, with one **Lagrange multiplier** per constraint:
@@ -44,9 +44,11 @@ $$
 
 The second set just gives back the constraints. A multiplier measures **how much the optimal value would change if the constraint were relaxed slightly** — its "shadow price".
 
-#### Example 1: Maximise area with fixed perimeter
+### Example 1: Maximise area with fixed perimeter
 
 Find the rectangle with perimeter 20 and the largest area.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-1-lagrange-multipliers-example-1.svg" alt="Choose x and y with 2x + 2y = 20"}
 
 **Solution**
 
@@ -58,9 +60,11 @@ $$
 
 With $2x + 2y = 20$: $x = y = 5$, area 25 — a square.
 
-#### Example 2: Maximum entropy
+### Example 2: Maximum entropy
 
 Which distribution $(p_1, \dots, p_K)$ maximises entropy $-\sum_k p_k\ln p_k$ subject to $\sum_k p_k = 1$?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-1-lagrange-multipliers-example-2.svg" alt="Probabilities sum to 1"}
 
 **Solution**
 
@@ -68,7 +72,7 @@ $\mathfrak{L} = -\sum_k p_k\ln p_k + \nu\left(\sum_k p_k - 1\right)$. Then $\fra
 
 ### 4.1.3 KKT Conditions
 
-With **inequality** constraints, the **Karush–Kuhn–Tucker (KKT)** conditions are necessary for optimality (and sufficient for convex problems):
+With **inequality** constraints, the **Karush–Kuhn–Tucker (KKT)** conditions are necessary under appropriate constraint qualifications, and sufficient for global optimality in differentiable convex problems with affine equalities:
 
 1. **Stationarity:** $\nabla f(\mathbf{x}^*) + \sum_i\lambda_i\nabla g_i(\mathbf{x}^*) + \sum_j\nu_j\nabla h_j(\mathbf{x}^*) = \mathbf{0}$
 2. **Primal feasibility:** $g_i(\mathbf{x}^*) \le 0$, $\;h_j(\mathbf{x}^*) = 0$
@@ -79,9 +83,11 @@ Complementary slackness says each inequality is either **active** ($g_i = 0$, po
 
 **In SVMs:** only training points whose margin constraint is active get $\lambda_i > 0$. These are the **support vectors** — the classifier depends on them alone.
 
-#### Example 3: An inequality constraint
+### Example 3: An inequality constraint
 
 Minimise $f(x) = (x - 3)^2$ subject to $x \le 1$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-1-lagrange-multipliers-example-3.svg" alt="Allowed region x ≤ 1; minimize (x−3)²"}
 
 **Solution**
 
@@ -105,6 +111,6 @@ print(res.x)                                       # ~[1]
 ```
 
 > **Key takeaways**
-> - At a constrained optimum, $\nabla f$ is a combination of the constraint gradients.
+> - At a regular constrained optimum, $\nabla f$ is a combination of the constraint gradients.
 > - The Lagrangian $f + \sum\lambda_ig_i + \sum\nu_jh_j$ turns constraints into extra variables; multipliers are shadow prices.
 > - KKT: stationarity, feasibility, $\lambda \ge 0$, complementary slackness — the basis of SVMs' support vectors.

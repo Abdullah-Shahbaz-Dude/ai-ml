@@ -4,11 +4,13 @@ description: "What a norm is, the L1, L2 and L-infinity norms, and how norms are
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.1.
-
 ## Introduction
 
-Linear algebra lets us add and scale vectors, but it says nothing about **how big** a vector is. A **norm** gives every vector a length. Different norms measure size differently, and the choice changes how ML models behave — L1 produces sparse models, L2 produces smooth ones.
+![If you travel from the origin to (3, 4), how far do you travel by road, directly, or by the longest coordinate change?](/images/ai-ml/math-linear-algebra-geometry/6-1-norms-concept.svg)
+
+If you travel from the origin to (3, 4), how far do you travel by road, directly, or by the longest coordinate change?
+
+Linear algebra lets us add and scale vectors, but it says nothing about **how big** a vector is. A **norm** gives every vector a length. Different norms measure size differently, and the choice changes how ML models behave — L1 can encourage sparse weights; L2 tends to shrink weights continuously.
 
 ### 6.1.1 What Is a Norm?
 
@@ -30,9 +32,11 @@ $$
 
 It is the distance a taxi drives on a grid of streets. Its unit ball in $\mathbb{R}^2$ is a **diamond** with corners on the axes.
 
-#### Example 1: L1 norm
+### Example 6.1.1: L1 norm
 
 Compute $\|\mathbf{x}\|_1$ for $\mathbf{x} = [3, -4, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/6-1-norms-example-1.svg" alt="Given input for L1 norm"}
 
 **Solution**
 
@@ -52,9 +56,11 @@ Its unit ball is a **circle** (a sphere in 3-D). When we write $\|\mathbf{x}\|$ 
 
 A vector with $\|\mathbf{x}\|_2 = 1$ is a **unit vector**; dividing any non-zero vector by its length, $\mathbf{x}/\|\mathbf{x}\|$, **normalizes** it.
 
-#### Example 2: L2 norm and normalizing
+### Example 6.1.2: L2 norm and normalizing
 
 Compute $\|\mathbf{x}\|_2$ for $\mathbf{x} = [3, -4]^\top$ and find the unit vector in its direction.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/6-1-norms-example-2.svg" alt="Given input for L2 norm and normalizing"}
 
 **Solution**
 
@@ -70,7 +76,7 @@ $$
 \|\mathbf{x}\|_\infty = \max_i |x_i|
 $$
 
-Its unit ball is a **square**. The L1, L2 and L∞ norms are all members of the **$p$-norm** family $\|\mathbf{x}\|_p = \left(\sum_i |x_i|^p\right)^{1/p}$, with L∞ as the limit $p \to \infty$.
+Its unit ball is a **square**. The L1, L2 and L∞ norms are all members of the **$p$-norm** family $\|\mathbf{x}\|_p = \left(\sum_i |x_i|^p\right)^{1/p}$, for p ≥ 1, with L∞ as the limit $p \to \infty$.
 
 For any $\mathbf{x}$: $\;\|\mathbf{x}\|_\infty \le \|\mathbf{x}\|_2 \le \|\mathbf{x}\|_1$.
 
@@ -80,11 +86,9 @@ For any $\mathbf{x}$: $\;\|\mathbf{x}\|_\infty \le \|\mathbf{x}\|_2 \le \|\mathb
 | $\|\mathbf{x}\|_2$ | 5 | circle |
 | $\|\mathbf{x}\|_\infty$ | 4 | square |
 
-> 🎬 **Animation idea:** a slider for $p$ from 1 to 10 morphs the unit ball from diamond to circle to (nearly) square, while a fixed vector shows its length under the current norm.
-
 ### 6.1.5 Norms in Regularization
 
-Models overfit when their weights grow large. **Regularization** adds a norm of the weights to the loss:
+Large weights can make some models sensitive to noise; regularization can reduce that sensitivity. **Regularization** adds a norm of the weights to the loss:
 
 $$
 \text{Ridge (L2):}\;\; \mathcal{L}(\mathbf{w}) + \lambda\|\mathbf{w}\|_2^2

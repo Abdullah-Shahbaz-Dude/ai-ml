@@ -4,9 +4,11 @@ description: "What to do when Ax = b has no solution: the normal equations, the 
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.3.4 (Moore–Penrose pseudo-inverse); used again in §3.8 and Ch. 9 (linear regression).
-
 ## Introduction
+
+![Three measurements are not exactly on one straight line. How can we find a line that balances their errors?](/images/ai-ml/math-linear-algebra-geometry/8-3-least-squares-and-pseudo-inverse-concept.svg)
+
+Three measurements are not exactly on one straight line. How can we find a line that balances their errors?
 
 Real data is noisy. If you collect 100 measurements to fit a line with 2 parameters, the 100 equations will almost never agree perfectly — the system has **no exact solution**. Instead of giving up, we find the $\mathbf{x}$ that comes **as close as possible**. This idea, *least squares*, is exactly linear regression.
 
@@ -26,8 +28,6 @@ $$
 \hat{\mathbf{x}} = \arg\min_{\mathbf{x}} \|A\mathbf{x} - \mathbf{b}\|^2 = \arg\min_{\mathbf{x}} \sum_i (\text{row}_i \cdot \mathbf{x} - b_i)^2
 $$
 
-> 🎬 **Animation idea:** three points and a draggable line; vertical red bars show the residuals and a meter shows the sum of their squares. The meter bottoms out exactly at the least-squares line.
-
 ### 8.3.2 Normal Equations
 
 At the best $\hat{\mathbf{x}}$, the residual is **perpendicular to every column of $A$** (otherwise we could move a little and shrink it). Writing that as $A^\top(\mathbf{b} - A\hat{\mathbf{x}}) = \mathbf{0}$ gives the **normal equations**:
@@ -38,9 +38,11 @@ $$
 
 $A^\top A$ is square ($n\times n$) and, when the columns of $A$ are independent, invertible — so this smaller system always has exactly one solution.
 
-#### Example 1: Fit the line
+### Example 8.3.1: Fit the line
 
 Find the least-squares line through $(0, 1), (1, 2), (2, 4)$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-3-least-squares-and-pseudo-inverse-example-1.svg" alt="Given input for Fit the line"}
 
 **Solution**
 
@@ -56,7 +58,7 @@ Best line: $y \approx 0.833 + 1.5\,t$.
 
 ### 8.3.3 Moore–Penrose Pseudo-Inverse
 
-Solving the normal equations in one formula:
+If A has full column rank, the normal equations give:
 
 $$
 \hat{\mathbf{x}} = \underbrace{(A^\top A)^{-1}A^\top}_{A^{+}}\,\mathbf{b}
@@ -65,14 +67,14 @@ $$
 $A^{+}$ is the **Moore–Penrose pseudo-inverse**. It behaves like an inverse for non-square matrices:
 
 - if $A$ is square and invertible, $A^+ = A^{-1}$;
-- if $A\mathbf{x} = \mathbf{b}$ has an exact solution, $A^+\mathbf{b}$ finds it;
-- if not, $A^+\mathbf{b}$ gives the least-squares solution.
+- if an exact solution exists, $A^+\mathbf{b}$ finds the minimum-norm exact solution;
+- otherwise, $A^+\mathbf{b}$ gives the minimum-Euclidean-norm least-squares solution. The general pseudoinverse exists even if the full-column-rank formula above does not.
 
 In practice, compute it with `np.linalg.pinv` or `np.linalg.lstsq`, which use the SVD (Chapter 11) and stay stable even when $A^\top A$ is nearly singular.
 
 ### 8.3.4 Link to Linear Regression
 
-Linear regression is least squares with the dataset as $A$:
+For a full-column-rank design matrix, ordinary least squares gives:
 
 $$
 \hat{\mathbf{w}} = (X^\top X)^{-1}X^\top\mathbf{y}
@@ -82,7 +84,7 @@ $$
 - $\mathbf{y}$: targets,
 - $\hat{\mathbf{w}}$: learned weights.
 
-When features are highly correlated, $X^\top X$ is close to singular and the weights explode. **Ridge regression** fixes this by solving $(X^\top X + \lambda I)\mathbf{w} = X^\top\mathbf{y}$ instead.
+When features are highly correlated, $X^\top X$ is close to singular and small changes in observations may cause large changes in coefficients. Positive regularization improves conditioning. When every coordinate is penalized, **ridge regression** solves $(X^\top X + \lambda I)\mathbf{w} = X^\top\mathbf{y}$ instead.
 
 ```python
 import numpy as np
@@ -95,9 +97,11 @@ print(np.linalg.pinv(A) @ b)                    # pseudo-inverse
 print(np.linalg.lstsq(A, b, rcond=None)[0])     # preferred in practice
 ```
 
-#### Example 2: Residual is orthogonal
+### Example 8.3.2: Residual is orthogonal
 
 For Example 1, verify that the residual is perpendicular to both columns of $A$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-3-least-squares-and-pseudo-inverse-example-2.svg" alt="Given input for Residual is orthogonal"}
 
 **Solution**
 

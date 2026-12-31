@@ -4,11 +4,12 @@ description: "The kernel (what a map destroys), the image (what it can reach), a
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.7.3.
 
 ## Introduction
 
-Two subspaces tell the whole story of a linear map: the **kernel** — everything it crushes to zero — and the **image** — everything it can produce. Their dimensions always add up to the input dimension. This "conservation law" explains why information is lost when a model compresses data.
+Imagine a two-dimensional shadow of a three-dimensional object. Different points can produce the same shadow. The kernel describes directions that disappear; the image describes what the output may reach.
+
+![Visual question for 5.2 ](/images/ai-ml/math-linear-core/5-2-concept.svg)
 
 ### 5.2.1 Kernel (Null Space)
 
@@ -22,9 +23,11 @@ For a matrix, $\ker(A)$ is the null space: all solutions of $A\mathbf{x} = \math
 
 Key fact: $\Phi$ is **injective** exactly when $\ker(\Phi) = \{\mathbf{0}\}$. If some non-zero $\mathbf{v}$ maps to $\mathbf{0}$, then $\mathbf{x}$ and $\mathbf{x} + \mathbf{v}$ give the same output — information is lost.
 
-#### Example 1: Kernel of a projection
+### Example 5.2.1: Kernel of a projection
 
 Find the kernel of $P = \begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$ (projection of $\mathbb{R}^3$ onto the $xy$-plane).
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-2-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -42,9 +45,11 @@ For a matrix, $\operatorname{Im}(A) = \{A\mathbf{x}\}$ is the **span of the colu
 
 $\Phi$ is **surjective** exactly when $\operatorname{Im}(\Phi) = W$. And $A\mathbf{x} = \mathbf{b}$ is solvable exactly when $\mathbf{b} \in \operatorname{Im}(A)$.
 
-#### Example 2: Image of a matrix
+### Example 5.2.2: Image of a matrix
 
 Describe the image of $A = \begin{bmatrix}1 & 2\\2 & 4\\0 & 0\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-2-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -67,11 +72,12 @@ Consequences:
 - If $\dim V > \dim W$, the kernel is non-trivial — the map **cannot** be injective. Compressing 784 pixels into a 32-number code (an autoencoder bottleneck) must lose information if done linearly.
 - For square matrices: injective ⇔ surjective ⇔ invertible ⇔ $\ker = \{\mathbf{0}\}$ ⇔ full rank.
 
-> 🎬 **Animation idea:** a 3-D cloud of points is projected onto a plane; points along the kernel direction collapse onto the same spot. A counter shows "3 input dims = 1 lost (kernel) + 2 kept (image)".
 
-#### Example 3: Use rank–nullity
+### Example 5.2.3: Use rank–nullity
 
 $A \in \mathbb{R}^{4\times 6}$ has rank 3. What are the dimensions of its kernel and image? Can $A$ be injective or surjective?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-2-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

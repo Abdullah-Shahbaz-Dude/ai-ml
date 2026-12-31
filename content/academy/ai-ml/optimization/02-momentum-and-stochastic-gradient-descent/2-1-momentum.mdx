@@ -4,9 +4,11 @@ description: "Heavy-ball momentum and Nesterov momentum for faster, smoother gra
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.1.2.
-
 ## Introduction
+
+A shopping trolley pushed repeatedly in the same direction builds speed, whereas alternating pushes partly cancel. Can past gradients similarly help a model move through a narrow loss valley?
+
+![Repeated gradient direction](/images/ai-ml/math-stat-opt/optimization-2-1-momentum.svg)
 
 Plain gradient descent zig-zags across narrow valleys and crawls along their floor. **Momentum** fixes this by letting the optimizer **remember** its recent direction, like a heavy ball rolling downhill: oscillations across the valley cancel out, while consistent motion along it builds up speed. Almost all deep-learning optimizers use some form of momentum.
 
@@ -25,19 +27,21 @@ $$
 
 (*Mathematics for Machine Learning* writes the same idea as $\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta\nabla f(\boldsymbol{\theta}_k) + \alpha\,\Delta\boldsymbol{\theta}_k$, where $\Delta\boldsymbol{\theta}_k$ is the previous step.)
 
-> 🎬 **Animation idea:** two balls in a long narrow valley, one with plain gradient descent and one with momentum. The plain one bounces wall to wall; the momentum ball settles into the valley floor and accelerates toward the minimum.
-
-#### Example 1: Velocity build-up
+### Example 1: Velocity build-up
 
 With constant gradient $g = 1$, $\beta = 0.9$ and $\mathbf{v}_0 = 0$, compute the velocity for the first four steps.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-2-1-momentum-example-1.svg" alt="g = +1 on each step; β = 0.9"}
 
 **Solution**
 
 $v_1 = 1$, $\;v_2 = 0.9 + 1 = 1.9$, $\;v_3 = 1.71 + 1 = 2.71$, $\;v_4 = 2.439 + 1 = 3.439$ — approaching the limit $\frac{1}{1 - 0.9} = 10$.
 
-#### Example 2: Oscillations cancel
+### Example 2: Oscillations cancel
 
 The gradient alternates $+1, -1, +1, -1$. With $\beta = 0.9$ and $\mathbf{v}_0 = 0$, what happens to the velocity?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-2-1-momentum-example-2.svg" alt="g alternates; β = 0.9"}
 
 **Solution**
 
@@ -81,5 +85,5 @@ print(run(0.9, nesterov=True))     # Nesterov
 
 > **Key takeaways**
 > - Momentum accumulates past gradients: $\mathbf{v} \leftarrow \beta\mathbf{v} + \nabla f$, $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\mathbf{v}$.
-> - Consistent directions speed up (up to $1/(1-\beta)$); oscillations cancel.
+> - For a constant gradient in this momentum convention, the accumulated value approaches $g/(1-\beta)$; alternating directions partly cancel. Actual convergence still depends on learning rate and curvature.
 > - Nesterov evaluates the gradient at a look-ahead point and brakes earlier.

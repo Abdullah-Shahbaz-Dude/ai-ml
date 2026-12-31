@@ -4,11 +4,13 @@ description: "A simple and powerful regularization trick for iteratively trained
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Early Stopping"). Written in our own words.
-
 ## Introduction
 
-Models trained step by step — with gradient descent, boosting or neural networks — get better at the training data with every step. But at some point they stop learning **general patterns** and start **memorising** the training set. If you keep going, you're actually making the model worse for new data.
+A student studies for an exam and repeats every practice answer until they can recite it. At some point more repetition helps training recall but not fresh questions. Can we notice when to stop fitting?
+
+![Restore the best validation checkpoint, not simply the last epoch.](/images/ai-ml/ml-supervised/4-4-early-stopping.svg)
+
+Models fitted iteratively may improve on training data over time, although individual steps do not always reduce training loss. But at some point they stop learning **general patterns** and start **memorising** the training set. If you keep going, you're actually making the model worse for new data.
 
 **Early stopping** is the obvious fix: **watch the validation error during training, and stop at the point where it was lowest.** Geoffrey Hinton famously called it a "beautiful free lunch" — it's simple, cheap and very effective.
 
@@ -42,25 +44,25 @@ Early stopping keeps the model from the epoch with the **lowest validation error
 
 Early stopping acts as **regularization**: it limits how far the parameters can travel from their (small) starting values, which has an effect similar to L2 regularization. And it **saves time**, since you don't train for longer than needed.
 
-> 🎬 **Animation idea:** two error curves drawing themselves epoch by epoch; when the validation curve passes its lowest point, a flag is planted there. A "patience" counter ticks up on each epoch without improvement, and training halts when it hits the limit, rolling back to the flag.
-
-#### Example 1: Find the stopping point
+### Example 4.4.1: Find the stopping point
 
 Validation errors per epoch: 9.0, 6.5, 5.1, 4.6, 4.4, 4.5, 4.7, 4.6, 4.9, 5.2. Patience is 3 epochs. At which epoch does training stop, and which epoch's model is kept?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/4-4-early-stopping-setup.svg" alt="The given validation history, without marking when to stop."}
 
 **Solution**
 
 The best error is **4.4 at epoch 5**. Epochs 6, 7, 8 don't beat it (4.5, 4.7, 4.6) → patience of 3 runs out after **epoch 8**, so training stops there. The model **from epoch 5** is restored.
 
-#### Example 2: Why not stop at the first increase?
+### Example 4.4.2: Why not stop at the first increase?
 
 In Example 1, if you stopped at the first increase (epoch 6), would you have the same model? When could stopping at the first increase be a mistake?
 
 **Solution**
 
-Here, yes — epoch 5 would still be the best. But with noisy validation curves, the error often goes up for one epoch and then **falls lower** than before. Stopping at the first bump could miss a better model. Patience protects against this.
+Here, yes — provided you restore the best checkpoint (epoch 5), rather than keeping the most recent model at epoch 6. But with noisy validation curves, the error often goes up for one epoch and then **falls lower** than before. Stopping at the first bump could miss a better model. Patience protects against this.
 
-#### Example 3: Where it's used
+### Example 4.4.3: Where it's used
 
 Name three model types where early stopping is common, and one where it doesn't apply.
 
@@ -82,7 +84,7 @@ X = 6 * rng.random((200, 1)) - 3
 y = 0.5 * X.ravel() ** 2 + X.ravel() + 2 + rng.normal(0, 1, 200)
 X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.3, random_state=42)
 
-prep = make_pipeline(PolynomialFeatures(90, include_bias=False), StandardScaler())
+prep = make_pipeline(PolynomialFeatures(12, include_bias=False), StandardScaler())
 X_train_p, X_val_p = prep.fit_transform(X_train), prep.transform(X_val)
 
 sgd = SGDRegressor(penalty=None, eta0=0.002, random_state=42)
@@ -96,7 +98,8 @@ for epoch in range(1000):
         waited += 1
         if waited >= patience:
             break                                           # no improvement for `patience` epochs
-print(epoch, best_err)
+print("stop epoch:", epoch + 1, "best validation MSE:", best_err)
+sgd = best_model  # restore the saved validation checkpoint
 ```
 
 Many libraries build this in. For example, `SGDRegressor(early_stopping=True, validation_fraction=0.1, n_iter_no_change=5)` and `HistGradientBoostingRegressor(early_stopping=True)` hold out validation data and stop automatically; Keras offers an `EarlyStopping` callback with `restore_best_weights=True`.
@@ -106,6 +109,27 @@ Many libraries build this in. For example, `SGDRegressor(early_stopping=True, va
 > ✅ **Check yourself:** Why is early stopping considered a form of regularization?
 >
 > *Answer:* It limits how much the model is allowed to fit the training data. Stopping before the weights grow large or the model memorises noise has an effect similar to penalising large weights — reducing variance at the cost of a little bias.
+
+
+
+### Example 4.4.4: Find a checkpoint with patience
+
+Validation errors [5,4,3,3.2,3.1,2.9] have patience 2. Stop at the second consecutive non-improvement.
+
+**Solution**
+
+Stop after 5, restore epoch 3. The hypothetical later value was never seen.
+
+```python
+errors=[5,4,3,3.2,3.1,2.9]
+best=float("inf"); waited=0
+for epoch,err in enumerate(errors,1):
+    if err<best: best,best_epoch,waited=err,epoch,0
+    else: waited+=1
+    if waited>=2: break
+assert (epoch,best_epoch)==(5,3)
+print(epoch,best_epoch)
+```
 
 > **Key takeaways**
 > - For iteratively trained models, **stop when the validation error is lowest**.

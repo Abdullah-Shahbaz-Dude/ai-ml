@@ -4,11 +4,11 @@ description: "Gradients of vector-valued functions, the Jacobian matrix, and the
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.3.
-
 ## Introduction
 
-So far each function produced a single number. But a neural-network layer maps a vector to a **vector**, and a normalizing flow maps one distribution's samples to another's. The derivative of a vector-valued function is a **matrix** — the **Jacobian** — which is the best linear approximation of the function near a point.
+A program receives two numbers and returns three numbers. Changing the first input may affect all three outputs; changing the second can do the same. A Jacobian organizes all those small sensitivities into a matrix.
+
+![Three output rows by two input columns in a Jacobian table](/images/ai-ml/math-calculus/06-intro.svg)
 
 ### 2.3.1 Gradients of Vector-Valued Functions
 
@@ -47,9 +47,11 @@ Near $\mathbf{x}_0$: $\;\mathbf{f}(\mathbf{x}) \approx \mathbf{f}(\mathbf{x}_0) 
 
 With Jacobians, the chain rule is matrix multiplication: for $\mathbf{h} = \mathbf{g}\circ\mathbf{f}$, $\;J_{\mathbf{h}} = J_{\mathbf{g}}\,J_{\mathbf{f}}$.
 
-#### Example 1: Compute a Jacobian
+### Example 2.3.1: Compute a Jacobian
 
 Find the Jacobian of $\mathbf{f}(x, y) = \begin{bmatrix}x^2y\\ 5x + \sin y\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/06-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -57,9 +59,11 @@ $$
 J = \begin{bmatrix}2xy & x^2\\ 5 & \cos y\end{bmatrix}
 $$
 
-#### Example 2: Jacobian of an element-wise activation
+### Example 2.3.2: Jacobian of an element-wise activation
 
 What is the Jacobian of $\mathbf{f}(\mathbf{z}) = \sigma(\mathbf{z})$, the sigmoid applied to each component of $\mathbf{z} \in \mathbb{R}^n$?
+
+:::question-visual{src="/images/ai-ml/math-calculus/06-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -83,11 +87,11 @@ $$
 
 Density gets diluted where the map stretches and concentrated where it squeezes. **Normalizing flows** chain many invertible maps with cheap Jacobian determinants to turn simple noise into realistic data.
 
-> 🎬 **Animation idea:** a non-linear map warps a fine grid; zoom into any small square and it is transformed into an (almost) parallelogram given by $J$. Colour each cell by $|\det J|$ to show where area expands or shrinks.
-
-#### Example 3: Polar coordinates
+### Example 2.3.3: Polar coordinates
 
 Find $\det J$ for $x = r\cos\theta$, $y = r\sin\theta$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/06-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

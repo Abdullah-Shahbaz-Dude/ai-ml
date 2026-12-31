@@ -2,6 +2,77 @@
 title: "3.1 Dataclasses"
 description: "Subtopics: @dataclass, Fields & Defaults and Frozen Dataclasses."
 order: 1
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 5"
 subtopics: ["@dataclass", "Fields & Defaults", "Frozen Dataclasses"]
 ---
+
+## Introduction
+
+Students' lab readings have a name, value and notes. Can Python create the repetitive initialization and comparison code for us?
+
+![Visual question: Reading A, Reading B, same?](/images/ai-ml/python-oop-advanced/object-oriented-python-3-1-dataclasses.svg)
+
+### 3.1.1 @dataclass
+
+`@dataclass` processes annotated fields and can generate initialization, representation and equality methods. The field order determines positional constructor arguments; use keywords for clarity. Dataclasses are still ordinary classes and can contain meaningful methods.
+
+### 3.1.2 Fields & Defaults
+
+A field may have a default; required fields precede defaulted fields in the generated initializer. Use `field(default_factory=list)` to make a new list for each instance. Writing the same mutable default for all objects would accidentally share state. Do not assume annotations validate values.
+
+### 3.1.3 Frozen Dataclasses
+
+`@dataclass(frozen=True)` blocks normal assignment to attributes after initialization. This is useful for value-like records. It is not deep immutability: a mutable object stored inside can still change. A frozen record is hashable only when its generated or explicit hash and field values support hashing.
+
+### Example 1: Predict the result
+
+If a note is added to reading A, should reading B gain that note?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-3-1-dataclasses-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. The default factory makes a separate list per record.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+from dataclasses import dataclass, field, FrozenInstanceError
+
+@dataclass
+class Reading:
+    name: str
+    value: float
+    notes: list[str] = field(default_factory=list)
+
+@dataclass(frozen=True)
+class Point:
+    x: int
+    y: int
+
+a = Reading("lab", 24.5)
+b = Reading("lab", 24.5)
+assert a == b
+a.notes.append("repeat")
+assert not b.notes
+p = Point(2, 3)
+try:
+    p.x = 9
+except FrozenInstanceError:
+    pass
+else:
+    raise AssertionError("expected frozen point")
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+Create `Reading('lab', 24.5)` twice. What is the equality result before either object gets a note?
+
+**Solution**
+
+True, because generated dataclass equality compares fields. Adding a note to one changes its equality with the other.

@@ -4,9 +4,11 @@ description: "Estimating expectations under one distribution using samples from 
 order: 2
 ---
 
-> **Book reference:** Statistics extension — a standard Monte Carlo technique used in Bayesian inference and reinforcement learning.
-
 ## Introduction
+
+A factory has a very rare faulty product. Uniform random checks may find none. If we deliberately examine the higher-risk cases, how can we correct the result so it represents the original population?
+
+![Target density vs proposal](/images/ai-ml/math-stat-opt/statistics-4-2-importance-sampling.svg)
 
 Plain Monte Carlo needs samples from the distribution $p$ you care about. But sometimes $p$ is hard to sample from, or the events you care about are so rare that almost no samples hit them. **Importance sampling** draws from an easier **proposal** distribution $q$ instead and corrects with **weights**. It is used for rare-event estimation, off-policy reinforcement learning (learning from another policy's data), and evaluating likelihoods in latent-variable models.
 
@@ -42,25 +44,27 @@ $$
 \hat\mu_{\text{SN}} = \frac{\sum_s w^{(s)}f(\mathbf{x}^{(s)})}{\sum_s w^{(s)}}
 $$
 
-(slightly biased but consistent).
+(generally biased in finite samples but consistent under appropriate integrability and support assumptions).
 
-**Danger — high-variance weights:** if $q$ is much narrower than $p$, or misses part of it, a few samples get enormous weights and the estimate becomes unreliable. Monitor the **effective sample size** $\text{ESS} = \frac{(\sum_s w^{(s)})^2}{\sum_s (w^{(s)})^2}$; if it is a tiny fraction of $S$, the proposal is poor. This problem gets much worse in high dimensions.
+**Danger — high-variance weights:** if $q$ is much narrower than $p$, or misses part of it, a few samples get enormous weights and the estimate becomes unreliable. Monitor the **effective sample size** $\text{ESS} = \frac{(\sum_s w^{(s)})^2}{\sum_s (w^{(s)})^2}$; a small value warns of uneven weights. For rare-event estimates also inspect the variance of the weighted integrand itself; weight-only ESS need not measure tail-estimate quality. This problem gets much worse in high dimensions.
 
-**In reinforcement learning:** off-policy methods estimate the value of a new policy $\pi$ from data collected by an old policy $\mu$, weighting each action by $\frac{\pi(a \mid s)}{\mu(a \mid s)}$. PPO clips these ratios precisely to control their variance.
+**In reinforcement learning:** off-policy methods estimate the value of a new policy $\pi$ from data collected by an old policy $\mu$, weighting each action by $\frac{\pi(a \mid s)}{\mu(a \mid s)}$. PPO clips an importance-ratio-based objective to limit changes; this modifies the objective and does not make the resulting estimate unbiased.
 
-> 🎬 **Animation idea:** a target density $p$ and a proposal $q$ that can be dragged and widened; samples from $q$ appear as dots sized by their weight. A badly placed $q$ produces a few giant dots and a collapsing ESS meter.
-
-#### Example 1: A rare event
+### Example 1: A rare event
 
 Estimate $P(Z > 4)$ for $Z \sim \mathcal{N}(0, 1)$ (true value $\approx 3.17\times10^{-5}$). Why does plain Monte Carlo struggle, and what proposal helps?
 
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-4-2-importance-sampling-example-1.svg" alt="Rare event: Z &gt; 4"}
+
 **Solution**
 
-With 10,000 plain samples you expect only about $0.3$ hits — the estimate is usually exactly 0. Use the proposal $q = \mathcal{N}(4, 1)$, centred on the rare region: about half its samples exceed 4, and each gets weight $\frac{\mathcal{N}(z \mid 0, 1)}{\mathcal{N}(z \mid 4, 1)} = e^{-4z + 8}$, which is tiny. The weighted average is accurate with a few thousand samples.
+With 10,000 plain samples you expect only about $0.3$ hits — the estimate is usually exactly 0. Use the proposal $q = \mathcal{N}(4, 1)$, centred on the rare region: about half its samples exceed 4, and each gets weight $\frac{\mathcal{N}(z \mid 0, 1)}{\mathcal{N}(z \mid 4, 1)} = e^{-4z + 8}$, which is tiny. With this proposal, a weighted average can be much more precise for the tail probability. Check its Monte Carlo standard error rather than assuming accuracy from sample count.
 
-#### Example 2: Computing a weight
+### Example 2: Computing a weight
 
 Target $p = \mathcal{N}(0, 1)$, proposal $q = \mathcal{N}(0, 4)$ (std 2). What is the weight of the sample $x = 0$, and of $x = 3$?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-4-2-importance-sampling-example-2.svg" alt="Compare weights at x = 0 and x = 3"}
 
 **Solution**
 
@@ -77,11 +81,14 @@ S = 10_000
 plain = (rng.normal(size=S) > 4).mean()
 
 z = rng.normal(4, 1, size=S)
-w = stats.norm(0, 1).pdf(z) / stats.norm(4, 1).pdf(z)
+w = np.exp(stats.norm(0, 1).logpdf(z) - stats.norm(4, 1).logpdf(z))
 is_est = np.mean(w * (z > 4))
 ess = w.sum() ** 2 / (w ** 2).sum()
 print(plain, is_est, stats.norm.sf(4))     # 0.0, ~3.2e-5, 3.17e-5
-print(ess)
+print("Weight ESS", ess)
+se_tail = np.std(w * (z > 4), ddof=1) / np.sqrt(S)
+print("Tail-estimate SE", se_tail)
+assert abs(is_est - stats.norm.sf(4)) < 5 * se_tail
 ```
 
 > **Key takeaways**

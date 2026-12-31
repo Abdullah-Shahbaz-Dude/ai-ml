@@ -4,11 +4,12 @@ description: "Basic and free variables, particular solutions, homogeneous soluti
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.3.1, §2.3.3 and §2.3.4.
 
 ## Introduction
 
-When a system has infinitely many solutions, "the answer" is a whole family of vectors. This topic shows how to describe that family exactly: **one particular solution plus every solution of the matching zero-right-hand-side system**. The same idea explains why solution sets look like shifted lines and planes.
+Two different recipes can sometimes use exactly the same ingredients. When a system has missing independent constraints, one or more unknowns are free to vary. One solution plus all allowable changes describes every possibility.
+
+![Visual question for 3.3 ](/images/ai-ml/math-linear-core/3-3-concept.svg)
 
 ### 3.3.1 Basic & Free Variables
 
@@ -19,7 +20,7 @@ After reducing to row-echelon form:
 
 Number of free variables $=$ number of unknowns $-$ number of pivots. If there is at least one free variable (and the system is consistent), there are **infinitely many** solutions.
 
-#### Example 1: Identify the variables
+### Example 3.3.1: Identify the variables
 
 Solve
 $$
@@ -29,6 +30,8 @@ x_1 + 2x_2 + x_3 &= 4\\
 x_1 + 2x_2 + 2x_3 &= 5
 \end{aligned}
 $$
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-3-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -54,7 +57,7 @@ A whole line of solutions.
 
 A **particular solution** $\mathbf{x}_p$ is any single vector with $A\mathbf{x}_p = \mathbf{b}$. The easiest one to read from RREF: **set every free variable to 0**.
 
-In Example 1, $t = 0$ gives $\mathbf{x}_p = [3, 0, 1]^\top$. Check: $3 + 0 + 1 = 4$, $6 + 0 + 3 = 9$, $3 + 0 + 2 = 5$ ✓.
+In Example 3.3.1, $t = 0$ gives $\mathbf{x}_p = [3, 0, 1]^\top$. Check: $3 + 0 + 1 = 4$, $6 + 0 + 3 = 9$, $3 + 0 + 2 = 5$ ✓.
 
 ### 3.3.3 Homogeneous Solutions
 
@@ -68,7 +71,7 @@ $$
 
 Why: $A(\mathbf{x}_p + \mathbf{x}_h) = \mathbf{b} + \mathbf{0} = \mathbf{b}$, and the difference of any two solutions solves $A\mathbf{x} = \mathbf{0}$.
 
-To find the homogeneous solutions, set **one free variable to 1** and the others to 0, solve for the basic variables, and repeat for each free variable. In Example 1 (one free variable), $x_2 = 1$ gives $[-2, 1, 0]^\top$, so
+To find the homogeneous solutions, set **one free variable to 1** and the others to 0, solve for the basic variables, and repeat for each free variable. In Example 3.3.1 (one free variable), $x_2 = 1$ gives $[-2, 1, 0]^\top$, so
 
 $$
 \mathbf{x} = \underbrace{\begin{bmatrix}3\\0\\1\end{bmatrix}}_{\mathbf{x}_p} + t\underbrace{\begin{bmatrix}-2\\1\\0\end{bmatrix}}_{\text{solves } A\mathbf{x} = \mathbf{0}}
@@ -76,11 +79,12 @@ $$
 
 Geometrically: a line through $\mathbf{x}_p$ in the direction of the null-space vector.
 
-> 🎬 **Animation idea:** draw the null-space line through the origin, then slide it over to pass through $\mathbf{x}_p$ — the shifted line is the full solution set.
 
-#### Example 2: Two free variables
+### Example 3.3.2: Three free variables
 
 Find all solutions of $x_1 + 2x_2 - x_3 + 3x_4 = 5$ (one equation, four unknowns).
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-3-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -104,9 +108,11 @@ $$
 
 If the left side cannot become $I$ (a pivot is missing), $A$ is singular.
 
-#### Example 3: Invert by elimination
+### Example 3.3.3: Invert by elimination
 
 Invert $A = \begin{bmatrix}1 & 2\\3 & 7\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-3-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

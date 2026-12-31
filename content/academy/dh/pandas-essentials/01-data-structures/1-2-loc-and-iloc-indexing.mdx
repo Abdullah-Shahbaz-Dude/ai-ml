@@ -2,6 +2,73 @@
 title: "1.2 loc & iloc Indexing"
 description: "Subtopics: Label-Based loc, Position-Based iloc and Boolean Selection."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 5"
+reference: "pandas documentation"
 subtopics: ["Label-Based loc", "Position-Based iloc", "Boolean Selection"]
 ---
+
+## Start with a question
+
+A school table has roll numbers 101, 108 and 115. The first student has label 101, not position 101. How can you request the correct row by name or by location?
+
+![pandas-essentials 1.2 visual explanation](/images/ai-ml/data-foundations/pandas-essentials-1-2-concept.svg)
+
+The code in this lesson uses pandas (install pandas in your project environment).
+
+### 1.2.1 Label-Based loc
+
+loc selects using index or column labels. loc[start:stop] uses inclusive endpoints when the slice is valid and labels are ordered or resolvable. loc[row, column] selects both axes. A missing scalar label raises KeyError. Integer labels are still labels, not positions. Use .loc to update cells in the parent safely, not chained assignment.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"score":[68,85,73]},index=[101,108,115])
+assert df.loc[108,"score"]==85
+assert df.loc[101:108].index.tolist()==[101,108]
+df.loc[115,"score"]=75
+assert df.loc[115,"score"]==75
+```
+
+### 1.2.2 Position-Based iloc
+
+iloc uses integer positions regardless of labels: 0 is the first, -1 the last. Position slices exclude the stopping position like Python slices. Integer and list indexers outside bounds raise IndexError; slices may truncate. The output can be a scalar, Series or DataFrame depending on selected axes.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"score":[68,85,73]},index=[101,108,115])
+assert df.iloc[1,0]==85
+assert df.iloc[0:2].index.tolist()==[101,108]
+assert df.iloc[-1,0]==73
+```
+
+### 1.2.3 Boolean Selection
+
+Build a boolean Series for the rows to keep. loc aligns a boolean Series by index label, and masks must be compatible with the data. Combine conditions with & and | and parentheses. With pandas 3 Copy-on-Write, chained assignments do not update the original; use a single .loc selection for changes. Use iloc with a positional boolean array, not an indexed boolean Series.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"score":[68,85,73],"active":[True,True,False]},index=[101,108,115])
+mask=(df["score"]>=70)&df["active"]
+assert df.loc[mask].index.tolist()==[108]
+df.loc[mask,"score"]=90
+assert df.loc[108,"score"]==90
+```
+
+### Example 1.2.1: Apply what you learned
+
+Given IDs [20,30,10] with marks [60,80,50], retrieve the row with label 10, the second row by position, and all rows above 55.
+
+:::question-visual{src="/images/ai-ml/data-foundations/pandas-essentials-1-2-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Label 10 gives 50; position 1 gives 80. A boolean mask retains IDs 20 and 30.
+
+```python
+import pandas as pd
+s=pd.Series([60,80,50],index=[20,30,10])
+assert s.loc[10]==50 and s.iloc[1]==80
+assert s.loc[s>55].index.tolist()==[20,30]
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

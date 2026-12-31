@@ -4,11 +4,12 @@ description: "Augmented matrices, elementary row operations, row-echelon form, r
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.3.2 and §2.3.3.
 
 ## Introduction
 
-Guessing and substituting works for two equations, but not for ten. **Gaussian elimination** is a systematic recipe that works for any linear system: simplify the equations step by step, without changing their solutions, until the answer can be read off. It is the algorithm behind `np.linalg.solve`.
+When you have three equations, substitution can become hard to follow. Write just the numbers in rows, then simplify one column at a time without changing which solutions work.
+
+![Visual question for 3.2 ](/images/ai-ml/math-linear-core/3-2-concept.svg)
 
 ### 3.2.1 Augmented Matrix
 
@@ -36,7 +37,6 @@ Three **elementary row operations** change how the system looks but **never its 
 
 They are safe because each one can be undone, so no solution is gained or lost.
 
-> 🎬 **Animation idea:** each step highlights the two rows involved, shows the multiplier, and animates the numbers changing; zeros appear one by one below each pivot.
 
 ### 3.2.3 Row-Echelon Form & Pivots
 
@@ -56,9 +56,11 @@ $$
 
 **Algorithm:** pick the leftmost column with a non-zero entry, bring a non-zero entry to the top (swap if needed) — that is the pivot — and use operation 3 to create zeros **below** it. Then ignore that row and repeat on the rows beneath.
 
-#### Example 1: Reduce to row-echelon form
+### Example 3.2.1: Reduce to row-echelon form
 
 Reduce the augmented matrix from 3.2.1 to REF.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-2-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -81,9 +83,11 @@ Pivots are 1, 1, 2 — a staircase.
 
 Clear entries **above** each pivot (working from the bottom up) and divide each row by its pivot. RREF is unique: whichever sequence of row operations you use, you reach the same RREF.
 
-#### Example 2: Continue to RREF
+### Example 3.2.2: Continue to RREF
 
-Continue Example 1 to reduced row-echelon form and read off the solution.
+Continue Example 3.2.1 to reduced row-echelon form and read off the solution.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-2-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -100,7 +104,7 @@ So $x_1 = 0.5$, $x_2 = 0.5$, $x_3 = 2.5$.
 
 ### 3.2.5 Back-Substitution
 
-Instead of going all the way to RREF, you can stop at REF and solve **from the bottom up**. From Example 1:
+Instead of going all the way to RREF, you can stop at REF and solve **from the bottom up**. From Example 3.2.1:
 
 $$
 \begin{aligned}

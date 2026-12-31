@@ -4,11 +4,13 @@ description: "Correlation is not causation: why prediction models can't answer '
 order: 4
 ---
 
-> **Book reference:** Beyond Géron Part I — causal thinking for ML practitioners. Written in our own words.
-
 ## Introduction
 
-A model can predict **very accurately** that people who carry umbrellas are more likely to get wet. That doesn't mean **taking away umbrellas** would keep people dry. Both are caused by **rain**.
+A school's umbrella rack is busiest on days when students wear wet shoes. Removing umbrellas would not directly stop rain. The shared cause matters.
+
+![Rain causes both umbrella use and wet shoes; there need not be a causal arrow from umbrella use to wet shoes.](/images/ai-ml/ml-production/2-4-causal-inference.svg)
+
+A model can predict **very accurately** that people who carry umbrellas are more likely to get wet. That doesn't mean **taking away umbrellas** would keep people dry. Rain affects both umbrella use and water exposure; umbrellas may also protect users. The observed association cannot establish the effect of removing umbrellas.
 
 Machine learning models are excellent at finding **associations**: "when X is high, Y tends to be high". But many business and policy questions are **causal**:
 
@@ -37,15 +39,13 @@ Why correlations mislead:
 - **selection bias** — only certain cases appear in the data (we only see repayment data for approved loans);
 - **coincidence** — with many variables, some correlate by chance.
 
-> 🎬 **Animation idea:** a three-node diagram — Rain → Umbrella, Rain → Wet. First only Umbrella and Wet are shown with a strong correlation line between them; then the hidden "Rain" node fades in and the direct line disappears, revealing the real structure.
-
-#### Example 1: Spot the confounder
+### Example 1: Spot the confounder
 
 Data show that cities with more ice-cream sales have more drownings. A model predicting drownings uses ice-cream sales as a top feature. Should the city ban ice cream?
 
 **Solution**
 
-No. **Hot weather** is a confounder: it increases both ice-cream sales and swimming (hence drownings). Ice cream is a useful **predictor** of drownings, but banning it would change nothing.
+No. **Hot weather** is a confounder: it increases both ice-cream sales and swimming (hence drownings). Ice cream is a useful **predictor** of drownings, but the observed association does not establish that banning ice cream would reduce drownings.
 
 ### 2.4.2 Experiments & Confounders
 
@@ -76,7 +76,7 @@ Experiments can be unethical (you can't randomly assign smoking), too slow or to
 
 Libraries: **DoWhy**, **EconML**, **CausalML** (Python).
 
-#### Example 2: Naive vs adjusted comparison
+### Example 2: Naive vs adjusted comparison
 
 Customers who received a discount churned at 10%; those who didn't churned at 20%. But discounts were mostly given to loyal, long-term customers, who churn less anyway. What's wrong with concluding "discounts halve churn"?
 
@@ -84,39 +84,42 @@ Customers who received a discount churned at 10%; those who didn't churned at 20
 
 **Loyalty (tenure)** is a confounder: it influenced both who got a discount and who churned. The 10-point difference mixes the discount's effect with the effect of being loyal. Compare customers with **similar tenure** (stratify or use propensity scores) — or, better, run a randomised test.
 
-#### Example 3: Compute an ATE from an experiment
+### Example 3: Compute an ATE from an experiment
 
 In an A/B test, 5,000 random users got a new onboarding flow (treatment) and 5,000 got the old one (control). 30-day retention: 46% vs 42%. Estimate the ATE.
 
+:::question-visual{src="/images/ai-ml/ml-production/2-4-causal-inference-setup.svg" alt="Compare the randomized groups. The difference is not shown."}
+
 **Solution**
 
-ATE ≈ 46% − 42% = **+4 percentage points** of retention, attributable to the new onboarding because users were assigned at random (check statistical significance as in topic 3.4).
+ATE ≈ 46% − 42% = **+4 percentage points** of retention, an estimated causal effect under random assignment and appropriate follow-up (check statistical significance as in topic 3.4).
+
+## Try it in Python: Stratify a small synthetic example
+
+Within two loyalty groups, compare churn rates with and without a discount. The group sizes deliberately differ, so the unadjusted rates can mislead. This simple illustration assumes these groups capture the confounding.
 
 ```python
-import numpy as np
-from sklearn.linear_model import LogisticRegression
-
-rng = np.random.default_rng(0)
-n = 20_000
-loyalty = rng.normal(size=n)                                     # confounder
-discount = rng.random(n) < 1 / (1 + np.exp(-2 * loyalty))        # loyal customers get discounts more often
-true_effect = -0.05                                              # discount truly lowers churn by 5 points
-churn_p = 0.25 - 0.08 * loyalty + true_effect * discount
-churn = rng.random(n) < np.clip(churn_p, 0.01, 0.99)
-
-naive = churn[discount].mean() - churn[~discount].mean()
-print("naive difference:", round(naive, 3))                     # exaggerated by the confounder
-
-ps = LogisticRegression().fit(loyalty.reshape(-1, 1), discount).predict_proba(loyalty.reshape(-1, 1))[:, 1]
-w = np.where(discount, 1 / ps, 1 / (1 - ps))                     # inverse propensity weighting
-ate = (np.sum(w * churn * discount) / np.sum(w * discount)
-       - np.sum(w * churn * ~discount) / np.sum(w * ~discount))
-print("adjusted estimate:", round(ate, 3))                       # close to the true -0.05
+# (discounted users, their churns, non-discounted users, their churns)
+strata = [(80, 8, 20, 4), (20, 6, 80, 32)]
+naive = sum(s[1] for s in strata)/sum(s[0] for s in strata) - sum(s[3] for s in strata)/sum(s[2] for s in strata)
+# Each group has 100 users; weight each group equally.
+adjusted = sum((c1/n1-c0/n0)/2 for n1,c1,n0,c0 in strata)
+assert abs(naive + 0.22) < 1e-12
+assert abs(adjusted + 0.10) < 1e-12
+print(round(naive, 3), round(adjusted, 3))
 ```
 
-> ✅ **Check yourself:** Why does random assignment remove confounding?
->
-> *Answer:* With random assignment, the treatment can't depend on anything about the units — loyalty, income, or factors we never measured. On average, the treated and control groups are alike in every respect except the treatment itself.
+
+### Example 4: Quick practice
+
+Why does random assignment remove confounding?
+
+**Solution**
+
+With random assignment, the treatment can't depend on anything about the units — loyalty, income, or factors we never measured. On average, the treated and control groups are alike in every respect except the treatment itself.
+
+
+**What to check in practice:** A causal conclusion requires assumptions or a well-designed experiment. Adjust only pre-treatment common causes rather than arbitrary post-treatment variables.
 
 > **Key takeaways**
 > - Prediction models find **associations**; "what if we do X?" questions need **causal inference**.

@@ -2,50 +2,81 @@
 title: "1.1 What Is an Algorithm"
 description: "Subtopics: Algorithms & Problems, Correctness and Pseudocode."
 order: 1
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 1"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Algorithms & Problems", "Correctness", "Pseudocode"]
 ---
 
-> **Book reference:** Cormen, Leiserson, Rivest & Stein, *Introduction to Algorithms*, Ch. 1. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+You have a row of lost-property boxes and a label to find. How would you tell another person exactly how to search without guessing?
+
+![1.1 algorithm illustration](/images/ai-ml/dsa-core/foundations-1-1-concept.svg)
 
 ### 1.1.1 Algorithms & Problems
 
-Develop strong problem-solving skills and learn the fundamental data structures and algorithms that power AI systems. This section focuses on practical applications in machine learning and AI development.
+A problem describes legal input and the required output; an algorithm describes a repeatable method for obtaining it. For searching, specify the list, target and what to return if missing. Steps must be unambiguous and finish for allowed inputs. Implementations can differ while solving the same problem.
 
-#### What You'll Learn
+```python
+def find(items,target):
+    for i,item in enumerate(items):
+        if item==target:
+            return i
+    return -1
+assert find(["A","C","B"],"B")==2
+assert find([],"B")==-1
+```
 
-- **Array & String Algorithms**: Manipulation and optimization techniques
-- **Linked Lists**: Implementation and applications in AI data processing
-- **Stacks & Queues**: Essential for parsing and graph algorithms
-- **Trees & Graphs**: Critical for decision trees, neural networks, and search algorithms
-- **Hash Tables**: Fast lookups for feature engineering and caching
-- **Sorting & Searching**: Optimization techniques for large datasets
-- **Dynamic Programming**: Optimization problems in AI and ML
-- **Graph Algorithms**: Pathfinding, clustering, and network analysis
+### 1.1.2 Correctness
 
-#### AI-Focused Applications
+Correctness means the algorithm produces the specified result for every allowed input and terminates. Tests help find counterexamples but finite tests do not prove a general claim. For linear search, the loop invariant is that no previously examined position matches the target. When we find a match, it is the first; after the list ends, no match exists. Consider empty input, repeated values, and absent values.
 
-- **Decision Trees**: Tree data structures in machine learning
-- **Graph Neural Networks**: Graph algorithms for deep learning
-- **Feature Hashing**: Hash tables for high-dimensional data
-- **Optimization**: Dynamic programming in neural network training
-- **Search Algorithms**: A*, beam search for AI applications
+```python
+def first_index(items,target):
+    for i,x in enumerate(items):
+        if x==target:
+            return i
+    return -1
+for items,target,expected in [([4,4],4,0),([],4,-1),([1,2],3,-1)]:
+    assert first_index(items,target)==expected
+```
 
-#### Prerequisites
+### 1.1.3 Pseudocode
 
-- Python programming fundamentals
-- Basic mathematics (algebra and logic)
+Pseudocode communicates the algorithm without language-specific syntax. Write named inputs, a clear loop, a test, an early return and a missing-case return. Then translate to code. Follow the steps manually on a tiny input before implementing a larger system; this exposes off-by-one errors early.
 
-#### Learning Path
+```python
+def smallest(nums):
+    if not nums:
+        raise ValueError("empty input")
+    best=nums[0]
+    for x in nums[1:]:
+        if x<best:
+            best=x
+    return best
+assert smallest([7,3,9])==3
+assert smallest([5])==5
+```
 
-1. **Complexity Analysis** - Big O notation and performance analysis
-2. **Arrays & Strings** - Fundamental data manipulation
-3. **Linked Lists** - Dynamic data structures
-4. **Stacks & Queues** - LIFO and FIFO data structures
-5. **Trees** - Binary trees, BSTs, and tree traversals
-6. **Graphs** - Representation and traversal algorithms
-7. **Sorting & Searching** - Efficient algorithms and optimization
-8. **Dynamic Programming** - Advanced optimization techniques
-9. **AI Applications** - Applying DSA concepts to machine learning
+### Example 1.1.1: Apply what you learned
 
-Build the algorithmic thinking skills essential for AI engineering!
+For shelf labels ['P','R','T','R'], find the first R. What should happen if the target is X?
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-1-1-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Check from left to right. The first R is at zero-based index 1; X is absent and returns -1.
+
+```python
+def find(a,target):
+    for i,x in enumerate(a):
+        if x==target:
+            return i
+    return -1
+assert find(["P","R","T","R"],"R")==1
+assert find(["P","R","T","R"],"X")==-1
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

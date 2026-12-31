@@ -2,6 +2,65 @@
 title: "2.3 Large Files & Chunking"
 description: "Subtopics: Reading in Chunks, Choosing dtypes and Memory Usage."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 6"
+reference: "https://pandas.pydata.org/docs/user_guide/io.html"
 subtopics: ["Reading in Chunks", "Choosing dtypes", "Memory Usage"]
 ---
+
+A huge sales CSV cannot fit in memory. Is it necessary to load every row at the same time?
+
+![chunk 1: 10,20 / chunk 2: 30,40 / chunk 3: 50](/images/ai-ml/data-loading/2-3-concept.svg)
+
+### 2.3.1 Reading in Chunks
+
+A chunk is a smaller group of records. pandas.read_csv with chunksize returns an iterator, not a full DataFrame. Process each chunk and keep only the information required for the final result. Adding partial sums and counts works for an overall mean. Averaging each chunk's mean without weighting by its count can produce a wrong answer.
+
+```python
+from io import StringIO
+import pandas as pd
+
+data = StringIO("price\n10\n20\n30\n40\n50\n")
+total, count = 0, 0
+for chunk in pd.read_csv(data, chunksize=2):
+    total += chunk["price"].sum()
+    count += chunk["price"].count()
+assert count == 5
+assert total / count == 30
+```
+
+### 2.3.2 Choosing dtypes
+
+A dtype specifies how values in a column are represented. An int8 uses one byte per element and supports values from -128 to 127; int64 uses eight bytes and has a much larger range. Choose narrower types only after checking ranges, missing values and precision requirements. Keep identifiers such as 007 as strings. Use nullable integer types when needed.
+
+```python
+import pandas as pd
+
+scores = pd.Series([80, 90, 100], dtype="int64")
+assert scores.min() >= -128 and scores.max() <= 127
+small = scores.astype("int8")
+assert small.tolist() == scores.tolist()
+assert small.memory_usage(index=False) == 3
+```
+
+### 2.3.3 Memory Usage
+
+DataFrame.memory_usage(deep=True) estimates per-column memory, including object data when applicable. The index also occupies memory; reported size is not the same as the full process's peak memory. Use usecols, appropriate dtypes and chunking; avoid keeping all chunks in a list if the goal is lower memory.
+
+The standard library example shows a streaming accumulation over uneven chunks. The last chunk's smaller size is why count matters.
+
+```python
+chunks = [[10, 20], [30, 40], [50]]
+total = sum(sum(block) for block in chunks)
+count = sum(len(block) for block in chunks)
+assert total == 150 and count == 5
+assert total / count == 30
+```
+
+### Example 2.3.1
+
+Three chunks hold [10,20], [30,40], and [50]. How should the overall mean be calculated?
+
+:::question-visual{src="/images/ai-ml/data-loading/2-3-setup.svg" alt="chunk 1: 10,20 / chunk 2: 30,40 / chunk 3: 50"}
+
+**Solution**
+
+Add the sums 30 + 70 + 50 = 150, and counts 2 + 2 + 1 = 5. Divide 150 by 5 to get 30.

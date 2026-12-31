@@ -2,6 +2,76 @@
 title: "2.3 Performance Tips"
 description: "Subtopics: Memory Layout, Views vs Copies and When to Leave NumPy."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Appendix A"
+reference: "NumPy documentation"
 subtopics: ["Memory Layout", "Views vs Copies", "When to Leave NumPy"]
 ---
+
+## Start with a question
+
+A spreadsheet contains millions of measurements. Does slicing a section copy all the numbers? Understanding where bytes live helps us choose efficient operations.
+
+![numpy 2.3 visual explanation](/images/ai-ml/data-foundations/numpy-2-3-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 2.3.1 Memory Layout
+
+An array has numeric data and metadata including shape and strides. Strides count byte steps along axes, so transposed arrays may traverse memory in different order. C layout has the last axis contiguous; Fortran layout has the first contiguous. Some numerical libraries prefer contiguous arrays. Don't assume a layout; inspect flags and use ascontiguousarray if a C-contiguous representation is required.
+
+```python
+import numpy as np
+a=np.arange(6,dtype=np.int32).reshape(2,3)
+assert a.strides==(12,4)
+assert a.flags.c_contiguous
+assert np.ascontiguousarray(a.T).flags.c_contiguous
+```
+
+### 2.3.2 Views vs Copies
+
+Basic slicing of arrays usually creates a view sharing the original buffer, while advanced indexing creates a copy. reshape may return either when needed. np.shares_memory checks whether two arrays overlap; .copy explicitly duplicates the data. A view is economical but mutation can alter its parent; copy if you need independent data.
+
+```python
+import numpy as np
+a=np.arange(6)
+v=a[1:4]
+c=a[[1,2,3]]
+assert np.shares_memory(a,v) and not np.shares_memory(a,c)
+v[0]=99
+assert a[1]==99 and c[0]==1
+```
+
+### 2.3.3 When to Leave NumPy
+
+First profile correctness and time; optimize the slow section rather than guessing. NumPy handles regular numerical arrays efficiently, but heterogeneous labeled tables fit pandas, larger-than-memory workflows may need chunks or distributed processing, and differentiable neural networks often use PyTorch. Consider temporary allocations and cost of conversion. Benchmark realistic data and test results.
+
+```python
+import numpy as np
+a=np.arange(1000,dtype=np.float64)
+out=np.empty_like(a)
+np.multiply(a,2,out=out)
+assert np.array_equal(out,a*2)
+assert out.nbytes==8000
+```
+
+### Example 2.3.1: Apply what you learned
+
+An array [10,20,30,40] is sliced from positions 1 to 2 and selected by integer list [1,2]. Which selection changes the original when modified?
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-2-3-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+The basic slice shares memory; assigning to it changes the parent. The integer-list selection creates a separate copy. Confirm with shares_memory.
+
+```python
+import numpy as np
+a=np.array([10,20,30,40])
+v=a[1:3]
+c=a[[1,2]]
+v[0]=0
+assert a.tolist()==[10,0,30,40] and c.tolist()==[20,30]
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

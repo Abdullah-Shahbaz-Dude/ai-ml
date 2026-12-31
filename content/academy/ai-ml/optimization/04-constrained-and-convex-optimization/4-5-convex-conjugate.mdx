@@ -4,9 +4,11 @@ description: "The Legendre–Fenchel transform, convex conjugates of common func
 order: 5
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.3.3.
-
 ## Introduction
+
+A straight line with a chosen slope is moved upward until it just touches a curved graph from below. The highest intercept reveals information about the curve from a new point of view. That is the idea behind convex conjugates.
+
+![Line with fixed slope](/images/ai-ml/math-stat-opt/optimization-4-5-convex-conjugate.svg)
 
 A convex function can be described in two ways: by its **points** (the graph), or by its **tangent lines** (for each slope, where the tangent crosses the axis). The **convex conjugate**, or **Legendre–Fenchel transform**, switches from the first description to the second. It is the mathematical engine behind Lagrangian duality and appears in variational inference, f-divergences (as used in some GANs), and the analysis of regularizers.
 
@@ -18,20 +20,20 @@ $$
 f^*(\mathbf{s}) = \sup_{\mathbf{x}}\;\big(\mathbf{s}^\top\mathbf{x} - f(\mathbf{x})\big)
 $$
 
-**Reading it:** for a slope $\mathbf{s}$, find the largest gap between the line $\mathbf{s}^\top\mathbf{x}$ and the function. Equivalently, $-f^*(\mathbf{s})$ is the intercept of the tangent to $f$ with slope $\mathbf{s}$.
+**Reading it:** for a slope $\mathbf{s}$, find the largest gap between the line $\mathbf{s}^\top\mathbf{x}$ and the function. Equivalently, $-f^*(\mathbf{s})$ is the greatest intercept of an affine lower bound to $f$ with slope $\mathbf{s}$.
 
 Properties:
 
 - $f^*$ is **always convex** (a supremum of linear functions of $\mathbf{s}$), even if $f$ isn't.
 - **Fenchel–Young inequality:** $f(\mathbf{x}) + f^*(\mathbf{s}) \ge \mathbf{s}^\top\mathbf{x}$ for all $\mathbf{x}, \mathbf{s}$.
-- For convex (and closed) $f$, conjugating twice gives back $f$: $f^{**} = f$. For non-convex $f$, $f^{**}$ is its **convex envelope** — the tightest convex function below it.
-- For differentiable convex $f$, the supremum is attained where $\nabla f(\mathbf{x}) = \mathbf{s}$: **gradients map to slopes**.
+- For proper lower-semicontinuous convex $f$, conjugating twice gives back $f$: $f^{**} = f$. Under standard properness conditions, the biconjugate is the greatest lower-semicontinuous convex function below f.
+- If a differentiable convex f attains the supremum at an interior point, then $\nabla f(\mathbf{x}) = \mathbf{s}$: **gradients map to slopes**.
 
-> 🎬 **Animation idea:** a convex curve and a line with adjustable slope $s$ that slides down until it touches the curve; the intercept is $-f^*(s)$, plotted as a point on a second panel tracing out the conjugate function.
-
-#### Example 1: Conjugate of a quadratic
+### Example 1: Conjugate of a quadratic
 
 Find the conjugate of $f(x) = \tfrac12x^2$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-5-convex-conjugate-example-1.svg" alt="Quadratic f(x)=x²/2; slope s"}
 
 **Solution**
 
@@ -43,9 +45,11 @@ $$
 
 $\tfrac12x^2$ is its own conjugate. More generally, $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top A\mathbf{x}$ (with $A$ SPD) has $f^*(\mathbf{s}) = \tfrac12\mathbf{s}^\top A^{-1}\mathbf{s}$.
 
-#### Example 2: Conjugate of the exponential
+### Example 2: Conjugate of the exponential
 
 Find the conjugate of $f(x) = e^x$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-5-convex-conjugate-example-2.svg" alt="Exponential f(x)=eˣ; slope s"}
 
 **Solution**
 
@@ -76,8 +80,8 @@ $$
 The dual function is
 
 $$
-\mathfrak{D}(\boldsymbol\nu) = \min_{\mathbf{x}}\big(f(\mathbf{x}) + \boldsymbol\nu^\top(A\mathbf{x} - \mathbf{b})\big)
-= -\boldsymbol\nu^\top\mathbf{b} - \max_{\mathbf{x}}\big((-A^\top\boldsymbol\nu)^\top\mathbf{x} - f(\mathbf{x})\big)
+\mathfrak{D}(\boldsymbol\nu) = \inf_{\mathbf{x}}\big(f(\mathbf{x}) + \boldsymbol\nu^\top(A\mathbf{x} - \mathbf{b})\big)
+= -\boldsymbol\nu^\top\mathbf{b} - \sup_{\mathbf{x}}\big((-A^\top\boldsymbol\nu)^\top\mathbf{x} - f(\mathbf{x})\big)
 = -\boldsymbol\nu^\top\mathbf{b} - f^*(-A^\top\boldsymbol\nu)
 $$
 
@@ -88,9 +92,11 @@ Other appearances in ML:
 - **Variational representations:** $f$-divergences (like KL) can be written as $\sup_T\{\mathbb{E}_p[T] - \mathbb{E}_q[f^*(T)]\}$ — the basis of f-GANs and some mutual-information estimators.
 - **Log-partition function:** in exponential families, the conjugate of $A(\boldsymbol\theta)$ is the negative entropy, linking maximum likelihood with maximum entropy.
 
-#### Example 3: Dual via conjugates
+### Example 3: Dual via conjugates
 
 Write the dual of: minimise $\tfrac12\|\mathbf{x}\|^2$ subject to $A\mathbf{x} = \mathbf{b}$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-5-convex-conjugate-example-3.svg" alt="Quadratic objective; Ax=b"}
 
 **Solution**
 
@@ -115,5 +121,5 @@ for s in (0.5, 1.0, 2.0):
 
 > **Key takeaways**
 > - $f^*(\mathbf{s}) = \sup_{\mathbf{x}}(\mathbf{s}^\top\mathbf{x} - f(\mathbf{x}))$ describes $f$ by its tangent lines; it is always convex.
-> - $f^{**} = f$ for convex $f$; $\tfrac12x^2$ is self-conjugate; $e^x \leftrightarrow s\ln s - s$.
+> - $f^{**} = f$ for proper lower-semicontinuous convex f; $\tfrac12x^2$ is self-conjugate; $e^x \leftrightarrow s\ln s - s$.
 > - Duals of problems with linear constraints are written directly with conjugates: $\mathfrak{D}(\boldsymbol\nu) = -\boldsymbol\nu^\top\mathbf{b} - f^*(-A^\top\boldsymbol\nu)$.

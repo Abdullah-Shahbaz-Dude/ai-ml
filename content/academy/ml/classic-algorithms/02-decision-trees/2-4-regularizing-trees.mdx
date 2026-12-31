@@ -4,15 +4,11 @@ description: "Stop decision trees from memorising the training data with depth a
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("Regularization Hyperparameters"). Written in our own words.
-
 ## Introduction
 
-Left alone, a decision tree will keep asking questions until **every leaf is pure** — until it classifies every training example correctly. On real, noisy data that means building strange, tiny branches for individual unusual examples. The result is a tree that has **memorised** the training set and generalises badly: classic **overfitting**.
+![Illustrative rising training accuracy and validation score that peaks and falls.](/images/ai-ml/ml-classic/2-4-concept.svg)
 
-Trees are called **nonparametric** models: the number of parameters isn't fixed in advance — the tree grows as big as the data allow. That flexibility is great, but it must be **restrained**. Linear models are **parametric**: their number of parameters is fixed (one weight per feature), so they tend to overfit less but may underfit.
-
-Restraining a tree is called **regularization**, and there are two families of methods: limit growth **while** building the tree (pre-pruning), or build a big tree and **cut it back** afterwards (post-pruning).
+A tree that creates a separate branch for unusual training observations may fail on new data. Regularization limits complexity. Choose settings using validation or cross-validation instead of chasing the best training accuracy.
 
 ### 2.4.1 Max Depth & Min Samples
 
@@ -29,19 +25,19 @@ The main **regularization hyperparameters** of `DecisionTreeClassifier` and `Dec
 
 The general rule: **increasing `min_*` or decreasing `max_*` regularizes the tree.**
 
-`min_samples_leaf` is especially effective: a leaf with at least, say, 5 examples can't be a "memorised" single outlier, and its predictions are averages over several examples — more reliable.
+`min_samples_leaf` is especially effective: a leaf with at least 5 examples cannot isolate just one observation, and its predictions are averages over several examples — more reliable.
 
-> 🎬 **Animation idea:** two half-moon-shaped classes with noise. An unrestricted tree's decision regions form a jagged patchwork of tiny rectangles around individual points; a `min_samples_leaf` slider increases and the patchwork merges into a few large, sensible regions.
-
-#### Example 1: Overfit or not?
+### Example 2.4.1: Overfit or not?
 
 Two trees on the same noisy "moons" dataset: Tree A (no restrictions) has training accuracy 100% and test accuracy 89.8%. Tree B (`min_samples_leaf=5`) has training accuracy 95.7% and test accuracy 92.0%. Which is better and why?
 
+:::question-visual{src="/images/ai-ml/ml-classic/2-4-example-setup.svg" alt="Tree A train/test 100/89.8; Tree B 95.7/92.0 percent."}
+
 **Solution**
 
-**Tree B.** Tree A's perfect training score shows it memorised noise; its test score is lower. Tree B accepts a few training mistakes but generalises better. (These numbers are typical of such an experiment; your exact results will vary.)
+**Tree B.** Tree A's larger training-test gap suggests it may fit noise; its test score is lower. Tree B accepts a few training mistakes but generalises better. (These numbers are typical of such an experiment; your exact results will vary.)
 
-#### Example 2: Which direction?
+### Example 2.4.2: Which direction?
 
 You want **more** regularization. Should you raise or lower: (a) `max_depth`; (b) `min_samples_leaf`; (c) `max_leaf_nodes`?
 
@@ -61,7 +57,7 @@ You want **more** regularization. Should you raise or lower: (a) `max_depth`; (b
 
 Classic statistical post-pruning methods instead test whether each split is **statistically significant** (for example with a χ² test) and remove those that could easily be due to chance.
 
-#### Example 3: Choose a pruning level
+### Example 2.4.3: Choose a pruning level
 
 Cross-validated accuracy for different `ccp_alpha` values: 0.0 → 0.88, 0.005 → 0.91, 0.01 → 0.92, 0.03 → 0.90, 0.1 → 0.75. Which would you choose?
 
@@ -98,6 +94,17 @@ for a in path.ccp_alphas[::max(1, len(path.ccp_alphas) // 6)]:      # post-pruni
 > ✅ **Check yourself:** Why are decision trees called "nonparametric"?
 >
 > *Answer:* Not because they have no parameters, but because the **number** of parameters (nodes, thresholds) isn't fixed before training — the structure grows to fit the data. That's why they can overfit easily without regularization.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+results={0.:.88,.005:.91,.01:.92,.03:.90,.1:.75}
+best=max(results,key=results.get)
+assert best==.01
+print(best)
+```
 
 > **Key takeaways**
 > - Unrestricted trees memorise the training data — **overfitting**.

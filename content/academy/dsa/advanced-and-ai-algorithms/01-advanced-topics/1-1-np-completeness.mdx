@@ -2,6 +2,53 @@
 title: "1.1 NP-Completeness"
 description: "Subtopics: P vs NP, Reductions and Recognising Hard Problems."
 order: 1
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 34"
 subtopics: ["P vs NP", "Reductions", "Recognising Hard Problems"]
 ---
+
+## Start with a familiar problem
+
+A printer receives a pile of jobs with different durations and has exactly eight hours available. Testing whether one proposed set fits is easy. Finding a set among hundreds of possible jobs may be much harder. This difference leads to P and NP.
+
+![np](/images/ai-ml/dsa-advanced/np-intro.svg)
+
+### 1.1.1 P vs NP
+
+Complexity classes concern decision problems with yes/no answers and input size measured in bits. P problems have deterministic polynomial-time algorithms. NP problems have yes-certificates of polynomial length that can be verified in polynomial time. P is contained in NP. Whether P equals NP is open; NP does not mean “not polynomial” or that a fast algorithm is impossible.
+
+### 1.1.2 Reductions
+
+A polynomial-time reduction from A to B converts an instance of A to one of B, preserving yes/no. If A reduces to B and B can be solved quickly, A can be solved quickly too. To establish B is NP-hard, reduce a known NP-hard problem A to B. To prove NP-complete, also establish B belongs to NP. Direction matters.
+
+### 1.1.3 Recognising Hard Problems
+
+Subset Sum asks whether a subset of binary-encoded integers totals a target. Its decision form is NP-complete, although a dynamic program may run in time proportional to the numeric target rather than bit length (pseudopolynomial). Exhaustive search over n choices can inspect 2^n subsets. Exponential worst-case search does not establish NP-hardness by itself. Explore exact methods, restricted cases or approximations depending on the task.
+
+### Example 1.1.1: Work through a small case
+
+Jobs take 2, 5, 8 and 11 hours. Verify whether a subset reaches 10 hours and find one by exhaustive search.
+
+:::question-visual{src="/images/ai-ml/dsa-advanced/np-setup.svg" alt="Given input for the example."}
+
+**Solution**
+
+Checking a given subset sums its items. Searching all subsets costs exponentially many possibilities; the small example is safe to enumerate.
+
+```python
+from itertools import combinations
+
+jobs = [2, 5, 8, 11]
+target = 10
+found = next((c for k in range(len(jobs)+1)
+              for c in combinations(jobs,k)
+              if sum(c)==target), None)
+assert found == (2,8)
+assert sum(found) == target
+```
+
+### Example 1.1.2: Think a little further
+
+If a fast solver for B implies a fast solver for known NP-complete A, can we immediately call B NP-complete?
+
+**Solution**
+
+No. The reduction proves NP-hardness; also show B is a decision problem in NP.

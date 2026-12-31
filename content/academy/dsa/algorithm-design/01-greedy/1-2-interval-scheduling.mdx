@@ -2,6 +2,98 @@
 title: "1.2 Interval Scheduling"
 description: "Subtopics: Activity Selection, Interval Merging and Meeting Rooms."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 15"
 subtopics: ["Activity Selection", "Interval Merging", "Meeting Rooms"]
 ---
+
+## Introduction
+
+Imagine a school has only one laboratory but many requests. Some lessons overlap, some meet exactly at an end time. How can a timetable fit the largest number, merge busy periods, or estimate how many laboratories are required?
+
+![One laboratory: schedule requests](/images/ai-ml/dsa-algorithm-design/1-2-interval-scheduling.svg)
+
+### 1.2.1 Activity Selection
+
+For maximum number of compatible activities with equal importance, sort by ascending end time. Accept an interval when its start is at least the last accepted end. Model intervals as half-open [start,end), so an activity ending at time 4 can share a room with one starting at 4. The earliest-finish exchange proof shows optimality for maximum count; weighted activities require a different method. Validate end > start for actual reservations. O(n log n) time, O(n) output.
+
+### Example 1: Work out the result
+
+A=[0,3), B=[2,4), C=[3,5), D=[5,7). Choose the maximum count in a single room.
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/1-2-interval-scheduling-example-1.svg" alt="Maximize non-overlapping activity count"}
+
+**Solution**
+
+A, C, D; choose each earliest-finishing compatible request. This leaves no room for B because it overlaps A and C.
+
+```python
+def select(intervals):
+    if any(a>=b for a,b in intervals): raise ValueError("empty or reversed")
+    out, finish = [], float("-inf")
+    for a,b in sorted(intervals,key=lambda p:p[1]):
+        if a>=finish:
+            out.append((a,b));finish=b
+    return out
+assert select([(0,3),(2,4),(3,5),(5,7)]) == [(0,3),(3,5),(5,7)]
+assert select([(0,1),(1,2)]) == [(0,1),(1,2)]
+```
+
+### 1.2.2 Interval Merging
+
+Merging intervals is not the same as selecting them. It constructs the union of occupied time. Sort by start; keep the current merged interval and extend its end whenever the next interval overlaps it. Here we merge touching intervals too because the union has no free time between them. If there is a gap, append a new interval. Invariant: the output covers exactly the processed input and stays sorted with separated intervals. O(n log n) time, O(n) output.
+
+### Example 2: Work out the result
+
+The busy intervals are [1,3), [2,5), [5,6), [8,9). Which contiguous busy periods remain after merging?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/1-2-interval-scheduling-example-2.svg" alt="Combine overlapping or touching busy periods"}
+
+**Solution**
+
+[1,6) and [8,9). The first three combine continuously; the gap between 6 and 8 separates the last.
+
+```python
+def merge(intervals):
+    if any(a>=b for a,b in intervals): raise ValueError("invalid")
+    out=[]
+    for a,b in sorted(intervals):
+        if out and a<=out[-1][1]:
+            x,y=out[-1]
+            out[-1]=(x,max(y,b))
+        else: out.append((a,b))
+    return out
+assert merge([(1,3),(2,5),(5,6),(8,9)]) == [(1,6),(8,9)]
+assert merge([(1,10),(3,4),(9,12)]) == [(1,12)]
+assert merge([]) == []
+```
+
+### 1.2.3 Meeting Rooms
+
+To find the minimum number of rooms, compute the maximum number of simultaneous activities. Sweep sorted endpoints. Represent a start by +1 and an end by −1. At equal times, process ends before starts for half-open intervals. Then track the maximum active count: at least that many rooms are necessary; a room whose meeting is over can always be reused, so that count is sufficient. A min-heap of finish times can also allocate rooms. Sorting endpoints costs O(n log n) and O(n) memory.
+
+### Example 3: Work out the result
+
+Requests are [1,5), [2,4), [4,6), [6,8). How many rooms are necessary?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/1-2-interval-scheduling-example-3.svg" alt="Find maximum simultaneous meetings"}
+
+**Solution**
+
+Two. From 2 to 4 two meetings overlap; when the second ends at 4 its room is reused. No time needs three.
+
+```python
+def rooms(intervals):
+    if any(a>=b for a,b in intervals): raise ValueError("invalid")
+    events=[(t,d) for a,b in intervals for t,d in [(a,1),(b,-1)]]
+    active=peak=0
+    for t,delta in sorted(events):
+        active+=delta
+        peak=max(peak,active)
+    return peak
+assert rooms([(1,5),(2,4),(4,6),(6,8)])==2
+assert rooms([(1,2),(2,3)])==1
+assert rooms([])==0
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

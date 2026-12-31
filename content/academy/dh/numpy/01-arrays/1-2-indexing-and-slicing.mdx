@@ -2,6 +2,73 @@
 title: "1.2 Indexing & Slicing"
 description: "Subtopics: Basic Indexing, Boolean Indexing and Fancy Indexing."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 4"
+reference: "NumPy documentation"
 subtopics: ["Basic Indexing", "Boolean Indexing", "Fancy Indexing"]
 ---
+
+## Start with a question
+
+A fruit stall has a tray of prices. You can take a consecutive section, select only affordable items, or pick scattered positions. Each is a different indexing operation.
+
+![numpy 1.2 visual explanation](/images/ai-ml/data-foundations/numpy-1-2-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 1.2.1 Basic Indexing
+
+A single integer selects a position (0 starts the axis). A negative index counts backward. Slices start inclusively and stop exclusively, and can specify a step. In 2D use array[row,column], not two unrelated positions. Basic array slicing normally shares underlying memory, so mutating the slice can affect the original; scalar indexing returns a scalar.
+
+```python
+import numpy as np
+a = np.array([[1,2,3],[4,5,6]])
+assert a[1,0] == 4 and a[-1,-1] == 6
+assert np.array_equal(a[:,1:], [[2,3],[5,6]])
+view = a[:,0]
+view[0] = 9
+assert a[0,0] == 9
+```
+
+### 1.2.2 Boolean Indexing
+
+Create a boolean mask by comparing values to a condition. The mask selects positions at which it is true and must match the relevant array dimensions. Use parentheses and & or | to combine elementwise comparisons, not Python's scalar and/or. Boolean selection produces a copy; boolean assignment updates selected positions in the original.
+
+```python
+import numpy as np
+a = np.array([10,35,20,45,15])
+mask = (a < 30) & (a >= 15)
+assert np.array_equal(a[mask], [20,15])
+a[mask] = 0
+assert np.array_equal(a,[10,35,0,45,0])
+```
+
+### 1.2.3 Fancy Indexing
+
+Integer arrays or lists pick named positions by index, including repetitions. This advanced indexing reads a copy. When using multiple integer arrays in a 2D array, corresponding indices form paired coordinates; np.ix_ creates a grid of all row-column combinations. Repeated-index augmented assignment can behave unexpectedly because advanced indexing uses a temporary selection.
+
+```python
+import numpy as np
+a = np.array([[1,2,3],[4,5,6]])
+assert np.array_equal(a[[1,0],[2,1]],[6,2])
+assert np.array_equal(a[np.ix_([1,0],[0,2])],[[4,6],[1,3]])
+```
+
+### Example 1.2.1: Apply what you learned
+
+From [12, 30, 18, 40], select positions 0 and 2, then separately select every value above 20.
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-1-2-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Integer selection gives [12, 18]. The boolean search gives [30, 40]. One selects positions; the other tests values.
+
+```python
+import numpy as np
+a = np.array([12,30,18,40])
+assert np.array_equal(a[[0,2]], [12,18])
+assert np.array_equal(a[a>20], [30,40])
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

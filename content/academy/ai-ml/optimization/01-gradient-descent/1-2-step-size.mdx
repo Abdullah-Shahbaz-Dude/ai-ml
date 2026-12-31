@@ -4,9 +4,11 @@ description: "What happens when the learning rate is too small or too large, and
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.1.1.
-
 ## Introduction
+
+Walking downhill with tiny steps takes a long time. Giant steps can overshoot the lowest spot and send you up the opposite side. How large should a change to a model parameter be?
+
+![Loss 2x² · choose a step size](/images/ai-ml/math-stat-opt/optimization-1-2-step-size.svg)
 
 The **learning rate** $\eta$ is the single most important hyperparameter in deep learning. Too small and training crawls; too large and it diverges. In practice the best results come from **changing** the learning rate during training with a **schedule**.
 
@@ -29,11 +31,11 @@ Simple adaptive rules from classic optimization: if the loss went up after a ste
 
 A practical recipe in deep learning is the **learning-rate range test**: increase $\eta$ exponentially over a short run and pick a value a bit below where the loss starts to blow up.
 
-> 🎬 **Animation idea:** the same parabola with three balls using small, good and large learning rates — one creeps, one glides to the bottom, one ping-pongs ever higher up the walls.
-
-#### Example 1: Predict the behaviour
+### Example 1: Predict the behaviour
 
 For $f(x) = 2x^2$ (so $a = 4$) starting at $x_0 = 1$, describe gradient descent with $\eta = 0.1$, $0.4$ and $0.6$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-1-2-step-size-example-1.svg" alt="η = 0.1, 0.4, 0.6 · start x=1"}
 
 **Solution**
 
@@ -57,9 +59,11 @@ Early in training, large steps make fast progress; later, small steps settle int
 
 **Warm-up + cosine decay** is the standard recipe for training Transformers and large language models. Warm-up matters because at the very start the weights are random and adaptive optimizers' statistics are unreliable, so big steps can wreck training.
 
-#### Example 2: Cosine schedule
+### Example 2: Cosine schedule
 
 With $\eta_0 = 0.001$, $\eta_{\min} = 0$ and $T = 1000$ steps, what is the learning rate at $t = 0$, $500$ and $1000$?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-1-2-step-size-example-2.svg" alt="Cosine schedule: start 0.001, end 0"}
 
 **Solution**
 
@@ -79,6 +83,6 @@ for s in (0, 50, 100, 550, 1000):
 ```
 
 > **Key takeaways**
-> - Too small → slow; too large → oscillation or divergence; on a quadratic, stable iff $\eta < 2/a$.
+> - Too small → slow; too large → oscillation or divergence; on a quadratic, convergent from a nonzero initial value iff $0 < \eta < 2/a$.
 > - Use a range test or adaptive rules to find a good starting $\eta$.
-> - Schedules (step, cosine, warm-up) start large and end small; warm-up + cosine is standard for Transformers.
+> - Schedules such as step and cosine decay reduce a learning rate; warm-up begins low and increases before later decay.

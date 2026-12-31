@@ -2,200 +2,71 @@
 title: "2.2 Identifiers, Keywords & Variables"
 description: "Subtopics: Identifiers & Keywords, Variables and Assignment."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 2"
 subtopics: ["Identifiers & Keywords", "Variables", "Assignment"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 2. Original notes kept below; rewrite them in your own words.
+## Give a value a name
+
+Rather than typing the same number repeatedly, give it a meaningful name. Later, you can change which value the name refers to.
+
+![A variable name can refer to a different value](/images/ai-ml/python-foundations/name-binding.svg)
 
 ### 2.2.1 Identifiers & Keywords
 
----
+Identifiers are names used for variables, functions and other objects. They can contain letters, underscores, numbers (not at the beginning) and certain Unicode characters. Names are case-sensitive. For beginners, use clear lowercase words with underscores, such as page_count.
 
-In Python, some words are reserved by the Python language developers. These words are called **keywords** or **reserved words**.
-
-Each keyword has a predefined meaning and functionality in Python. Since Python already uses these words for specific purposes, we cannot use them as variable names, function names, or class names.
-
-For example, keywords like `if`, `else`, `for`, `while`, and `class` have special meanings in Python.
-
-When we create variables to store values, we must choose names that are different from these reserved words.
-
-#### Example
-
-Valid variable names:
-
-```python
-age = 20
-name = "Ali"
-total_marks = 95
-```
-
-❌ Invalid variable names:
-
-```python
-if = 20
-for = 10
-class = "Math"
-```
-
-These produce errors because `if`, `for`, and `class` are Python keywords.
-
-You can see all Python keywords with:
+Keywords such as if and for have special meanings; they cannot be ordinary variable names.
 
 ```python
 import keyword
-print(keyword.kwlist)
+assert "page_count".isidentifier()
+assert not "2pages".isidentifier()
+assert keyword.iskeyword("if")
 ```
-
----
-
-#### The Complete List of Keywords
-
-As of Python 3.12, there are **35** keywords.
-
-| **Category**           | **Keywords**                                                      |
-| ---------------------- | ----------------------------------------------------------------- |
-| **Value Keywords**     | `True`, `False`, `None`                                           |
-| **Logical Operators**  | `and`, `or`, `not`, `in`, `is`                                    |
-| **Control Flow**       | `if`, `elif`, `else`, `for`, `while`, `break`, `continue`, `pass` |
-| **Function/Class**     | `def`, `return`, `lambda`, `class`                                |
-| **Exception Handling** | `try`, `except`, `finally`, `raise`, `assert`                     |
-| **Import/Scope**       | `import`, `from`, `as`, `global`, `nonlocal`                      |
-| **Async Programming**  | `async`, `await`                                                  |
-| **Miscellaneous**      | `with`, `del`, `yield`                                            |
-
-#### Key Characteristics
-
-- **Case Sensitivity:** Most keywords are lowercase (e.g., `if`, `while`). However, three start with a capital letter: **`True`**, **`False`**, and **`None`**.
-- **Immutability:** You cannot redefine keywords. Trying to assign a value to one (e.g., `pass = 5`) will result in a `SyntaxError`.
-- **Context:** Some keywords only work in specific contexts. For example, `return` can only be used inside a function, and `await` can only be used inside an `async` function.
-
----
-
-#### Common Keywords Explained
-
-#### 1. Control Flow (`if`, `elif`, `else`)
-
-These are used for decision-making.
-
-```python
-if x > 10:
-    print("Large")
-else:
-    print("Small")
-```
-
-#### 2. Loops (`for`, `while`, `break`, `continue`)
-
-Used to repeat blocks of code. `break` exits a loop early, while `continue` skips to the next iteration.
-
-#### 3. Structural Keywords (`def`, `class`)
-
-- **`def`**: Used to define a new function.
-- **`class`**: Used to define a new user-defined object (Class).
-
-#### 4. Logical Operators (`and`, `or`, `not`)
-
-Used to combine conditional statements. These are much more readable in Python than the `&&` or `||` used in other languages.
-
-> **Pro Tip:** In most code editors (like VS Code or PyCharm), keywords will automatically change color (usually blue or purple) to alert you that they are reserved. If your variable name turns a bright color, you should probably rename it!
 
 ### 2.2.2 Variables
 
-#### Variable – Complete Explanation
-
-variable is anything in our program which have a value assigned to it
-for example
+A Python name refers to an object. A beginner may think of a name as a label attached to a value. An assignment can attach the label to a different object.
 
 ```python
-variable = value
-
-
-x=2
+pages = 4
+assert pages == 4
+pages = 6
+assert pages == 6
 ```
 
-in above example x is a variable which is assigned a value 2
+### 2.2.3 Assignment
 
-we can change the value of variable from 2 to any other number or any alphabet or even any other variable
+A single equals sign assigns a value; double equals compares values. Python evaluates the right-hand side before binding the result to the name on the left.
 
-as this is changeable so we say it variable(not fixed)
+### Example 2.2.1: Update a count
 
-so `x="number" x=variable
+A shop records three pages, then adds two pages. What does pages refer to now?
 
-What comes to our mind when we hear the word variable is something that can be changed. In everyday language, a variable is something whose value or state may vary over time.
+:::question-visual{src="/images/ai-ml/python-foundations/name-binding-setup.svg" alt="Given instructions and inputs for this example, with the answer not shown."}
 
-In programming, a variable follows a similar idea.
+**Solution**
 
-A variable is something like an open container or box where we can store or place different values (pieces of data). After that, we give this box a name, which is called the variable name. We call it a variable name because the value inside it can vary or change over time.
-
-So variable is the stored value and variable name is the label we give to that value or box having that value.
-
-A variable is like an open container or box that holds a value (a piece of data). But more precisely, the variable itself is not the box or the value — it is the name (label) we give to that box. The actual value is stored in memory, and the variable name points to it so we can access it easily.
-
-That is why we call it a variable name, because the value it refers to can change over time
-
-For example:
+Python uses the previous value, adds 2, then assigns the result to pages.
 
 ```python
-name = "Ali"
+pages = 3
+pages = pages + 2
+assert pages == 5
+print(pages)
 ```
 
-Here:
+### Example 2.2.2: Name two quantities
 
-- `name` is the variable name.
-- `"Ali"` is the value.
+Store the number of pages and the price per page. Compute the total.
 
-Later, whenever we use `name`, Python gives us the value associated with that variable.
+**Solution**
 
 ```python
-print(name)
+pages, price_per_page = 4, 2
+total = pages * price_per_page
+assert total == 8
+print(total)
 ```
 
-Output:
-
-```
-Ali
-```
-
-You can think of a variable as a label attached to a piece of information. Instead of remembering the actual data, we remember the label and use it whenever we need that data.
-
-A beginner-friendly way to think about variables is that data is stored somewhere in memory, and the variable name allows us to access that data later. This is a useful mental model for understanding variables.
-
-More accurately, in Python, a variable does not directly store the value itself. Instead, the variable name refers to (or points to) an object that exists in memory. You can think of the variable as a name tag attached to a value.
-
-For example:
-
-```python
-person = "Abdullah"
-```
-
-In this case:
-
-- `person` is the variable name.
-- `"Abdullah"` is the value.
-- The value exists as an object in memory.
-- The variable name `person` refers to that object.
-- Using `person` allows us to access the value whenever we need it.
-
-Variables are not limited to storing text. They can refer to many different types of data:
-
-```python
-age = 21
-price = 99.99
-is_student = True
-```
-
-Variables can also refer to lists, dictionaries, functions, objects, and many other kinds of data.
-
-The reason they are called **variables** is that the value associated with them can change during the execution of a program.
-
-```python
-age = 20
-age = 21
-```
-
-Here, the variable `age` first refers to the value `20` and later refers to the value `21`. Since the value can vary during program execution, the name "variable" is used.
-
-An important point is that a variable's name is usually chosen when the code is written, while the value associated with that name may change as the program runs.
-
-In summary, a variable is a user-defined name that refers to a value or object in memory. It acts as a convenient label that allows us to access, modify, and reuse data throughout a program without repeatedly writing the actual value itself. Variables make programs easier to read, write, and maintain.
+Practice with 9 pages and Rs. 3 per page. Predict the result first.

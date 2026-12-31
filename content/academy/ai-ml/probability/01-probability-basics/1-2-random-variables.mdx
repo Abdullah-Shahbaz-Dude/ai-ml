@@ -4,11 +4,11 @@ description: "Discrete random variables and PMFs, continuous random variables an
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.1.2 and §6.2.
-
 ## Introduction
 
-Outcomes like "heads" or "a picture of a cat" are hard to compute with. A **random variable** turns outcomes into **numbers**, so we can add, average and differentiate. Depending on whether those numbers are countable or continuous, we describe them with a probability **mass** function or a probability **density** function.
+Two coin tosses give HH, HT, TH or TT. Counting heads turns these outcomes into numbers. That numerical rule is a random variable.
+
+![Number of heads](/images/ai-ml/math-probability/1-2-concept.svg)
 
 ### 1.2.1 Discrete & PMF
 
@@ -18,9 +18,11 @@ $$
 p(x) = P(X = x), \qquad p(x) \ge 0, \qquad \sum_x p(x) = 1
 $$
 
-#### Example 1: Number of heads
+### Example 1: Number of heads
 
 Toss two fair coins and let $X$ = number of heads. Give the PMF of $X$.
+
+:::question-visual{src="/images/ai-ml/math-probability/1-2-example-1.svg" alt="Two tosses"}
 
 **Solution**
 
@@ -42,9 +44,11 @@ $$
 
 ⚠️ A density is **not** a probability: $p(x)$ can be larger than 1 (it just has to integrate to 1), and $P(X = x) = 0$ for any single exact value. Probabilities are **areas** under the density.
 
-#### Example 2: A uniform density
+### Example 2: A uniform density
 
 $X$ is uniform on $[0, 2]$: $p(x) = \tfrac12$ for $0 \le x \le 2$, else 0. Find $P(0.5 \le X \le 1.5)$.
+
+:::question-visual{src="/images/ai-ml/math-probability/1-2-example-2.svg" alt="Uniform density"}
 
 **Solution**
 
@@ -67,8 +71,6 @@ $$
 - Continuous: $F(x) = \int_{-\infty}^x p(t)\,dt$ and $p(x) = F'(x)$.
 - $P(a < X \le b) = F(b) - F(a)$.
 
-> 🎬 **Animation idea:** a density curve with a vertical line that the user drags; the area to its left fills in, and the same area is plotted as the CDF curve on a second panel.
-
 ### 1.2.4 Joint Distributions
 
 With two random variables $X$ and $Y$, the **joint distribution** $p(x, y)$ gives the probability (or density) of each **combination**:
@@ -79,7 +81,7 @@ $$
 
 A discrete joint distribution is a table; in ML, $p(\mathbf{x}, y)$ — features and labels together — is the distribution data are assumed to come from.
 
-#### Example 3: A joint table
+### Example 3: A joint table
 
 Weather $W \in \{\text{sun}, \text{rain}\}$ and umbrella $U \in \{\text{yes}, \text{no}\}$:
 
@@ -89,6 +91,8 @@ Weather $W \in \{\text{sun}, \text{rain}\}$ and umbrella $U \in \{\text{yes}, \t
 | $W = $ rain | 0.30 | 0.10 |
 
 What is $P(W = \text{rain}, U = \text{yes})$, and does the table sum to 1?
+
+:::question-visual{src="/images/ai-ml/math-probability/1-2-example-3.svg" alt="Joint probabilities"}
 
 **Solution**
 

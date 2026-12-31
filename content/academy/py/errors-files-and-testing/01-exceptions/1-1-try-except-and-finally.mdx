@@ -2,75 +2,56 @@
 title: "1.1 try, except & finally"
 description: "Subtopics: Handling Exceptions and else & finally."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 10"
+reference: "https://docs.python.org/3/tutorial/errors.html"
 subtopics: ["Handling Exceptions", "else & finally"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 10. Original notes kept below; rewrite them in your own words.
+A lunch bill is Rs 600. What happens if the number of people is zero?
+
+![Rs 600 — 0 people — try: division — except: error — else: success — finally: cleanup](/images/ai-ml/python-errors-files/1-1-concept.svg)
 
 ### 1.1.1 Handling Exceptions
 
-Advanced Python concepts extend the foundational knowledge and empower programmers to handle more complex tasks effectively. This section covers key topics such as exception handling, which deals with managing errors gracefully, and file handling, which involves reading from and writing to files. Mastering these concepts is essential for developing robust and efficient Python applications.
-
-#### Exception Handling
-
-Exception handling is a mechanism to manage errors that occur during program execution. It allows a program to continue running or gracefully terminate if an error occurs, ensuring more robust and error-resilient code.
-
-#### Try-Except Blocks
-
-In Python, the try block lets you test a block of code for errors, and the except block lets you handle errors if they occur.
-
-**Example:**
+An exception tells Python that an operation cannot finish. Dividing by zero raises ZeroDivisionError; converting "two" to an integer raises ValueError. If no matching handler exists, the exception propagates through calls and may stop execution. Put only the operation likely to fail inside try. Handle the specific error rather than silently hiding unexpected bugs.
 
 ```python
-# Input a try:
-try:
-    result = 10 / a    # This line creates error if the value of 'a' is 0
-except ZeroDivisionError:
-    print("You can't divide by zero!")
+def share(total, count):
+    try:
+        return total / count
+    except ZeroDivisionError:
+        return None
+
+assert share(600, 3) == 200
+assert share(600, 0) is None
 ```
 
-**Explanation:**
+### 1.1.2 else & finally
 
-- The try block contains code that might cause an error.
-- The except block catches the `ZeroDivisionError` and handles it by printing a message.
-
-#### File Handling
-
-File handling involves reading from and writing to files. It is essential for storing data persistently.
-
-#### Opening, Reading, and Closing Files
-
-To read a file, open it using the `open()` function, read its contents, and then close the file to free up resources.
+The else suite runs if the try suite finishes normally. The finally suite runs as execution leaves the try statement, including when an exception occurs. It is useful for cleanup. Avoid returning from finally, which can hide an exception.
 
 ```python
-# Open and read a file
-with open("example.txt", "r") as file:
-    content = file.read()
-print(content)
+def record(text):
+    events = []
+    try:
+        quantity = int(text)
+    except ValueError:
+        events.append("invalid")
+    else:
+        events.append(quantity)
+    finally:
+        events.append("finished")
+    return events
+
+assert record("4") == [4, "finished"]
+assert record("four") == ["invalid", "finished"]
 ```
 
-**Explanation:**
+### Example 1.1.1
 
-- The `with` statement ensures that the file is properly closed after its suite finishes, even if an error occurs.
-- The file is opened in read mode (`r`), read contents into `content`, and then printed.
-- The file opened using `with` is automatically closed.
+A bill of Rs 600 is divided among zero people. What happens?
 
-#### Writing to Files
+:::question-visual{src="/images/ai-ml/python-errors-files/1-1-setup.svg" alt="Rs 600 — 0 people"}
 
-To write to a file, open it in write mode (`w`) and use the `write()` method. To append data, use append mode (`a`).
+**Solution**
 
-```python
-# Writing to a file
-with open("example.txt", "w") as file:
-    file.write("As-Salaam-Alaikum, World!\n")
-
-# Appending to a file
-with open("example.txt", "a") as file:
-    file.write("Appending new line.\n")
-```
-
-**Explanation:**
-
-- The file is opened in write mode (`w`) to overwrite its contents and write new data.
-- The file is opened in append mode (`a`) to add data without overwriting existing content.
+Division raises ZeroDivisionError. A specific handler can respond without crashing. Finally still runs.

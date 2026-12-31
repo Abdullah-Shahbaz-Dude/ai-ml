@@ -4,9 +4,11 @@ description: "Models that say how sure they are: uncertainty in predictions, and
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Bayesian Gaussian Mixture Models") and Ch. 11 ("Monte Carlo (MC) Dropout"). Foundations in Math for AI → Probability and Statistics. Written in our own words.
-
 ## Introduction
+
+If a school website's new quiz button receives three clicks in twenty views, the true click probability is not yet known. Bayesian reasoning combines what was expected beforehand with what was observed.
+
+![A prior and posterior Beta probability density show the effect of 3 clicks and 17 non-clicks. The curve describes uncertainty about the underlying rate.](/images/ai-ml/ml-production/2-3-bayesian-machine-learning.svg)
 
 A weather forecast that says "20 °C tomorrow" is useful. One that says "20 °C, give or take 1 degree" or "somewhere between 10 and 30 °C" is **much more useful** — it tells you how much to trust it.
 
@@ -25,15 +27,13 @@ Two kinds of uncertainty:
 | Type | Comes from | Reduced by more data? | Example |
 |---|---|---|---|
 | **aleatoric** (data) uncertainty | genuine randomness/noise in the world | **no** | two houses with identical features sell for different prices |
-| **epistemic** (model) uncertainty | not having seen enough data | **yes** | predicting for a kind of house never seen in training |
+| **epistemic** (model) uncertainty | not having seen enough data | **potentially** | predicting for a kind of house never seen in training |
 
 A Bayesian model's prediction is not one number but a **distribution** — the **posterior predictive distribution**. You report its mean as the prediction and its spread (e.g. a 95% interval) as the uncertainty.
 
-Typically the model is **confident near the training data** and **uncertain far from it** — exactly what we'd want, and something ordinary models don't tell you.
+Some Bayesian models express greater uncertainty far from observed data under suitable assumptions. This behaviour is not guaranteed; evaluate calibration.
 
-> 🎬 **Animation idea:** a handful of training points with a fitted line and a shaded uncertainty band. The band is narrow where points are dense and widens dramatically outside the data; adding new points in a gap makes the band shrink there.
-
-#### Example 1: Which uncertainty?
+### Example 1: Which uncertainty?
 
 (a) A model predicting exam scores has a ±5-point band even in regions with lots of training data, because students with identical study habits still score differently. (b) Its band balloons to ±40 points for students who studied 3× longer than anyone in the training data. Which kind of uncertainty is each?
 
@@ -73,47 +73,54 @@ Practical options in everyday ML:
 
 The prior also acts as **regularization**: a Gaussian prior on weights is the same as L2 (ridge) regularization (Math for AI → Statistics, topic 2.2).
 
-#### Example 2: Update a belief
+### Example 2: Update a belief
 
 A new ad's click rate has a prior Beta(1, 9) (expected rate 10%). It gets 3 clicks in 20 views. What's the posterior and its mean? (Beta–Binomial: add clicks to the first number, non-clicks to the second.)
+
+:::question-visual{src="/images/ai-ml/ml-production/2-3-bayesian-machine-learning-setup.svg" alt="Update both prior counts; calculate the new mean."}
 
 **Solution**
 
 Posterior = Beta(1 + 3, 9 + 17) = **Beta(4, 26)**, mean = 4 / 30 ≈ **13.3%** — between the prior's 10% and the observed 15%, and with a spread that shows we're still quite unsure after only 20 views.
 
-#### Example 3: Use the uncertainty
+### Example 3: Use the uncertainty
 
 A loan model predicts default probabilities with uncertainty. Applicant A: 8% ± 1%. Applicant B: 8% ± 15%. Both have the same point estimate. How should a bank treat them differently?
 
 **Solution**
 
-A's prediction is reliable — approve or price normally. B's is very uncertain (the model hasn't seen many similar applicants), so route B to **manual review** or request more information. Uncertainty lets you know **when not to trust** the model.
+The wider interval signals more uncertainty according to the fitted model, but neither score by itself justifies a financial decision. Check calibration, fairness and review policies. Uncertainty lets you know **when not to trust** the model.
+
+## Try it in Python: Update a Beta prior with observed outcomes
+
+We use Beta–Binomial arithmetic for Bernoulli outcomes. The posterior mean summarizes the distribution; the posterior standard deviation describes remaining uncertainty in the unknown rate.
 
 ```python
-import numpy as np
-from sklearn.linear_model import BayesianRidge
-from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import RBF, WhiteKernel
-
-rng = np.random.default_rng(0)
-X = np.sort(rng.uniform(0, 5, 15)).reshape(-1, 1)
-y = np.sin(X).ravel() + rng.normal(0, 0.1, 15)
-X_new = np.array([[2.5], [8.0]])                       # one inside the data range, one far outside
-
-br = BayesianRidge().fit(X, y)
-mean, std = br.predict(X_new, return_std=True)
-print("Bayesian ridge:", mean.round(2), std.round(2))
-
-gp = GaussianProcessRegressor(kernel=RBF() + WhiteKernel(), random_state=0).fit(X, y)
-mean, std = gp.predict(X_new, return_std=True)
-print("Gaussian process:", mean.round(2), std.round(2))   # much larger std far from the data
+from math import sqrt
+a, b = 1, 9
+clicks, views = 3, 20
+a2, b2 = a + clicks, b + views - clicks
+mean = a2 / (a2 + b2)
+std = sqrt(a2*b2 / ((a2+b2)**2 * (a2+b2+1)))
+assert (a2,b2) == (4,26)
+assert abs(mean - 4/30) < 1e-12
+print('Posterior:', a2,b2)
+print('Rate estimate:', round(mean, 4), 'std:', round(std, 4))
 ```
+
 
 > 💡 **Common mistake:** confusing a model's **predicted probability** with **certainty**. A plain classifier may output 0.99 for an example unlike anything it was trained on. Bayesian methods and ensembles help reveal when such confidence isn't justified.
 
-> ✅ **Check yourself:** Why can't more data remove aleatoric uncertainty?
->
-> *Answer:* It comes from randomness in the world itself (noise, missing information in the features). Seeing more examples teaches the model *how much* noise there is, but can't make the outcome itself predictable.
+### Example 4: Quick practice
+
+Why can't more data remove aleatoric uncertainty?
+
+**Solution**
+
+It comes from randomness in the world itself (noise, missing information in the features). Seeing more examples teaches the model *how much* noise there is, but can't make the outcome itself predictable.
+
+
+**What to check in practice:** The posterior is conditional on model and prior assumptions. Even narrow intervals need calibration against real outcomes.
 
 > **Key takeaways**
 > - **Bayesian ML** treats parameters as uncertain and predicts **distributions**, not single numbers.

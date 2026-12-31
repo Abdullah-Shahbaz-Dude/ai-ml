@@ -2,6 +2,64 @@
 title: "1.2 Booleans & None"
 description: "Subtopics: Booleans, None and Truth Values."
 order: 2
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Booleans", "None", "Truth Values"]
 ---
+
+## Start with a question
+
+![Available; Checked out; Not checked](/images/ai-ml/python-data-types/1-2-booleans-and-none-concept.svg)
+
+A library app asks whether a book is available. What if nobody has checked its status yet?
+
+Think about the information in the picture before trying to write any code.
+
+### 1.2.1 Booleans
+
+True and False are Python's two boolean values. They are case-sensitive. A comparison such as copies &gt; 0 produces a Boolean. A boolean records a condition rather than a count.
+
+### 1.2.2 None
+
+None represents absence of a value. It is not zero, False or an empty string. A missing delivery date differs from an explicit cancellation. Check absence using value is None. Some operations such as list.append return None because they change the list in place.
+
+### 1.2.3 Truth Values
+
+Other values can be tested as conditions. Empty strings and collections, zero and None are false in boolean contexts; non-empty strings and collections are true. bool(value) applies this rule. The non-empty text 'False' is truthy. Use an explicit None check when zero is a legitimate data value.
+
+### Example 1.2.1: Book availability
+
+There are 2 copies, but the reservation count is None. Determine whether the book is available and reservations known.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-2-booleans-and-none-example-1.svg" alt="Copies: 2; Reservations: None; Available?"}
+
+**Solution**
+
+2 &gt; 0 is true. None means reservations are unknown, not zero.
+
+```python
+copies = 2
+reservations = None
+assert (copies > 0) is True
+assert reservations is None
+assert reservations is not False
+```
+
+### Example 1.2.2: Survey input
+
+Compare the truth values of an empty string and the text 'False'.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-2-booleans-and-none-example-2.svg" alt="&quot;&quot;; &quot;False&quot;; Truth?"}
+
+**Solution**
+
+The empty string is false; the five-character string is true.
+
+```python
+assert bool('') is False
+assert bool('False') is True
+assert bool([]) is False
+assert bool(0) is False
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

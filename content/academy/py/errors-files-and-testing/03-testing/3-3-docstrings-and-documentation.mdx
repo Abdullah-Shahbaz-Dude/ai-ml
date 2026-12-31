@@ -2,6 +2,69 @@
 title: "3.3 Docstrings & Documentation"
 description: "Subtopics: Docstring Conventions, Type Information in Docs and Generating Docs."
 order: 3
-reference: "Lutz, Learning Python (5th ed.)"
+reference: "https://docs.python.org/3/library/pydoc.html"
 subtopics: ["Docstring Conventions", "Type Information in Docs", "Generating Docs"]
 ---
+
+How can someone use your function without reading its implementation?
+
+![width: float — height: float — area function — docstring — type hints — readable help](/images/ai-ml/python-errors-files/3-3-concept.svg)
+
+### 3.3.1 Docstring Conventions
+
+A docstring is the first string literal inside a module, class or function. State its purpose briefly; for complex behavior explain parameters, return values and exceptions. Unlike a comment, a docstring is available via the __doc__ attribute.
+
+```python
+def area(width, height):
+    """Return the rectangular area in square metres."""
+    return width * height
+
+assert area(4, 3) == 12
+assert "square metres" in area.__doc__
+```
+
+### 3.3.2 Type Information in Docs
+
+Type hints describe intended types for readers, editors and type checkers, but do not enforce them at runtime. Explain units and constraints using docstrings and validate important input explicitly.
+
+```python
+def area(width: float, height: float) -> float:
+    """Return square metres for positive lengths in metres."""
+    if width <= 0 or height <= 0:
+        raise ValueError("Lengths must be positive")
+    return width * height
+
+assert area(2.5, 4) == 10.0
+try:
+    area(0, 3)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Expected invalid length")
+```
+
+### 3.3.3 Generating Docs
+
+The help function displays interactive documentation. The standard-library pydoc module documents importable modules using python -m pydoc MODULE_NAME. Documentation generators can combine signatures and prose. They may import modules, so avoid costly or destructive import side effects.
+
+```python
+import pydoc
+
+def add_fee(amount: int) -> int:
+    """Return the amount plus a fixed delivery fee of 20."""
+    return amount + 20
+
+documentation = pydoc.render_doc(add_fee)
+assert "fixed delivery fee" in documentation
+assert add_fee(100) == 120
+```
+
+### Example 3.3.1
+
+A function accepts width and height. What should the docstring explain?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/3-3-setup.svg" alt="width: float — height: float"}
+
+**Solution**
+
+Document positive lengths in metres, the return in square metres and the exception for invalid lengths.

@@ -4,11 +4,13 @@ description: "The primal and dual problems, the Lagrangian dual function, and we
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §7.2 (Lagrangian duality).
-
 ## Introduction
 
-Every constrained optimization problem has a twin — its **dual**. The dual is always a concave maximization problem (easy to solve), its value is always a **lower bound** on the original, and for convex problems the two usually **match exactly**. Duality is how support vector machines are actually solved, and it is where the **kernel trick** comes from.
+A workshop must make at least one item. Direct optimization searches feasible choices. A second method uses a penalty multiplier to construct a lower bound. Can we make the bound as close as possible to the true minimum?
+
+![Primal x² with x ≥ 1](/images/ai-ml/math-stat-opt/optimization-4-2-duality.svg)
+
+The Lagrangian dual constructs a lower bound for a minimization problem. Its maximization is concave, but evaluating the dual function can itself be difficult. Equality of best primal and dual values needs conditions. Duality is how support vector machines are actually solved, and it is where the **kernel trick** comes from.
 
 ### 4.2.1 Primal & Dual
 
@@ -21,16 +23,16 @@ $$
 With the Lagrangian $\mathfrak{L}(\mathbf{x}, \boldsymbol{\lambda}) = f(\mathbf{x}) + \sum_i\lambda_ig_i(\mathbf{x})$, define the **Lagrangian dual function** by minimising over $\mathbf{x}$ **without** constraints:
 
 $$
-\mathfrak{D}(\boldsymbol{\lambda}) = \min_{\mathbf{x}}\;\mathfrak{L}(\mathbf{x}, \boldsymbol{\lambda})
+\mathfrak{D}(\boldsymbol{\lambda}) = \inf_{\mathbf{x}}\;\mathfrak{L}(\mathbf{x}, \boldsymbol{\lambda})
 $$
 
 The **dual problem** maximises it:
 
 $$
-d^* = \max_{\boldsymbol{\lambda} \ge \mathbf{0}}\;\mathfrak{D}(\boldsymbol{\lambda})
+d^* = \sup_{\boldsymbol{\lambda} \ge \mathbf{0}}\;\mathfrak{D}(\boldsymbol{\lambda})
 $$
 
-Key fact: $\mathfrak{D}$ is a minimum of functions that are linear in $\boldsymbol{\lambda}$, so it is always **concave** — the dual problem is a convex optimization problem **even when the primal isn't**.
+Key fact: $\mathfrak{D}$ is the pointwise infimum of affine functions in $\boldsymbol{\lambda}$, so it is always **concave** — the dual problem is a convex optimization problem **even when the primal isn't**.
 
 Intuition: $\boldsymbol{\lambda}$ are prices for violating constraints. The dual asks for the prices that make the penalised problem as hard as possible.
 
@@ -44,18 +46,18 @@ $$
 
 (the middle inequality because $\lambda_ig_i(\mathbf{x}) \le 0$ when $\mathbf{x}$ is feasible). The gap $p^* - d^*$ is the **duality gap**. Any dual value is a certificate: "the true optimum can't be lower than this".
 
-**Strong duality**: $d^* = p^*$ (zero gap). It holds for most **convex** problems — for instance when the constraints are affine, or when a strictly feasible point exists (**Slater's condition**). Then solving the dual solves the primal, and the KKT conditions link the two solutions.
+**Strong duality**: $d^* = p^*$ (zero gap). For convex problems, Slater's condition is an important sufficient condition: a suitable relative-interior feasible point strictly satisfies the nonlinear convex inequalities and meets affine equalities. Strong duality alone equates optimal values; recovering primal parameters requires additional optimality conditions and attainability.
 
 **Why use the dual?**
 
 - It may have fewer or simpler variables (one per constraint instead of one per feature).
 - In **SVMs**, the dual depends on the data only through **inner products** $\mathbf{x}_i^\top\mathbf{x}_j$. Replacing them with a kernel $k(\mathbf{x}_i, \mathbf{x}_j)$ gives non-linear classifiers without ever computing high-dimensional features — the kernel trick.
 
-> 🎬 **Animation idea:** plot the primal objective's optimal value as a horizontal line and the dual function $\mathfrak{D}(\lambda)$ as a concave curve rising underneath it; for a convex problem the curve's peak touches the line (zero gap).
-
-#### Example 1: Dual of a simple problem
+### Example 1: Dual of a simple problem
 
 Find the dual of: minimise $x^2$ subject to $x \ge 1$, and verify strong duality.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-2-duality-example-1.svg" alt="Minimize x² subject to x ≥ 1"}
 
 **Solution**
 
@@ -71,9 +73,11 @@ Maximise over $\lambda \ge 0$: $1 - \frac\lambda2 = 0 \Rightarrow \lambda^* = 2$
 
 Primal: the optimum is at $x^* = 1$ with $p^* = 1$. $\;d^* = p^* = 1$ — strong duality ✓, and $x = \lambda^*/2 = 1$ recovers the primal solution.
 
-#### Example 2: Weak duality bound
+### Example 2: Weak duality bound
 
 In Example 1, what lower bound does $\lambda = 1$ give?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-4-2-duality-example-2.svg" alt="Evaluate dual bound at λ = 1"}
 
 **Solution**
 
@@ -88,6 +92,6 @@ print(lams[D.argmax()], D.max())       # 2.0 1.0  -> dual optimum equals primal 
 ```
 
 > **Key takeaways**
-> - Dual function $\mathfrak{D}(\boldsymbol\lambda) = \min_{\mathbf{x}}\mathfrak{L}$ is always concave; the dual maximises it over $\boldsymbol\lambda \ge 0$.
-> - Weak duality $d^* \le p^*$ always; strong duality $d^* = p^*$ for most convex problems.
+> - Dual function $\mathfrak{D}(\boldsymbol\lambda) = \inf_{\mathbf{x}}\mathfrak{L}$ is always concave; the dual maximises it over $\boldsymbol\lambda \ge 0$.
+> - Weak duality $d^* \le p^*$ always; strong duality $d^* = p^*$ under sufficient regularity such as Slater’s condition for convex problems.
 > - SVMs are solved in the dual, where data appear only as inner products — enabling kernels.

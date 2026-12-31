@@ -4,9 +4,11 @@ description: "The dot product revisited, general inner products, and symmetric p
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.2.
-
 ## Introduction
+
+![Why does giving one feature more weight change the geometry of the same set of arrows?](/images/ai-ml/math-linear-algebra-geometry/6-2-inner-products-concept.svg)
+
+Why does giving one feature more weight change the geometry of the same set of arrows?
 
 A norm gives lengths. An **inner product** gives more: lengths, **angles** and **distances** all at once. The dot product is the familiar example, but other inner products describe "stretched" geometries — for example one where some features count more than others. Every inner product on $\mathbb{R}^n$ turns out to be a **symmetric positive definite** matrix.
 
@@ -34,9 +36,11 @@ An **inner product** $\langle\cdot,\cdot\rangle$ is a bilinear map that is also
 
 A vector space with an inner product is an **inner product space** (the dot product on $\mathbb{R}^n$ gives a *Euclidean vector space*).
 
-#### Example 1: A different inner product
+### Example 6.2.1: A different inner product
 
 Show that $\langle\mathbf{x}, \mathbf{y}\rangle = x_1y_1 - (x_1y_2 + x_2y_1) + 2x_2y_2$ is an inner product on $\mathbb{R}^2$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/6-2-inner-products-example-1.svg" alt="Given input for A different inner product"}
 
 **Solution**
 
@@ -70,9 +74,11 @@ Facts about an SPD matrix $A$:
 - it is invertible (its kernel is only $\mathbf{0}$);
 - all its eigenvalues are positive.
 
-#### Example 2: Is it SPD?
+### Example 6.2.2: Is it SPD?
 
 Is $A = \begin{bmatrix}9 & 6\\6 & 5\end{bmatrix}$ SPD? Is $B = \begin{bmatrix}9 & 6\\6 & 3\end{bmatrix}$?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/6-2-inner-products-example-2.svg" alt="Given input for Is it SPD?"}
 
 **Solution**
 
@@ -80,9 +86,7 @@ $\mathbf{x}^\top A\mathbf{x} = 9x_1^2 + 12x_1x_2 + 5x_2^2 = (3x_1 + 2x_2)^2 + x_
 
 $\mathbf{x}^\top B\mathbf{x} = (3x_1 + 2x_2)^2 - x_2^2$, which is negative for $\mathbf{x} = [2, -3]^\top$: $(6 - 6)^2 - 9 = -9$. **$B$ is symmetric but not positive definite.**
 
-**In ML:** covariance matrices are symmetric positive *semi*-definite; kernel matrices in SVMs and Gaussian processes must be SPD; the **Mahalanobis distance** uses the inner product with $A = \Sigma^{-1}$ to measure distance relative to the spread of the data.
-
-> 🎬 **Animation idea:** draw the "unit circle" $\{\mathbf{x}: \mathbf{x}^\top A\mathbf{x} = 1\}$ for an editable SPD matrix — it is an ellipse. When $A$ stops being positive definite, the ellipse breaks open into a hyperbola.
+**In ML:** covariance matrices are symmetric positive *semi*-definite; valid kernel matrices are positive semidefinite; Gaussian process solves often add positive diagonal noise or jitter to obtain SPD; the **Mahalanobis distance** uses the inner product with $A = \Sigma^{-1}$ when the covariance is SPD, to measure distance relative to the spread of the data.
 
 ```python
 import numpy as np

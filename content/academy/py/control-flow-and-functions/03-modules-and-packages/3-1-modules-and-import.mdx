@@ -2,51 +2,85 @@
 title: "3.1 Modules & import"
 description: "Subtopics: Writing Your Own Module, Import Styles and __name__ == \"__main__\"."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 8"
+reference: "Python 3 documentation"
 subtopics: ["Writing Your Own Module", "Import Styles", "__name__ == \"__main__\""]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 8. Original notes kept below; rewrite them in your own words.
+## Start with a question
+
+Two programs both calculate delivery charges. Instead of copying the function into both files, put it in one module that both programs import.
+
+![3.1 visual explanation](/images/ai-ml/python-control-flow/3-1-concept.svg)
 
 ### 3.1.1 Writing Your Own Module
 
-Modular programming is a technique used to divide a program into smaller, manageable, and reusable pieces called modules. By breaking a program into modules, developers can work on different parts independently and reuse code efficiently. This approach simplifies managing complex programs and promotes code reuse.
-
-#### The main Function
-
-The main function in Python defines where the program should start. It's usually placed in a block that checks if the script is being run directly or imported as a module.
-
-**Example:** Here's a simple example:
+A module is a unit of Python code, often a .py file. Put reusable definitions in one file and import them from another file on the module search path. The first import normally executes the module's top-level code and caches the module in sys.modules for later imports within the same process. Top-level work should be inexpensive and safe.
 
 ```python
-# main.py
-def main():
-    print("This is the main function.")
+# Self-contained demonstration using a temporary module file.
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-if __name__ == "__main__":
-    main()
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "delivery.py"
+    path.write_text("def cost(weight):\n    return 10 + 2 * weight\n")
+    spec = importlib.util.spec_from_file_location("delivery_demo", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.cost(4) == 18
 ```
 
-**Explanation:** In this example, the `main()` function will only run if the script is executed directly, not when it's imported elsewhere. This setup is useful in larger projects that have multiple modules.
+### 3.1.2 Import Styles
 
-**Tidbits**
+import module binds the module name, making the origin of its functions clear. from module import name binds the chosen name directly. as creates a local alias. Prefer explicit imports; import * can obscure which name is being used. Avoid naming your own file math.py or random.py because it can shadow the standard library.
 
-> Using the `main` function with modules helps keep your code organized, making it easier to maintain. Always use the `main` function to define the starting point of your program, and use modules to separate different parts of your code.
+```python
+import math
+from math import sqrt as root
+assert math.sqrt(16) == root(16) == 4
+print(math.pi)
+```
 
-**DO YOU KNOW?**
+### 3.1.3 __name__ == "__main__"
 
-> Python's standard library is made up of hundreds of modules that you can be used to perform common tasks, like working with dates, generating random numbers, or reading files.
+Python sets __name__ to '__main__' when executing a file as the program's entry point; importing normally sets it to the module's import name. A guard lets the module define useful functions without executing command-line behavior during import. main is an ordinary function name, not a magic entry point by itself.
 
-**Class Activity**
+```python
+import runpy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-Create a Python module named `calculator.py` that includes two functions:
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "hello.py"
+    path.write_text('ran = False\nif __name__ == "__main__":\n    ran = True\n')
+    assert not runpy.run_path(str(path))["ran"]
+    assert runpy.run_path(str(path), run_name="__main__")["ran"]
+```
 
-1. `add(a, b)` - This function should return the sum of two numbers.
-2. `subtract(a, b)` - This function should return the difference between two numbers.
+### Example 3.1.1: Apply what you learned
 
-Then, write a script named `main.py` that imports your calculator module and uses these functions to perform the following:
+A module contains a function subtotal and top-level code guarded by if __name__ == '__main__'. What happens when an application imports it versus executing it directly?
 
-- Print the result of adding $15$ and $8$.
-- Print the result of subtracting $10$ from $25$.
+:::question-visual{src="/images/ai-ml/python-control-flow/3-1-example.svg" alt="Given information for the worked example."}
 
-Make sure to run your `main.py` script and verify that the output is correct.
+**Solution**
+
+Import defines subtotal and skips the guarded code. Running prices.py directly makes __name__ equal '__main__', so the guarded block runs. This is why helper modules can be reused safely.
+
+```python
+import runpy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    p = Path(folder) / "prices.py"
+    p.write_text('def subtotal(n):\n    return n * 7\nran = False\nif __name__ == "__main__":\n    ran = True\n')
+    assert runpy.run_path(str(p))["subtotal"](3) == 21
+    assert not runpy.run_path(str(p))["ran"]
+    assert runpy.run_path(str(p), run_name="__main__")["ran"]
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

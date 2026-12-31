@@ -4,9 +4,11 @@ description: "Reduce overfitting by penalising large weights (L2 regularization)
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Regularized Linear Models", "Ridge Regression"). Written in our own words.
-
 ## Introduction
+
+Imagine a price model that changes its prediction dramatically when the input changes just a little. We can discourage that behaviour by fitting a rule with less extreme coefficients.
+
+![Ridge reduces coefficient magnitudes, making the fitted rule less sensitive to noisy data.](/images/ai-ml/ml-supervised/4-1-ridge-regression.svg)
 
 In the last chapter we saw that flexible models — like high-degree polynomials — tend to **overfit**: their weights become huge, positive and negative, so the curve can wiggle through every training point.
 
@@ -29,11 +31,11 @@ In plain words:
 - $\alpha$ (alpha) controls **how strong** the penalty is;
 - the bias $\theta_0$ is **not** penalised (the sum starts at $i = 1$) — shifting all predictions up or down isn't "complexity".
 
-(scikit-learn's `Ridge` divides the penalty slightly differently from this formula, but the idea is identical: bigger α = stronger push toward small weights.)
+Scikit-learn's `Ridge` uses the sum of squared errors plus α times the squared weights. For m rows this is equivalent to the formula above, since multiplying a whole objective by a positive constant does not change its minimizing weights.
 
 The effect: the model can only use a big weight if it **reduces the error enough** to pay for it. Weights shrink toward zero, but rarely become exactly zero. The fitted curve becomes **smoother** and less sensitive to noise — **lower variance**, at the cost of a little **more bias**.
 
-> 💡 **Scale your features first!** The penalty treats all weights equally. If one feature is in metres and another in millimetres, their weights are on completely different scales and the penalty would hit them unfairly. Always standardise before Ridge (and before Lasso and Elastic Net).
+> 💡 **Scale your features first!** The penalty treats all weights equally. If one feature is in metres and another in millimetres, their weights are on completely different scales and the penalty would hit them unfairly. Generally standardize when differently scaled features should receive comparable penalties; fit the scaler inside the training pipeline to avoid validation leakage.
 
 Ridge also has a closed-form solution, very similar to the Normal Equation:
 
@@ -41,11 +43,13 @@ $$
 \hat{\boldsymbol{\theta}} = \left(\mathbf{X}^\top\mathbf{X} + \alpha\mathbf{A}\right)^{-1}\mathbf{X}^\top\mathbf{y}
 $$
 
-where $\mathbf{A}$ is the identity matrix with a 0 in the top-left corner (so the bias isn't penalised). A nice side effect: adding $\alpha\mathbf{A}$ makes the matrix **always invertible**, even when features are perfectly correlated — so Ridge fixes the multicollinearity problem too.
+where $\mathbf{A}$ is the identity matrix with a 0 in the top-left corner (so the bias isn't penalised). A nice side effect: for α > 0 and a nonempty training set with the shown intercept column, this regularized normal matrix is invertible even with redundant features. Ridge reduces sensitivity to collinearity, but does not make the original data independent.
 
-#### Example 1: Compare costs
+### Example 4.1.1: Compare costs
 
 Two models make the same predictions on the training data, with MSE = 4 for both. Model A has weights [3, −2], model B has weights [10, −9]. With α = 0.1 and m = 10 (using the formula above), which has the lower Ridge cost?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/4-1-ridge-regression-setup.svg" alt="Two given weight vectors, not their squared penalty totals."}
 
 **Solution**
 
@@ -68,11 +72,9 @@ The regularization strength α is a **hyperparameter**:
 
 So α slides the model along the **bias–variance trade-off** (topic 2.3 of Foundations): increasing α lowers variance and raises bias.
 
-Choose α with **cross-validation**. Try values on a **logarithmic scale** (0.001, 0.01, 0.1, 1, 10, 100…), because its effect changes over orders of magnitude. scikit-learn's `RidgeCV` does this efficiently in one line.
+Choose α with **cross-validation**. Try values on a **logarithmic scale** (0.001, 0.01, 0.1, 1, 10, 100…), because its effect changes over orders of magnitude. For pipelines with preprocessing, use cross-validation over the whole pipeline so the scaler learns only from training folds.
 
-> 🎬 **Animation idea:** a high-degree polynomial wiggling through noisy points; an α slider smooths the curve progressively until, at very large α, it flattens into an almost horizontal line. A bar chart of the weights shrinks in sync.
-
-#### Example 2: Read a validation table
+### Example 4.1.2: Read a validation table
 
 5-fold cross-validated RMSE for Ridge with different α: 0.001 → 3.10, 0.1 → 2.40, 10 → 2.05, 1000 → 2.90. Which α would you pick and what is happening at each end?
 
@@ -80,7 +82,7 @@ Choose α with **cross-validation**. Try values on a **logarithmic scale** (0.00
 
 Pick **α = 10** (lowest RMSE). At α = 0.001 the model is barely regularized and **overfits**; at α = 1000 the weights are squashed so much it **underfits**. It's also worth trying values near 10 (e.g. 3 and 30) to refine the choice.
 
-#### Example 3: Ridge with gradient descent
+### Example 4.1.3: Ridge with gradient descent
 
 When training with gradient descent instead of the closed form, what changes in the update for each weight?
 
@@ -90,7 +92,8 @@ The gradient gets an extra term from the penalty, proportional to the weight its
 
 ```python
 import numpy as np
-from sklearn.linear_model import Ridge, RidgeCV, LinearRegression
+from sklearn.linear_model import Ridge, LinearRegression
+from sklearn.model_selection import GridSearchCV
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 from sklearn.pipeline import make_pipeline
 
@@ -103,17 +106,36 @@ for model in (LinearRegression(), Ridge(alpha=1.0), Ridge(alpha=100.0)):
     print(type(model).__name__, getattr(model, "alpha", 0), np.round(np.abs(pipe[-1].coef_).max(), 2))
     # the largest weight shrinks a lot as alpha grows
 
-ridge_cv = make_pipeline(PolynomialFeatures(10, include_bias=False), StandardScaler(),
-                         RidgeCV(alphas=np.logspace(-3, 3, 13))).fit(X, y)
-print(ridge_cv[-1].alpha_)        # alpha chosen by built-in cross-validation
+ridge_pipe = make_pipeline(PolynomialFeatures(10, include_bias=False), StandardScaler(), Ridge())
+ridge_cv = GridSearchCV(ridge_pipe, {"ridge__alpha": np.logspace(-3, 3, 13)},
+                        cv=5, scoring="neg_mean_squared_error").fit(X, y)
+print(ridge_cv.best_params_)      # preprocessing fitted inside each training fold
 ```
 
 > ✅ **Check yourself:** Why don't we penalise the bias term θ₀?
 >
 > *Answer:* The bias just shifts all predictions up or down to match the average target. Shrinking it toward zero wouldn't make the model simpler — it would just make every prediction systematically wrong.
 
+
+
+### Example 4.1.4: Calculate a squared-weight penalty
+
+Weights [2,−3], alpha=0.5 and base squared-error sum 10. Find the total objective using SSE+alpha·sum(w²).
+
+**Solution**
+
+Objective = 16.5. The penalty term is 6.5.
+
+```python
+weights=[2,-3]
+alpha=.5
+objective=10+alpha*sum(w*w for w in weights)
+assert objective==16.5
+print(objective)
+```
+
 > **Key takeaways**
 > - **Ridge** adds an α × (sum of squared weights) penalty to the MSE — **L2 regularization**.
 > - It shrinks weights toward (not exactly to) zero, reducing variance; it also fixes non-invertible XᵀX.
 > - **Standardise features** before regularizing.
-> - Choose α on a log scale with cross-validation (`RidgeCV`): too small overfits, too large underfits.
+> - Choose α on a log scale using cross-validation of the whole pipeline: too small overfits, too large underfits.

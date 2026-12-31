@@ -2,6 +2,61 @@
 title: "2.2 Comparison & Logical"
 description: "Subtopics: Comparison Operators and Logical Operators."
 order: 2
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Comparison Operators", "Logical Operators"]
 ---
+
+## Start with a question
+
+![Age ≥ 16; Permission?; Join?](/images/ai-ml/python-data-types/2-2-comparison-and-logical-concept.svg)
+
+A student may join an activity only if they are at least 16 and have permission. How do we test both?
+
+Think about the information in the picture before trying to write any code.
+
+### 2.2.1 Comparison Operators
+
+Use ==, !=, &lt;, &lt;=, &gt; and &gt;= to compare ordinary values. These tests return booleans for built-in scalar values. Python supports chains, such as 10 &lt;= temperature &lt;= 20, checking both bounds while evaluating the middle expression once. Ordered comparisons between unrelated types may raise TypeError.
+
+### 2.2.2 Logical Operators
+
+and combines two truthy requirements; or needs at least one truthy value; not reverses truthiness. Python short-circuits: it skips the second operand if the first determines the result. and and or return an operand, not necessarily a Boolean; not always returns a Boolean. Guard division by checking the denominator first.
+
+### Example 2.2.1: Join the activity
+
+A student is 17 but has no permission. Can they join?
+
+:::question-visual{src="/images/ai-ml/python-data-types/2-2-comparison-and-logical-example-1.svg" alt="Age: 17; Permission: False; Join?"}
+
+**Solution**
+
+The age passes and permission fails. Both are required, so the result is False.
+
+```python
+age = 17
+permission = False
+assert (age >= 16 and permission) is False
+assert (age >= 16 or permission) is True
+assert not permission
+```
+
+### Example 2.2.2: Safe average
+
+A group has 30 points and zero participants. Test whether its average is over 5 without dividing by zero.
+
+:::question-visual{src="/images/ai-ml/python-data-types/2-2-comparison-and-logical-example-2.svg" alt="30 points; 0 people; Average &gt; 5?"}
+
+**Solution**
+
+The first condition fails, so Python skips division.
+
+```python
+points = 30
+people = 0
+assert (people > 0 and points / people > 5) is False
+assert 10 <= 15 <= 20
+assert ('' or 'Guest') == 'Guest'
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

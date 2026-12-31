@@ -4,127 +4,90 @@ description: "Two ways a system can generalise to new cases — by comparing wit
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Instance-Based Versus Model-Based Learning"). Written in our own words.
+## The question: how does a model generalise to a new input?
 
-## Introduction
+Suppose a friend asks the price of a used laptop. You can look for similar laptops that sold recently and use their prices. Or you can work out a simple price rule from those past sales and use it to estimate the new price. One way compares with remembered examples. The other learns a rule. Both can make predictions, but they work differently. These are two useful ways to understand machine learning.
 
-The whole point of machine learning is to do well on **new** examples, not just the ones it was trained on. This ability is called **generalisation**. There are two broad ways to achieve it.
+**Learning objective:** manually compare a nearest-neighbour prediction to a fitted line, identify key trade-offs, and choose a method using independent evaluation.
 
-Imagine you are guessing the price of a second-hand car:
+![An instance-based method compares the new input with stored points; a fitted rule summarizes the relationship in coefficients. Both require evaluation.](/images/ai-ml/ml-foundations/prediction-approaches.svg)
 
-- **Approach A:** you remember similar cars you've seen for sale — same model, similar age and mileage — and say "it's probably about what those sold for." You compare with **remembered examples**.
-- **Approach B:** you've worked out a rule of thumb, like "a car loses about 10% of its value each year, plus a bit for every 10,000 km." You apply your **model**.
+## Instance-based learning
 
-Approach A is **instance-based learning**. Approach B is **model-based learning**. Both are useful, and in this topic we compare them and then walk through the typical workflow of a real ML project.
+Consider an imaginary spring experiment: load 2, 4 and 6 N correspond to lengths 7, 11 and 15 cm. These are illustrative measurements, not real experimental data. For a new load of 4.8 N, the distances to known loads are 2.8, 0.8 and 1.2. The closest reading is 4 N, so 1-nearest-neighbour regression predicts 11 cm.
 
-### 1.4.1 Learning by Memorising
+For k-nearest-neighbour regression, average the target values of the closest k training points, possibly weighting them. For classification, a voting or probabilistic rule may be used. A distance measure matters: if features use different units and scales, an unscaled distance can be dominated by the largest numerical range. Feature scaling must be fitted without access to the final test set.
 
-An **instance-based** system **stores the training examples** and, for a new case, finds the **most similar stored examples** and copies their answer.
+A neighbour method may adapt to complex local relationships, but storing and comparing many examples can require memory and compute. Search indexing can reduce query costs, and its quality depends on data and metric.
 
-To do that, it needs a **measure of similarity** — usually a distance. Two houses are "similar" if their size, number of rooms and location are close.
+## Fitted model
 
-The best-known example is **k-nearest neighbours (k-NN)**:
+The three measured pairs lie on $y=2x+3$. A fitted line represents the trend with two coefficients, so for 4.8 N the prediction is 12.6 cm. We did not need to search the dataset at inference time. A simple line is efficient and interpretable but may be inappropriate when relationships are strongly nonlinear.
 
-1. Store all training examples.
-2. For a new example, find the *k* closest stored examples (say *k* = 3).
-3. For classification, take a **majority vote** of their labels; for regression, take the **average** of their values.
+Do not assume all fitted models are compact or extrapolate sensibly. Some trained models contain billions of parameters, and their predictions may fail under unfamiliar inputs.
 
-| Pros | Cons |
-|---|---|
-| very simple; no real "training" step | must keep all the data |
-| naturally handles complicated patterns | predictions get slow on large datasets |
-| new data can be added instantly | needs a good similarity measure and scaled features |
+![Identical training points compared with nearest-neighbour and fitted-line predictions for x = 4.8.](/images/ai-ml/ml-foundations/neighbour-versus-line.svg)
 
-#### Example 1: k-NN by hand
+The first method reuses a nearby observation; the second evaluates a learned line.
 
-You want to predict whether a fruit is an **apple** or an **orange** from its weight (g) and redness (0–10). Stored examples: A (150 g, red 8, apple), B (170 g, red 7, apple), C (160 g, red 2, orange), D (180 g, red 3, orange). A new fruit weighs 165 g with redness 7. Predict with *k* = 1 and *k* = 3, using simple distance.
+### Example 1.4: Compare prediction errors
+
+Use the training pairs (2,7), (4,11), (6,15) and independent test pairs (4.8,12.5), (7,17). Compare 1-nearest-neighbour regression and a fitted line using mean absolute error.
+
+:::question-visual{src="/images/ai-ml/ml-foundations/example-1-4-spring-data.svg" alt="Training measurements and two observed test measurements on a graph, without predicted values or errors."}
 
 **Solution**
 
-Distances (√(Δweight² + Δredness²)):
-
-- to A: √(15² + 1²) ≈ 15.03
-- to B: √(5² + 0²) = 5.00
-- to C: √(5² + 5²) ≈ 7.07
-- to D: √(15² + 4²) ≈ 15.52
-
-*k* = 1: nearest is **B** → **apple**.
-*k* = 3: nearest are B (apple), C (orange), A (apple) → 2 votes to 1 → **apple**.
-
-Notice that weight differences (tens of grams) dominate redness differences (a few points). That's why features are usually **scaled** to similar ranges before using distances — you'll see this in the end-to-end project chapter.
-
-### 1.4.2 Learning a Model
-
-A **model-based** system builds a compact **model** from the training examples — a formula or structure with a few parameters — and uses **only the model** to make predictions. The training data can then be thrown away.
-
-Example: does money make people happier? Suppose we have, for several countries, the average income per person (GDP per capita) and the average life-satisfaction score (0–10). Plotting them suggests a rough upward trend, so we choose a **linear model**:
-
-$$
-\text{life satisfaction} = \theta_0 + \theta_1 \times \text{GDP per capita}
-$$
-
-In plain words:
-
-- $\theta_0$ (theta-zero) is the **starting value** — the predicted satisfaction when GDP is zero;
-- $\theta_1$ is the **slope** — how much satisfaction rises for each extra dollar of GDP.
-
-Choosing this kind of formula is called **model selection**. Then **training** finds the values of $\theta_0$ and $\theta_1$ that make the line fit the data best, using a **cost function** that measures how far the line is from the points.
-
-| Pros | Cons |
-|---|---|
-| fast predictions; small to store | you must choose the right kind of model |
-| the model can often be inspected and explained | a too-simple model misses patterns; a too-complex one memorises noise |
-
-> 🎬 **Animation idea:** the same scatter plot shown twice. On the left (instance-based), a new point lights up its 3 nearest neighbours and takes their average. On the right (model-based), a fitted line simply reads off the prediction for the new point.
-
-#### Example 2: Using a fitted model
-
-A linear model was trained as: life satisfaction = 3.75 + 0.000067 × GDP per capita. Predict the satisfaction for a country with GDP per capita of $37,000.
-
-**Solution**
-
-$$
-3.75 + 0.000067 \times 37{,}000 = 3.75 + 2.479 \approx 6.23
-$$
-
-The model predicts a life-satisfaction score of about **6.2**. Note we didn't need to look at any other country — only the two numbers in the model.
-
-### 1.4.3 A Typical ML Workflow
-
-Whichever approach you choose, real projects follow the same broad steps:
-
-1. **Study the data.** Look at it, plot it, understand what each feature means.
-2. **Choose a model** (or an instance-based method) that seems suitable.
-3. **Train it** on the training data — the algorithm searches for the parameter values that minimise the cost function.
-4. **Make predictions** on new cases (inference) and check how good they are.
-5. **Iterate:** if results are poor, get better data, add features, or try a different model.
-
-In scikit-learn, swapping between the two approaches is a one-line change:
+Train only with our three points. Evaluate two independent synthetic measurements: (4.8, 12.5) and (7, 17). We use mean absolute error: average of absolute differences between predictions and observed targets.
 
 ```python
-from sklearn.linear_model import LinearRegression
-from sklearn.neighbors import KNeighborsRegressor
+training = [(2, 7), (4, 11), (6, 15)]
+test = [(4.8, 12.5), (7, 17)]
 
-gdp = [[12_000], [25_000], [38_000], [47_000], [61_000]]   # GDP per capita
-happy = [5.1, 5.9, 6.4, 7.0, 7.3]                          # life satisfaction
+def nearest(x):
+    return min(training, key=lambda pair: abs(pair[0] - x))[1]
 
-model_based = LinearRegression().fit(gdp, happy)
-instance_based = KNeighborsRegressor(n_neighbors=2).fit(gdp, happy)
+x1, y1 = training[0]
+x2, y2 = training[-1]
+slope = (y2 - y1) / (x2 - x1)
+intercept = y1 - slope * x1
 
-print(model_based.predict([[37_000]]))     # reads the value off the fitted line
-print(instance_based.predict([[37_000]]))  # averages the 2 most similar countries
+def fitted(x):
+    return slope * x + intercept
+
+def mae(predict):
+    return sum(abs(predict(x) - y) for x, y in test) / len(test)
+
+print(round(mae(nearest), 2), round(mae(fitted), 2))  # 1.75 0.05
+assert round(mae(nearest), 2) == 1.75
+assert round(mae(fitted), 2) == 0.05
 ```
 
-The rest of the code — load data, `fit`, `predict` — stays the same. That consistency is one of the reasons scikit-learn is so popular.
+Check the nearest rule: prediction 11 for 4.8 gives error 1.5; prediction 15 for 7 gives error 2. Mean = 1.75. The line predicts 12.6 and 17, giving errors 0.1 and 0, mean 0.05. Here the line is better because the chosen synthetic pattern is almost linear. Different data could reverse that outcome.
 
-> 💡 **Common mistake:** assuming the model that fits the training data best is the best model. A model can fit the training examples perfectly and still predict new cases badly. The next chapter is all about this problem (**overfitting**) and how to test for it.
+![Absolute errors on two independent test observations, grouped by nearest neighbour versus fitted line.](/images/ai-ml/ml-foundations/mae-comparison.svg)
 
-> ✅ **Check yourself:** A recommendation system suggests films by finding users with similar viewing histories and recommending what they liked. Is it instance-based or model-based?
->
-> *Answer:* **Instance-based** — it compares the new user directly with stored examples (other users) using a similarity measure.
+The bar lengths display the absolute errors; the average of each pair is the MAE.
 
-> **Key takeaways**
-> - **Generalisation** — doing well on new data — is the real goal.
-> - **Instance-based** learning compares new cases with stored examples (e.g. k-NN); it needs a similarity measure and keeps all the data.
-> - **Model-based** learning fits a compact model (e.g. a line with parameters θ) and predicts from it alone.
-> - Typical workflow: study data → choose model → train (minimise cost) → predict → iterate.
+Do not select a final algorithm from two test points and then advertise the same test score as a fresh assessment. In a real project use enough independent validation examples for selection and keep a separate final test set.
+
+## The ML workflow
+
+1. Specify the intended prediction and its acceptable error metric.
+2. Assemble representative training examples; establish a baseline such as predicting the training target mean.
+3. Split training, validation and final test data to reflect use (time or groups when needed).
+4. Fit preprocessing and candidate models using training data.
+5. Choose methods using validation performance, latency, and other requirements.
+6. Run the final evaluation, communicate limitations and monitor actual use.
+
+## Check your understanding
+
+Try each question before opening its solution.
+
+:::practice-question{group="questions-short-answer" number="11"}
+
+:::practice-question{group="questions-short-answer" number="12"}
+
+:::practice-question{group="questions-short-answer" number="13"}
+
+**Independent challenge:** create a nonlinear synthetic table and evaluate both a simple line and nearest-neighbour predictions on independent points. Explain one limitation of each without changing the test targets after seeing results.

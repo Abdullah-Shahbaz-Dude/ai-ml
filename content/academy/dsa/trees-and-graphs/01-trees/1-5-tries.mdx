@@ -2,6 +2,91 @@
 title: "1.5 Tries"
 description: "Subtopics: Prefix Trees, Insert & Search and Autocomplete."
 order: 5
-reference: "Beyond the book"
 subtopics: ["Prefix Trees", "Insert & Search", "Autocomplete"]
 ---
+
+## Start with a question
+
+![When you type ca, why can autocomplete immediately find car and cat without scanning every word?](/images/ai-ml/dsa-trees-graphs/1-5-tries-concept.svg)
+
+When you type ca, why can autocomplete immediately find car and cat without scanning every word?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 1.5.1 Prefix Trees
+
+A trie (prefix tree) represents words by sharing their prefixes. Edges represent successive characters; a terminal flag distinguishes a complete word from a prefix. Thus car and cat share c and a without duplicating their path. The root represents an empty prefix.
+
+### 1.5.2 Insert & Search
+
+Insertion follows or creates a child for each character, then marks the final node terminal. Searching follows the same path and checks terminal status at the end. A prefix lookup stops at the end of the prefix without requiring terminal status. With dictionary child lookup, expected time is O(L) for a word of length L; total storage depends on the total number of distinct prefix nodes.
+
+### 1.5.3 Autocomplete
+
+Autocomplete walks to the node for the typed prefix, then traverses its descendant nodes and lists terminal words. It costs O(P) for prefix length P plus time to visit matching subtree edges and output characters. A real suggestion system may rank candidates or limit results, rather than collecting every match.
+
+### Example 1.5.1: Store and find words
+
+Insert car, cat and dog. Check car and ca.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-5-tries-example-1.svg" alt="Insert car, cat and dog. Check car and ca."}
+
+**Solution**
+
+car ends at a terminal node, ca is only a prefix.
+
+```python
+class Trie:
+    def __init__(self): self.children={}; self.end=False
+    def insert(self,word):
+        n=self
+        for char in word: n=n.children.setdefault(char,Trie())
+        n.end=True
+    def locate(self,prefix):
+        n=self
+        for char in prefix:
+            if char not in n.children: return None
+            n=n.children[char]
+        return n
+    def search(self,w):
+        n=self.locate(w)
+        return n is not None and n.end
+trie=Trie()
+for w in ['car','cat','dog']: trie.insert(w)
+assert trie.search('car') and not trie.search('ca')
+assert trie.locate('ca') is not None
+```
+
+### Example 1.5.2: Find all completions
+
+Given the same words, retrieve suggestions for ca.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-5-tries-example-2.svg" alt="Given the same words, retrieve suggestions for ca."}
+
+**Solution**
+
+Follow c then a and visit terminal descendants r and t.
+
+```python
+root={}
+for word in ['car','cat','dog']:
+    node=root
+    for ch in word: node=node.setdefault(ch,{})
+    node['']=True
+def autocomplete(prefix):
+    node=root
+    for ch in prefix:
+        if ch not in node: return []
+        node=node[ch]
+    def collect(n,p):
+        result=[p] if '' in n else []
+        for ch in sorted(k for k in n if k): result.extend(collect(n[ch],p+ch))
+        return result
+    return collect(node,prefix)
+assert autocomplete('ca')==['car','cat']
+assert autocomplete('z')==[]
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

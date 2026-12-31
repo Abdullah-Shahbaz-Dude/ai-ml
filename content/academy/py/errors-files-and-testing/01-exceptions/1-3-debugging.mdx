@@ -2,33 +2,60 @@
 title: "1.3 Debugging"
 description: "Subtopics: Debugging Techniques, Using pdb and Logging."
 order: 3
-reference: "Beyond the books"
+reference: "https://docs.python.org/3/library/pdb.html"
 subtopics: ["Debugging Techniques", "Using pdb", "Logging"]
 ---
 
-> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+A lunch bill displays Rs 200 instead of Rs 120. Where did the mistake occur?
+
+![2 meals — Rs 50 each — subtotal — delivery + 20 — total — compare expected](/images/ai-ml/python-errors-files/1-3-concept.svg)
 
 ### 1.3.1 Debugging Techniques
 
-In Python programming, testing and debugging are essential practices to ensure that your code works correctly and efficiently.
+Debugging means finding the cause of incorrect behavior. Reproduce the problem with a small input. A traceback lists the calls leading to an exception, ending with its type and message. A wrong result may have no traceback: inspect intermediate values and look for the first incorrect one. Fix that cause, then run normal and edge cases.
 
-#### Testing
+```python
+def bill(price, quantity):
+    subtotal = price * quantity
+    return subtotal + 20
 
-Testing is the process of running your code with various inputs to check if it behaves as expected. The goal is to find and fix any issues before the code is used in real-world applications.
+assert bill(50, 2) == 120
+```
 
-#### Types of Testing
+### 1.3.2 Using pdb
 
-- **Unit Testing**: Tests individual parts of the code (like functions or classes) in isolation. Python's `unittest` module is commonly used for this.
-- **Integration Testing**: Checks how different parts of the code work together.
-- **Functional Testing**: Validates that the software behaves as expected from the user's perspective.
-- **Regression Testing**: Ensures that new changes don't break existing functionality.
+The built-in pdb debugger pauses a program for inspection. Insert breakpoint() at a suspicious line during local development. At the pdb prompt, p subtotal prints a value, n advances to the next line, s steps into a call, c continues, and q quits. Remove temporary breakpoints before distribution. The following code checks the same values without stopping execution.
 
-#### Debugging
+```python
+price, quantity = 50, 2
+subtotal = price * quantity
+assert subtotal == 100
+total = subtotal + 20
+assert total == 120
+```
 
-Debugging is the process of finding and fixing errors (bugs) in your code. It involves identifying the root cause of problems and making the necessary changes.
+### 1.3.3 Logging
 
-#### Common Debugging Techniques
+Logging records useful events and can filter their importance. DEBUG provides details; INFO records normal events; WARNING signals a concern; ERROR reports failed work; CRITICAL signals severe failure. Never log passwords or private customer details.
 
-- **Print Statements**: Adding print statements to check the values of variables at different stages of the code.
-- **Debugging Tools**: Using tools like `pdb` (Python Debugger) to step through the code, inspect variables, and understand the flow of execution.
-- **Error Messages**: Reading and interpreting error messages to locate the source of the problem.
+```python
+import io
+import logging
+
+stream = io.StringIO()
+logger = logging.Logger("canteen", level=logging.INFO)
+logger.addHandler(logging.StreamHandler(stream))
+logger.debug("hidden detail")
+logger.info("order calculated")
+assert stream.getvalue() == "order calculated\n"
+```
+
+### Example 1.3.1
+
+Two meals cost Rs 50 each and delivery costs Rs 20. Which values should you inspect?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/1-3-setup.svg" alt="2 meals — Rs 50 each"}
+
+**Solution**
+
+The subtotal is Rs 100; delivery adds Rs 20, giving Rs 120. Find the first value differing from its expectation.

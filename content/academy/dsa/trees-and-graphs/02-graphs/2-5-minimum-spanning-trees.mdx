@@ -2,6 +2,76 @@
 title: "2.5 Minimum Spanning Trees"
 description: "Subtopics: Cut Property, Kruskal and Prim."
 order: 5
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 21"
 subtopics: ["Cut Property", "Kruskal", "Prim"]
 ---
+
+## Start with a question
+
+![Four houses need cables. What is the cheapest way to connect all houses without installing a redundant loop?](/images/ai-ml/dsa-trees-graphs/2-5-minimum-spanning-trees-concept.svg)
+
+Four houses need cables. What is the cheapest way to connect all houses without installing a redundant loop?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 2.5.1 Cut Property
+
+A spanning tree of a connected undirected graph includes every vertex and exactly V−1 edges, with no cycle. A minimum spanning tree (MST) minimizes the total edge cost; this differs from shortest paths from a single source. The cut property says a lightest edge crossing a cut is safe for an MST if the cut respects the already chosen forest. Ties may lead to several valid MSTs.
+
+### 2.5.2 Kruskal
+
+Kruskal sorts edges by weight and considers them in that order. Add an edge only when its endpoints belong to different current components; otherwise it would form a cycle. Union-find tracks components. Stop after V−1 edges if connected; disconnected graphs yield a minimum spanning forest. Sorting costs O(E log E); union-find costs near-linear additional time.
+
+### 2.5.3 Prim
+
+Prim begins at a vertex and repeatedly selects the cheapest edge connecting the visited tree to an unvisited vertex. A min-heap stores candidates; skip any candidate whose target is already visited. This obeys the cut property. With lazy heap entries, time O(E log E) and space O(V+E); a disconnected graph requires starting again for each component.
+
+### Example 2.5.1: Kruskal's cable plan
+
+Use the five illustrated undirected weighted edges to choose the cheapest spanning tree.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-5-minimum-spanning-trees-example-1.svg" alt="Use the five illustrated undirected weighted edges to choose the cheapest spanning tree."}
+
+**Solution**
+
+Sort by cost, add B−C, A−C, C−D. The total is 6.
+
+```python
+edges=[(4,'A','B'),(2,'A','C'),(1,'B','C'),(5,'B','D'),(3,'C','D')]
+parent={x:x for x in 'ABCD'}
+def find(x):
+    while parent[x]!=x: x=parent[x]
+    return x
+chosen=[]
+for w,a,b in sorted(edges):
+    ra,rb=find(a),find(b)
+    if ra!=rb: parent[rb]=ra; chosen.append((w,a,b))
+assert len(chosen)==3 and sum(w for w,*_ in chosen)==6
+```
+
+### Example 2.5.2: Prim's cable plan
+
+Start at A and find an MST using the same graph.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-5-minimum-spanning-trees-example-2.svg" alt="Start at A and find an MST using the same graph."}
+
+**Solution**
+
+First choose A−C cost 2. Next C−B cost 1, then C−D cost 3. Total 6.
+
+```python
+import heapq
+g={v:[] for v in 'ABCD'}
+for w,a,b in [(4,'A','B'),(2,'A','C'),(1,'B','C'),(5,'B','D'),(3,'C','D')]:
+    g[a].append((w,b)); g[b].append((w,a))
+seen={'A'}; h=g['A'].copy(); heapq.heapify(h); total=0
+while h and len(seen)<len(g):
+    w,b=heapq.heappop(h)
+    if b in seen: continue
+    seen.add(b); total+=w
+    for e in g[b]: heapq.heappush(h,e)
+assert len(seen)==4 and total==6
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

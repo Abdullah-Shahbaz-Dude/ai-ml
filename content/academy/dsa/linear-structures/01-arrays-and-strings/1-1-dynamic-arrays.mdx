@@ -2,6 +2,68 @@
 title: "1.1 Dynamic Arrays"
 description: "Subtopics: Static vs Dynamic Arrays, Python Lists Internals and Costs of Operations."
 order: 1
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Static vs Dynamic Arrays", "Python Lists Internals", "Costs of Operations"]
 ---
+
+## Start with a question
+
+A row of lockers has numbered slots. A static array has a fixed number; a dynamic array can allocate a bigger row when it fills. What does this mean for accessing or adding an item?
+
+![1.1 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-1-1-concept.svg)
+
+### 1.1.1 Static vs Dynamic Arrays
+
+A static array has fixed capacity; a dynamic array tracks size separately from capacity and grows when needed. In both, indexed access uses a known position. A resize copies existing elements or references to a larger allocation. Arrays need not contain physically adjacent Python objects: in CPython, a list stores references in contiguous slots.
+
+```python
+a=[10,20,30]
+assert a[1]==20
+a.append(40)
+assert len(a)==4 and a[-1]==40
+```
+
+### 1.1.2 Python Lists Internals
+
+Python lists are ordered mutable sequences. CPython overallocates reference slots to make append usually inexpensive; the growth factor is an implementation detail. A slice creates a new list of references, not recursive copies of objects. list.copy is shallow. Use tuple for fixed immutable sequences or array.array for homogeneous compact numeric storage.
+
+```python
+a=[[1],[2]]
+b=a[:]
+b[0].append(9)
+assert a==[[1,9],[2]]
+b.append([3])
+assert len(a)==2 and len(b)==3
+```
+
+### 1.1.3 Costs of Operations
+
+Under standard dynamic-array assumptions, indexing and replacing one item cost O(1); appending and popping at the end are amortized O(1). Inserting or deleting near the front requires shifting Θ(n) references. Looking for an arbitrary value scans O(n) entries. Copying a slice of k elements takes O(k) time and additional storage. Space is O(n) with bounded over-allocation.
+
+```python
+a=[1,2,3]
+a.insert(0,0)
+assert a==[0,1,2,3]
+assert a.pop()==3
+assert a.pop(0)==0 and a==[1,2]
+```
+
+### Example 1.1.1: Apply what you learned
+
+A list contains [10,20,30,40] and you insert 5 at index 0. Which elements move? Compare with append(5).
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-1-1-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Front insertion shifts four existing references right. Append places 5 at the next slot unless capacity is exhausted; occasional resizing explains amortized constant cost.
+
+```python
+a=[10,20,30,40]; b=a.copy()
+a.insert(0,5);b.append(5)
+assert a==[5,10,20,30,40] and b==[10,20,30,40,5]
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

@@ -2,6 +2,74 @@
 title: "3.1 assert & unittest"
 description: "Subtopics: assert, unittest Basics and Test Cases & Suites."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 11"
+reference: "https://docs.python.org/3/library/unittest.html"
 subtopics: ["assert", "unittest Basics", "Test Cases & Suites"]
 ---
+
+A calculator works now. How can you check it still works after changing its code?
+
+![2 pages — 0 pages — price function — expected — actual — compare](/images/ai-ml/python-errors-files/3-1-concept.svg)
+
+### 3.1.1 assert
+
+A test compares a known expectation with actual behavior. Assert raises AssertionError if its condition is false. Assertions can be disabled in optimized Python, so production input validation needs explicit checks and exceptions.
+
+```python
+def total(price, quantity):
+    return price * quantity
+
+assert total(25, 2) == 50
+assert total(25, 0) == 0
+```
+
+### 3.1.2 unittest Basics
+
+The standard library unittest discovers test methods beginning with test. TestCase provides assertEqual and assertRaises among other checks. Tests should not depend on their execution order.
+
+```python
+import unittest
+
+def divide(total, people):
+    return total / people
+
+class ShareTests(unittest.TestCase):
+    def test_three_people(self):
+        self.assertEqual(divide(600, 3), 200)
+
+    def test_zero_people(self):
+        with self.assertRaises(ZeroDivisionError):
+            divide(600, 0)
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(ShareTests)
+assert unittest.TextTestRunner().run(suite).wasSuccessful()
+```
+
+### 3.1.3 Test Cases & Suites
+
+A case checks one behavior; a suite groups cases. Include ordinary, boundary and invalid inputs. A regression test captures a previous bug. Passing tests give evidence for their covered cases, not proof for all possible inputs.
+
+```python
+import unittest
+
+class PriceTests(unittest.TestCase):
+    def test_minimum(self):
+        self.assertEqual(20 + 2 * 0, 20)
+    def test_two_pages(self):
+        self.assertEqual(20 + 2 * 2, 24)
+
+suite = unittest.TestSuite()
+suite.addTest(PriceTests("test_minimum"))
+suite.addTest(PriceTests("test_two_pages"))
+assert suite.countTestCases() == 2
+assert unittest.TextTestRunner().run(suite).wasSuccessful()
+```
+
+### Example 3.1.1
+
+Printing costs Rs 20 setup plus Rs 2 per page. Pick a normal and boundary input.
+
+:::question-visual{src="/images/ai-ml/python-errors-files/3-1-setup.svg" alt="2 pages — 0 pages"}
+
+**Solution**
+
+Two pages should cost Rs 24. Zero pages should cost Rs 20 if setup is always charged. Check both independently.

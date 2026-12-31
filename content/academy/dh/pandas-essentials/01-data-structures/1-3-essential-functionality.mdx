@@ -2,6 +2,85 @@
 title: "1.3 Essential Functionality"
 description: "Subtopics: Reindexing, Dropping Entries, Arithmetic & Alignment and Applying Functions."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 5"
+reference: "pandas documentation"
 subtopics: ["Reindexing", "Dropping Entries", "Arithmetic & Alignment", "Applying Functions"]
 ---
+
+## Start with a question
+
+A fruit shop tracks stocks and deliveries in different orders. Matching by position would assign the bananas to the apples. pandas matches labels before combining data.
+
+![pandas-essentials 1.3 visual explanation](/images/ai-ml/data-foundations/pandas-essentials-1-3-concept.svg)
+
+The code in this lesson uses pandas (install pandas in your project environment).
+
+### 1.3.1 Reindexing
+
+reindex builds an object with requested labels, changing order and adding missing values for labels not present. An optional fill_value handles newly introduced labels, not values already missing. Reindexing requires an appropriate unique source index for typical use; check for duplicates when aligning records.
+
+```python
+import pandas as pd
+s=pd.Series([5,3],index=["apple","banana"])
+t=s.reindex(["banana","apple","mango"])
+assert t.loc["banana"]==3 and pd.isna(t.loc["mango"])
+assert s.reindex(["mango"],fill_value=0).iloc[0]==0
+```
+
+### 1.3.2 Dropping Entries
+
+drop removes rows or columns by label and returns a new object by default. Use index= or columns= to make the intended axis clear. dropna removes entries based on missing values, a different operation. Review identifiers and shape after dropping. Avoid inplace operations on temporary or chained selections.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"qty":[5,3],"memo":["ok","old"]},index=["A","B"])
+assert df.drop(index="B").index.tolist()==["A"]
+assert df.drop(columns="memo").columns.tolist()==["qty"]
+assert df.shape==(2,2)
+```
+
+### 1.3.3 Arithmetic & Alignment
+
+Arithmetic aligns corresponding index and, for DataFrames, column labels. Labels missing from one side usually cause missing results after the union. add with fill_value can treat missing values as zero when the domain justifies it; absent observations are not always zero. Explicit align can control join strategy. Alignment is label-based, not a database join.
+
+```python
+import pandas as pd
+stock=pd.Series([5,3,1],index=["apple","banana","mango"])
+delivery=pd.Series([4,2],index=["banana","apple"])
+total=stock+delivery
+assert total.loc["apple"]==7 and pd.isna(total.loc["mango"])
+assert stock.add(delivery,fill_value=0).loc["mango"]==1
+```
+
+### 1.3.4 Applying Functions
+
+Use built-in vectorized operations where available. Series.map transforms individual entries; DataFrame.apply normally applies a function to each column (axis=0) or each row (axis=1). DataFrame.map applies a scalar function elementwise in modern pandas. Functions should return predictable values; arbitrary row-wise Python is often slower than array methods.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"qty":[2,4],"price":[5,3]})
+assert df["qty"].map(lambda x:x*2).tolist()==[4,8]
+assert df.apply(lambda row:row["qty"]*row["price"],axis=1).tolist()==[10,12]
+assert (df["qty"]*df["price"]).tolist()==[10,12]
+```
+
+### Example 1.3.1: Apply what you learned
+
+An inventory has A=4, B=7. A delivery has B=2, C=3. Add by label and decide what happens to unmatched entries.
+
+:::question-visual{src="/images/ai-ml/data-foundations/pandas-essentials-1-3-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Normal addition gives B=9 and missing for A,C. If business rules explicitly say an absent stock/delivery equals zero, add with fill_value=0 gives A=4,B=9,C=3.
+
+```python
+import pandas as pd
+a=pd.Series([4,7],index=["A","B"])
+b=pd.Series([2,3],index=["B","C"])
+assert pd.isna((a+b).loc["A"])
+assert a.add(b,fill_value=0).to_dict()=={"A":4.,"B":9.,"C":3.}
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

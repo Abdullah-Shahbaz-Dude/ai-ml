@@ -5,3 +5,58 @@ order: 3
 reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 7"
 subtopics: ["Partitioning", "Pivot Choice", "Average vs Worst Case"]
 ---
+
+Rather than fully sorting first, choose one card and group the others as smaller, equal or larger. How does this reduce the remaining work?
+
+![Algorithm trace](/images/ai-ml/dsa-sorting/1-3-concept.svg)
+
+### 1.3.1 Partitioning
+
+Partitioning rearranges elements around a pivot. The three-way form separates items smaller than, equal to, and greater than the pivot. None of the three groups needs sorting yet, but equal items can stay together. Quicksort recursively sorts the smaller and larger groups.
+
+```python
+def partition(a, pivot):
+    small, equal, large = [], [], []
+    for x in a:
+        if x < pivot: small.append(x)
+        elif x > pivot: large.append(x)
+        else: equal.append(x)
+    return small, equal, large
+
+assert partition([4,2,5,1,4],4) == ([2,1],[4,4],[5])
+```
+
+This teaching version allocates lists. In-place partition methods rearrange inside the original array instead; care is needed with bounds and duplicates.
+
+### 1.3.2 Pivot Choice
+
+A pivot from near the middle by value tends to produce similar-size partitions. Choosing an end item on already sorted data can instead leave one large partition. A randomly selected pivot makes systematically bad splits less likely; median-of-three is a useful heuristic but not a worst-case guarantee.
+
+```python
+import random
+
+def quicksort(a, rng):
+    if len(a) <= 1: return list(a)
+    pivot = rng.choice(a)
+    small = [x for x in a if x < pivot]
+    equal = [x for x in a if x == pivot]
+    large = [x for x in a if x > pivot]
+    return quicksort(small,rng)+equal+quicksort(large,rng)
+
+assert quicksort([4,2,5,1,4],random.Random(7)) == [1,2,4,4,5]
+assert quicksort([3,3,3],random.Random(7)) == [3,3,3]
+```
+
+### 1.3.3 Average vs Worst Case
+
+Each partition scans its list once. Balanced partitions have O(log n) depth with O(n) work per depth, hence O(n log n) time. Uniform random pivots give expected O(n log n) time, but repeated badly unbalanced partitions can cost O(n²) and deep recursion. In-place implementations usually are not stable. The simplified out-of-place version above creates temporary lists, whereas efficient versions use in-place partitioning and bounded recursion strategies.
+
+### Example 1.3.1
+
+Partition [4, 2, 5, 1, 4] using pivot 4.
+
+:::question-visual{src="/images/ai-ml/dsa-sorting/1-3-setup.svg" alt="Input to the worked algorithm example"}
+
+**Solution**
+
+Smaller: [2,1], equal: [4,4], larger: [5]. Only the first and last groups still need sorting.

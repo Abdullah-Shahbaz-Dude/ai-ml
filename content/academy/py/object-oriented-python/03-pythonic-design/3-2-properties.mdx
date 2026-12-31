@@ -2,6 +2,79 @@
 title: "3.2 Properties"
 description: "Subtopics: @property, Setters & Validation and Computed Attributes."
 order: 2
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 22"
 subtopics: ["@property", "Setters & Validation", "Computed Attributes"]
 ---
+
+## Introduction
+
+A classroom square tile has a side length and an area. Should the program store an independent area that can disagree with the side?
+
+![Visual question: side 4, side 6, area?](/images/ai-ml/python-oop-advanced/object-oriented-python-3-2-properties.svg)
+
+### 3.2.1 @property
+
+A property uses method logic through ordinary attribute syntax. `tile.side` can read the underlying stored value without exposing the storage convention. The getter is marked `@property`. Use direct attributes for simple data; properties are helpful when access needs calculation or validation.
+
+### 3.2.2 Setters & Validation
+
+A setter decorated with `@side.setter` receives the new value and can reject invalid input. Store the accepted value in a different attribute such as `_side`; writing `self.side = value` inside its own setter would call the setter again indefinitely. Initialization can use the same setter to apply the rule consistently.
+
+### 3.2.3 Computed Attributes
+
+A computed property returns a value derived from other attributes. For area, use the latest side length rather than storing an unrelated cached value. It can be read-only by omitting a setter. A property that performs expensive work or surprising external actions may be better expressed as an explicit method.
+
+### Example 1: Predict the result
+
+If the side changes from four to six, what happens to `area`?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-3-2-properties-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+The computed property reads the current side and returns 36, without a separately stored value becoming stale.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+class Tile:
+    def __init__(self, side):
+        self.side = side
+
+    @property
+    def side(self):
+        return self._side
+
+    @side.setter
+    def side(self, value):
+        if value <= 0:
+            raise ValueError("side must be positive")
+        self._side = value
+
+    @property
+    def area(self):
+        return self.side ** 2
+
+tile = Tile(4)
+assert tile.area == 16
+tile.side = 6
+assert tile.area == 36
+try:
+    tile.side = -1
+except ValueError:
+    pass
+assert tile.side == 6
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+What should happen if `tile.side` is set to zero?
+
+**Solution**
+
+The setter raises ValueError, and the previous valid side stays unchanged.

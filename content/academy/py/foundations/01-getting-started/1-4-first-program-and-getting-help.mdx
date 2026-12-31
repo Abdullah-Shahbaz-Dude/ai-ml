@@ -2,126 +2,70 @@
 title: "1.4 First Program & Getting Help"
 description: "Subtopics: Your First Program, Interactive Help, Documentation and Recap."
 order: 4
-reference: "Lutz, Learning Python (5th ed.), Ch. 2–3"
 subtopics: ["Your First Program", "Interactive Help", "Documentation", "Recap"]
 ---
 
-> **Book reference:** Lutz, *Learning Python* (5th ed.), Ch. 2–3. Original notes kept below; rewrite them in your own words.
+## Write a program, then run it
+
+Use an editor to create a file, save it, and ask the Python interpreter to run its instructions.
+
+![Write a program in an editor, then run the file](/images/ai-ml/python-foundations/first-program.svg)
 
 ### 1.4.1 Your First Program
 
-#### Chapter 1: The Sandbox
-
-Before we can build an artificial brain, we must first understand the environment in which it will live. You are about to step into the sandbox—the controlled environment where human logic meets machine execution.
-
-In this chapter, we are going to strip away the complexity of modern computers. We will look at exactly how a machine reads your instructions, how to set up your digital workbench, and how to execute the very first line of code that bridges the gap between your mind and the processor.
-
-#### How Machines Read Minds
-
-There is a common misconception that computers are highly intelligent. They are not. A computer is, fundamentally, an incredibly fast idiot. It does exactly what you tell it to do—nothing more, nothing less. If you tell it to jump, it doesn't ask how high; it waits for you to provide the exact mathematical coordinates of the jump.
-
-As humans, we communicate using languages like English, which are full of ambiguity. If I say, "I saw a man with a telescope," you don't know if I was using a telescope to see the man, or if the man was holding the telescope. Computers hate ambiguity. They require a language with absolutely zero room for interpretation.
-
-That language, at its lowest level, is binary—ones and zeros representing electrical currents flowing through silicon chips. In the 1940s, programmers literally toggled physical switches on massive machines to input these ones and zeros.
-
-Fortunately, we have evolved. Today, we write code in human-readable languages like Python. But how does the computer understand Python?
-
-This is where the **Interpreter** comes in. Unlike some languages that require you to translate your entire program into machine code before running it (a Compiler), Python uses an Interpreter. The Python Interpreter acts as a real-time translator. It reads your Python code line by line, from top to bottom, translates that specific line into machine code, executes it, and then moves to the next line.
-
-This is a crucial concept: **Python executes sequentially.** It never skips ahead, and it never goes back (unless you explicitly tell it to with a loop, which we will cover later). If there is a fatal error on line 10, the interpreter will stop. It will not guess what you meant; it will simply crash and tell you where it got confused.
-
-#### Setting Up the Workbench
-
-To speak to the interpreter, we need two tools:
-
-1. **Python itself** (The translator)
-2. **A Code Editor** (The typewriter)
-
-Do not use online compilers (like websites where you paste code into a browser). They are fine for testing a quick math problem, but they hide the reality of how AI engineering works. As an engineer, you need to interact with the computer's operating system.
-
-**Downloading Python:**
-Go to the official source: `python.org`. Download the latest version.
-
-_Crucial Step:_ During installation on Windows, you will see a small checkbox at the bottom that says **"Add Python to PATH."** Check this box. This tells your computer's operating system exactly where the Python interpreter lives so you can call it from anywhere.
-
-**Downloading the Editor:**
-While you can write Python in basic Notepad, it is a painful experience. You want an IDE (Integrated Development Environment). The industry standard, and the one we will use in this book, is **Visual Studio Code (VS Code)**. It is free, powerful, and used by engineers at Google, Meta, and OpenAI. Download it from `code.visualstudio.com`.
-
-Once VS Code is installed, open it. We are going to turn it into a Python powerhouse. Go to the "Extensions" tab (the icon on the left sidebar that looks like four squares) and search for **"Python"**. Install the official extension released by Microsoft. This gives VS Code the ability to understand Python syntax, highlight errors, and auto-format your code.
-
-#### The Black Screen: Meeting the Terminal
-
-For the last decade, you have likely interacted with computers using a Graphical User Interface (GUI)—pointing, clicking, dragging, and dropping folders. But underneath your colorful desktop lies the original interface: The Terminal (or Command Prompt on Windows).
-
-The terminal is a text-based interface where you type commands to the operating system. AI engineers live in the terminal. We use it to navigate folders, install libraries, and run our Python scripts.
-
-Open VS Code, and at the very top of your screen, click **Terminal > New Terminal**. A black (or white) text box will open at the bottom of your screen.
-
-You are now looking at the nervous system of your computer. It will likely show a file path like `C:\Users\YourName>`.
-
-Type the following command and press Enter:
-`python --version`
-
-If you checked that "Add to PATH" box during installation, the terminal will respond with something like `Python 3.12.0`. You have just asked your computer's operating system to find the Python interpreter and report its version. You are officially communicating with the machine.
-
-#### The First Word: `print()`
-
-Let's write our first instruction. In the terminal, type the word `python` and press Enter.
-
-Notice that the prompt changes to `>>>`. You have now entered the Python Interactive Shell. You are no longer talking to your operating system; you are talking directly to the Python Interpreter.
-
-Type this exact command:
-`print("Hello, World!")`
-Press Enter.
-
-The interpreter responds:
-`Hello, World!`
-
-You have just executed your first line of code.
-
-Let’s break down exactly what happened. `print` is a **function**—a pre-built set of instructions that tells the computer to output data to the screen. The parentheses `()` are how you trigger that function. The quotation marks `" "` tell the interpreter, _"Do not try to calculate or execute what is inside these marks. Treat it purely as raw text (a string)."_
-
-To exit this interactive shell and get back to your normal terminal, type `exit()` and press Enter.
-
-#### Writing a Script
-
-Typing code directly into the interpreter is great for quick tests, but it is ephemeral. The moment you close the terminal, the code is gone. AI systems are not built line-by-line in a chat window; they are built as **scripts**—text files saved on your hard drive that the interpreter can read and execute all at once.
-
-In VS Code, click **File > New File**. Save it to your desktop as `sandbox.py`. The `.py` extension is vital; it tells your operating system that this text file contains Python code.
-
-In `sandbox.py`, type the following three lines:
+Create a file called hello.py and type these instructions:
 
 ```python
-# This is a comment. The interpreter ignores it.
-# It is used for humans to read.
-print("Initializing the system...")
-print("The blueprint begins.")
+print("Hello!")
+print(2 + 3)
+assert 2 + 3 == 5
 ```
 
-Notice the `#` symbol. This is a comment. It is the only exception to the sequential rule. When the interpreter sees a `#`, it completely ignores everything to the right of it on that line. Comments are how you leave notes for your future self and other engineers.
+Run it with the appropriate Python command, such as python3 hello.py. The first line displays text. The second displays a calculated number. An assertion checks a condition and stays silent when it passes.
 
-Now, look at your VS Code terminal. Make sure you are not in the `>>>` Python shell. You should be in the normal operating system prompt. We need to navigate to your desktop. Type:
+### Example 1.4.1: Read the two lines
 
-`cd Desktop` (Press Enter)
-`python sandbox.py` (Press Enter)
+What two outputs will you see after running the example shown?
 
-The interpreter reads your file from top to bottom and outputs:
+:::question-visual{src="/images/ai-ml/python-foundations/first-program-setup.svg" alt="Given instructions and inputs for this example, with the answer not shown."}
 
-```text
-Initializing the system...
-The blueprint begins.
+**Solution**
+
+The first line displays a greeting; the second displays 5.
+
+```python
+print("Welcome to TOI!")
+print(4 + 1)
+assert 4 + 1 == 5
 ```
 
-You have just created a program. It is a tiny, simple program, but the mechanism is exactly the same as a million-line artificial intelligence framework. You wrote human-readable logic in a `.py` file, and you used the terminal to command the interpreter to execute it.
+### 1.4.2 Interactive Help
 
-#### The Engineer's Mindset
+Python's help function describes objects and functions. In an interactive session, try `help(print)`. If your terminal opens a scrolling help screen, follow its displayed exit instructions. A program can also inspect the documentation string of a function.
 
-Before we move to the next chapter, adopt this mindset: The computer is not your enemy, and error messages are not insults. When the interpreter crashes, it is doing you a favor. It is precisely pointing out the exact line where your human logic failed to match its rigid rules.
+```python
+assert print.__doc__ is not None
+print(print.__doc__.splitlines()[0])
+```
 
-You are no longer just a user of software. You are stepping behind the curtain. In Chapter 2, we will begin filling this sandbox with the fundamental building blocks of all logic: Data.
+### 1.4.3 Documentation
 
----
+The [Python tutorial](https://docs.python.org/3/tutorial/) and standard-library documentation are primary references for how Python works. Search for a precise function name, read its arguments, then make a tiny test program. That skill matters even when an AI assistant wrote the code.
 
-**End of Chapter 1**
+### 1.4.4 Recap
 
-_(Are you ready for Chapter 2? If yes, copy and paste: "Write Chapter 2: The Atoms of Data. Cover variables, integers, floats, strings, and booleans. Explain how computers store floating-point numbers and why 0.1 + 0.2 = 0.30000000000000004. Keep it around 1,200 words.")_
+Write, save, run, inspect the result and correct mistakes. Programming improves through repeated small experiments.
+
+### Example 1.4.2: Fix a greeting
+
+A learner types `print("Hello!)` and sees a syntax error. What must be fixed?
+
+**Solution**
+
+Close the quotation mark, then run:
+
+```python
+print("Hello!")
+```
+
+Practice by creating a script that prints your name and eight times five.

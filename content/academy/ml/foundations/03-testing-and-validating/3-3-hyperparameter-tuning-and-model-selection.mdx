@@ -4,127 +4,61 @@ description: "The difference between parameters and hyperparameters, how to hand
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Hyperparameter Tuning and Model Selection", "Data Mismatch", "No Free Lunch Theorem"). Written in our own words.
+## A model has settings we learn and settings we choose
 
-## Introduction
+Think of a printing-price model. It learns the price per page from examples. But we might also decide which kind of model to try, or how flexible it may be. These choices are different from the values the model estimates during fitting.
 
-When you bake a cake, some things are decided **by you before baking** — oven temperature, baking time, tin size — and some things **happen during baking** — how the batter rises and browns. You can't control the rising directly, but your choices beforehand strongly affect it.
+### 3.3.1 Parameters and hyperparameters
 
-Machine learning has the same split:
+A **parameter** is learned by fitting: examples include regression coefficients or a tree's learned split threshold. A **hyperparameter** is a configuration of the learning procedure: examples include a tree's maximum depth or the number k of neighbours used for prediction.
 
-- **parameters** are learned during training (the "rising");
-- **hyperparameters** are chosen by you before training (the "oven settings").
+Choose settings by comparing the performance of candidate pipelines on validation data or cross-validation. Keep the final test set untouched.
 
-This topic explains how to choose hyperparameters and models fairly, what to do when your training data don't look like real-world data, and why no single algorithm is always the best.
+![Example validation accuracies for four candidate values of k.](/images/ai-ml/ml-foundations/hyperparameter-scores.svg)
 
-### 3.3.1 Parameters vs Hyperparameters
+### Example 3.3.1: Select a candidate
 
-| | Parameters | Hyperparameters |
-|---|---|---|
-| set by | the learning algorithm | you (before training) |
-| examples | weights of a linear model, split thresholds in a tree | regularization strength, tree max depth, k in k-NN, learning rate |
-| learned from | training data | validation scores |
-| saved in the model? | yes — they *are* the model | no — they describe how it was trained |
-
-Choosing hyperparameters is called **hyperparameter tuning**. The basic recipe:
-
-1. Pick some candidate values (e.g. tree depth 2, 4, 6, 8, 10).
-2. For each value, train on the training set and score on the validation set — or, better, use cross-validation.
-3. Keep the value with the best validation score.
-4. Retrain the final model with that value on all training data, then measure it **once** on the test set.
-
-**Model selection** works the same way, except you compare different *kinds* of models (linear regression vs decision tree vs random forest) instead of different settings of one model.
-
-Tools to automate the search (covered in the end-to-end project chapter):
-
-- **Grid search** — tries every combination from a list.
-- **Randomized search** — tries random combinations; much more efficient when there are many hyperparameters.
-
-#### Example 1: Parameter or hyperparameter?
-
-Classify each: (a) the number of neighbours *k* in k-NN; (b) the slope of a fitted regression line; (c) the maximum depth of a decision tree; (d) the threshold a tree uses at its first split.
+Validation accuracies for k = 1, 3, 5, 7 are 0.84, 0.90, 0.88, 0.85. Which candidate would you consider first if all operational requirements are equal?
 
 **Solution**
 
-(a) **Hyperparameter** — you choose it. (b) **Parameter** — learned from the data. (c) **Hyperparameter**. (d) **Parameter** — the training algorithm finds the best split threshold.
-
-### 3.3.2 Data Mismatch
-
-Sometimes plenty of data are easy to get, but they're **not quite like** the data the model will face in real life.
-
-Example: you build an app that identifies flowers from **phone photos**. You can download millions of flower photos from the web, but you only have 1,000 real phone photos taken by your users. Web photos are often professional, well-lit and centred; user photos are blurry, dark and off-centre.
-
-**Rule:** the validation and test sets must look like the **real-world data** — here, the phone photos.
-
-But then, if the model does badly on validation, is it because it **overfitted** the web photos, or because web photos are just **too different** from phone photos? To tell these apart, create a **train-dev set**: a slice of the web photos that's held out from training.
-
-| Score on train-dev (web) | Score on validation (phone) | Diagnosis | Fix |
-|---|---|---|---|
-| bad | bad | overfitting the training data | regularise, simplify, more data |
-| good | bad | **data mismatch** | make training data more like real data (e.g. blur/darken web photos), collect more phone photos |
-| good | good | ready for the test set | — |
-
-> 🎬 **Animation idea:** two piles of photos — glossy web photos and blurry phone photos. The model trains on the glossy pile; a "train-dev" check shows it does well on unseen glossy photos but poorly on phone photos, highlighting the mismatch. Then glossy photos get artificially blurred and the gap shrinks.
-
-#### Example 2: Diagnose the gap
-
-A speech model is trained on studio-quality recordings. Accuracy: 96% on held-out studio recordings (train-dev), 71% on real calls from customers (validation). What's the problem and one way to fix it?
-
-**Solution**
-
-The model generalises well to new studio audio, so it's **not** mainly overfitting — it's a **data mismatch** between studio and phone audio. A fix is to make the training audio more realistic (add background noise, phone-line compression) or to collect and train on more real call recordings.
-
-### 3.3.3 No Free Lunch
-
-Every model makes **assumptions** about the data. A linear model assumes the relationship is roughly a straight line; k-NN assumes nearby points have similar labels; a decision tree assumes the data can be split by simple yes/no questions.
-
-The **No Free Lunch (NFL) theorem** (David Wolpert, 1996) says: **if you make no assumptions about the data, there is no reason to prefer one model over another.** No algorithm is the best on every possible problem. A model that's excellent on one dataset can be poor on another.
-
-In practice this means:
-
-- **You can't know in advance which model will work best** — you have to try a few reasonable ones and compare them on validation data.
-- Use **domain knowledge** to pick sensible candidates: linear models for roughly linear relationships, tree ensembles for tabular data with complex interactions, neural networks for images, sound and text.
-- Start **simple** (a baseline), then add complexity only when the validation score justifies it.
-
-#### Example 3: A sensible shortlist
-
-You must predict whether a loan will be repaid, from 30 tabular features (income, debts, age, employment…), with 50,000 past loans. Name three reasonable models to compare and say why you'd include a very simple one.
-
-**Solution**
-
-For example: **logistic regression**, a **random forest**, and **gradient boosting**. Logistic regression is a quick, interpretable **baseline**: if the complex models can't clearly beat it on validation data, the extra complexity isn't worth it.
+k = 3 has the highest measured validation accuracy. It is a candidate for final evaluation, not automatically a perfect model. Check the stability of the scores, class-specific errors and required latency.
 
 ```python
-from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import cross_val_score
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.neighbors import KNeighborsClassifier
-
-X, y = load_breast_cancer(return_X_y=True)
-candidates = {
-    "logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
-    "k-NN (k=5)": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),
-    "random forest": RandomForestClassifier(n_estimators=200, random_state=42),
-}
-for name, model in candidates.items():                 # model selection by cross-validation
-    scores = cross_val_score(model, X, y, cv=5)
-    print(f"{name:20s} {scores.mean():.3f} ± {scores.std():.3f}")
-
-for k in (1, 5, 15, 45):                               # hyperparameter tuning for k-NN
-    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))
-    print(k, round(cross_val_score(model, X, y, cv=5).mean(), 3))
+scores = {1: .84, 3: .90, 5: .88, 7: .85}
+chosen = max(scores, key=scores.get)
+assert chosen == 3
+print(chosen)
 ```
 
-> 💡 **Common mistake:** tuning on the test set. Every time you look at the test score and change something, the test set becomes less of a fair exam. Keep it locked until the very end.
+### 3.3.2 Data mismatch
 
-> ✅ **Check yourself:** Why do we retrain the chosen model on training + validation data before the final test?
->
-> *Answer:* Because more training data usually gives a better model. The validation set has done its job (helping choose the model and settings), so its examples can now be used for learning. The test set still stays untouched.
+A model trained on carefully recorded speech may perform poorly on calls with background noise or different microphones. The intended users and conditions should be represented in evaluation.
 
-> **Key takeaways**
-> - **Parameters** are learned; **hyperparameters** are chosen by you using validation scores or cross-validation.
-> - Validation and test sets must look like **real-world** data; use a **train-dev** set to separate overfitting from **data mismatch**.
-> - **No Free Lunch:** no model is always best — shortlist sensible candidates, start with a simple baseline, and compare fairly.
+![Training-like validation score 94%, target-use validation score 68%.](/images/ai-ml/ml-foundations/mismatched-validation.svg)
+
+Comparing held-out data from the training source with validation data from intended use can help identify mismatch. A gap is a warning, not proof of a particular cause. Verify labels, preprocessing, device differences and how the datasets were constructed.
+
+### Example 3.3.2: Diagnose a gap
+
+A model gets 94% on held-out training-like recordings and 68% on real customer-call validation. What would you investigate?
+
+**Solution**
+
+Look for noise, recording hardware, language or accent differences, label definitions, and other changes in data. If target-use data differ, collect representative recordings or use suitable adaptation techniques, and evaluate on held-out target-use examples.
+
+### 3.3.3 No universal best algorithm
+
+The best learning procedure depends on the task, data, loss and requirements. No algorithm is universally superior under every possible problem and assumption. In practice, use knowledge about the problem to choose a small, sensible shortlist, then compare against a simple baseline.
+
+### Example 3.3.3: Make a shortlist
+
+We want to estimate used bicycle prices from several numeric and categorical inputs. Which models might be reasonable first candidates?
+
+**Solution**
+
+Start with a baseline predicting the training median price. Try regularized linear regression and a tree-based model, each using appropriate preprocessing. Compare using held-out prediction error and operational needs. More complicated algorithms should earn their complexity through evaluation.
+
+## Quick check
+
+If you try 100 settings on a validation set, why do you still need an independent test set? The chosen setting benefited from the selection process; the validation result can be optimistic. A separate test estimates performance after the choices are fixed.

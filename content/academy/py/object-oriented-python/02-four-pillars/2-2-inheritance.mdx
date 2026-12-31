@@ -2,143 +2,69 @@
 title: "2.2 Inheritance"
 description: "Subtopics: Inheritance, super() and Multiple Inheritance & MRO."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 9"
 subtopics: ["Inheritance", "super()", "Multiple Inheritance & MRO"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 9. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A delivery van and a bicycle can both carry a parcel. Which shared behavior belongs to their common model, and which should be different?
+
+![Visual question: Van, Bicycle, delivery?](/images/ai-ml/python-oop-advanced/object-oriented-python-2-2-inheritance.svg)
 
 ### 2.2.1 Inheritance
 
-#### Inheritance (Python OOP)
+Inheritance creates a class based on another class. The child can reuse or override methods and attributes found on the parent. Use it when substituting a child for a parent makes sense; otherwise composition is often clearer. A bicycle delivery is a kind of delivery, not necessarily a kind of motor vehicle.
 
-**Inheritance** lets you create a new class based on an existing class.
+### 2.2.2 super()
 
-- The existing class is the **parent** (or base) class.
-- The new class is the **child** (or derived) class.
+`super()` returns a proxy that searches the next class in the method resolution order (MRO). It is commonly used to extend initialization or behavior rather than repeating it. In a hierarchy where multiple classes cooperate, pass arguments consistently and call `super()` only according to the agreed method contract.
 
-The child class automatically gets the parent’s attributes and methods, and can add or modify behavior.
+### 2.2.3 Multiple Inheritance & MRO
 
----
+Python computes a linear MRO for multiple inheritance using C3 linearization. Inspect `Class.__mro__` to see the search sequence. Python rejects inconsistent hierarchies. Cooperative methods that each call `super()` let a chain execute once per class rather than invoking duplicate common ancestors manually.
 
-#### Why Use Inheritance?
+### Example 1: Predict the result
 
-- **Avoid repeating code** (DRY: Don’t Repeat Yourself)
-- **Model real relationships** (a `Car` is a `Vehicle`)
-- **Extend features safely** without rewriting everything
+For `Premium(Tracked, Insured)`, which method is visited after `Tracked.message` calls `super()`?
 
----
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-2-2-inheritance-setup.svg" alt="Given objects and input values; the result is not shown."}
 
-#### Example 1: `Vehicle` -> `Car` and `Bike`
+**Solution**
 
-```python
-class Vehicle:
-    def __init__(self, brand):
-        self.brand = brand
+The next class in the actual MRO is `Insured`, not necessarily the class declared as Tracked's direct parent.
 
-    def start(self):
-        return f"{self.brand} vehicle started"
+### Example 2: Try the Python program
 
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
-class Car(Vehicle):
-    def __init__(self, brand, doors):
-        super().__init__(brand)
-        self.doors = doors
-
-    def honk(self):
-        return "Beep beep!"
-
-
-class Bike(Vehicle):
-    def ring_bell(self):
-        return "Ring ring!"
-
-
-car = Car("Toyota", doors=4)
-bike = Bike("Giant")
-
-print(car.start())
-print(car.honk())
-print(bike.start())
-print(bike.ring_bell())
-```
-
-What to notice:
-
-- `Car` and `Bike` reuse `start()` from `Vehicle`.
-- `Car` adds `doors` and `honk()`.
-- `Bike` adds `ring_bell()`.
-
----
-
-#### Example 2: Overriding (Changing Parent Behavior)
+**Solution**
 
 ```python
-class Animal:
-    def speak(self):
-        return "Some sound"
+class Delivery:
+    def message(self):
+        return ["dispatch"]
 
+class Tracked(Delivery):
+    def message(self):
+        return ["tracking"] + super().message()
 
-class Dog(Animal):
-    def speak(self):
-        return "Woof"
+class Insured(Delivery):
+    def message(self):
+        return ["insurance"] + super().message()
 
+class Premium(Tracked, Insured):
+    pass
 
-class Cat(Animal):
-    def speak(self):
-        return "Meow"
-
-
-animals = [Dog(), Cat()]
-for a in animals:
-    print(a.speak())
+assert Premium().message() == ["tracking", "insurance", "dispatch"]
+assert Premium.__mro__[:4] == (Premium, Tracked, Insured, Delivery)
 ```
 
-`Dog` and `Cat` override the parent’s `speak()`.
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
----
+### Example 3: Apply the idea
 
-#### `super()` (Calling the Parent)
+If Premium inherits `(Insured, Tracked)` instead, what is the new `message()` order?
 
-Use `super()` when you still want the parent logic.
+**Solution**
 
-```python
-class User:
-    def __init__(self, username):
-        self.username = username
-
-
-class Admin(User):
-    def __init__(self, username, permissions):
-        super().__init__(username)
-        self.permissions = permissions
-
-
-admin = Admin("root", permissions=["read", "write", "delete"])
-print(admin.username, admin.permissions)
-```
-
----
-
-#### When NOT to Use Inheritance (Beginner Rule)
-
-Don’t force inheritance just to reuse a few lines.
-
-- If the relationship is not **“is-a”** (Car is a Vehicle), inheritance may be wrong.
-- Sometimes **composition** is better: “has-a” (Car has an Engine).
-
----
-
-#### Quick Practice
-
-Make a base class `Employee` with:
-
-- `name`
-- method `get_salary()`
-
-Create two child classes:
-
-- `FullTimeEmployee` (fixed monthly salary)
-- `PartTimeEmployee` (hourly_rate \* hours)
-
-Call `get_salary()` for both.
+Insurance, tracking, dispatch. The MRO follows the changed base-class order.

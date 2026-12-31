@@ -2,6 +2,94 @@
 title: "1.1 Split-Apply-Combine"
 description: "Subtopics: groupby Mechanics, Iterating over Groups and Grouping by Functions."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 10"
 subtopics: ["groupby Mechanics", "Iterating over Groups", "Grouping by Functions"]
 ---
+
+## Introduction
+
+At a school canteen, receipts arrive in order: tea, sandwich, tea, sandwich. The manager needs totals for each item, not a single total mixing everything. How can we separate the receipts, calculate the totals, and put the answers back together?
+
+![At a school canteen, receipts arrive in order: tea, sandwich, tea, sandwich. The manager needs totals for each item, not a single total mixing everything. How can we separate the receipts, calculate the totals, and put the answers back together?](/images/ai-ml/dh-aggregation-time/1-1-split-apply-combine.svg)
+
+### 1.1.1 groupby Mechanics
+
+A GroupBy object is a plan for splitting rows that share the same key. Here the key is the item name. Aggregation executes a calculation inside each group, then combines the result. It does not need the rows to be consecutive. Use `as_index=False` for a normal result table when you want the group key as a column. Missing grouping keys are excluded by default; set `dropna=False` when missing values should form their own group. `size()` counts all rows in each group; `count()` counts nonmissing values of the selected column.
+
+### Example 1: Understand the calculation
+
+Four receipts show tea Rs 20, sandwich Rs 50, tea Rs 30 and sandwich Rs 70. What is the total revenue for each item?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-1-split-apply-combine-example-1.svg" alt="Four receipts show tea Rs 20, sandwich Rs 50, tea Rs 30 and sandwich Rs 70. What is the total revenue for each item?"}
+
+**Solution**
+
+Tea: 20 + 30 = Rs 50. Sandwich: 50 + 70 = Rs 120. The result has two rows instead of four.
+
+```python
+import pandas as pd
+receipts = pd.DataFrame({
+    "item": ["tea", "sandwich", "tea", "sandwich"],
+    "rupees": [20, 50, 30, 70]
+})
+totals = receipts.groupby("item", as_index=False)["rupees"].sum()
+print(totals)
+assert totals.set_index("item")["rupees"].to_dict() == {
+    "sandwich": 120, "tea": 50
+}
+```
+
+### 1.1.2 Iterating over Groups
+
+You can loop through a grouped object as pairs: each pair gives a group key and the subset of rows for that key. This helps inspect actual source records before deciding how to aggregate them. For two grouping columns, the key is a tuple. Do not assume the original order is the group order; use `sort=False` when first-seen ordering matters. For simple calculations prefer built-in operations instead of manually looping over groups.
+
+### Example 2: Work through the records
+
+Which receipts belong to tea? What is the count of records in that group?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-1-split-apply-combine-example-2.svg" alt="Which receipts belong to tea? What is the count of records in that group?"}
+
+**Solution**
+
+The first and third receipts belong to tea, so the group contains two rows. Accessing a named group returns the rows, not just the total.
+
+```python
+import pandas as pd
+receipts = pd.DataFrame({"item": ["tea","sandwich","tea"],
+                         "rupees": [20,50,30]})
+grouped = receipts.groupby("item")
+for name, rows in grouped:
+    print(name, rows["rupees"].tolist())
+assert grouped.get_group("tea")["rupees"].tolist() == [20,30]
+assert grouped.size()["tea"] == 2
+```
+
+### 1.1.3 Grouping by Functions
+
+Grouping keys can be derived from data rather than stored category labels. For example, group scores by their tens band by calculating `score // 10 * 10` as a same-index Series. A function passed directly to `groupby` maps each index label to a grouping key; it is not automatically called on every cell. Use explicit Series when grouping by a function of values. Always decide what a boundary means and keep the original measurements.
+
+### Example 3: Check an important distinction
+
+Scores are 62, 68, 75 and 79. Group them into bands of ten. How many are in the 60s and 70s?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/1-1-split-apply-combine-example-3.svg" alt="Scores are 62, 68, 75 and 79. Group them into bands of ten. How many are in the 60s and 70s?"}
+
+**Solution**
+
+The bands are 60–69 and 70–79. Each contains two scores. Integer division drops the final digit for these nonnegative scores.
+
+```python
+import pandas as pd
+scores = pd.Series([62, 68, 75, 79], name="score")
+band = scores // 10 * 10
+counts = scores.groupby(band).size()
+assert counts.to_dict() == {60: 2, 70: 2}
+# A function applied to index labels instead:
+rows = pd.Series([4, 7, 9, 1], index=["A1","B1","A2","B2"])
+assert rows.groupby(lambda label: label[0]).sum().to_dict() == {
+    "A": 13, "B": 8
+}
+```
+
+## Key takeaway
+
+Choose a meaningful key, then verify the groups and aggregation against the original rows.

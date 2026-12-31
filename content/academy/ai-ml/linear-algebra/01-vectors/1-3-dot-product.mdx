@@ -4,11 +4,12 @@ description: "The dot product as a sum of products, its geometric meaning, and w
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.2 (dot product of row and column) and §3.2. Length, angles and norms are developed fully in Chapters 6–7.
 
 ## Introduction
 
-So far we can add and scale vectors, but we cannot yet *compare* them. The **dot product** takes two vectors and returns a single number that measures how much they "agree". It powers similarity search, attention in Transformers, linear models, and projections.
+You buy two pens and three notebooks, each with its own price. How can you multiply matching quantities by prices and then calculate one total? That is the dot product.
+
+![Visual question for 1.3 ](/images/ai-ml/math-linear-core/1-3-concept.svg)
 
 ### 1.3.1 Definition
 
@@ -26,9 +27,11 @@ Properties:
 - **Linear:** $(\lambda\mathbf{x} + \mathbf{z})^\top\mathbf{y} = \lambda\,\mathbf{x}^\top\mathbf{y} + \mathbf{z}^\top\mathbf{y}$
 - **Self dot product is never negative:** $\mathbf{x}^\top\mathbf{x} = \sum x_i^2 \ge 0$, and it is $0$ only for $\mathbf{x} = \mathbf{0}$.
 
-#### Example 1: Computing a dot product
+### Example 1.3.1: Computing a dot product
 
 Compute $\mathbf{x}^\top\mathbf{y}$ for $\mathbf{x} = [1, 3, -2]^\top$ and $\mathbf{y} = [4, -1, 5]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/1-3-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -54,15 +57,16 @@ where $\|\mathbf{x}\| = \sqrt{\mathbf{x}^\top\mathbf{x}}$ is the length of $\mat
 
 Another picture: $\mathbf{x}^\top\mathbf{y}$ equals the length of $\mathbf{y}$ times the length of the **shadow** of $\mathbf{x}$ on $\mathbf{y}$. If $\mathbf{y}$ has length 1, the dot product *is* the shadow length — the starting point of projections.
 
-> 🎬 **Animation idea:** rotate one arrow around the other while a bar chart shows $\mathbf{x}^\top\mathbf{y}$ moving from positive through zero (at 90°) to negative.
 
-#### Example 2: Are they perpendicular?
+### Example 1.3.2: Are they perpendicular?
 
 Are $\mathbf{a} = [2, 1]^\top$ and $\mathbf{b} = [-1, 2]^\top$ perpendicular?
 
+:::question-visual{src="/images/ai-ml/math-linear-core/1-3-example-2.svg" alt="Given mathematical setup for the worked example."}
+
 **Solution**
 
-$\mathbf{a}^\top\mathbf{b} = (2)(-1) + (1)(2) = 0$. The dot product is zero, so yes — they meet at a right angle.
+$\mathbf{a}^\top\mathbf{b} = (2)(-1) + (1)(2) = 0$. Both vectors are nonzero and the dot product is zero, so yes — they meet at a right angle.
 
 ### 1.3.3 Dot Product in ML
 
@@ -86,9 +90,11 @@ b = 0.1
 print(w @ x + b)      # a linear model's prediction
 ```
 
-#### Example 3: A tiny linear model
+### Example 1.3.3: A tiny linear model
 
 A model predicts a house price (in thousands) as $\hat{y} = \mathbf{w}^\top\mathbf{x} + b$ with $\mathbf{w} = [2, 10]^\top$, $b = 30$, for a house with $\mathbf{x} = [100, 3]^\top$ (area, bedrooms). Find $\hat{y}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/1-3-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

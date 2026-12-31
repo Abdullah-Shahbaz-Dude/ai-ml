@@ -4,11 +4,11 @@ description: "Sample spaces and events, the axioms of probability, and the frequ
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.1.
-
 ## Introduction
 
-Machine learning never deals with certainty: data are noisy, measurements are incomplete, and predictions can be wrong. **Probability** is the language for reasoning about uncertainty. This topic sets up its three building blocks — what can happen, which groups of outcomes we care about, and how likely each is.
+Roll a fair die. We cannot predict its face, but we can list every possible result. Probability measures how likely a chosen event is.
+
+![Example event: sum equals seven](/images/ai-ml/math-probability/1-1-concept.svg)
 
 ### 1.1.1 Sample Space & Events
 
@@ -43,9 +43,11 @@ Everything else follows, for example:
 
 With finitely many **equally likely** outcomes: $P(A) = \frac{|A|}{|\Omega|}$.
 
-#### Example 1: Two dice
+### Example 1: Two dice
 
 Two fair dice are rolled. What is the probability that the sum is 7? That at least one shows a 6?
+
+:::question-visual{src="/images/ai-ml/math-probability/1-1-example-1.svg" alt="Two fair dice, possible outcomes"}
 
 **Solution**
 
@@ -53,9 +55,11 @@ $|\Omega| = 36$ equally likely pairs. Sum 7: $(1,6), (2,5), (3,4), (4,3), (5,2),
 
 At least one 6: use the complement. "No 6" has $5 \cdot 5 = 25$ outcomes, so $P = 1 - \frac{25}{36} = \frac{11}{36}$.
 
-#### Example 2: Inclusion–exclusion
+### Example 2: Inclusion–exclusion
 
 In a dataset, 30% of emails contain a link, 20% contain the word "free", and 10% contain both. What fraction contain a link or "free"?
+
+:::question-visual{src="/images/ai-ml/math-probability/1-1-example-2.svg" alt="Email events"}
 
 **Solution**
 
@@ -75,8 +79,6 @@ What does "$P(A) = 0.3$" actually mean? Two interpretations:
 | key tool | estimators, confidence intervals | prior → posterior via Bayes' theorem |
 
 Both use the same rules of probability; they differ in what probabilities are allowed to describe. ML uses both: maximum likelihood is frequentist in spirit, while Bayesian methods put distributions over model parameters to express uncertainty about predictions.
-
-> 🎬 **Animation idea:** flip a virtual coin thousands of times; the running fraction of heads wobbles and then settles near the true probability — the frequentist idea, made visible.
 
 ```python
 import numpy as np

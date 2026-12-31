@@ -2,6 +2,75 @@
 title: "2.2 BFS & DFS"
 description: "Subtopics: Breadth-First Search, Depth-First Search and Connected Components."
 order: 2
-reference: "Bhargava, Grokking Algorithms, Ch. 6"
 subtopics: ["Breadth-First Search", "Depth-First Search", "Connected Components"]
 ---
+
+## Start with a question
+
+![A student wants to visit all nearby classrooms before distant classrooms. Which traversal should they use?](/images/ai-ml/dsa-trees-graphs/2-2-bfs-and-dfs-concept.svg)
+
+A student wants to visit all nearby classrooms before distant classrooms. Which traversal should they use?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 2.2.1 Breadth-First Search
+
+Breadth-first search (BFS) uses a FIFO queue. Mark the starting node visited when it is enqueued. Remove the front, visit undiscovered neighbours, and enqueue each once. BFS discovers vertices in order of increasing edge distance; for an unweighted graph it finds shortest path lengths. Using adjacency lists it takes O(V+E) time and O(V) auxiliary space.
+
+### 2.2.2 Depth-First Search
+
+Depth-first search (DFS) explores a path as far as possible, then backtracks. Implement it using recursion or a stack; mark nodes visited to avoid loops. An iterative DFS can mark when pushed, and reverse neighbour order for a specified traversal order. DFS does not generally find shortest paths. Its time is O(V+E), space O(V), including stack or recursion.
+
+### 2.2.3 Connected Components
+
+For an undirected graph, repeatedly start BFS or DFS from an unvisited vertex, collecting each reachable group. Each group is a connected component; the total work is O(V+E) because vertices and edges are processed once. Directed graph reachability needs different definitions: strongly connected components require mutual reachability.
+
+### Example 2.2.1: Visit from A
+
+Traverse A using BFS in the illustrated graph, where neighbours are ordered alphabetically.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-2-bfs-and-dfs-example-1.svg" alt="Traverse A using BFS in the illustrated graph, where neighbours are ordered alphabetically."}
+
+**Solution**
+
+A is visited first, then B and C, then D; E and F are unreachable.
+
+```python
+from collections import deque
+g={'A':['B','C'],'B':['A','D'],'C':['A','D'],'D':['B','C'],'E':['F'],'F':['E']}
+q=deque(['A']); seen={'A'}; order=[]; dist={'A':0}
+while q:
+    u=q.popleft(); order.append(u)
+    for v in g[u]:
+        if v not in seen:
+            seen.add(v); dist[v]=dist[u]+1; q.append(v)
+assert order==['A','B','C','D'] and dist['D']==2
+```
+
+### Example 2.2.2: Find components
+
+Collect the connected components using DFS.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-2-bfs-and-dfs-example-2.svg" alt="Collect the connected components using DFS."}
+
+**Solution**
+
+A,B,C,D belong to one group; E,F form another.
+
+```python
+g={'A':['B','C'],'B':['A','D'],'C':['A','D'],'D':['B','C'],'E':['F'],'F':['E']}
+seen=set(); groups=[]
+for start in g:
+    if start in seen: continue
+    stack=[start]; seen.add(start); comp=set()
+    while stack:
+        u=stack.pop(); comp.add(u)
+        for v in g[u]:
+            if v not in seen: seen.add(v); stack.append(v)
+    groups.append(comp)
+assert groups==[{'A','B','C','D'},{'E','F'}]
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

@@ -4,13 +4,15 @@ description: "Reuse what a model learned on one task to learn a new task faster 
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Reusing Pretrained Layers") and Ch. 14 ("Pretrained Models for Transfer Learning") — Part II topics introduced here conceptually. Written in our own words.
-
 ## Introduction
+
+A bookstore classifier already recognizes the shape of book covers. When a small stationery shop wants to classify notebooks and folders, it can reuse useful image features instead of learning every visual pattern again.
+
+![Frozen features of an earlier task can feed a new task-specific classifier. Fine-tuning allows some of those features to change.](/images/ai-ml/ml-production/1-1-transfer-learning.svg)
 
 If you already play the guitar, learning the ukulele is much easier: you don't start from zero — your knowledge of chords, rhythm and finger movement **transfers**.
 
-**Transfer learning** does the same for models: take a model that was already trained on a **big, general task** (the *source*), and reuse its knowledge for **your task** (the *target*), which often has far less data.
+**Transfer learning** does the same for models: take a model already trained on a source task, and reuse its knowledge for **your task** (the *target*), which often has far less data.
 
 It's the reason modern AI is practical:
 
@@ -25,23 +27,23 @@ Why can knowledge transfer at all? Because models learn **layers of features**, 
 - in image models, early layers detect **edges, colours and textures**, middle layers detect **shapes and parts** (eyes, wheels), and the last layers detect **task-specific objects**;
 - in language models, the model learns **grammar, word meanings and facts** before anything task-specific.
 
-The general features are useful for **many** tasks; only the top layers are really specific to the original task. So we keep the general parts and adapt the top.
+The general features are useful for **many** tasks; the most transferable layers depend on model and domain. So we keep the general parts and adapt the top.
 
 Transfer works best when:
 
 - the **source and target tasks are similar** (photos → photos; English text → English text);
 - the target has **limited data**;
-- a good **pretrained model** is available (e.g. from Hugging Face, Keras Applications, torchvision).
+- a good **pretrained model** is available (e.g. from Hugging Face, torchvision).
 
-> 🎬 **Animation idea:** a stack of layers labelled "edges → textures → shapes → dog/cat". The top layer is cut off and replaced with a new one labelled "your products"; the lower layers are shown with a padlock (frozen) and then partly unlocked for fine-tuning.
-
-#### Example 1: Is transfer likely to help?
+### Example 1: Is transfer likely to help?
 
 Would a model pre-trained on everyday photos (cars, animals, furniture) transfer well to: (a) classifying 10 dog breeds from photos; (b) detecting tumours in X-rays; (c) predicting house prices from a spreadsheet?
 
+:::question-visual{src="/images/ai-ml/ml-production/1-1-transfer-learning-setup.svg" alt="Compare the input type and visual features. The transfer outcome is not shown."}
+
 **Solution**
 
-(a) **Very well** — same kind of images, similar features. (b) **Somewhat** — edges and textures still help, but X-rays look very different; domain-specific pretrained models (or fine-tuning more layers) do better. (c) **Not at all** — tabular data has nothing in common with images.
+(a) **Likely helpful** — same kind of images, similar features. (b) **Uncertain** — the domain changes, so test suitable pretrained models on independent target data. (c) **Unlikely directly** — this image representation is not designed for the tabular inputs.
 
 ### 1.1.2 Fine-Tuning vs Feature Extraction
 
@@ -51,7 +53,7 @@ Two main ways to reuse a pretrained model:
 - **Freeze** all the pretrained layers (don't change their weights).
 - Use the model to turn each input into a **feature vector** (an **embedding**).
 - Train only a **small new model** (e.g. logistic regression or one dense layer) on those features.
-- Fast, needs little data, hard to overfit.
+- Fast, needs little data, may reduce overfitting risk.
 
 **2. Fine-tuning.**
 - Replace the output layer, then **continue training** some or all of the pretrained layers on your data, with a **small learning rate**.
@@ -70,9 +72,9 @@ A common recipe combines both:
 | small | no | feature extraction from **earlier** layers, or find a closer pretrained model |
 | large | no | fine-tune deeply or train from scratch |
 
-For large language models, **parameter-efficient fine-tuning** (e.g. **LoRA**, which trains small low-rank add-on matrices — see Math for AI → Linear Algebra, topic 11.2) gives most of the benefit of fine-tuning while training a tiny fraction of the parameters.
+For large language models, **parameter-efficient fine-tuning** (e.g. **LoRA**, which trains small low-rank add-on matrices — see Math for AI → Linear Algebra, topic 11.2) can adapt the model while training a small fraction of parameters; compare baselines.
 
-#### Example 2: Choose a strategy
+### Example 2: Choose a strategy
 
 You have 300 labelled photos of 4 types of machine parts and a model pre-trained on millions of everyday photos. Which strategy would you try first?
 
@@ -90,43 +92,46 @@ Transfer isn't magic. Watch out for:
 - **Dataset shift** — the target data differ from the source in ways that matter (different camera, different language style). Fine-tune on target-like data and validate on real target data.
 - **Inherited problems** — biases in the pretrained data and licensing restrictions travel with the model.
 
-#### Example 3: Diagnose a fine-tuning run
+### Example 3: Diagnose a fine-tuning run
 
 After fine-tuning all layers with learning rate 0.01, a model is worse than the frozen-feature version, and its training loss jumped up in the first epoch. What probably happened?
 
 **Solution**
 
-The learning rate was **too high** for fine-tuning, so the first updates wrecked the pretrained weights (catastrophic forgetting). Train the new top layer first with the base frozen, then unfreeze with a much smaller learning rate (e.g. 1e-4 or 1e-5).
+The learning rate might be too high; also check data processing and optimization. Large updates can damage pretrained knowledge (catastrophic forgetting). Train the new top layer first with the base frozen, then unfreeze with a much smaller learning rate (e.g. 1e-4 or 1e-5).
+
+## Try it in Python: A tiny frozen feature extractor (toy example)
+
+We simulate transfer using two hand-defined features of synthetic measurements. A reusable representation is fixed; the target task learns class centres from a few labelled examples. This illustrates reuse, not a claim that a real neural network has been trained.
 
 ```python
-import numpy as np
-from sklearn.datasets import load_digits
-from sklearn.neural_network import MLPClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
+from statistics import mean
+# Pretend the source task taught us to normalize a 2-D measurement.
+def source_embedding(x):
+    return (x[0] / 10, x[1] / 100)
 
-X, y = load_digits(return_X_y=True)
-src = y < 5                                             # "source task": digits 0-4 (plenty of data)
-X_src, y_src = X[src], y[src]
-X_tgt, y_tgt = X[~src], y[~src]                         # "target task": digits 5-9
-X_tr, X_te, y_tr, y_te = train_test_split(X_tgt, y_tgt, train_size=40, stratify=y_tgt, random_state=0)
-
-base = MLPClassifier(hidden_layer_sizes=(64,), max_iter=1000, random_state=0).fit(X_src, y_src)
-
-def embed(Z):                                           # reuse the trained hidden layer as a frozen feature extractor
-    return np.maximum(0, Z @ base.coefs_[0] + base.intercepts_[0])
-
-scratch = LogisticRegression(max_iter=5000).fit(X_tr, y_tr)
-transfer = LogisticRegression(max_iter=5000).fit(embed(X_tr), y_tr)
-print("from raw pixels:", round(scratch.score(X_te, y_te), 3))
-print("with transferred features:", round(transfer.score(embed(X_te), y_te), 3))
+support = {'small': [(1, 10), (2, 20)], 'large': [(8, 80), (9, 90)]}
+centres = {c: tuple(map(mean, zip(*(source_embedding(x) for x in rows))))
+           for c, rows in support.items()}
+def predict(x):
+    z = source_embedding(x)
+    return min(centres, key=lambda c: sum((a-b)**2 for a,b in zip(z, centres[c])))
+assert predict((3, 30)) == 'small'
+assert predict((7, 70)) == 'large'
+print(predict((3, 30)), predict((7, 70)))
 ```
 
-(This toy example only illustrates the mechanics; real transfer learning uses large pretrained networks from deep-learning libraries — see the Deep Learning track.)
 
-> ✅ **Check yourself:** Why freeze the pretrained layers while training a brand-new output layer at first?
->
-> *Answer:* The new layer starts random, so its early gradients are large and noisy. If the pretrained layers were trainable, those gradients would flow back and damage the useful pretrained weights.
+### Example 4: Quick practice
+
+Why freeze the pretrained layers while training a brand-new output layer at first?
+
+**Solution**
+
+The new layer starts random, so its early gradients are large and noisy. If the pretrained layers were trainable, those gradients would flow back and damage the useful pretrained weights.
+
+
+**What to check in practice:** Feature extraction compares a frozen representation with a trainable head. Use independent target examples to compare against learning from scratch.
 
 > **Key takeaways**
 > - **Transfer learning** reuses a model trained on a large source task to learn a target task with less data.

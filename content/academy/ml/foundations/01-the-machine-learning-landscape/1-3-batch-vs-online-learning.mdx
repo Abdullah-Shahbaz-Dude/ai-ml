@@ -4,137 +4,85 @@ description: "Learning from all the data at once versus learning continuously fr
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Batch Versus Online Learning"). Written in our own words.
+## The question: when should a trained model change?
 
-## Introduction
+Imagine keeping a record of daily temperatures. You could wait until Sunday and learn a pattern from the entire week. Or you could update your estimate whenever a new reading arrives. Both approaches use examples, but they update at different times. This is the difference we are going to learn.
 
-Think of two ways to stay up to date with the news:
+**Learning objective:** distinguish batch training from incremental online learning, describe mini-batches and model drift, and compute a simple sequential update.
 
-- **Once a year**, you sit down and read every newspaper from the past year in one go. In between, your knowledge doesn't change.
-- **Every morning**, you read today's paper and update what you know, a little at a time.
+![Batch training builds and evaluates a replacement model from a fixed dataset; online learning applies incremental updates as new training observations arrive.](/images/ai-ml/ml-foundations/update-schedules.svg)
 
-Machine learning systems face the same choice. They can learn from **all the data at once** (**batch learning**) or **continuously, a bit at a time** as new data arrive (**online learning**). The choice affects cost, speed, and how quickly the system notices that the world has changed.
+## Batch learning
 
-### 1.3.1 Batch Learning
+A model is trained on a defined dataset, perhaps through many iterations. It is then evaluated on independent data and deployed as a version. An existing serving model continues to predict while a new version is trained and tested.
 
-In **batch learning** (also called **offline learning**), the model is trained on the **whole dataset in one go**. After training, it is launched into production and simply makes predictions — it **does not learn any more**.
+Batch learning does not mean all data must fit in memory or that the optimizer sees every observation on every step. An optimizer can use mini-batches during offline training. The main distinction here is that training is separated from the live arrival of observations. A later scheduled training run can begin from scratch or warm-start an existing model if the algorithm supports it.
 
-```
- collect all data ──► train model ──► deploy ──► predict, predict, predict…
-                         ▲                                         │
-                         └────────── retrain from scratch ◄────────┘  (e.g. every week)
-```
+Strengths include reproducible training datasets, predictable validation boundaries and easier rollback. Weaknesses can include delayed adaptation and costly retraining.
 
-To include new data, you train a **brand-new** version on the old data plus the new data, then swap it in.
+## Online or incremental learning
 
-**Pros**
+An online learning algorithm can update a learned state as training examples arrive. For supervised predictions, those examples must eventually supply labels; immediate feedback is not guaranteed. Some systems maintain a small batch of recent observations and update periodically.
 
-- Simple to set up and reason about.
-- Training can be carefully checked before anything goes live.
+A system may make predictions through an online web API while its model is trained offline. This is **online inference**, not necessarily online learning.
 
-**Cons**
+### Example 1.3: Track a changing mean
 
-- Training on everything can take hours or days and lots of computing power.
-- The model only knows the world **up to its last training run**.
-- Not suitable when data are enormous or arrive too fast to keep retraining from scratch.
+Start with a temperature estimate of 20°C. With update weight 0.25, calculate the new estimates after readings 24, 29 and 27°C.
 
-> 💡 Most beginner projects — and many real systems — use batch learning with **scheduled retraining** (say, every night or every week). It is often good enough.
-
-#### Example 1: Is weekly retraining enough?
-
-A shop's demand-forecasting model is retrained from scratch every Sunday on two years of sales. On Wednesday a sudden heatwave triples ice-cream sales. When will the model learn about it?
+:::question-visual{src="/images/ai-ml/ml-foundations/example-1-3-weather-updates.svg" alt="Weather readings 24, 29 and 27°C; initial estimate 20°C, update weight 0.25; unknown estimates."}
 
 **Solution**
 
-Not until the next Sunday's retraining. Until then it keeps predicting normal ice-cream demand. For slowly changing patterns that's fine; for sudden changes, the shop needs more frequent retraining or online learning.
+Imagine an educational weather station receives synthetic temperature measurements. We use a simple incremental estimate rather than a neural network. Start at 20°C and move one-quarter of the gap toward each new reading.
 
-### 1.3.2 Online Learning
+The update rule is $m_{new}=m_{old}+\alpha(x-m_{old})$, where $\alpha$ is 0.25.
 
-In **online learning** (also called **incremental learning**), the model learns **step by step**. Each new example — or each small group of examples, called a **mini-batch** — slightly updates the model, which keeps improving while it is in use.
+First reading 24°C: estimate = 20+0.25(24−20)=21°C.
 
-```
- data stream ──► update model ──► predict ──► new data ──► update model ──► predict …
-```
+Second reading 29°C: estimate = 21+0.25(29−21)=23°C.
 
-Online learning is a good fit when:
-
-- data arrive **continuously** (clicks, sensor readings, stock prices);
-- the system must **adapt quickly** to change;
-- computing resources are **limited** (for example, a phone that learns your typing habits);
-- the dataset is **too big to fit in memory** — the model can learn one chunk at a time and then throw the chunk away. This is called **out-of-core learning**.
-
-> 🎬 **Animation idea:** a conveyor belt of data points flowing into a model; each point nudges a fitted line slightly. When the data pattern suddenly shifts, the line follows it within a few steps.
-
-#### Example 2: Batch or online?
-
-Which approach suits each case: (a) a model that predicts house prices, updated once a month; (b) a news-feed ranker that must react within minutes to trending stories; (c) a model trained on 20 TB of logs on one ordinary computer?
-
-**Solution**
-
-(a) **Batch** with monthly retraining. (b) **Online** — it must adapt continuously. (c) **Online / out-of-core** — the data don't fit in memory, so the model learns chunk by chunk.
-
-### 1.3.3 Learning Rate & Data Drift
-
-#### The learning rate
-
-An important setting in online learning is the **learning rate**: **how strongly each new piece of data changes the model**.
-
-| Learning rate | Behaviour | Analogy |
-|---|---|---|
-| **High** | adapts fast, but quickly forgets the past and is jumpy | believing whatever you read this morning |
-| **Low** | stable and less sensitive to noise, but slow to adapt | changing your opinion only after lots of evidence |
-
-The right value depends on how fast the world changes and how noisy the data are.
-
-#### Data drift: why models go stale
-
-The world doesn't stand still. Over time, the data a model sees in production can drift away from the data it was trained on:
-
-- **Data drift** — the inputs change (customers get younger, a new phone model takes different photos).
-- **Concept drift** — the relationship between inputs and answers changes (what counts as spam evolves; a pandemic changes shopping habits).
-
-A model that was 95% accurate at launch can silently drop to 80% a few months later. This is sometimes called **model rot**. Batch systems fight it with regular retraining; online systems fight it by learning continuously.
-
-#### The danger of bad data in online learning
-
-Because an online model keeps learning in production, **bad data can damage it quickly**. A broken sensor, a bug in data collection, or someone deliberately spamming fake clicks can push the model in the wrong direction. To stay safe:
-
-- **monitor** the model's performance and switch learning off (or roll back) if it drops;
-- **watch the input data** for anomalies, for example with an anomaly-detection model;
-- keep a copy of a recent good model to restore.
-
-#### Example 3: Choosing a learning rate
-
-An online model predicts traffic on a website. Traffic is noisy minute to minute, but the overall pattern changes only over weeks. Should its learning rate be high or low?
-
-**Solution**
-
-**Low.** A high learning rate would chase random minute-to-minute noise. A low rate averages over many examples, so the model follows the slow weekly changes while ignoring short-lived blips.
+The new estimate is influenced by previous readings. This exponentially weighted average is a toy example of state updates; it is not a general ML training algorithm.
 
 ```python
-import numpy as np
-from sklearn.linear_model import SGDRegressor
+estimate = 20.0
+alpha = 0.25
+readings = [24, 29, 27]
+history = []
+for reading in readings:
+    estimate += alpha * (reading - estimate)
+    history.append(estimate)
 
-rng = np.random.default_rng(0)
-model = SGDRegressor(learning_rate="constant", eta0=0.01, random_state=0)
-
-for day in range(30):                          # data arrive one day at a time
-    X_day = rng.uniform(0, 1, size=(100, 1))
-    slope = 3.0 if day < 15 else 5.0           # the true pattern changes on day 15 (concept drift)
-    y_day = slope * X_day.ravel() + rng.normal(0, 0.1, 100)
-    model.partial_fit(X_day, y_day)            # online update: learn from today's data only
-    if day in (14, 29):
-        print(day, model.coef_)                # follows the new slope after the change
+print(history)  # [21.0, 23.0, 24.0]
+assert history == [21.0, 23.0, 24.0]
 ```
 
-The key method is **`partial_fit`**: unlike `fit`, it updates the existing model with new data instead of starting over.
+A larger alpha responds faster to a change but can react too strongly to noise. A smaller alpha changes more slowly. Alpha equal to zero does not learn; alpha equal to one replaces the estimate with every new reading. In many parameterized models, a learning rate similarly controls update size, although the exact update rule depends on the optimizer.
 
-> ✅ **Check yourself:** Why might an online-learning system need *more* monitoring than a batch system?
->
-> *Answer:* Because it keeps changing in production. Bad or malicious data can immediately degrade it, whereas a batch model only changes when someone deliberately retrains it (and can test it first).
+![Three new temperature measurements and the incremental estimate update path.](/images/ai-ml/ml-foundations/incremental-update.svg)
 
-> **Key takeaways**
-> - **Batch learning:** train on all data at once, deploy, retrain from scratch periodically.
-> - **Online learning:** update continuously from a stream; good for fast-changing or huge data (`partial_fit`).
-> - The **learning rate** trades fast adaptation against stability.
-> - Models go stale due to **data and concept drift** — plan for retraining and monitoring either way.
+Why does the green line move slowly? Each step closes only one quarter of the current gap.
+
+## When the world changes
+
+In ML, **data drift** often means the feature distribution changes, while **concept drift** describes a change in the relationship between inputs and targets. A shift in features is not automatically concept drift, and either can be operationally important.
+
+![Two plots compare a shifted input range and a changed input-target relationship.](/images/ai-ml/ml-foundations/drift-comparison.svg)
+
+A model can still predict the same relationship after a feature shift; a changed relationship can invalidate its learned rule.
+
+For example, summer temperatures may differ from winter temperatures. A model's errors might increase if the relationship between occupancy and energy use also changes after a building renovation.
+
+It is unsafe to assume that every new record is trustworthy. A malfunctioning sensor or incorrectly labelled input can damage an incremental model. Use input validation, separation of learning and serving where appropriate, temporal evaluation, monitoring, and rollback or recovery. In a time-ordered problem, test on future observations rather than mixing future information into training.
+
+## Check your understanding
+
+Try each question before opening its solution.
+
+:::practice-question{group="questions-short-answer" number="8"}
+
+:::practice-question{group="questions-short-answer" number="9"}
+
+:::practice-question{group="questions-short-answer" number="10"}
+
+**Independent challenge:** run the toy update twice on the same readings, with alpha 0.1 and 0.8. Explain which reacts to the latest reading faster and why that is not automatically better.

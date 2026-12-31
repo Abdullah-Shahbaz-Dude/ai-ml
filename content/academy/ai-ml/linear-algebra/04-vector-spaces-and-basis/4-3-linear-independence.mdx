@@ -4,11 +4,12 @@ description: "The definition of linear independence, testing it with Gaussian el
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.5.
 
 ## Introduction
 
-Given a few vectors, are they all genuinely different directions, or is one of them just a mix of the others? **Linear independence** answers this. It decides whether a set of vectors is a good "coordinate system", whether a matrix can be inverted, and whether your features carry new information or are redundant.
+Imagine two roads along the same straight line: traveling in either direction does not create a new direction. Two nonparallel roads let you reach more locations. Linear independence formalizes that difference.
+
+![Visual question for 4.3 ](/images/ai-ml/math-linear-core/4-3-concept.svg)
 
 ### 4.3.1 Definition
 
@@ -26,9 +27,11 @@ Quick facts:
 - Two vectors are dependent exactly when one is a multiple of the other.
 - More than $n$ vectors in $\mathbb{R}^n$ are **always** dependent.
 
-#### Example 1: Two vectors
+### Example 4.3.1: Two vectors
 
 Are $[2, -1]^\top$ and $[-4, 2]^\top$ independent?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-3-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -43,9 +46,11 @@ No: $[-4, 2]^\top = -2\,[2, -1]^\top$, so $2\,[2,-1]^\top + 1\,[-4,2]^\top = \ma
 
 This works because $\lambda_1\mathbf{x}_1 + \dots + \lambda_k\mathbf{x}_k = \mathbf{0}$ is the homogeneous system $X\boldsymbol{\lambda} = \mathbf{0}$; it has only the zero solution exactly when there are no free variables.
 
-#### Example 2: Three vectors in R³
+### Example 4.3.2: Three vectors in R³
 
 Are $\mathbf{x}_1 = [1, 0, 1]^\top$, $\mathbf{x}_2 = [0, 1, 1]^\top$, $\mathbf{x}_3 = [1, 1, 2]^\top$ independent?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-3-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -59,9 +64,11 @@ $$
 
 Column 3 has no pivot, so they are **dependent**. Reading the RREF: $\mathbf{x}_3 = 1\cdot\mathbf{x}_1 + 1\cdot\mathbf{x}_2$ (check: $[1,0,1] + [0,1,1] = [1,1,2]$ ✓).
 
-#### Example 3: An independent set
+### Example 4.3.3: An independent set
 
 Are $[1, 2, 0]^\top$, $[0, 1, 3]^\top$, $[1, 0, 1]^\top$ independent?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-3-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -86,7 +93,6 @@ Dependent means **at least one vector is redundant**: it can be removed without 
 
 In ML this is **multicollinearity**: if one feature is a linear combination of others (e.g. `total = price + tax`), the columns of $X$ are dependent, $X^\top X$ is singular, and linear regression's weights become unstable or undefined.
 
-> 🎬 **Animation idea:** add arrows one at a time in 3-D; the shaded span grows from a line to a plane to full space — unless the new arrow lies in the current span, in which case it flashes "redundant".
 
 ```python
 import numpy as np

@@ -2,6 +2,78 @@
 title: "1.3 Dunder Methods"
 description: "Subtopics: __str__ & __repr__, Operator Overloading and Container Protocols."
 order: 3
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 1"
 subtopics: ["__str__ & __repr__", "Operator Overloading", "Container Protocols"]
 ---
+
+## Introduction
+
+A basket holds two items. How can `len(basket)`, `print(basket)` and `basket_a + basket_b` understand our custom object?
+
+![Visual question: 2 items, 1 item, combined?](/images/ai-ml/python-oop-advanced/object-oriented-python-1-3-dunder-methods.svg)
+
+### 1.3.1 __str__ & __repr__
+
+Python checks special method names (dunder means double underscore) for built-in operations. `__str__` provides a human-readable form, while `__repr__` aims at an informative developer representation. Both must return strings. Without `__str__`, the display falls back to `__repr__`.
+
+### 1.3.2 Operator Overloading
+
+When `a + b` is evaluated, Python consults the operands' addition methods. Define `__add__` to express a meaningful operation, and return `NotImplemented` for an unsupported operand type so Python can try alternatives. Avoid surprising side effects: addition typically returns a new value.
+
+### 1.3.3 Container Protocols
+
+`__len__` supports `len`, `__iter__` supports looping, and `__getitem__` supports indexed access. These are protocols rather than requirements to inherit from `list`. A container's length must be a nonnegative integer. Delegate operations to the underlying collection where appropriate.
+
+### Example 1: Predict the result
+
+After adding the two baskets, what happens to the first basket?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-1-3-dunder-methods-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+A new basket contains three items. The original remains at two items because `__add__` created a separate object.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+class Basket:
+    def __init__(self, items):
+        self.items = tuple(items)
+
+    def __repr__(self):
+        return f"Basket({self.items!r})"
+
+    def __str__(self):
+        return f"{len(self)} items"
+
+    def __len__(self):
+        return len(self.items)
+
+    def __iter__(self):
+        return iter(self.items)
+
+    def __add__(self, other):
+        if not isinstance(other, Basket):
+            return NotImplemented
+        return Basket(self.items + other.items)
+
+a = Basket(["pen", "ruler"])
+b = Basket(["book"])
+assert str(a) == "2 items"
+assert list(a + b) == ["pen", "ruler", "book"]
+assert len(a) == 2
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+What value should `Basket([1]).__add__(5)` return?
+
+**Solution**
+
+`NotImplemented`, because an integer is not a Basket. Calling normal `+` with this unsupported pair ultimately raises `TypeError`.

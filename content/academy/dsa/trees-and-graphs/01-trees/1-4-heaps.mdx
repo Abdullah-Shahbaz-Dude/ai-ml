@@ -2,6 +2,65 @@
 title: "1.4 Heaps"
 description: "Subtopics: Heap Property, Heapify and Applications."
 order: 4
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 6"
 subtopics: ["Heap Property", "Heapify", "Applications"]
 ---
+
+## Start with a question
+
+![A help desk must serve the most urgent request first, even as new requests arrive. How can a heap manage the queue?](/images/ai-ml/dsa-trees-graphs/1-4-heaps-concept.svg)
+
+A help desk must serve the most urgent request first, even as new requests arrive. How can a heap manage the queue?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 1.4.1 Heap Property
+
+A binary min-heap is a complete binary tree, filled left-to-right by level, where each parent is no greater than its children. A max-heap reverses the comparison. The root holds the minimum or maximum, but the remaining values are not globally sorted. In a zero-indexed array, children of i are 2i+1 and 2i+2, and parent of i&gt;0 is (i−1)//2.
+
+### 1.4.2 Heapify
+
+To insert, append at the next complete-tree position and sift upward while the parent is larger. To remove the root, move the last entry to the root and sift down by choosing the smaller child until the property holds. Both cost O(log n); peeking is O(1). Bottom-up heapify processes parents from last to first, taking O(n) overall because most nodes are near leaves.
+
+### 1.4.3 Applications
+
+A priority queue uses priority rather than arrival time. Python heapq provides a min-heap on a list: heapify, heappush, heappop. Store tuples such as (priority, sequence, task) to resolve equal priorities without comparing task objects. Heaps also support streaming top-k, Dijkstra's algorithm, and heapsort (O(n log n) time).
+
+### Example 1.4.1: Heapify a queue
+
+Given values [9,2,7,6,8,4], build a heap, insert 1 and remove the minimum.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-4-heaps-example-1.svg" alt="Given values [9,2,7,6,8,4], build a heap, insert 1 and remove the minimum."}
+
+**Solution**
+
+The minimum becomes 1. After removal the smallest remaining value is 2.
+
+```python
+import heapq
+h=[9,2,7,6,8,4]
+heapq.heapify(h)
+assert all(h[(i-1)//2]<=h[i] for i in range(1,len(h)))
+heapq.heappush(h,1)
+assert heapq.heappop(h)==1 and h[0]==2
+```
+
+### Example 1.4.2: Priority with equal urgency
+
+Requests A and B both priority 2, and C has priority 1. Serve by priority then arrival.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-4-heaps-example-2.svg" alt="Requests A and B both priority 2, and C has priority 1. Serve by priority then arrival."}
+
+**Solution**
+
+C is first; A before B because its sequence number is smaller.
+
+```python
+import heapq
+h=[]
+for i,(p,name) in enumerate([(2,'A'),(2,'B'),(1,'C')]): heapq.heappush(h,(p,i,name))
+assert [heapq.heappop(h)[2] for _ in range(3)]==['C','A','B']
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

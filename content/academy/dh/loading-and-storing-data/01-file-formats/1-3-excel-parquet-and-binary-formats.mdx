@@ -2,6 +2,68 @@
 title: "1.3 Excel, Parquet & Binary Formats"
 description: "Subtopics: Excel Files, Parquet & Feather and Pickle & HDF5."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 6"
+reference: "https://pandas.pydata.org/docs/user_guide/io.html"
 subtopics: ["Excel Files", "Parquet & Feather", "Pickle & HDF5"]
 ---
+
+You have a dataset with many numeric columns. Which storage format is practical for a spreadsheet user versus a model-training pipeline?
+
+![student row 1 / student row 2 / choose column](/images/ai-ml/data-loading/1-3-concept.svg)
+
+### 1.3.1 Excel Files
+
+An Excel workbook has one or more worksheets. A worksheet may contain headers, merged cells, notes and formulas rather than a clean table. pandas.read_excel selects a sheet with sheet_name and can skip introductory rows. Current .xlsx reading and writing often uses openpyxl. Export clean data with to_excel and verify the chosen sheet. Formula results may depend on the workbook's saved calculation state.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import pandas as pd
+
+# Requires pandas and openpyxl.
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "marks.xlsx"
+    pd.DataFrame({"math": [80, 90]}).to_excel(path, sheet_name="Marks", index=False)
+    marks = pd.read_excel(path, sheet_name="Marks")
+    assert marks["math"].sum() == 170
+```
+
+### 1.3.2 Parquet & Feather
+
+Column-oriented storage keeps values of a column close together so a reader may retrieve chosen columns without decoding every other one. Parquet is useful for analytics and persistent datasets; Feather is an Arrow-based interchange and storage format. They retain richer type information than CSV. Choose supported engines and check dtype compatibility with the consumers. This small example requires the optional pyarrow package.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import pandas as pd
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "marks.parquet"
+    df = pd.DataFrame({"math": [80, 90], "physics": [75, 85]})
+    df.to_parquet(path, index=False)
+    chosen = pd.read_parquet(path, columns=["math"])
+    assert chosen["math"].tolist() == [80, 90]
+```
+
+### 1.3.3 Pickle & HDF5
+
+Pickle serializes Python objects, but loading a malicious pickle can execute code. Never unpickle an untrusted file. It can also suffer compatibility issues between environments. HDF5 supports hierarchical datasets and groups; pandas HDFStore uses PyTables, which is optional. Check cross-language compatibility and avoid loading untrusted serialized object data from HDF5. For routine exchange choose an interoperable format and a schema.
+
+Here we demonstrate a safe, inspectable binary encoding of two unsigned 16-bit integers instead of using pickle. A binary format needs agreed types and byte order.
+
+```python
+import struct
+
+encoded = struct.pack(">HH", 80, 90)
+assert len(encoded) == 4
+assert struct.unpack(">HH", encoded) == (80, 90)
+```
+
+### Example 1.3.1
+
+A report contains Maths and Physics marks for two students. You need only Maths during analysis. What storage feature helps?
+
+:::question-visual{src="/images/ai-ml/data-loading/1-3-setup.svg" alt="student row 1 / student row 2 / choose column"}
+
+**Solution**
+
+A column-oriented format such as Parquet can read selected columns. The Maths values 80 and 90 can be retrieved without requesting Physics.

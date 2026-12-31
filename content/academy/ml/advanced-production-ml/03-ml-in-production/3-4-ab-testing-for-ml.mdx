@@ -4,9 +4,11 @@ description: "Prove that a new model actually improves what matters: design an o
 order: 4
 ---
 
-> **Book reference:** Beyond Géron Part I. The statistics are covered in depth in Math for AI → Statistics, topics 3.2–3.3. Written in our own words.
-
 ## Introduction
+
+A quiz app gets 2500 completions among 50,000 users on its old interface. The new interface gets 2650 completions among another 50,000 randomly assigned users. Is the difference large enough to be useful?
+
+![An A/B test estimates the difference in outcomes of randomly assigned groups. The counts are visible but the lift is not precomputed.](/images/ai-ml/ml-production/3-4-ab-testing-for-ml.svg)
 
 A new recommendation model has better offline accuracy than the old one. Does that mean users will **watch more**, **buy more** or **come back more often**? Not necessarily:
 
@@ -14,7 +16,7 @@ A new recommendation model has better offline accuracy than the old one. Does th
 - a model can be "more accurate" at predicting clicks yet recommend less diverse content that users tire of;
 - latency, UI changes and feedback loops only show up live.
 
-An **A/B test** is the way to find out. Randomly split users into two groups: **A (control)** keeps the current model, **B (treatment)** gets the new one. Compare a **business metric**. Because the split is random, any significant difference is **caused** by the model change (Causal Inference, topic 2.4).
+An **A/B test** is the way to find out. Randomly split users into two groups: **A (control)** keeps the current model, **B (treatment)** gets the new one. Compare a **business metric**. With a valid randomized design, the difference estimates the intervention effect with uncertainty (Causal Inference, topic 2.4).
 
 ### 3.4.1 Experiment Design
 
@@ -31,9 +33,7 @@ Decide everything **before** starting:
    - smaller effects need **many more** users (sample size grows like 1/MDE²);
    - run for **whole weeks** to cover weekday/weekend patterns.
 
-> 🎬 **Animation idea:** a crowd of users is randomly coloured blue (A) or orange (B); each group's metric is drawn as a growing bar with a confidence-interval whisker. Over the days the whiskers shrink until they no longer overlap.
-
-#### Example 1: Sample size intuition
+### Example 1: Sample size intuition
 
 An experiment needs about 20,000 users per group to detect a +2% relative lift in conversion. Roughly how many would it need to detect a +1% lift?
 
@@ -68,13 +68,15 @@ Decision table:
 - **Feedback loops** — the model shapes the data it's later trained on; both groups' data may get mixed into future training.
 - **Too many metrics** — test 20 metrics and one will look "significant" by chance.
 
-#### Example 2: Interpret a result
+### Example 2: Interpret a result
 
 Conversion: A = 5.0% (50,000 users), B = 5.3% (50,000 users), p = 0.03, 95% CI for the difference [+0.03, +0.57] percentage points. Page latency rose from 120 ms to 125 ms (guardrail: < 200 ms). Ship B?
 
+:::question-visual{src="/images/ai-ml/ml-production/3-4-ab-testing-for-ml-setup.svg" alt="Calculate lift and inspect uncertainty and guardrails before deciding."}
+
 **Solution**
 
-The improvement is **statistically significant** (p < 0.05, CI excludes 0), and the latency guardrail is still well within its limit. **Ship B**, while keeping an eye on whether the effect persists after the first weeks (novelty).
+The improvement is **statistically significant** (p < 0.05, CI excludes 0), and the latency guardrail is still well within its limit. B is a candidate for rollout if the gain meets the preplanned practical threshold and all other guardrails and experiment checks pass; monitor persistence.
 
 ### 3.4.3 Beyond A/B: Bandits
 
@@ -92,37 +94,45 @@ A classic A/B test keeps sending half the users to the worse option until the te
 | traffic split | fixed | adapts toward winners |
 | best for | major model changes, decisions needing clear evidence | many variants, short-lived content (headlines, promotions), continuous optimisation |
 
-#### Example 3: Test or bandit?
+### Example 3: Test or bandit?
 
 (a) A news site wants to choose among 6 headlines for an article that will be popular only for a few hours. (b) A bank wants to know whether a new credit-scoring model changes default rates. Which approach fits?
 
 **Solution**
 
-(a) **Bandit** — short-lived, many variants, and the goal is to get the most clicks quickly. (b) **A/B test** (or an even more careful trial) — a high-stakes decision that needs a precise, unbiased effect estimate.
+(a) **Bandit** — short-lived, many variants, and the goal is to get the most clicks quickly. (b) A carefully governed study, potentially starting with offline evaluation and shadow testing, is appropriate. Causal evidence and fairness/decision safeguards matter.
+
+## Try it in Python: Compute a simple two-proportion comparison
+
+This example computes an approximate pooled two-sided z test and a Wald interval for the difference. It assumes independent users and sufficiently large binomial counts; real experiments must check design assumptions.
 
 ```python
-import numpy as np
-from statsmodels.stats.proportion import proportions_ztest     # pip install statsmodels
-
-conversions = np.array([2650, 2500])                 # B, A
-users = np.array([50_000, 50_000])
-stat, p = proportions_ztest(conversions, users)
-print("lift:", (conversions / users).round(4), "p-value:", round(p, 4))
-
-rng = np.random.default_rng(0)                        # Thompson sampling with 3 variants
-true_rates = [0.040, 0.052, 0.045]
-wins, losses = np.ones(3), np.ones(3)                 # Beta(1, 1) priors
-for _ in range(20_000):
-    choice = np.argmax(rng.beta(wins, losses))        # sample a plausible rate per variant
-    reward = rng.random() < true_rates[choice]
-    wins[choice] += reward
-    losses[choice] += 1 - reward
-print("traffic share per variant:", ((wins + losses - 2) / 20_000).round(2))   # most traffic -> best variant
+from math import sqrt, erfc
+n_a, y_a = 50000, 2500
+n_b, y_b = 50000, 2650
+pa, pb = y_a/n_a, y_b/n_b
+p = (y_a+y_b)/(n_a+n_b)
+z = (pb-pa)/sqrt(p*(1-p)*(1/n_a+1/n_b))
+p_value = erfc(abs(z)/sqrt(2))
+se = sqrt(pa*(1-pa)/n_a + pb*(1-pb)/n_b)
+lo, hi = pb-pa-1.96*se, pb-pa+1.96*se
+assert abs((pb-pa)-0.003) < 1e-12
+assert 0 < lo < hi
+print('Lift (percentage points):', round(100*(pb-pa), 3))
+print('p:', round(p_value, 4), 'CI:', round(100*lo,3), round(100*hi,3))
 ```
 
-> ✅ **Check yourself:** Why is a model with better offline accuracy not guaranteed to win an A/B test?
->
-> *Answer:* Offline metrics measure agreement with **past** behaviour under the **old** system. Live, users react to the new model's choices, there are latency and UX effects, and the business metric (e.g. revenue) may not move with the offline metric.
+
+### Example 4: Quick practice
+
+Why is a model with better offline accuracy not guaranteed to win an A/B test?
+
+**Solution**
+
+Offline metrics measure agreement with **past** behaviour under the **old** system. Live, users react to the new model's choices, there are latency and UX effects, and the business metric (e.g. revenue) may not move with the offline metric.
+
+
+**What to check in practice:** Statistical significance alone is not a release decision. Check practical benefit, guardrails and experimental validity.
 
 > **Key takeaways**
 > - **A/B tests** randomly split users to measure the **causal** impact of a new model on business metrics.

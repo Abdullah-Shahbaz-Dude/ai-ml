@@ -4,9 +4,11 @@ description: "Run models directly on phones, cameras and microcontrollers: why o
 order: 6
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Deploying a Model to a Mobile or Embedded Device"). Written in our own words.
-
 ## Introduction
+
+A phone has limited storage and battery power. Storing a compact version of a model can make it feasible to run predictions directly on the device.
+
+![Compare the payload of 25 million float32 and int8 parameters. Real model files also have metadata, and smaller storage does not assure faster inference.](/images/ai-ml/ml-production/3-6-edge-ml.svg)
 
 Your phone unlocks with your face, your camera blurs backgrounds, your keyboard suggests the next word, and your smartwatch detects irregular heartbeats — often **without sending anything to a server**. That's **edge ML**: running models **on the device itself** ("at the edge" of the network) instead of in a data centre.
 
@@ -16,8 +18,8 @@ Why do it on the device?
 |---|---|
 | **low latency** | camera effects in real time; no network round trip |
 | **works offline** | translation on a plane, factory sensors with no internet |
-| **privacy** | voice and photos never leave the phone |
-| **lower cost** | no server bill for billions of predictions |
+| **privacy** | voice and photos can remain on the device, depending on the app |
+| **lower cost** | potentially lower serving costs |
 | **less bandwidth** | a camera sends alerts, not hours of video |
 
 The catch: devices have **little memory, limited compute and batteries**. A model that needs a data-centre GPU won't run on a smartwatch. So edge ML is mostly about making models **smaller and faster** without losing much accuracy.
@@ -28,22 +30,22 @@ Targets range widely:
 
 | Device | Typical constraints | Tools |
 |---|---|---|
-| smartphones | some GB of RAM, mobile GPU/NPU, battery | **TensorFlow Lite / LiteRT**, **Core ML** (Apple), **ONNX Runtime Mobile**, PyTorch ExecuTorch |
-| browsers | JavaScript, WebGPU | TensorFlow.js, ONNX Runtime Web |
+| smartphones | some GB of RAM, mobile GPU/NPU, battery | **PyTorch ExecuTorch**, **Core ML** (Apple), **ONNX Runtime Mobile** |
+| browsers | JavaScript, WebGPU | ONNX Runtime Web |
 | single-board computers & cameras | modest CPU, maybe an accelerator | TensorRT (NVIDIA Jetson), OpenVINO (Intel) |
-| microcontrollers ("TinyML") | **kilobytes** of RAM, milliwatts of power | TensorFlow Lite for Microcontrollers |
+| microcontrollers ("TinyML") | **kilobytes** of RAM, milliwatts of power | microcontroller-compatible runtimes |
 
 A typical workflow:
 
 1. **train** in the cloud as usual;
 2. **compress** the model (quantize, prune, distil — below);
-3. **convert** it to the device format (e.g. `.tflite`, Core ML, ONNX);
+3. **convert** it to the device format (e.g. ExecuTorch program, Core ML, ONNX);
 4. **benchmark on the real device** — latency, memory, battery, accuracy;
 5. **ship** it inside the app, with a way to update the model later; keep monitoring.
 
 Design choices also matter: **mobile-friendly architectures** (e.g. MobileNet, EfficientNet-Lite, small transformers) are built to be cheap from the start.
 
-#### Example 1: Edge or cloud?
+### Example 1: Edge or cloud?
 
 Where would you run each model? (a) Wake-word detection ("Hey assistant") on a smart speaker. (b) A large language model answering long questions. (c) Defect detection on a production line with an unreliable internet connection.
 
@@ -59,9 +61,9 @@ Three main ways to shrink a model:
 
 Models are normally trained with 32-bit floating-point weights. **Quantization** stores them (and often computes with them) as **8-bit integers** (or even 4-bit):
 
-- **4× smaller** (32 → 8 bits), often **2–4× faster** on supporting hardware, lower power;
+- **4× smaller raw weight payload** (32 → 8 bits); speed and energy depend on the kernels and hardware;
 - each float range is mapped to integers with a **scale** and **zero point**: $\text{real} \approx \text{scale} \times (\text{int} - \text{zero\_point})$;
-- **post-training quantization (PTQ)** — quantize an already-trained model, usually with a small calibration dataset; quick, often < 1% accuracy loss;
+- **post-training quantization (PTQ)** — quantize an already-trained model, usually with a small calibration dataset; often relatively quick, but accuracy loss depends on model and calibration data;
 - **quantization-aware training (QAT)** — simulate quantization during training so the model learns to cope; better accuracy at low bit-widths.
 
 **2. Pruning — remove what isn't needed.**
@@ -69,7 +71,7 @@ Models are normally trained with 32-bit floating-point weights. **Quantization**
 Many weights are near zero and contribute little.
 
 - **unstructured pruning** — zero out individual small weights; great compression on paper, but speed-ups need special sparse hardware/kernels;
-- **structured pruning** — remove whole neurons, filters or channels; the model genuinely gets smaller and faster on normal hardware;
+- **structured pruning** — remove whole neurons, filters or channels; parameter count can shrink; verify speed on target device;
 - usually followed by a little **fine-tuning** to recover accuracy.
 
 **3. Knowledge distillation — teach a small model.**
@@ -85,50 +87,55 @@ Train a small **student** model to imitate a large **teacher** model's outputs (
 
 These can be **combined**: distil to a small architecture, prune it, then quantize.
 
-> 🎬 **Animation idea:** a large model block shrinks in three stages: "distil" (a smaller block learns from the big one), "prune" (gaps appear as channels are removed) and "quantize" (each weight's 32-bit number box shrinks to an 8-bit box), with live counters for size, latency and accuracy.
-
-#### Example 2: Size after quantization
+### Example 2: Size after quantization
 
 A model has 25 million parameters stored as 32-bit floats. How large is it in MB, and after int8 quantization?
+
+:::question-visual{src="/images/ai-ml/ml-production/3-6-edge-ml-setup.svg" alt="Convert bit widths to bytes, then estimate payload size."}
 
 **Solution**
 
 32 bits = 4 bytes → 25M × 4 = **100 MB**. Int8 = 1 byte → 25M × 1 = **25 MB** (4× smaller).
 
-#### Example 3: Quantize a value
+### Example 3: Quantize a value
 
 Weights in a layer range from −1.0 to 1.0, mapped to int8 values −127 … 127 with scale = 1/127 and zero point 0. What integer represents 0.5, and what real value does it decode to?
 
 **Solution**
 
-int = round(0.5 / (1/127)) = round(63.5) = **64** (or 63, depending on rounding). Decoding 64 gives 64 / 127 ≈ **0.504** — a small rounding error, which is the price of 4× compression.
+int = round(0.5 / (1/127)) = round(63.5) = **64** using Python’s ties-to-even rule. Decoding 64 gives 64 / 127 ≈ **0.504** — a small rounding error, which is the price of 4× compression.
+
+## Try it in Python: Quantize and reconstruct a few numbers
+
+Use a symmetric illustrative signed 8-bit range of −127 to 127 with zero point 0. The stored integers approximate the original weights. The toy computation doesn't measure device runtime or predict model accuracy.
 
 ```python
-import numpy as np
-
-rng = np.random.default_rng(0)
-weights = rng.normal(0, 0.3, 100_000).astype(np.float32)
-
-scale = np.abs(weights).max() / 127                      # symmetric int8 quantization
-q = np.clip(np.round(weights / scale), -127, 127).astype(np.int8)
-dequant = q.astype(np.float32) * scale
-
-print("size float32:", weights.nbytes, "bytes; int8:", q.nbytes, "bytes")        # 4x smaller
-print("mean absolute error:", float(np.mean(np.abs(weights - dequant))))          # tiny rounding error
-
-threshold = np.quantile(np.abs(weights), 0.5)            # magnitude pruning: drop the smallest 50%
-pruned = np.where(np.abs(weights) < threshold, 0, weights)
-print("zeros after pruning:", float(np.mean(pruned == 0)))
+weights = [-1.0, -0.3, 0.0, 0.5, 1.0]
+scale = 1 / 127
+quantized = [max(-127, min(127, round(w / scale))) for w in weights]
+restored = [q * scale for q in quantized]
+assert quantized == [-127, -38, 0, 64, 127]
+assert max(abs(a-b) for a,b in zip(weights,restored)) <= scale/2 + 1e-12
+print(quantized)
+print([round(v, 4) for v in restored])
 ```
+
 
 > 💡 **Always measure on the real device.** A model that's 4× smaller on paper may not be faster if the device lacks int8 support, and accuracy must be checked on realistic data after every compression step.
 
-> ✅ **Check yourself:** Why can a distilled student model learn more from the teacher's soft probabilities than from the original hard labels?
->
-> *Answer:* Soft probabilities show **how** the teacher ranks the wrong answers — e.g. a "3" that looks a bit like an "8". That extra information about class similarities helps the small student generalise better than labels that only say "3".
+### Example 4: Quick practice
+
+Why can a distilled student model learn more from the teacher's soft probabilities than from the original hard labels?
+
+**Solution**
+
+Soft probabilities show **how** the teacher ranks the wrong answers — e.g. a "3" that looks a bit like an "8". That extra information about class similarities helps the small student generalise better than labels that only say "3".
+
+
+**What to check in practice:** Benchmark model quality and latency on the actual target device. Smaller payload isn't the same as lower runtime memory or energy.
 
 > **Key takeaways**
 > - **Edge ML** runs models on devices for low latency, offline use, privacy and lower cost — under tight memory, compute and power limits.
-> - Workflow: train in the cloud → compress → convert (TFLite, Core ML, ONNX) → benchmark on the device → ship and monitor.
+> - Workflow: train in the cloud → compress → convert (ExecuTorch, Core ML, ONNX) → benchmark on the device → ship and monitor.
 > - **Quantization** (int8: ~4× smaller), **pruning** (remove weights or channels) and **distillation** (small student learns from a large teacher) shrink models, and can be combined.
 > - Always verify accuracy and speed on the real target device.

@@ -4,9 +4,11 @@ description: "Symmetric positive definite matrices revisited, the Cholesky facto
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.3.
-
 ## Introduction
+
+![Can a round cloud of values be stretched into a tilted cloud with a desired covariance?](/images/ai-ml/math-linear-algebra-geometry/10-3-cholesky-decomposition-concept.svg)
+
+Can a round cloud of values be stretched into a tilted cloud with a desired covariance?
 
 For positive numbers we can take square roots: $9 = 3\cdot3$. **Symmetric positive definite** matrices have an equivalent — the **Cholesky decomposition** $A = LL^\top$, with $L$ lower triangular. It is about twice as fast as general elimination and is the standard way to work with covariance matrices: sampling from Gaussians, computing log-determinants, and solving systems in Gaussian processes.
 
@@ -24,7 +26,7 @@ Equivalent checks for a symmetric matrix:
 - all **leading principal minors** (determinants of the top-left $1\times1$, $2\times2$, … blocks) are positive;
 - it has a Cholesky decomposition (below).
 
-Where SPD matrices come from in ML: covariance matrices (positive semi-definite, SPD when no feature is a combination of others), $X^\top X + \lambda I$ in ridge regression, kernel matrices, and Hessians at a strict minimum.
+Where SPD matrices come from in ML: covariance matrices (positive semi-definite, SPD when the centered data has full column rank), $X^\top X + \lambda I$ in ridge regression, kernel matrices, and Hessians at nondegenerate strict minima (a strict minimum alone does not imply positive definiteness).
 
 ### 10.3.2 Cholesky Factor
 
@@ -45,11 +47,13 @@ l_{32} = \frac{a_{32} - l_{31}l_{21}}{l_{22}},\quad
 l_{33} = \sqrt{a_{33} - l_{31}^2 - l_{32}^2}
 $$
 
-If a square root of a negative number ever appears, $A$ was not positive definite.
+In exact arithmetic a nonpositive pivot rules out positive definiteness; in floating-point arithmetic a failed factorization can also signal near-singularity.
 
-#### Example 1: Cholesky of a 2×2
+### Example 10.3.1: Cholesky of a 2×2
 
 Find the Cholesky factor of $A = \begin{bmatrix}4 & 2\\2 & 5\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-3-cholesky-decomposition-example-1.svg" alt="Given input for Cholesky of a 2×2"}
 
 **Solution**
 
@@ -60,9 +64,11 @@ L = \begin{bmatrix}2 & 0\\1 & 2\end{bmatrix}, \qquad
 LL^\top = \begin{bmatrix}4 & 2\\2 & 1 + 4\end{bmatrix} = A \;✓
 $$
 
-#### Example 2: Cholesky of a 3×3
+### Example 10.3.2: Cholesky of a 3×3
 
 Find $L$ for $A = \begin{bmatrix}4 & 2 & 2\\2 & 10 & 7\\2 & 7 & 21\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-3-cholesky-decomposition-example-2.svg" alt="Given input for Cholesky of a 3×3"}
 
 **Solution**
 
@@ -92,10 +98,10 @@ $$
 
 **3. Solving systems.** $A\mathbf{x} = \mathbf{b}$ becomes two triangular solves: $L\mathbf{y} = \mathbf{b}$ (forward), then $L^\top\mathbf{x} = \mathbf{y}$ (backward). Gaussian processes and ridge regression do this.
 
-> 🎬 **Animation idea:** a cloud of round standard-normal points; apply $L$ and watch it stretch and tilt into an ellipse that matches the target covariance, with the ellipse of $\Sigma$ drawn on top.
-
 ```python
 import numpy as np
+
+rng = np.random.default_rng(0)
 
 A = np.array([[4., 2., 2.], [2., 10., 7.], [2., 7., 21.]])
 L = np.linalg.cholesky(A)
@@ -103,7 +109,7 @@ print(L)                                         # [[2 0 0] [1 3 0] [1 2 4]]
 print(2 * np.log(np.diag(L)).sum(), np.log(np.linalg.det(A)))   # same log-det
 
 mu = np.zeros(3)
-Z = np.random.randn(10_000, 3)
+Z = rng.standard_normal((10_000, 3))
 X = mu + Z @ L.T                                 # samples from N(mu, A)
 print(np.round(np.cov(X.T), 1))                  # ~ A
 ```

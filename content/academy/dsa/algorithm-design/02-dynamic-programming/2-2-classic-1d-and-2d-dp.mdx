@@ -2,6 +2,100 @@
 title: "2.2 Classic 1D & 2D DP"
 description: "Subtopics: Fibonacci & Climbing Stairs, Grid Paths and Edit Distance."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 14"
 subtopics: ["Fibonacci & Climbing Stairs", "Grid Paths", "Edit Distance"]
 ---
+
+## Introduction
+
+Consider three small problems: count ways up stairs, count paths through a rectangular grid and measure the changes needed to turn one word into another. Each can be solved by describing small states and building larger answers from them.
+
+![Move right or down through a grid](/images/ai-ml/dsa-algorithm-design/2-2-classic-1d-and-2d-dp.svg)
+
+### 2.2.1 Fibonacci & Climbing Stairs
+
+Fibonacci numbers use F(0)=0, F(1)=1 and F(n)=F(n−1)+F(n−2). Staircase routes use the same recurrence but base values 1 and 1, since the empty route counts as one way. Hence ways(n)=F(n+1). Iterating from small to large takes O(n) arithmetic operations and O(1) auxiliary values; integer bit lengths grow with n. State definition determines bases, not just the recurrence.
+
+### Example 1: Work out the result
+
+Calculate F(5) and the number of ways to climb 5 steps using strides of 1 or 2.
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-2-classic-1d-and-2d-dp-example-1.svg" alt="F(0)=0, F(1)=1; ways(0)=ways(1)=1"}
+
+**Solution**
+
+F(5)=5, while ways(5)=8. They have the same recurrence but shifted base values.
+
+```python
+def fib(n):
+    if n<0:raise ValueError("negative")
+    a,b=0,1
+    for _ in range(n):a,b=b,a+b
+    return a
+def stairs(n):
+    if n<0:raise ValueError("negative")
+    return fib(n+1)
+assert fib(5)==5 and stairs(5)==8
+assert fib(0)==0 and stairs(0)==1
+```
+
+### 2.2.2 Grid Paths
+
+Let dp[r][c] be the number of routes from the top-left cell to cell (r,c), moving only right or down. Every route finishes by entering from above or left; those two route groups are disjoint, so add their counts. Set the starting cell to 1 if open, blocked cells to 0, and ignore neighbors beyond the grid. Fill rows from top to bottom and columns left to right. O(rows×cols) time and memory; one row is enough when only the count is needed.
+
+### Example 2: Work out the result
+
+A 3×3 grid has no obstacles. How many routes reach the bottom-right cell? What if the center is blocked?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-2-classic-1d-and-2d-dp-example-2.svg" alt="Find right/down paths; consider blocking center cell"}
+
+**Solution**
+
+Without obstacles, six routes (choose two right moves among four). The center blocks four of those paths, leaving two along the borders.
+
+```python
+def paths(rows,cols,blocked=()):
+    if rows<=0 or cols<=0:return 0
+    blocked=set(blocked); dp=[[0]*cols for _ in range(rows)]
+    for r in range(rows):
+        for c in range(cols):
+            if (r,c) in blocked:continue
+            if r==c==0:dp[r][c]=1
+            else:dp[r][c]=(dp[r-1][c] if r else 0)+(dp[r][c-1] if c else 0)
+    return dp[-1][-1]
+assert paths(3,3)==6
+assert paths(3,3,[(1,1)])==2
+assert paths(1,1)==1 and paths(1,1,[(0,0)])==0
+```
+
+### 2.2.3 Edit Distance
+
+For strings a, b, state dp[i][j] is the minimum unit-cost insertions, deletions and substitutions turning the first i characters of a into the first j of b. Empty-prefix costs are i and j. If the final characters match, use the diagonal answer. Otherwise take one plus the minimum of deletion (above), insertion (left), and substitution (diagonal). Fill prefixes in increasing length. O(mn) time and space; two rows suffice if you need distance only. Transposing characters is not a single edit under this Levenshtein definition.
+
+### Example 3: Work out the result
+
+What is the edit distance between CAT and CUT? Between an empty string and CAT?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-2-classic-1d-and-2d-dp-example-3.svg" alt="Compare prefixes and possible edits"}
+
+**Solution**
+
+One substitution A→U changes CAT into CUT. Three insertions create CAT from the empty string.
+
+```python
+def edit(a,b):
+    dp=[[0]*(len(b)+1) for _ in range(len(a)+1)]
+    for i in range(len(a)+1):dp[i][0]=i
+    for j in range(len(b)+1):dp[0][j]=j
+    for i,x in enumerate(a,1):
+        for j,y in enumerate(b,1):
+            dp[i][j]=min(dp[i-1][j]+1,dp[i][j-1]+1,
+                         dp[i-1][j-1]+(x!=y))
+    return dp[-1][-1]
+assert edit("CAT","CUT")==1
+assert edit("","CAT")==3
+assert edit("kitten","sitting")==3 and edit("ab","ba")==2
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

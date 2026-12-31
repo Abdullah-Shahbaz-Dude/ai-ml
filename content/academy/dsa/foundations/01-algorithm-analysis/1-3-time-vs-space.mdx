@@ -2,6 +2,80 @@
 title: "1.3 Time vs Space"
 description: "Subtopics: Measuring Memory, Time–Space Trade-offs and Analysing Python Code."
 order: 3
-reference: "Bhargava, Grokking Algorithms"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Measuring Memory", "Time–Space Trade-offs", "Analysing Python Code"]
 ---
+
+## Start with a question
+
+A shop can search its list of sales every time it needs a total, or maintain a summary table. Faster answers may require additional memory.
+
+![1.3 algorithm illustration](/images/ai-ml/dsa-core/foundations-1-3-concept.svg)
+
+### 1.3.1 Measuring Memory
+
+Space complexity describes how storage grows with input size. Auxiliary space excludes the original input and often excludes output when stated; total space counts everything. Count arrays, hash maps, temporary copies and recursive frames. Variable-length Python objects make exact byte sizes implementation-dependent; sys.getsizeof is shallow, not a full object graph.
+
+```python
+def sum_values(a):
+    result=0
+    for x in a:
+        result+=x
+    return result
+assert sum_values([2,4,6])==12
+# One accumulator: O(1) auxiliary words under fixed-size arithmetic.
+```
+
+### 1.3.2 Time–Space Trade-offs
+
+A cached lookup table takes O(k) auxiliary storage for k unique keys but can make repeated queries expected O(1) each after an O(n) scan. Computing a total from scratch uses less retained memory but repeats work. The right choice depends on update frequency, memory budget and query count; caching stale data gives wrong results.
+
+```python
+def build_counts(items):
+    counts={}
+    for x in items:
+        counts[x]=counts.get(x,0)+1
+    return counts
+counts=build_counts(["A","B","A","C"])
+assert counts["A"]==2 and counts.get("X",0)==0
+```
+
+### 1.3.3 Analysing Python Code
+
+Count costs hidden in built-in operations. List membership scans O(n), list slicing copies k elements in O(k), a set membership check is expected O(1) for ordinary hashable keys. Repeated string concatenation can be expensive; collecting fragments and joining avoids repeated copying in general. Analyze loops, call depth and actual allocation instead of counting source lines.
+
+```python
+def duplicate_naive(a):
+    for i in range(len(a)):
+        for j in range(i+1,len(a)):
+            if a[i]==a[j]:
+                return True
+    return False
+def duplicate_fast(a):
+    seen=set()
+    for x in a:
+        if x in seen:return True
+        seen.add(x)
+    return False
+assert duplicate_naive([1,2,1])==duplicate_fast([1,2,1])==True
+assert not duplicate_fast([])
+```
+
+### Example 1.3.1: Apply what you learned
+
+You have 1000 sales entries and 20 queries asking counts for product IDs. Compare repeated scans to a precomputed frequency dictionary.
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-1-3-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Repeated full scans cost 20,000 record visits. One counting pass costs 1000 visits plus 20 expected constant-time lookups, while storing entries for each unique product. The best choice depends on memory and data updates.
+
+```python
+assert 1000*20==20000
+assert 1000+20==1020
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

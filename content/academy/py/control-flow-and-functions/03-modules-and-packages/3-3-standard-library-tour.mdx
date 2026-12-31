@@ -2,6 +2,93 @@
 title: "3.3 Standard Library Tour"
 description: "Subtopics: os & sys, datetime, math, random & statistics and collections."
 order: 3
-reference: "Lutz, Learning Python (5th ed.)"
+reference: "Python 3 documentation"
 subtopics: ["os & sys", "datetime", "math, random & statistics", "collections"]
 ---
+
+## Start with a question
+
+A small data-processing program must locate a file, timestamp a record, calculate averages and count labels. Python already provides tools for these jobs before you install anything.
+
+![3.3 visual explanation](/images/ai-ml/python-control-flow/3-3-concept.svg)
+
+### 3.3.1 os & sys
+
+os provides operating-system interfaces such as paths and environment variables; pathlib offers convenient path objects. sys exposes interpreter details and command-line arguments. Use portable paths and avoid assuming slash conventions. Do not print environment secrets or pass untrusted text to shell commands. File operations should target paths you intentionally control.
+
+```python
+import os
+import sys
+from pathlib import Path
+
+path = Path("data") / "sample.csv"
+assert path.name == "sample.csv"
+assert os.path.basename(str(path)) == "sample.csv"
+assert isinstance(sys.argv, list)
+```
+
+### 3.3.2 datetime
+
+datetime represents dates, times, timestamps, and time differences. A date lacks time-of-day; a datetime can be naive (no timezone) or aware. Use aware UTC timestamps for many cross-region systems and convert to local time for display. timedelta represents a duration. Calendar months differ in length, so do not equate one month with 30 days.
+
+```python
+from datetime import datetime, timedelta, timezone
+
+start = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)
+end = start + timedelta(hours=2)
+assert end.hour == 14
+assert (end - start).total_seconds() == 7200
+```
+
+### 3.3.3 math, random & statistics
+
+math provides mathematical functions such as sqrt and isclose; statistics provides summaries such as mean and median. random generates pseudorandom values useful for reproducible simulations when a seed is fixed. Use a local Random object rather than mutating global random state. Do not use random for passwords or security tokens; use secrets instead. Sample and population variance use different denominators.
+
+```python
+import math
+import random
+import statistics
+
+data = [1, 3, 8]
+assert math.sqrt(81) == 9
+assert statistics.mean(data) == 4
+assert statistics.median(data) == 3
+assert random.Random(42).random() == random.Random(42).random()
+```
+
+### 3.3.4 collections
+
+Counter counts hashable items; defaultdict supplies a value through a factory when a missing key is accessed; deque supports efficient append and pop at both ends. Use these purpose-built structures when the operation is frequent. Remember that reading a missing defaultdict key with bracket indexing can insert a new entry.
+
+```python
+from collections import Counter, defaultdict, deque
+
+assert Counter(["A", "A", "B"])["A"] == 2
+groups = defaultdict(list)
+groups["red"].append(7)
+assert groups["red"] == [7]
+line = deque(["A", "B"])
+assert line.popleft() == "A"
+```
+
+### Example 3.3.1: Apply what you learned
+
+A café sells tea, juice, tea, and milk. Find the most common drink, then calculate the mean of sales values [20, 30, 40].
+
+:::question-visual{src="/images/ai-ml/python-control-flow/3-3-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Counter counts tea twice and juice and milk once. The mean is (20+30+40)/3 = 30. Both jobs can be completed with standard-library tools.
+
+```python
+from collections import Counter
+from statistics import mean
+drinks = ["tea", "juice", "tea", "milk"]
+assert Counter(drinks).most_common(1) == [("tea",2)]
+assert mean([20,30,40]) == 30
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

@@ -4,206 +4,120 @@ description: "What it means for a computer to learn from data, the three ingredi
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow*, Ch. 1 ("What Is Machine Learning?", "Why Use Machine Learning?", "Examples of Applications"). Written in our own words.
+## What does it mean to learn?
 
-## Introduction
+![A customer at a print-and-copy shop, a clerk beside a working printer, and known prices of Rs. 7 for two pages and Rs. 11 for four pages.](/images/ai-ml/ml-foundations/printing-shop-scene.svg)
 
-Imagine teaching a child to recognise dogs. You never hand them a rulebook that says *"four legs, fur, a tail, barks, between 30 and 90 cm tall…"*. You just point at many dogs and say "dog", point at cats and say "not a dog", and after a while the child **figures out the pattern by themselves**. They can even recognise a breed they have never seen before.
+![Two pages cost Rs. 7. Four pages cost Rs. 11. What will six pages cost?](/images/ai-ml/ml-foundations/printing-price-guess.svg)
 
-**Machine learning (ML)** is the same idea for computers. Instead of a programmer writing every rule by hand, we show the computer **examples**, and an algorithm discovers the rules from them.
+Imagine you visit a printing shop. The shop charges you Rs. 7 for two pages and Rs. 11 for four pages. What do you think it will charge for six pages?
 
-In this topic you will learn:
+Take a moment to guess the missing price. What changes when we add two pages? The answer is not given in the picture. You can look at the two known prices and notice a pattern. Even without seeing the price for six pages, you can make a prediction.
 
-- how learning from data differs from ordinary programming;
-- the three ingredients that every ML system has: data, a model, and a learning algorithm;
-- when ML is a good idea, and when it is not;
-- where ML is already part of your everyday life.
+A computer can learn from examples too. That is the basic idea of **machine learning (ML)**.
 
-No maths is needed yet — this topic is all about the big picture.
+## Ordinary programming vs machine learning
 
-### 1.1.1 Rules vs Learning from Data
+![Traditional programming: give the computer rules and input to get an answer. Machine learning: give examples and use training to learn a rule; apply that rule to new input.](/images/ai-ml/ml-foundations/learn-rule.svg)
 
-#### The traditional way: write the rules yourself
+**Ordinary programming:** if we already know the shop's price rule, we can write that rule in code. We enter the number of pages, and the program calculates the price.
 
-Suppose you want to build a **spam filter** for email. The traditional programming approach looks like this:
+**Machine learning:** if we do not know the rule, we can collect some examples of pages and prices. A learning algorithm uses them to find a useful rule.
 
-1. Look at a lot of spam and notice patterns: words like "FREE", "winner", "click now", lots of exclamation marks, strange sender addresses.
-2. Write a rule for each pattern: *if the subject contains "FREE!!!" then mark as spam*.
-3. Test the program, find mistakes, add more rules, and repeat.
+We still write a computer program, but the program learns the rule or its adjustable values from data.
 
-This works at first, but it quickly becomes a mess:
+## Step 1: Collect examples
 
-- The list of rules grows into hundreds of complicated `if` statements.
-- Spammers notice which words get blocked and simply change them ("FR33" instead of "FREE"). You have to keep writing new rules forever.
-- Nobody can easily understand or maintain the program any more.
+Suppose we record three prices from an imaginary shop.
 
-#### The machine learning way: let the data teach the rules
+![Three print jobs: 2 pages cost Rs. 7, 4 pages cost Rs. 11, and 6 pages cost Rs. 15.](/images/ai-ml/ml-foundations/print-job-data.svg)
 
-With machine learning, you do something different:
+Look at the numbers. Every time the number of pages increases by 2, the price increases by Rs. 4.
 
-1. Collect thousands of emails that people have already labelled as **spam** or **not spam** (often called "ham").
-2. Give them to a learning algorithm.
-3. The algorithm finds, by itself, which words and patterns are typical of spam — and how much each one matters.
+Now we can name the pieces:
 
-When spammers change their tricks, you don't rewrite code. You simply **retrain on newer emails**, and the filter adapts.
+- The number of pages is the **input**, also called a feature.
+- The known price is the **target**: what we want to predict.
+- All these examples together are our training data.
 
-| | Traditional programming | Machine learning |
-|---|---|---|
-| Input | rules + data | data + correct answers |
-| Output | answers | **rules** (a trained model) |
-| Who finds the patterns? | the programmer | the algorithm |
-| Adapting to change | rewrite the code | retrain on new data |
+## Step 2: Find a pattern
 
-> 💡 **A helpful way to remember it:** in normal programming you give the computer *rules* and get *answers*. In machine learning you give the computer *answers* (examples) and get *rules*.
+For every extra page, the price increases by Rs. 2. There also seems to be a fixed charge of Rs. 3.
 
-A classic definition (Tom Mitchell, 1997) says it formally:
+Our learned rule is simple:
 
-> A computer program is said to **learn** from experience **E** with respect to some task **T** and performance measure **P**, if its performance on T, as measured by P, improves with experience E.
+Price = 2 × number of pages + 3
 
-For the spam filter:
+This rule is the **model**. A model is something we use to make a prediction. Finding the rule from the examples is called **training**.
 
-- **T (task):** flag spam emails;
-- **E (experience):** the labelled training emails;
-- **P (performance):** for example, the percentage of emails classified correctly (**accuracy**).
+The computer does not understand the shop like a person. It calculates a pattern from the data we give it.
 
-#### Example 1: Spotting T, E and P
+## Step 3: Make a prediction and check it
 
-A music app wants to predict whether you will "like" a new song, based on the songs you liked and skipped before. Identify the task, the experience and a performance measure.
+Now a new customer wants eight pages.
 
-**Solution**
+Using our model: 2 × 8 + 3 = Rs. 19.
 
-- **Task T:** predict whether this user will like a given song.
-- **Experience E:** the history of songs the user liked or skipped (each one is a labelled example).
-- **Performance P:** for instance, the percentage of predictions that turn out correct, or how often recommended songs are actually liked.
+We predict Rs. 19. The real shop charges Rs. 20. We were off by Rs. 1. This difference is our **prediction error**.
 
-If the app's predictions get better as it collects more of your listening history, it is learning in Mitchell's sense.
+![Plot of the three training examples, the fitted rule and an unseen test example for eight pages: predicted Rs. 19, observed Rs. 20.](/images/ai-ml/ml-foundations/prediction-error.svg)
 
-### 1.1.2 Data, Model & Learning
+The difference matters. A model gives an estimate, not a promise. We check it on new examples that were not used during training. That is called **testing**.
 
-Every machine learning system — from a tiny spam filter to a giant language model — is built from the same three ingredients.
+### Example 1.1: Learn a simple price rule
 
-#### 1. Data
+The shop's recorded prices are 2 pages for Rs. 7, 4 pages for Rs. 11, and 6 pages for Rs. 15. Predict the price for eight pages. The actual price is Rs. 20. How far off is the prediction?
 
-Data are the **examples** the system learns from. In ML we usually organise them like a spreadsheet:
-
-| Size (m²) | Bedrooms | Age (years) | **Price ($1000s)** |
-|---|---|---|---|
-| 120 | 3 | 15 | **310** |
-| 85 | 2 | 40 | **190** |
-| 200 | 4 | 5 | **540** |
-
-- Each **row** is one example, also called an **instance** or **sample**.
-- Each column on the left is a **feature** (also called an *attribute*): information we know about the example.
-- The column we want to predict (here: price) is the **label** or **target**.
-
-The examples used to teach the system form the **training set**.
-
-#### 2. Model
-
-A **model** is the "recipe" the system uses to turn features into a prediction. It might be:
-
-- a simple formula, like *price = 2 × size + 30 × bedrooms − 1 × age + 20*;
-- a flowchart of yes/no questions (a decision tree);
-- a huge network of millions of numbers (a neural network).
-
-The model has adjustable knobs called **parameters** (in the formula above: 2, 30, −1 and 20). Different parameter values give different predictions.
-
-#### 3. Learning (training)
-
-**Learning** means automatically **adjusting the parameters** so that the model's predictions match the training examples as closely as possible. To do that, we need a way to score how good or bad the model currently is:
-
-- a **cost function** (or *loss function*) measures how wrong the predictions are — lower is better;
-- the **learning algorithm** keeps changing the parameters to make the cost smaller.
-
-Once training is finished, we use the model to make predictions on **new** examples it has never seen. This is called **inference**.
-
-> 🎬 **Animation idea:** a scatter plot of house sizes and prices with a straight line through it. Each "training step" the line wiggles a little closer to the points while a cost meter drops — then a new, unseen house appears and the line predicts its price.
-
-#### Example 2: Name the ingredients
-
-A hospital wants to predict whether a patient will be readmitted within 30 days, using age, number of previous visits and blood test results. What are the data, the label, and what does "training" mean here?
+:::question-visual{src="/images/ai-ml/ml-foundations/example-1-1-print-orders.svg" alt="Known print orders and a new order of eight pages; no calculated price or error."}
 
 **Solution**
 
-- **Data:** past patient records. Each patient is an instance; age, previous visits and blood test values are the features.
-- **Label:** whether that patient was actually readmitted within 30 days (yes/no).
-- **Training:** an algorithm adjusts a model's parameters so that, on the past records, its yes/no predictions match what really happened as often as possible. Afterwards the model is used on new patients.
+**Step 1.** Price increases by Rs. 4 for two additional pages. So each additional page costs Rs. 2.
 
-### 1.1.3 When to Use ML
+**Step 2.** For two pages, Rs. 7 − 2 × 2 = Rs. 3. This is the fixed part of the rule.
 
-Machine learning is powerful, but it is **not** always the right tool. It shines in four situations:
+**Step 3.** For eight pages, the predicted price is 2 × 8 + 3 = Rs. 19.
 
-1. **Problems with too many rules to write by hand.**
-   Spam filtering, fraud detection, recognising faces. The patterns are too many and too subtle for a human to list.
+**Step 4.** Compare the predicted price and actual price: |19 − 20| = Rs. 1.
 
-2. **Problems with no known rules at all.**
-   How exactly do you describe the difference between the spoken words "one" and "two" in terms of sound waves? Nobody can write that rule — but a model can learn it from recordings.
-
-3. **Changing environments.**
-   Shopping habits, spam tricks and stock markets change all the time. A model can be retrained on fresh data instead of reprogrammed.
-
-4. **Getting insights from large amounts of data.**
-   Looking inside a trained model can reveal patterns humans didn't notice — for example which features best predict that a customer will leave. This is sometimes called **data mining**.
-
-And when **not** to use ML:
-
-- **A simple rule already works.** Converting Celsius to Fahrenheit needs a formula, not a model.
-- **You have very little data.** ML needs examples; with ten data points, it will mostly learn noise.
-- **Every decision must be fully explainable or guaranteed correct.** Calculating taxes or controlling a safety valve needs exact, auditable logic.
-- **Mistakes are very costly and data are unrepresentative.** A model is only as good as the examples it saw.
-
-> 💡 **Common mistake:** reaching for ML first. Always ask, "Could a few clear rules solve this?" If yes, start there — it is cheaper, faster and easier to trust.
-
-#### Example 3: ML or not?
-
-For each problem, decide whether ML is a good fit: (a) calculating a shopping cart total; (b) recommending films on a streaming site; (c) detecting cracks in photos of aircraft parts; (d) checking that a password has at least 8 characters.
-
-**Solution**
-
-- (a) **No ML** — it is a simple, exact sum.
-- (b) **ML** — tastes are complex, personal and change over time.
-- (c) **ML** — cracks look different every time; writing rules for every shape is impossible, but a model can learn from labelled photos (with careful human checking because errors are costly).
-- (d) **No ML** — a one-line rule is perfect.
-
-### 1.1.4 Real-World Examples
-
-You use machine learning many times a day, often without noticing. Here are common applications, grouped by what the model actually does:
-
-| Application | What the model does | Type of task |
-|---|---|---|
-| Email spam filter | decides spam / not spam | classification |
-| Face unlock on your phone | recognises your face in an image | classification |
-| House-price websites | predicts a price from features | regression |
-| Netflix / YouTube recommendations | predicts what you will enjoy | recommendation |
-| Bank fraud alerts | flags unusual transactions | anomaly detection |
-| Customer segments for marketing | groups similar customers | clustering |
-| Voice assistants | turns speech into text and answers | speech recognition + NLP |
-| Machine translation | turns one language into another | sequence-to-sequence |
-| Chatbots like ChatGPT | generates text one word at a time | language modelling |
-| Self-driving features | detects cars, people, lanes | object detection |
-| Games such as Go or chess engines | chooses moves to win | reinforcement learning |
-
-Don't worry if some of the names in the last column are new — you will meet each of them later in this track. The key point is that very different products share the same core idea: **learn a pattern from examples, then apply it to new cases**.
+Here is the same small calculation in Python. It uses two training prices to calculate the rule, then tests on a new price. You do not need to understand every Python line yet.
 
 ```python
-from sklearn.linear_model import LinearRegression
+training = [(2, 7), (4, 11), (6, 15)]
+pages1, price1 = training[0]
+pages2, price2 = training[-1]
+per_page = (price2 - price1) / (pages2 - pages1)
+fixed_cost = price1 - per_page * pages1
 
-X = [[120, 3, 15], [85, 2, 40], [200, 4, 5], [150, 3, 20]]   # features: size, bedrooms, age
-y = [310, 190, 540, 380]                                      # labels: price in $1000s
+def predict(pages):
+    return per_page * pages + fixed_cost
 
-model = LinearRegression()   # choose a model
-model.fit(X, y)              # learning: adjust the parameters to fit the examples
-print(model.predict([[100, 2, 10]]))   # inference: predict the price of a new house
+prediction = predict(8)
+actual_price = 20
+error = abs(prediction - actual_price)
+print(prediction, error)  # 19.0 1.0
+assert prediction == 19.0
+assert error == 1.0
 ```
 
-These three lines — **choose a model, `fit`, `predict`** — are the pattern you will see in almost every scikit-learn example in this course.
+The example is deliberately simple. Real datasets may have many inputs, and the pattern may be much harder to find.
 
-> ✅ **Check yourself:** In the code above, which variable holds the labels, and which line is the "learning" step?
->
-> *Answer:* `y` holds the labels (prices). `model.fit(X, y)` is the learning step — it adjusts the model's parameters to match the examples.
+## Why use machine learning?
 
-> **Key takeaways**
-> - Machine learning means **learning rules from examples** instead of writing them by hand.
-> - Every ML system has **data** (instances, features, labels), a **model** with parameters, and a **learning algorithm** that tunes those parameters to reduce a cost.
-> - Use ML for complex, rule-less or changing problems with enough data — not for things a simple formula can do.
-> - Spam filters, recommendations, fraud detection and chatbots all follow the same pattern: **fit** on examples, **predict** on new data.
+If the correct rule is already known, ordinary programming is usually simpler. But what if we want to identify spam emails, recognise objects in pictures, or predict which lessons a learner might need next? It may be difficult to write every possible rule by hand.
+
+Machine learning is useful when we can learn a pattern from examples and check whether our predictions are good enough.
+
+**Remember:** examples → training → model → prediction → check the error.
+
+## Check your understanding
+
+Try each question before opening its solution.
+
+:::practice-question{group="questions-short-answer" number="1"}
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+**Independent challenge:** create your own three page-and-price examples that follow a simple rule. Use the first two to learn the rule and the third to check your prediction.

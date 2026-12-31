@@ -2,6 +2,79 @@
 title: "1.4 Amortized Analysis"
 description: "Subtopics: Aggregate Method, Dynamic Array Resizing and Accounting Method."
 order: 4
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 16"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Aggregate Method", "Dynamic Array Resizing", "Accounting Method"]
 ---
+
+## Start with a question
+
+A shelf fills up with parcels. Most new parcels fit at once, but sometimes you must buy a larger shelf and move all existing parcels. Is every addition expensive?
+
+![1.4 algorithm illustration](/images/ai-ml/dsa-core/foundations-1-4-concept.svg)
+
+### 1.4.1 Aggregate Method
+
+Amortized analysis bounds the total cost of a sequence, not the average over random inputs. If m operations cost at most C m, the amortized bound is constant per operation even though an individual operation may cost more. For repeated operations, sum ordinary work and occasional expensive steps.
+
+```python
+def aggregate(appends):
+    cap=1; size=0; work=0
+    for _ in range(appends):
+        if size==cap:
+            work+=size
+            cap*=2
+        size+=1
+        work+=1
+    return work
+assert aggregate(8)==15
+assert aggregate(0)==0
+```
+
+### 1.4.2 Dynamic Array Resizing
+
+A dynamic array maintains logical size and allocated capacity. On filling a capacity c array, a simplified doubling strategy allocates 2c slots and copies c references. Copy counts form 1+2+4+... below twice the number of appends, giving amortized Θ(1) append with worst-case Θ(n) resizing. Python lists use implementation-specific over-allocation, not necessarily exact doubling.
+
+```python
+def copies_for(n):
+    cap=1; size=copies=0
+    for _ in range(n):
+        if size==cap:
+            copies+=size;cap*=2
+        size+=1
+    return copies
+for n in [1,8,17,100]:
+    assert copies_for(n)<2*n
+```
+
+### 1.4.3 Accounting Method
+
+Assign each operation an artificial charge, using spare credit to pay for expensive future operations. For doubling, a charge of three units per append can pay one unit now and save two for later copies. Credit must never become negative. This proves a bound on every prefix of operations; it is not billing or probability.
+
+```python
+credit=0;size=0;cap=1
+for _ in range(40):
+    credit+=3
+    if size==cap:
+        credit-=size
+        cap*=2
+    credit-=1;size+=1
+    assert credit>=0
+```
+
+### Example 1.4.1: Apply what you learned
+
+Start with capacity 1 and append 5 elements. Count the moved existing elements during doubling, plus the 5 insertions.
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-1-4-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Resizes happen before adding B, C and E, copying 1, 2 and 4 existing items. Add 7 copies and 5 insertions to get total 12 units.
+
+```python
+assert 1+2+4+5==12
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

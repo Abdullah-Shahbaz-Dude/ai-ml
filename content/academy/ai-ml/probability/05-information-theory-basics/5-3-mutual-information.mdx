@@ -4,11 +4,11 @@ description: "Mutual information between variables, its use for feature selectio
 order: 3
 ---
 
-> **Book reference:** Beyond MML Part I — standard information theory used throughout modern ML.
-
 ## Introduction
 
-Correlation only detects **linear** relationships. **Mutual information** measures **any** kind of dependence: how much knowing one variable reduces uncertainty about another. It is used to pick informative features, to build decision trees, and as the theoretical motivation behind contrastive learning methods like CLIP and SimCLR.
+Rain and umbrellas are related. Learning whether someone carries an umbrella can reduce uncertainty about the weather. Mutual information measures the average reduction, including nonlinear dependence.
+
+![Joint probabilities](/images/ai-ml/math-probability/5-3-concept.svg)
 
 ### 5.3.1 Definition
 
@@ -30,7 +30,7 @@ Properties:
 - symmetric: $I(X; Y) = I(Y; X)$;
 - $I(X; X) = H(X)$.
 
-#### Example 1: Mutual information from a table
+### Example 1: Mutual information from a table
 
 Compute $I(W; U)$ (in bits) for the weather/umbrella table, with marginals $P(\text{sun}) = 0.6$, $P(\text{rain}) = 0.4$, $P(\text{yes}) = 0.35$, $P(\text{no}) = 0.65$:
 
@@ -38,6 +38,8 @@ Compute $I(W; U)$ (in bits) for the weather/umbrella table, with marginals $P(\t
 |---|---|---|
 | sun | 0.05 | 0.55 |
 | rain | 0.30 | 0.10 |
+
+:::question-visual{src="/images/ai-ml/math-probability/5-3-example-1.svg" alt="Joint probabilities"}
 
 **Solution**
 
@@ -60,9 +62,11 @@ To predict a label $Y$, a useful feature $X_j$ has high $I(X_j; Y)$. Ranking fea
 
 **Decision trees** use the same idea: the **information gain** of a split is the mutual information between the split and the label, $H(Y) - H(Y \mid \text{split})$.
 
-#### Example 2: Uncorrelated but informative
+### Example 2: Uncorrelated but informative
 
 $X$ is uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Find $\operatorname{Cov}[X, Y]$ and $I(X; Y)$ in bits.
+
+:::question-visual{src="/images/ai-ml/math-probability/5-3-example-2.svg" alt="Dependence inputs"}
 
 **Solution**
 
@@ -78,9 +82,7 @@ $$
 \mathcal{L} = -\frac1N\sum_{i=1}^N\log\frac{\exp\big(s(\mathbf{u}_i, \mathbf{v}_i)/\tau\big)}{\sum_{j=1}^N\exp\big(s(\mathbf{u}_i, \mathbf{v}_j)/\tau\big)}
 $$
 
-— a softmax cross-entropy where the "correct class" is the matching partner. Minimising it maximises a **lower bound** on the mutual information between the two views ($I \ge \log N - \mathcal{L}$), which is why larger batches (bigger $N$) help. CLIP, SimCLR and many retrieval embedders are trained this way.
-
-> 🎬 **Animation idea:** a grid of image–caption similarity scores; the diagonal (true pairs) brightens and the off-diagonal entries fade as training proceeds, with a running estimate of the mutual-information bound.
+— a softmax cross-entropy where the "correct class" is the matching partner. Minimising it maximises a **lower bound** on the mutual information between the two views ($I \ge \log N - \mathcal{L}$), under the usual positive-pair and independently sampled marginal-negative assumptions; larger batches may tighten the bound but do not guarantee better learning. CLIP, SimCLR and many retrieval embedders are trained this way.
 
 ```python
 import numpy as np

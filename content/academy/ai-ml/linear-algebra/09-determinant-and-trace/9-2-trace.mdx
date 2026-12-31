@@ -4,9 +4,11 @@ description: "The trace of a matrix, its properties such as cyclic invariance, a
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.1.
-
 ## Introduction
+
+![A square matrix has many entries. What special information is stored in the sum of its diagonal?](/images/ai-ml/math-linear-algebra-geometry/9-2-trace-concept.svg)
+
+A square matrix has many entries. What special information is stored in the sum of its diagonal?
 
 The **trace** is the simplest number you can read off a square matrix: the sum of its diagonal. Despite being so simple, it is basis-independent, it equals the sum of the eigenvalues, and it turns up constantly in matrix calculus and statistics. Together with the determinant it builds the **characteristic polynomial** — the bridge to eigenvalues.
 
@@ -18,9 +20,11 @@ $$
 \operatorname{tr}(A) = \sum_{i=1}^n a_{ii} = a_{11} + a_{22} + \dots + a_{nn}
 $$
 
-#### Example 1: Compute a trace
+### Example 9.2.1: Compute a trace
 
 Find $\operatorname{tr}(A)$ for $A = \begin{bmatrix}4 & 7 & -1\\0 & -2 & 5\\3 & 1 & 6\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/9-2-trace-example-1.svg" alt="Given input for Compute a trace"}
 
 **Solution**
 
@@ -47,9 +51,11 @@ Useful tricks:
 
 ⚠️ Only **cyclic** permutations are allowed: $\operatorname{tr}(ABC) \ne \operatorname{tr}(ACB)$ in general.
 
-#### Example 2: Cyclic property
+### Example 9.2.2: Cyclic property
 
 For $\mathbf{x} = [1, 2]^\top$ and $A = \begin{bmatrix}3 & 0\\1 & 2\end{bmatrix}$, compute $\mathbf{x}^\top A\mathbf{x}$ directly and as $\operatorname{tr}(A\mathbf{x}\mathbf{x}^\top)$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/9-2-trace-example-2.svg" alt="Given input for Cyclic property"}
 
 **Solution**
 
@@ -83,11 +89,11 @@ $$
 \operatorname{tr}(A) = \sum_i \lambda_i, \qquad \det(A) = \prod_i \lambda_i
 $$
 
-> 🎬 **Animation idea:** plot $p_A(\lambda)$ for an editable 2×2 matrix; mark where it crosses zero (the eigenvalues), with live readouts showing their sum equals the trace and their product equals the determinant.
-
-#### Example 3: Characteristic polynomial of a 2×2
+### Example 9.2.3: Characteristic polynomial of a 2×2
 
 Find the characteristic polynomial and its roots for $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/9-2-trace-example-3.svg" alt="Given input for Characteristic polynomial of a 2×2"}
 
 **Solution**
 

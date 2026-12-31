@@ -4,18 +4,18 @@ description: "Power and constant rules, sum and product rules, the quotient rule
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.1.2.
-
 ## Introduction
 
-Using the limit definition every time would be painful. A handful of **rules** let us differentiate almost any formula mechanically. The most important of them, the **chain rule**, is the entire mathematical basis of backpropagation.
+Changing one number may change several calculations in a row. If the number doubles first and is then raised to a power, how does a tiny change reach the final result? We can use a few rules instead of repeating the limit calculation every time.
+
+![Input x passes through two linked operations](/images/ai-ml/math-calculus/02-intro.svg)
 
 ### 1.2.1 Power & Constant
 
 | Rule | Formula |
 |---|---|
 | constant | $\frac{d}{dx}c = 0$ |
-| power | $\frac{d}{dx}x^n = n\,x^{n-1}$ (any real $n$) |
+| power | $\frac{d}{dx}x^n = n\,x^{n-1}$ (where the power function is differentiable; for arbitrary real $n$, use $x>0$) |
 | constant factor | $\frac{d}{dx}\,c\,f(x) = c\,f'(x)$ |
 
 Examples: $\frac{d}{dx}x^5 = 5x^4$, $\;\frac{d}{dx}\sqrt{x} = \frac{d}{dx}x^{1/2} = \tfrac{1}{2\sqrt x}$, $\;\frac{d}{dx}\tfrac{1}{x} = -\tfrac{1}{x^2}$.
@@ -28,9 +28,11 @@ $$
 
 Differentiation is **linear** (sums and constant factors pass through), but products need the product rule.
 
-#### Example 1: Product rule
+### Example 1.2.1: Product rule
 
 Differentiate $h(x) = x^2 e^x$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/02-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -44,9 +46,11 @@ $$
 \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}, \qquad g \ne 0
 $$
 
-#### Example 2: Quotient rule
+### Example 1.2.2: Quotient rule
 
 Differentiate $h(x) = \dfrac{x}{x^2 + 1}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/02-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -68,11 +72,11 @@ $$
 
 A neural network is a long composition of layers, and the loss is one more function on top. Backpropagation is the chain rule applied layer by layer from the loss back to the inputs.
 
-> 🎬 **Animation idea:** three gears labelled $x \to f \to g$. Turning the first gear a little turns the second by $f'$ times as much and the third by $g'\cdot f'$ — the chain rule as gear ratios.
-
-#### Example 3: Chain rule
+### Example 1.2.3: Chain rule
 
 Differentiate $h(x) = (2x + 1)^4$ and $k(x) = \sin(x^2)$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/02-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -93,9 +97,11 @@ $k$: outside $\sin u$, inside $u = x^2$: $\;k'(x) = \cos(x^2)\cdot 2x$.
 
 The **sigmoid** squashes any number into $(0, 1)$ and is used for probabilities in logistic regression. Its derivative is expressed with itself, which makes backpropagation cheap. Its maximum is $\sigma'(0) = \tfrac14$, and it is nearly 0 for large $|x|$ — the source of **vanishing gradients** in deep sigmoid networks, and the reason ReLU became popular.
 
-#### Example 4: Derivative of the sigmoid
+### Example 1.2.4: Derivative of the sigmoid
 
 Show that $\sigma'(x) = \sigma(x)(1 - \sigma(x))$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/02-ex4.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

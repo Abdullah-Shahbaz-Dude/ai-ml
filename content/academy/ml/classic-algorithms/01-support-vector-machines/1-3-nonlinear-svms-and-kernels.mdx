@@ -4,15 +4,11 @@ description: "Handle curved class boundaries by adding features, and use the ker
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Nonlinear SVM Classification", "Polynomial Kernel", "Similarity Features", "Gaussian RBF Kernel"). Written in our own words.
-
 ## Introduction
 
-Many datasets can't be separated by a straight line. Picture red points clustered in the **middle** of a plot, surrounded by a **ring** of blue points. No straight street can separate them.
+![Central class and outer class on parabola; x-squared threshold separates.](/images/ai-ml/ml-classic/1-3-concept.svg)
 
-SVMs have a beautiful solution. Imagine the points are on a flat sheet of rubber. If you **push the middle of the sheet up** into a hill, the red points rise while the blue ring stays low — and now a flat plane can slice between them. In other words: **move the data into a higher-dimensional space where a straight boundary works.**
-
-This topic shows two ways to do that: adding features explicitly, and the famous **kernel trick**, which gets the same result without ever computing the new features.
+A straight line cannot separate every pattern. Imagine points in the centre and others surrounding them. Combining original measurements into new features may make a simpler boundary possible. A kernel computes the necessary similarities without explicitly storing all the expanded features.
 
 ### 1.3.1 Polynomial Features
 
@@ -38,14 +34,16 @@ from sklearn.svm import LinearSVC
 X, y = make_moons(n_samples=200, noise=0.15, random_state=42)   # two interleaving half-moons
 poly_svm = make_pipeline(PolynomialFeatures(degree=3), StandardScaler(),
                          LinearSVC(C=10, max_iter=10_000, random_state=42)).fit(X, y)
-print(poly_svm.score(X, y))
+print(poly_svm.score(X, y))  # training check only, not a generalization score
 ```
 
 The problem: with many features and a high degree, the number of polynomial features **explodes** (topic 3.4), making training slow and memory-hungry.
 
-#### Example 1: Make it separable
+### Example 1.3.1: Make it separable
 
 Points on a line: class A at x = −2 and x = 2, class B at x = 0. Find a feature that makes them separable by a threshold.
+
+:::question-visual{src="/images/ai-ml/ml-classic/1-3-example-setup.svg" alt="Class A points −2 and 2, class B point 0."}
 
 **Solution**
 
@@ -55,9 +53,9 @@ Use **x²**: class A → 4 and 4; class B → 0. A threshold of x² = 2 separate
 
 Here's the clever part. An SVM's training and predictions only ever use the data through **dot products between pairs of examples** (how much two vectors "agree"). A **kernel** is a function that computes the dot product the examples **would have** in the high-dimensional feature space — **directly from the original features**, without ever creating those features.
 
-So you get **all the benefit of thousands (or even infinitely many) extra features, at almost no extra cost**. This is the **kernel trick**.
+So you get **all the benefit of thousands (or even infinitely many) extra features, without explicitly creating the expanded feature matrix; kernel evaluation can still be expensive**. This is the **kernel trick**.
 
-Example — the degree-2 polynomial kernel: for 2-D points **a** and **b**, $(\mathbf{a}^\top\mathbf{b})^2$ gives exactly the same number as mapping both points to (a₁², √2·a₁a₂, a₂²) and taking the dot product there. One multiplication and one square instead of building new features.
+Example — the degree-2 polynomial kernel: for 2-D points **a** and **b**, $(\mathbf{a}^\top\mathbf{b})^2$ gives exactly the same number as mapping both points to (a₁², √2·a₁a₂, a₂²) and taking the dot product there. A dot product and a square avoid explicitly constructing the mapped vectors.
 
 In scikit-learn, you just choose `SVC(kernel=...)`:
 
@@ -67,9 +65,7 @@ In scikit-learn, you just choose `SVC(kernel=...)`:
 | `"poly"` | $(\gamma\,\mathbf{a}^\top\mathbf{b} + r)^d$ | polynomial-shaped boundaries; `degree` = d, `coef0` = r |
 | `"rbf"` (default) | $\exp(-\gamma\|\mathbf{a} - \mathbf{b}\|^2)$ | general-purpose curved boundaries |
 
-> 🎬 **Animation idea:** a flat plot with red points inside a blue ring. The plane lifts into 3-D with each point raised by its distance from the centre; a flat sheet slides between the lifted red points and the blue ring, then the view drops back to 2-D where the cut appears as a circle.
-
-#### Example 2: Check the kernel trick
+### Example 1.3.2: Check the kernel trick
 
 For **a** = (1, 2) and **b** = (3, 1), compute the degree-2 polynomial kernel $(\mathbf{a}^\top\mathbf{b})^2$, and the dot product of the mapped vectors φ(v) = (v₁², √2·v₁v₂, v₂²).
 
@@ -81,7 +77,7 @@ Mapped: φ(a) = (1, 2√2, 4), φ(b) = (9, 3√2, 1). Dot product = 9 + (2√2)(
 
 ### 1.3.3 Gaussian RBF Kernel
 
-The most popular kernel is the **Gaussian radial basis function (RBF)** kernel:
+A commonly used kernel is the **Gaussian radial basis function (RBF)** kernel:
 
 $$
 K(\mathbf{a}, \mathbf{b}) = \exp\left(-\gamma\,\|\mathbf{a} - \mathbf{b}\|^2\right)
@@ -114,7 +110,7 @@ Search γ and C **together** (e.g. grid search on log scales: γ ∈ {0.01, 0.1,
 2. If the data aren't huge, try **`SVC(kernel="rbf")`** — it works well in most cases.
 3. Try other kernels if you have a reason (e.g. specialised kernels for strings or graphs).
 
-#### Example 3: RBF similarity
+### Example 1.3.3: RBF similarity
 
 With γ = 0.5, compute the RBF similarity between (0, 0) and (1, 1), and between (0, 0) and (3, 0).
 
@@ -144,6 +140,20 @@ print(grid.best_params_, round(grid.best_score_, 3))
 > ✅ **Check yourself:** An RBF SVM gets 100% training accuracy and 70% validation accuracy. Name two hyperparameter changes to try.
 >
 > *Answer:* It's overfitting: **reduce γ** (smoother boundary) and/or **reduce C** (allow more violations).
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from math import sqrt
+a,b=(1,2),(3,1)
+kernel=sum(x*y for x,y in zip(a,b))**2
+phi=lambda v:(v[0]**2,sqrt(2)*v[0]*v[1],v[1]**2)
+mapped=sum(x*y for x,y in zip(phi(a),phi(b)))
+assert abs(mapped-kernel)<1e-9 and kernel==25
+print(kernel)
+```
 
 > **Key takeaways**
 > - Non-linear data can become linearly separable after adding features (e.g. polynomial).

@@ -2,6 +2,66 @@
 title: "2.1 Hierarchical Indexing"
 description: "Subtopics: MultiIndex, Reordering & Sorting Levels and Summarizing by Level."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 8"
 subtopics: ["MultiIndex", "Reordering & Sorting Levels", "Summarizing by Level"]
 ---
+
+## Start with a question
+
+![Campus / Day / Count; North / Mon / 20; North / Tue / 22; South / Mon / 18](/images/ai-ml/dh-cleaning-wrangling/2-1-hierarchical-indexing-concept.svg)
+
+A school records attendance by campus and day. How can you locate a single day for a particular campus without losing either label?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 2.1.1 MultiIndex
+
+A MultiIndex is an index with multiple named levels. In a table of campus plus day, both identifiers together locate observations. Construct it with MultiIndex.from_tuples or set_index(['campus','day']). A composite index does not automatically enforce uniqueness; test index.is_unique when a unique row is required. Use loc with the whole key, or xs to take a cross-section by level.
+
+### 2.1.2 Reordering & Sorting Levels
+
+swaplevel or reorder_levels changes the order of the index levels, not the row order by itself. Use sort_index() afterward when you need ordered rows and predictable label slicing. MultiIndex label selection works best with the relevant levels sorted. reset_index turns labels back into ordinary columns.
+
+### 2.1.3 Summarizing by Level
+
+To aggregate observations for one index level, use groupby(level='campus').sum() or another suitable aggregation. The other levels identify individual observations inside each group. Summaries have fewer labels than the original, so clearly state what is grouped and which aggregation is appropriate.
+
+### Example 2.1.1: Locate a campus day
+
+Find the Tuesday attendance at North using the campus/day pair.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-1-hierarchical-indexing-example-1.svg" alt="Campus / Day / Count; North / Mon / 20; North / Tue / 22; South / Mon / 18"}
+
+**Solution**
+
+Set campus and day as the index, then use the complete key ('North','Tue') to retrieve 22.
+
+```python
+import pandas as pd
+attendance = pd.DataFrame({'campus': ['North','North','South'], 'day': ['Mon','Tue','Mon'], 'count': [20,22,18]}).set_index(['campus','day']).sort_index()
+assert attendance.index.is_unique
+assert attendance.loc[('North','Tue'), 'count'] == 22
+assert attendance.xs('Mon', level='day')['count'].tolist() == [20,18]
+```
+
+### Example 2.1.2: Summarize campus attendance
+
+North records 20 and 22; South records 18. Calculate total recorded attendance per campus.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/2-1-hierarchical-indexing-example-2.svg" alt="Campus / Day / Count; North / Mon / 20; North / Tue / 22; South / Mon / 18"}
+
+**Solution**
+
+Group the counts by the campus level and sum. North totals 42, South totals 18. Swapping levels retains the counts.
+
+```python
+import pandas as pd
+a = pd.DataFrame({'campus': ['North','North','South'], 'day': ['Mon','Tue','Mon'], 'count': [20,22,18]}).set_index(['campus','day'])
+totals = a.groupby(level='campus')['count'].sum()
+assert totals.to_dict() == {'North':42, 'South':18}
+reordered = a.swaplevel('campus','day').sort_index()
+assert reordered.loc[('Tue','North'), 'count'] == 22
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

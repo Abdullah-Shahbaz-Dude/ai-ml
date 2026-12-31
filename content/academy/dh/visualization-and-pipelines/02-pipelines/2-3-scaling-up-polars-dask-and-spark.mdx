@@ -2,6 +2,55 @@
 title: "2.3 Scaling Up: Polars, Dask & Spark"
 description: "Subtopics: When pandas Is Too Slow, Polars and Dask & Spark."
 order: 3
-reference: "Beyond the book"
 subtopics: ["When pandas Is Too Slow", "Polars", "Dask & Spark"]
 ---
+
+## Start with a familiar question
+
+The shop order log grows from one week to several years. The file now exceeds your laptop memory. Loading all rows at once can fail. Instead, read the pieces you need and combine small results.
+
+![scale partitions](/images/ai-ml/data-viz-pipelines/scale-partitions.svg)
+
+### 2.3.1 When pandas Is Too Slow
+
+Measure the actual task and memory first. Read only needed columns, choose appropriate types, exploit vectorized operations and use chunks for reducible calculations. Not all operations combine trivially: an overall mean requires both sum and count, not the unweighted mean of chunk means.
+
+### 2.3.2 Polars
+
+Polars is a DataFrame engine that can plan lazy queries before running them. A lazy query can filter rows and select columns before materializing results. This can save unnecessary work. The exact benefit depends on the query, format and machine; benchmark against a suitable baseline.
+
+### 2.3.3 Dask & Spark
+
+Dask can split an operation across partitions and workers and offers DataFrame-like operations. Spark also distributes supported computation across partitions and often across a cluster. They help with larger datasets but introduce scheduling and data-movement cost. A global sort or join can require data exchange. Choose the simplest tool meeting requirements.
+
+### Example 2.3.1: Try it with a small dataset
+
+Find total revenue and average revenue across chunks of unequal size without loading all records.
+
+:::question-visual{src="/images/ai-ml/data-viz-pipelines/scale-partitions-setup.svg" alt="Read five price records in chunks"}
+
+**Solution**
+
+Track sums and counts separately; combine them at the end. A simple pandas chunk loop shows the principle that partitioned engines use for reducible operations.
+
+```python
+import pandas as pd
+from io import StringIO
+
+csv = StringIO("price\n5\n7\n11\n15\n2\n")
+total = 0
+count = 0
+for chunk in pd.read_csv(csv, chunksize=2):
+    total += chunk["price"].sum()
+    count += chunk["price"].count()
+assert total == 40 and count == 5
+assert total / count == 8
+```
+
+### Example 2.3.2: Check your understanding
+
+Three chunk means are 6, 13 and 2 with sizes 2, 2 and 1. What is the full mean?
+
+**Solution**
+
+The weighted mean is (2×6 + 2×13 + 1×2)/5 = 8, not (6+13+2)/3.

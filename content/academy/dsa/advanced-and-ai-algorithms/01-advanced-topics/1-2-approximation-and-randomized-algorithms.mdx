@@ -2,6 +2,52 @@
 title: "1.2 Approximation & Randomized Algorithms"
 description: "Subtopics: Approximation Ratios, Randomized Algorithms and Monte Carlo vs Las Vegas."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 5 & 35"
 subtopics: ["Approximation Ratios", "Randomized Algorithms", "Monte Carlo vs Las Vegas"]
 ---
+
+## Start with a familiar problem
+
+Suppose an organizer needs volunteers so that every link between two teams touches a chosen volunteer. A perfect minimum solution may be hard; a predictable near-best choice is often useful.
+
+![approx](/images/ai-ml/dsa-advanced/approx-intro.svg)
+
+### 1.2.1 Approximation Ratios
+
+For a minimization problem, a factor c approximation produces a feasible solution costing at most c times the optimum; for maximization, state the corresponding guarantee explicitly. A 2-approximation for vertex cover selects both ends of each uncovered edge and removes incident edges. Every chosen edge is disjoint from the other chosen edges, so every cover needs at least one endpoint of each. This gives the factor 2 proof.
+
+### 1.2.2 Randomized Algorithms
+
+A randomized algorithm uses random choices during execution. For example, choosing a quicksort pivot randomly gives expected O(n log n) comparisons for a distinct-key setting; a particular run can still be quadratic. State whether a bound is expected or high-probability. Seeds make tiny experiments repeatable but are not cryptographic randomness.
+
+### 1.2.3 Monte Carlo vs Las Vegas
+
+Monte Carlo computations have an error probability or approximate accuracy guarantee under stated assumptions, often with a bounded effort. Las Vegas algorithms always return a correct result but their time is random, for example randomized quicksort with correct partitioning. Repeating a Monte Carlo test can reduce independent error probability. Neither approach removes the need for validation.
+
+### Example 1.2.1: Work through a small case
+
+Cover the three links A–B, B–C, B–D using the endpoint-selection rule.
+
+:::question-visual{src="/images/ai-ml/dsa-advanced/approx-setup.svg" alt="Given input for the example."}
+
+**Solution**
+
+Select both endpoints of the first edge; all three edges now touch B. The optimal cover could use only B, and our chosen cover has twice that size.
+
+```python
+edges = [("A","B"),("B","C"),("B","D")]
+cover = set()
+for a,b in edges:
+    if a not in cover and b not in cover:
+        cover.update((a,b))
+assert cover == {"A","B"}
+assert all(a in cover or b in cover for a,b in edges)
+assert len(cover) <= 2 * 1
+```
+
+### Example 1.2.2: Think a little further
+
+Why is this method not guaranteed to return the exact minimum?
+
+**Solution**
+
+It chooses two endpoints whenever one uncovered edge is found. One endpoint might cover all nearby edges, so some selected vertices can be unnecessary.

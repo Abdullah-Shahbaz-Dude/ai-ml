@@ -2,6 +2,71 @@
 title: "3.3 Composition vs Inheritance"
 description: "Subtopics: Composition, When to Inherit and Mixins."
 order: 3
-reference: "Ramalho, Fluent Python (2nd ed.)"
 subtopics: ["Composition", "When to Inherit", "Mixins"]
 ---
+
+## Introduction
+
+A bicycle has wheels. Is it a kind of wheel, or does it contain wheel objects? How should code express that relationship?
+
+![Visual question: Bicycle, Wheel, relationship?](/images/ai-ml/python-oop-advanced/object-oriented-python-3-3-composition-vs-inheritance.svg)
+
+### 3.3.1 Composition
+
+Composition means an object contains or works with other objects. A bicycle has wheels; it is not a subtype of a wheel. This allows components to be replaced independently. Receive the component in the constructor when you want to swap implementations or provide a test double.
+
+### 3.3.2 When to Inherit
+
+Inheritance models a substitutable relationship: for example, an electric bicycle may be modeled as a bicycle if it respects the required behavior. Sharing only a few lines of code is not enough reason to create a subclass. Favor a small, clear component when roles evolve independently.
+
+### 3.3.3 Mixins
+
+A mixin is a small class providing focused optional behavior, usually combined through multiple inheritance. Avoid a mixin that needs complicated independent state or conflicts with another class's methods. Test its MRO and cooperative calls when it participates in a chain.
+
+### Example 1: Predict the result
+
+Would replacing the wheel require changing the Bicycle class?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-3-3-composition-vs-inheritance-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. Give the bicycle a different compatible wheel object; the component is separate.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+class Wheel:
+    def __init__(self, circumference):
+        self.circumference = circumference
+
+class LabelMixin:
+    def label(self):
+        return "bicycle"
+
+class Bicycle(LabelMixin):
+    def __init__(self, wheel):
+        self.wheel = wheel
+
+    def travel(self, turns):
+        return turns * self.wheel.circumference
+
+bike = Bicycle(Wheel(2))
+assert bike.travel(5) == 10
+assert bike.label() == "bicycle"
+assert not isinstance(bike, Wheel)
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+For ten turns with a wheel circumference of 1.5 m, how far does the bicycle travel?
+
+**Solution**
+
+15 m. Verify `Bicycle(Wheel(1.5)).travel(10) == 15`.

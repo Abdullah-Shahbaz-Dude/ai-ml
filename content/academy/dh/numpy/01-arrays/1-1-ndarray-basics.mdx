@@ -2,6 +2,71 @@
 title: "1.1 ndarray Basics"
 description: "Subtopics: Creating Arrays, Shape, dtype & ndim and Array Attributes."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 4"
+reference: "NumPy documentation"
 subtopics: ["Creating Arrays", "Shape, dtype & ndim", "Array Attributes"]
 ---
+
+## Start with a question
+
+A teacher records three daily temperatures for two classrooms. A NumPy array stores the observations in a rectangular grid; what information tells Python where a value belongs?
+
+![numpy 1.1 visual explanation](/images/ai-ml/data-foundations/numpy-1-1-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 1.1.1 Creating Arrays
+
+NumPy is built around ndarray, a grid of values of one dtype. np.array converts regular nested sequences; np.zeros and np.ones allocate filled arrays; np.arange uses an exclusive stop, while np.linspace makes a chosen number of evenly spaced values including the endpoint by default. Use a list for mixed unrelated types, and arrays for numerical operations.
+
+```python
+import numpy as np
+a = np.array([[22,24,25],[21,23,26]])
+assert np.array_equal(np.arange(2,8,2), [2,4,6])
+assert np.allclose(np.linspace(0,1,3), [0,.5,1])
+assert a[1,2] == 26
+```
+
+### 1.1.2 Shape, dtype & ndim
+
+shape is the tuple of axis lengths; ndim is the number of axes. A 2 by 3 array has two dimensions, not six. dtype describes how each element is represented, such as int64 or float32. NumPy promotes types during mixed arithmetic; explicitly choose dtype when storage or numerical precision matters. Integer and floating-point limits differ.
+
+```python
+import numpy as np
+a = np.array([[1,2,3],[4,5,6]], dtype=np.int32)
+assert a.shape == (2,3) and a.ndim == 2
+assert a.dtype == np.dtype("int32")
+assert a.size == 6
+```
+
+### 1.1.3 Array Attributes
+
+size counts elements, itemsize counts bytes per element and nbytes is their product (not total Python object overhead). reshape changes dimensions without altering the number of elements; it may share or copy data depending on layout. Transpose exchanges axes, with .T reversing axes for general arrays. Check shape before passing data into mathematical operations.
+
+```python
+import numpy as np
+a = np.arange(6, dtype=np.int16).reshape(2,3)
+assert a.nbytes == a.size * a.itemsize == 12
+assert a.T.shape == (3,2)
+assert a.reshape(6).shape == (6,)
+```
+
+### Example 1.1.1: Apply what you learned
+
+Arrange six marks [40, 50, 60, 70, 80, 90] into two groups of three. Find the shape and last value.
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-1-1-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+There are 2 rows and 3 columns. The final observation has row position 1 and column position 2, so it is 90.
+
+```python
+import numpy as np
+a = np.array([40,50,60,70,80,90]).reshape(2,3)
+assert a.shape == (2,3)
+assert a[1,2] == 90
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

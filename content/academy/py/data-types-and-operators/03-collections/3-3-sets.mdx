@@ -2,6 +2,63 @@
 title: "3.3 Sets"
 description: "Subtopics: Sets and Set Operations."
 order: 3
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Sets", "Set Operations"]
 ---
+
+## Start with a question
+
+![Art: Ali, Sara; Science: Sara, Noor; Shared?](/images/ai-ml/python-data-types/3-3-sets-concept.svg)
+
+Two clubs submit names, including students in both clubs. How can we count each unique member just once?
+
+Think about the information in the picture before trying to write any code.
+
+### 3.3.1 Sets
+
+A set is an unordered collection of distinct hashable items. A literal is &#123;2,4,6&#125;; use set() for an empty set because &#123;&#125; is an empty dictionary. Duplicates collapse. There are no indices or guaranteed iteration order. add and update insert items. discard ignores absence; remove raises KeyError for a missing item.
+
+### 3.3.2 Set Operations
+
+Union a | b includes items in either set. Intersection a &amp; b includes items in both. Difference a - b includes items only in a; symmetric difference a ^ b includes items in exactly one. a &lt;= b checks whether every item of a belongs to b. Sets require hashable members: a tuple of integers works, a mutable list does not. frozenset is an immutable set of hashable items.
+
+### Example 3.3.1: Count club members
+
+Art has Ali and Sara. Science has Sara and Noor. Find unique and shared names.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-3-sets-example-1.svg" alt="Ali, Sara; Sara, Noor; Union and overlap?"}
+
+**Solution**
+
+Three unique students belong to either club, and Sara belongs to both.
+
+```python
+art = {'Ali', 'Sara'}
+science = {'Sara', 'Noor'}
+assert art | science == {'Ali', 'Sara', 'Noor'}
+assert art & science == {'Sara'}
+assert art - science == {'Ali'}
+assert art ^ science == {'Ali', 'Noor'}
+```
+
+### Example 3.3.2: Remove duplicate tickets
+
+Scans are 7,4,7,9,4. Count unique tickets and discard ticket 9.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-3-sets-example-2.svg" alt="7, 4; 7, 9; 4"}
+
+**Solution**
+
+The unique tickets are 4,7,9; after discard they are 4,7.
+
+```python
+tickets = set([7, 4, 7, 9, 4])
+assert len(tickets) == 3
+tickets.discard(9)
+tickets.discard(99)
+assert tickets == {4, 7}
+assert {4} <= tickets
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

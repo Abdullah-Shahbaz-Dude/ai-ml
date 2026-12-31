@@ -2,6 +2,67 @@
 title: "1.2 Duplicates & Transformations"
 description: "Subtopics: Removing Duplicates, Mapping & Replacing and Binning & Outliers."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 7"
 subtopics: ["Removing Duplicates", "Mapping & Replacing", "Binning & Outliers"]
 ---
+
+## Start with a question
+
+![ID / Product; A01 / pen; A01 / pen; A02 / PEN](/images/ai-ml/dh-cleaning-wrangling/1-2-duplicates-and-transformations-concept.svg)
+
+A shop exports an order list twice and uses two spellings for the same product. How could you clean records without deleting legitimate orders?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 1.2.1 Removing Duplicates
+
+Duplicates mean repeated rows or repeated values of a business key. duplicated() flags repeats; drop_duplicates() keeps the first match by default. Pass subset to identify columns defining a duplicate, and use keep='last' only after sorting by a trustworthy timestamp. Two customers buying the same product are not duplicate orders; choose the key carefully.
+
+### 1.2.2 Mapping & Replacing
+
+Series.map can convert codes to labels using a dictionary; keys not present in a mapping become missing. replace can substitute selected old values without changing other values. Before transforming data, count unfamiliar values and preserve a raw copy when needed. Use explicit assignment rather than relying on a chained mutation.
+
+### 1.2.3 Binning & Outliers
+
+Binning turns continuous values into intervals. cut uses chosen interval boundaries; qcut aims for approximately equal counts but tied values can prevent distinct quantile boundaries. Specify inclusion of endpoints. Outliers are unusually high or low values, not necessarily errors. Flag them using justified domain limits or a transparent rule such as the interquartile range (IQR); examine the source before removing or capping.
+
+### Example 1.2.1: Repeated order IDs
+
+Order A01 appears twice, then A02 once. Keep one row per order and standardize PEN to pen.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-2-duplicates-and-transformations-example-1.svg" alt="Order / Product; A01 / pen; A01 / pen; A02 / PEN"}
+
+**Solution**
+
+Use the unique order key rather than the product, then replace PEN with pen. The result is two orders.
+
+```python
+import pandas as pd
+orders = pd.DataFrame({'id': ['A01', 'A01', 'A02'], 'product': ['pen', 'pen', 'PEN']})
+assert orders.duplicated(subset=['id']).sum() == 1
+clean = orders.drop_duplicates(subset=['id']).copy()
+clean['product'] = clean['product'].replace({'PEN': 'pen'})
+assert clean['id'].tolist() == ['A01', 'A02']
+assert clean['product'].tolist() == ['pen', 'pen']
+```
+
+### Example 1.2.2: Group travel time
+
+Trips take 5, 15, 30 and 90 minutes. Group them into 0−15, 15−30 and 30−90 using right-inclusive bins.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-2-duplicates-and-transformations-example-2.svg" alt="Trip / Minutes; A / 5; B / 15; C / 30; D / 90"}
+
+**Solution**
+
+With cut's right-inclusive bins, 15 is short, 30 is medium and 90 is long. Inspect the 90-minute trip instead of assuming it is wrong.
+
+```python
+import pandas as pd
+minutes = pd.Series([5, 15, 30, 90])
+groups = pd.cut(minutes, bins=[0, 15, 30, 90], labels=['short', 'medium', 'long'], include_lowest=True)
+assert groups.tolist() == ['short', 'short', 'medium', 'long']
+assert (minutes > 60).sum() == 1
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

@@ -2,82 +2,72 @@
 title: "1.2 Decorators"
 description: "Subtopics: Function Decorators, Decorators with Arguments and functools.wraps."
 order: 2
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 9"
 subtopics: ["Function Decorators", "Decorators with Arguments", "functools.wraps"]
 ---
 
-> **Book reference:** Ramalho, *Fluent Python* (2nd ed.), Ch. 9. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A shop wants every receipt calculation to record that it ran. Can we add the record-keeping without rewriting the calculation?
+
+![Visual question: Call, Log, result?](/images/ai-ml/python-oop-advanced/advanced-python-1-2-decorators.svg)
 
 ### 1.2.1 Function Decorators
 
-A **decorator** is a function that takes another function and returns a new function with extra behavior. You keep the original idea of the function, and you attach cross-cutting work (logging, timing, access checks) around it.
+A decorator takes a function and returns a callable, often a wrapper that adds behavior before or after calling the original. Writing `@record` above `total` performs the equivalent of `total = record(total)` when the definition runs. The wrapper must return the underlying result if callers depend on it.
 
-Python’s `@` syntax is only shorthand for reassignment:
+### 1.2.2 Decorators with Arguments
 
-```python
-@trace
-def greet(name):
-    return f"Hello, {name}"
-```
+A decorator with arguments is a function that returns a decorator. It commonly has three layers: configuration, the decorator receiving the callable, and the wrapper receiving call arguments. Use this to configure a prefix, policy or tag without keeping unrelated global settings.
 
-means the same as:
+### 1.2.3 functools.wraps
 
-```python
-def greet(name):
-    return f"Hello, {name}"
+`functools.wraps` copies useful metadata from the original callable to its wrapper, including its name and docstring, and exposes `__wrapped__`. This helps introspection and debugging. `*args` and `**kwargs` pass through positional and keyword arguments; they do not automatically preserve all semantics or signatures for type checkers.
 
-greet = trace(greet)
-```
+### Example 1: Predict the result
 
-#### A minimal decorator
+If `total(4, price=3)` is called, does the wrapper replace the result with the recorded label?
 
-The inner function is the **wrapper**. It runs before and after the original call, then returns whatever the original returned.
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-1-2-decorators-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+No. The wrapper records the label, then returns the underlying number, twelve.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
 
 ```python
 from functools import wraps
 
-def trace(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        print(f"calling {fn.__name__}")
-        result = fn(*args, **kwargs)
-        print(f"{fn.__name__} -> {result}")
-        return result
-    return wrapper
+events = []
 
-@trace
-def add(a, b):
-    return a + b
-
-add(2, 3)
-```
-
-`@wraps(fn)` copies the original name and docstring onto the wrapper so tools and error messages stay honest.
-
-#### Decorators with arguments
-
-If you need `@repeat(n=3)`, write one extra outer function that receives the arguments and returns the real decorator.
-
-```python
-def repeat(n):
-    def decorator(fn):
-        @wraps(fn)
+def record(label):
+    def decorate(func):
+        @wraps(func)
         def wrapper(*args, **kwargs):
-            value = None
-            for _ in range(n):
-                value = fn(*args, **kwargs)
-            return value
+            events.append(label)
+            return func(*args, **kwargs)
         return wrapper
-    return decorator
+    return decorate
+
+@record("receipt")
+def total(pages, price=2):
+    return pages * price
+
+assert total(4, price=3) == 12
+assert events == ["receipt"]
+assert total.__name__ == "total"
 ```
 
-#### When to use them
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-Use a decorator when many functions share the same *around* logic:
+### Example 3: Apply the idea
 
-- time how long a function runs
-- cache results (`functools.lru_cache` is a built-in decorator)
-- require a login before a view runs
-- retry a network call
+Call the decorated `total` twice. How many events are recorded?
 
-Do not hide important business rules inside a decorator if a reader of the function body would miss them. Keep decorators thin and obvious.
+**Solution**
+
+Two, one for each invocation. The wrapper runs even when the arguments happen to be equal.

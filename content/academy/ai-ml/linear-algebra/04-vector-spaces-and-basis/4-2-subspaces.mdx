@@ -4,11 +4,12 @@ description: "The subspace test, examples and non-examples in the plane, and why
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.4.3.
 
 ## Introduction
 
-A **subspace** is a smaller vector space living inside a bigger one — like a plane through the origin inside 3-D space. Subspaces are everywhere in ML: PCA looks for a low-dimensional subspace that captures the data, and the set of solutions to $A\mathbf{x} = \mathbf{0}$ is a subspace.
+A straight line through the origin allows you to walk along it, reverse direction and scale your movement while staying on it. A shifted line behaves differently under scaling. Which sets satisfy all the rules of a vector space?
+
+![Visual question for 4.2 ](/images/ai-ml/math-linear-core/4-2-concept.svg)
 
 ### 4.2.1 Subspace Test
 
@@ -36,11 +37,12 @@ In $\mathbb{R}^2$:
 
 In $\mathbb{R}^3$, the subspaces are exactly: $\{\mathbf{0}\}$, lines through the origin, planes through the origin, and $\mathbb{R}^3$ itself.
 
-> 🎬 **Animation idea:** shade a region of the plane; the user drops two vectors inside it and the app draws their sum and a scaled copy — green if they stay inside, red if they escape.
 
-#### Example 1: Test a plane
+### Example 4.2.1: Test a plane
 
 Is $U = \{[x, y, z]^\top : x - 2y + z = 0\}$ a subspace of $\mathbb{R}^3$?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-2-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -50,9 +52,11 @@ Is $U = \{[x, y, z]^\top : x - 2y + z = 0\}$ a subspace of $\mathbb{R}^3$?
 
 Yes — $U$ is a plane through the origin.
 
-#### Example 2: A shifted plane
+### Example 4.2.2: A shifted plane
 
 Is $W = \{[x, y, z]^\top : x - 2y + z = 3\}$ a subspace?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/4-2-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

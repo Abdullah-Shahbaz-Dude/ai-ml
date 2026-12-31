@@ -4,13 +4,15 @@ description: "Extend logistic regression to many classes: one score per class, s
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Softmax Regression"). Written in our own words.
-
 ## Introduction
+
+A handwritten digit could be any of ten categories. We want one score for each category, converted into probabilities that sum to one.
+
+![Softmax turns scores into mutually exclusive probabilities that add to one.](/images/ai-ml/ml-supervised/5-4-softmax-regression.svg)
 
 Logistic regression answers **yes/no**. But often there are **many** classes: which of three iris species, which of ten digits, which of 50,000 words comes next in a sentence.
 
-**Softmax regression** (also called **multinomial logistic regression**) generalises logistic regression to many classes **directly** — no need for one-vs-rest tricks. The same idea is the **output layer of almost every neural-network classifier**, including the language models that choose the next word. So understanding softmax pays off far beyond this topic.
+**Softmax regression** (also called **multinomial logistic regression**) generalises logistic regression to many classes **directly** — no need for one-vs-rest tricks. Softmax is a common way to turn mutually exclusive-class logits into probabilities, including the next-token logits in language models. So understanding softmax pays off far beyond this topic.
 
 ### 5.4.1 Scores to Probabilities
 
@@ -39,11 +41,11 @@ The prediction is the class with the **highest probability** (equivalently, the 
 
 Why "soft" max? A "hard" max would give the top class 100% and the rest 0%. Softmax keeps the ranking but gives a **smooth** spread of probabilities that reflects how close the scores are.
 
-> 🎬 **Animation idea:** three bars of raw scores (one negative); an "exponentiate" step turns all bars positive and stretches the tallest, then a "normalise" step shrinks them so they fill exactly one "100%" bar, split into three coloured parts.
-
-#### Example 1: Compute softmax
+### Example 5.4.1: Compute softmax
 
 A 3-class model gives scores s = [2.0, 1.0, 0.1] for (setosa, versicolor, virginica). Compute the probabilities and the prediction.
+
+:::question-visual{src="/images/ai-ml/ml-supervised/5-4-softmax-regression-setup.svg" alt="Three logits for the softmax problem, before normalization."}
 
 **Solution**
 
@@ -53,7 +55,7 @@ Probabilities: 7.39 / 11.21 ≈ **0.66**, 2.72 / 11.21 ≈ **0.24**, 1.11 / 11.2
 
 Prediction: **setosa** (66%).
 
-#### Example 2: Shifting the scores
+### Example 5.4.2: Shifting the scores
 
 What happens to the softmax probabilities if you add 5 to every score in Example 1?
 
@@ -77,11 +79,11 @@ $$
 
 Exactly like the log loss: confident correct predictions cost almost nothing; confident wrong ones cost a lot. With two classes, cross-entropy reduces to the log loss of logistic regression.
 
-The gradient is again simple — (predicted probability − true one-hot value) × feature, averaged — and the cost is **convex**, so gradient descent or a solver like `lbfgs` finds the best weights.
+The gradient is again simple — (predicted probability − true one-hot value) × feature, averaged — and the cost is convex in the linear model weights. Suitable solvers can minimize it, though without regularization some separable datasets have no finite unique minimizer.
 
 (Cross-entropy comes from information theory: it measures how well the predicted distribution matches the true one. See Math for AI → Probability, topic 5.2.)
 
-#### Example 3: Cross-entropy for one example
+### Example 5.4.3: Cross-entropy for one example
 
 In Example 1 the true class is **versicolor**. What is this example's cross-entropy? What would it be if the true class were setosa?
 
@@ -119,6 +121,25 @@ In scikit-learn, `LogisticRegression` automatically uses softmax regression when
 > ✅ **Check yourself:** A softmax classifier gives probabilities [0.34, 0.33, 0.33]. What does that tell you?
 >
 > *Answer:* The model is **almost completely unsure** — the scores are nearly equal. It still predicts class 1, but such low-confidence predictions are good candidates for human review.
+
+
+
+### Example 5.4.4: Normalize three raw scores
+
+Convert scores [0,1,2] into a stable softmax distribution.
+
+**Solution**
+
+Approximately [0.090,0.245,0.665]; class index 2 has the highest probability.
+
+```python
+import math
+scores=[0,1,2]
+exp=[math.exp(v-max(scores)) for v in scores]
+probs=[v/sum(exp) for v in exp]
+assert abs(sum(probs)-1)<1e-12 and probs[2]>probs[1]>probs[0]
+print([round(p,3) for p in probs])
+```
 
 > **Key takeaways**
 > - Softmax regression computes **one linear score per class**, then **softmax** turns them into probabilities that sum to 1.

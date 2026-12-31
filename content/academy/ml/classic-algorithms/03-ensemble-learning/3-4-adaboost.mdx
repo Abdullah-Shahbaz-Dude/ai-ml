@@ -4,20 +4,11 @@ description: "Boosting trains models one after another, each focusing on the mis
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Boosting", "AdaBoost"). Written in our own words.
-
 ## Introduction
 
-Bagging trains many models **independently, in parallel**, and averages them. **Boosting** takes a different approach: it trains models **one after another**, and each new model tries to **fix the mistakes** of the ones before it.
+![Five initial weights of .2; then third weight .5 and other weights .125.](/images/ai-ml/ml-classic/3-4-concept.svg)
 
-Think of a student preparing for an exam with a stack of practice questions:
-
-1. They attempt every question.
-2. They mark which ones they got **wrong**.
-3. Next round, they spend **extra time on those** questions.
-4. Repeat — each round focuses more on what's still difficult.
-
-That's boosting. The two most popular methods are **AdaBoost** (this topic) and **gradient boosting** (next topic).
+Boosting does not fit learners independently. AdaBoost adjusts sample weights so the next learner pays more attention to observations earlier learners got wrong, then combines weighted votes.
 
 ### 3.4.1 Sequential Correction
 
@@ -33,8 +24,6 @@ Each individual learner is weak, but together they form a **strong** model. Boos
 
 **One drawback:** because each model depends on the previous one, training **can't be fully parallelised** like bagging. Boosting is also more sensitive to **noisy labels** and outliers: it keeps trying harder on examples that may simply be wrong.
 
-> 🎬 **Animation idea:** a scatter plot where misclassified points grow larger after each round. A new simple boundary (a single straight cut) is drawn each round, focusing on the big points; the combined boundary becomes more and more complex and accurate.
-
 ### 3.4.2 Weighted Instances
 
 **AdaBoost** (*Adaptive Boosting*) focuses on mistakes by giving each training example a **weight**:
@@ -46,24 +35,26 @@ Each individual learner is weak, but together they form a **strong** model. Boos
 $$
 \alpha = \eta\,\log\frac{1 - r}{r}
 $$
-   — accurate learners (small $r$) get a large say; a learner that's no better than chance ($r = 0.5$) gets **zero** say; a worse-than-chance learner gets a **negative** say. ($\eta$ is a learning rate, 1 by default.)
+   — this is the binary SAMME weight for 0 < r < 0.5. With K labels add log(K − 1) inside the learning-rate multiplication. At the random-guess threshold, scikit-learn stops or discards a learner; a perfect learner is handled separately.
 5. **Increase the weights of the misclassified examples** (multiply them by $e^{\alpha}$), then normalise so all weights sum to 1. Correct examples become relatively lighter.
 6. **Repeat** for the next learner.
 
 To **predict**, every learner votes, and each vote counts with its weight $\alpha$. The class with the largest total wins.
 
-AdaBoost stops when it reaches the requested number of learners, or when a learner is perfect.
+AdaBoost stops at the chosen number of learners, when a learner is perfect, or when the implementation cannot continue with a useful next learner.
 
-#### Example 1: Predictor weight
+### Example 3.4.1: Predictor weight
 
 A weak learner has weighted error rate r = 0.2 (η = 1). What's its say α? What if r = 0.5?
+
+:::question-visual{src="/images/ai-ml/ml-classic/3-4-example-setup.svg" alt="Binary errors .2 and .5 at learning rate one."}
 
 **Solution**
 
 r = 0.2: α = ln(0.8 / 0.2) = ln 4 ≈ **1.39**.
 r = 0.5: α = ln(1) = **0** — a coin-flip learner gets no say.
 
-#### Example 2: Update the weights
+### Example 3.4.2: Update the weights
 
 Five examples each start with weight 0.2. A learner misclassifies only example 3, so r = 0.2 and α ≈ 1.39. Update the weights.
 
@@ -76,7 +67,7 @@ Example 3's weight is multiplied by e^1.39 ≈ 4.0 → 0.8. The others stay at 0
 
 The next learner will care about example 3 as much as all the others combined.
 
-#### Example 3: Weighted vote
+### Example 3.4.3: Weighted vote
 
 Three learners vote on an example. Learner A (α = 1.2) says "positive", B (α = 0.5) says "negative", C (α = 0.4) says "negative". What does AdaBoost predict?
 
@@ -112,6 +103,19 @@ Tuning tips:
 > ✅ **Check yourself:** How does AdaBoost differ from bagging in what each new model sees?
 >
 > *Answer:* In bagging, each model sees an **independent random sample**. In AdaBoost, each model sees the **same examples re-weighted** to emphasise the mistakes of the previous models — so the models are built sequentially and depend on each other.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from math import log,exp,isclose
+alpha=log((1-.2)/.2)
+w=[.2,.2,.2*exp(alpha),.2,.2]
+w=[x/sum(w) for x in w]
+assert isclose(w[2],.5) and isclose(sum(w),1)
+print([round(x,3) for x in w])
+```
 
 > **Key takeaways**
 > - **Boosting** trains weak learners **sequentially**, each correcting its predecessors; it mainly reduces bias.

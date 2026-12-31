@@ -4,9 +4,11 @@ description: "How moving a classifier's decision threshold trades precision agai
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("The Precision/Recall Trade-off"). Written in our own words.
-
 ## Introduction
+
+Suppose a spam filter accepts a score from 0 to 1. Should it block only very suspicious emails, or catch more messages at the risk of blocking some legitimate mail?
+
+![Moving the threshold changes predictions even though the learned scores stay the same.](/images/ai-ml/ml-supervised/2-3-the-precision-recall-trade-off.svg)
 
 You usually **can't have both** perfect precision and perfect recall. Making a classifier catch more cases (higher recall) usually means more false alarms (lower precision), and vice versa. This is the **precision/recall trade-off**.
 
@@ -39,11 +41,11 @@ email:   ❌   ❌   ✅   ❌   ❌   ✅   ❌   ✅   ✅   ✅
 
 (Precision can occasionally dip when you raise the threshold, if a true positive drops out before a false positive does, so the precision curve is a bit bumpier than the recall curve. Recall can only go down as the threshold rises.)
 
-> 🎬 **Animation idea:** the row of scored emails with a vertical threshold line you can drag. As it moves right, flagged emails turn grey one by one, and two gauges — precision and recall — move in opposite directions.
-
-#### Example 1: Move the threshold
+### Example 2.3.1: Move the threshold
 
 Using the table above, what are precision and recall at a threshold of 3.5?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/2-3-the-precision-recall-trade-off-setup.svg" alt="Use the true labels and threshold to calculate both metrics."}
 
 **Solution**
 
@@ -72,10 +74,14 @@ model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 scores = cross_val_predict(model, X, y, cv=5, method="decision_function")   # scores, not labels
 
 precisions, recalls, thresholds = precision_recall_curve(y, scores)
-idx = np.argmax(recalls[:-1] < 0.99) - 1             # last threshold that still gives >= 99% recall
-print(thresholds[idx], precisions[idx], recalls[idx])
+eligible = np.flatnonzero(recalls[:-1] >= 0.99)   # ignore last PR point: it has no threshold
+if not len(eligible):
+    raise ValueError("No threshold reaches the recall target")
+idx = eligible[-1]                                 # highest threshold satisfying recall target
+chosen_threshold = thresholds[idx]
+print(chosen_threshold, precisions[idx], recalls[idx])
 
-y_pred_custom = scores >= thresholds[idx]            # apply the chosen threshold
+y_pred_custom = scores >= chosen_threshold         # development-set estimate only
 ```
 
 Ways to choose:
@@ -87,13 +93,13 @@ Ways to choose:
 | "Balance them" | the threshold with the highest **F1** |
 | "Minimise cost" | assign a money/time cost to FP and FN and pick the cheapest threshold |
 
-In recent versions of scikit-learn, `TunedThresholdClassifierCV` can choose the threshold for you by cross-validation, optimising a metric of your choice.
+These out-of-fold scores help choose a threshold, but performance at a threshold selected using these scores is still a development-set estimate. For a final report, use a separate untouched test set with a model and threshold fixed in advance. Scikit-learn also provides `TunedThresholdClassifierCV` for cross-validated threshold selection.
 
 > 💡 **Common mistake:** choosing the threshold on the **test set**. The threshold is a setting like any hyperparameter — choose it with validation data or cross-validation, then confirm on the test set once.
 
 > 💡 When someone says "our model has 99% precision", ask: **"At what recall?"** A high precision at a tiny recall is easy and often useless.
 
-#### Example 2: Cost-based threshold
+### Example 2.3.2: Cost-based threshold
 
 A bank's fraud model is evaluated at two thresholds on 10,000 transactions. Threshold A: 40 frauds missed (FN), 300 false alarms (FP). Threshold B: 20 frauds missed, 900 false alarms. A missed fraud costs $500; checking a false alarm costs $10. Which threshold is cheaper?
 
@@ -104,17 +110,36 @@ B: 20 × 500 + 900 × 10 = 10,000 + 9,000 = **$19,000**.
 
 **Threshold B** is cheaper overall, despite three times as many false alarms — because missed fraud is so expensive.
 
-#### Example 3: Precision target
+### Example 2.3.3: Precision target
 
 A content-moderation team says: "Only auto-remove posts when we're at least 95% sure it's a violation." Should they raise or lower the threshold from the default, and what happens to recall?
 
 **Solution**
 
-**Raise** it, so only high-scoring posts are removed — that increases precision toward 95%. Recall will **drop**: more violating posts won't be auto-removed, so they should go to human review instead.
+Raising the threshold generally reduces recall and can improve precision, but 95% precision is not guaranteed. Measure it on representative validation data. A score of 0.95 is not necessarily a calibrated probability; send uncertain cases for human review.
 
 > ✅ **Check yourself:** Why do we use `cross_val_predict(..., method="decision_function")` instead of `predict` when building the precision–recall curve?
 >
 > *Answer:* `predict` returns labels made with the **default** threshold — only one point on the curve. Scores let us try **every** threshold. Cross-validation makes sure each score comes from a model that never saw that example.
+
+
+
+### Example 2.3.4: Try two thresholds
+
+Observed labels [0,1,0,1] have scores [0.1,0.8,0.6,0.4]. Compare recall at 0.5 and 0.3.
+
+**Solution**
+
+Recall increases from 50% to 100% at the lower threshold.
+
+```python
+scores = [.1,.8,.6,.4]
+y = [0,1,0,1]
+def recall_at(t):
+    return sum(a==1 and s>=t for a,s in zip(y,scores))/sum(y)
+assert recall_at(.5)==.5 and recall_at(.3)==1
+print(recall_at(.5), recall_at(.3))
+```
 
 > **Key takeaways**
 > - A classifier compares a **score** with a **threshold**; changing the threshold trades precision for recall.

@@ -4,17 +4,11 @@ description: "How a linear SVM makes predictions with its decision function, how
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Under the Hood of Linear SVM Classifiers", "The Dual Problem", "Kernelized SVMs"). Written in our own words. The constrained-optimization maths is in Math for AI → Optimization, Chapter 04.
-
 ## Introduction
 
-You can use SVMs perfectly well without knowing their internals. But a look under the hood answers some natural questions:
+![Piecewise ramp drops to zero at signed score one.](/images/ai-ml/ml-classic/1-5-concept.svg)
 
-- What exactly is the "street", in numbers?
-- How does the soft margin decide how much to penalise a violation?
-- Why do kernels work only with some SVM solvers?
-
-We'll keep the maths as light as possible and focus on the ideas.
+The previous pictures showed a street between classes. Now we put numbers on that picture: the sign of a weighted sum chooses a class, its size gives a scaled distance, and hinge loss charges for margin violations.
 
 ### 1.5.1 Decision Function
 
@@ -45,9 +39,11 @@ $$
 
 where $t^{(i)} = +1$ for positive examples and $-1$ for negative ones. The condition just says "every point is on the correct side, at or beyond the street edge."
 
-#### Example 1: Street width
+### Example 1.5.1: Street width
 
 A linear SVM has weights **w** = (3, 4). How wide is its street? What if the weights were halved to (1.5, 2)?
+
+:::question-visual{src="/images/ai-ml/ml-classic/1-5-example-setup.svg" alt="Vectors (3,4) and (1.5,2)."}
 
 **Solution**
 
@@ -82,9 +78,7 @@ $$
 | 0.5 | inside the street, correct side | 0.5 |
 | −0.5 | wrong side | 1.5 |
 
-> 🎬 **Animation idea:** a plot of the hinge loss against t·h(x): flat at 0 to the right of 1, then a straight ramp upward to the left — like a door hinge. A dot sliding along it shows the loss for a point moving from safely outside the street to the wrong side.
-
-#### Example 2: Hinge losses
+### Example 1.5.2: Hinge losses
 
 A positive example (t = +1) has h(x) = 0.3; a negative example (t = −1) has h(x) = 0.4. Compute their hinge losses.
 
@@ -97,7 +91,7 @@ Negative: max(0, 1 − (−1)(0.4)) = max(0, 1.4) = **1.4** (on the wrong side).
 
 The optimization problem above is called the **primal** problem. Using a mathematical technique called **Lagrangian duality**, it can be rewritten as a different but equivalent problem, the **dual problem**. Solving either gives the same answer for a linear SVM. So why bother with the dual?
 
-1. **It's faster when there are fewer examples than features.**
+1. **Some dual solvers are attractive when there are fewer examples than features.**
 2. **It makes the kernel trick possible.** In the dual form, the training examples appear **only in dot products** $\mathbf{x}^{(i)\top}\mathbf{x}^{(j)}$. Replace each dot product with a kernel $K(\mathbf{x}^{(i)}, \mathbf{x}^{(j)})$ and you get a non-linear SVM, without ever computing the high-dimensional features.
 
 Predictions in the dual form are a weighted sum over the **support vectors**:
@@ -112,11 +106,11 @@ This also explains the scikit-learn classes:
 
 | Class | Solves | Kernels? | Scales to large data? |
 |---|---|---|---|
-| `LinearSVC` | primal | ❌ | ✅ |
+| `LinearSVC` | linear primal/dual solver | ❌ | ✅ |
 | `SGDClassifier(loss="hinge")` | primal, by SGD | ❌ | ✅✅ (also online) |
 | `SVC` | dual | ✅ | ❌ (slow beyond ~100k examples) |
 
-#### Example 3: Predict with the dual form
+### Example 1.5.3: Predict with the dual form
 
 An RBF SVM has two support vectors: s₁ = (0, 0) with α₁t₁ = +2, and s₂ = (2, 0) with α₂t₂ = −1, bias b = −0.5, γ = 1. Classify x = (0.5, 0).
 
@@ -145,8 +139,20 @@ print(h, svc.decision_function(x_new))                     # same value
 >
 > *Answer:* The street edges are where h(x) = ±1. With smaller weights, h changes more slowly as you move away from the boundary, so you have to travel further to reach ±1 — the edges are further apart. The width is exactly 2/‖w‖.
 
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from math import hypot
+widths=[2/hypot(*w) for w in [(3,4),(1.5,2)]]
+losses=[max(0,1-t*h) for t,h in [(1,.3),(-1,.4)]]
+assert widths==[.4,.8] and losses==[.7,1.4]
+print(widths,losses)
+```
+
 > **Key takeaways**
 > - Decision function h(x) = wᵀx + b; boundary at 0, street edges at ±1, width 2/‖w‖.
 > - Training minimises ½‖w‖² + C × (sum of **hinge losses**) — wide street vs few violations.
 > - The **dual** form uses only dot products between examples, which enables **kernels**; predictions are weighted similarities to the support vectors.
-> - `LinearSVC`/`SGDClassifier` solve the primal (fast, no kernels); `SVC` solves the dual (kernels, slower).
+> - LinearSVC supports linear primal and dual solvers; SGDClassifier can optimize a linear hinge-loss objective. SVC uses the kernelized dual formulation.

@@ -4,9 +4,11 @@ description: "Per-parameter learning rates, the AdaGrad algorithm, and RMSProp's
 order: 1
 ---
 
-> **Book reference:** Beyond MML Part I — adaptive optimizers are the standard tools for training deep networks.
-
 ## Introduction
+
+Suppose two model parameters experience quite different slopes. One is pushed strongly in almost every batch, the other only occasionally. Should their steps use exactly the same scale?
+
+![Identical gradients; compare adapted steps](/images/ai-ml/math-stat-opt/optimization-3-1-adagrad-and-rmsprop.svg)
 
 One learning rate for millions of parameters is a compromise: some parameters see large, frequent gradients, others small or rare ones. **Adaptive optimizers** give **each parameter its own effective step size**, based on the history of its gradients. AdaGrad introduced the idea; RMSProp made it work for long deep-learning runs; Adam (next topic) combined it with momentum.
 
@@ -38,9 +40,11 @@ $$
 - Great for **sparse features** (e.g. rare words in NLP, rare categories in ads): rarely-updated parameters keep a large step size.
 - Problem: $s_i$ only ever **grows**, so the effective learning rate shrinks toward zero and long training runs stall.
 
-#### Example 1: AdaGrad steps
+### Example 1: AdaGrad steps
 
 A parameter receives gradients $g = 2, 2, 2$ with $\eta = 1$, $s_0 = 0$ (ignore $\epsilon$). Compute the three step sizes.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-3-1-adagrad-and-rmsprop-example-1.svg" alt="AdaGrad: η = 1; accumulator starts at 0"}
 
 **Solution**
 
@@ -61,11 +65,11 @@ $$
 
 with $\rho \approx 0.9$–$0.99$. Now $\sqrt{s_i}$ tracks the **recent** root-mean-square gradient (hence the name), and the effective step stays roughly constant instead of decaying to zero. RMSProp works well for non-stationary problems such as RNNs and reinforcement learning.
 
-> 🎬 **Animation idea:** an elongated-valley contour plot with three racers: SGD (zig-zags), AdaGrad (straight but slowing to a halt), RMSProp (straight and keeps going). Bars beside each show the per-parameter effective learning rates.
-
-#### Example 2: RMSProp on the same gradients
+### Example 2: RMSProp on the same gradients
 
 Repeat Example 1 with RMSProp, $\rho = 0.9$, $\eta = 0.1$, $s_0 = 0$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-3-1-adagrad-and-rmsprop-example-2.svg" alt="RMSProp: η=.1, ρ=.9, s₀=0"}
 
 **Solution**
 
@@ -91,5 +95,5 @@ print(np.round(p, 3))                           # both coordinates near 0
 
 > **Key takeaways**
 > - Adaptive methods scale each parameter's step by its recent gradient magnitude.
-> - AdaGrad sums squared gradients — good for sparse features, but its steps decay to zero.
-> - RMSProp uses an exponential moving average, keeping steps from vanishing.
+> - AdaGrad sums squared gradients — good for sparse features, but its effective step scale may become very small when squared gradients keep accumulating.
+> - RMSProp uses an exponential moving average to avoid accumulating the entire squared-gradient history indefinitely. It does not guarantee a nonvanishing step.

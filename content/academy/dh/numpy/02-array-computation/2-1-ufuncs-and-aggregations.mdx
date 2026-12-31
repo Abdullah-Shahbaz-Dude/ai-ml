@@ -2,6 +2,75 @@
 title: "2.1 ufuncs & Aggregations"
 description: "Subtopics: Universal Functions, Aggregations & Axes and Conditional Logic with where."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 4"
+reference: "NumPy documentation"
 subtopics: ["Universal Functions", "Aggregations & Axes", "Conditional Logic with where"]
 ---
+
+## Start with a question
+
+A school logs test marks for two students across three subjects. Sometimes we want a total per student; other times a total per subject. Which axis disappears?
+
+![numpy 2.1 visual explanation](/images/ai-ml/data-foundations/numpy-2-1-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 2.1.1 Universal Functions
+
+A ufunc is a numerical function that operates elementwise with broadcasting. Unary ufuncs take one input, such as sqrt or exp; binary ones take two, such as add or maximum. Some accept out to reuse an output array of compatible shape and dtype. Domain errors can produce NaN or infinities; check inputs and warnings.
+
+```python
+import numpy as np
+assert np.allclose(np.sqrt([1,4,9]),[1,2,3])
+assert np.array_equal(np.maximum([1,8],[3,2]),[3,8])
+out = np.empty(3)
+np.add([1,2,3],2,out=out)
+assert np.array_equal(out,[3,4,5])
+```
+
+### 2.1.2 Aggregations & Axes
+
+An aggregation combines values, such as sum or mean. With axis=None it reduces all dimensions. axis=0 collapses the first axis (rows in a 2D table) and leaves column summaries. axis=1 collapses columns and leaves row summaries. keepdims=True retains size-1 axes, making later broadcasting straightforward. np.nanmean ignores NaN entries, but all-missing slices still have undefined means.
+
+```python
+import numpy as np
+a = np.array([[2,4,6],[3,5,7]])
+assert a.sum() == 27
+assert np.array_equal(a.sum(axis=0),[5,9,13])
+assert np.array_equal(a.sum(axis=1),[12,15])
+assert a.mean(axis=1,keepdims=True).shape == (2,1)
+```
+
+### 2.1.3 Conditional Logic with where
+
+np.where(condition, x, y) chooses x or y elementwise according to a boolean condition; all three inputs must broadcast. A one-argument where returns indices, not chosen values. It does not short-circuit arithmetic branches, because x and y are evaluated before the call; use appropriate masks or a ufunc's where argument for unsafe computations such as division by zero.
+
+```python
+import numpy as np
+marks=np.array([44,50,65])
+assert np.array_equal(np.where(marks>=50,"Pass","Retry"),["Retry","Pass","Pass"])
+den=np.array([2,0,4])
+out=np.zeros(3)
+np.divide(8,den,out=out,where=den!=0)
+assert np.array_equal(out,[4,0,2])
+```
+
+### Example 2.1.1: Apply what you learned
+
+For array [[5, 1], [3, 7]], find the total of each row and classify each individual value as high if it is at least 5.
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-2-1-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Sum columns within each row: [6,10]. Comparing each cell to 5 gives [[True,False],[False,True]]. Use where for readable categories.
+
+```python
+import numpy as np
+a=np.array([[5,1],[3,7]])
+assert np.array_equal(a.sum(axis=1),[6,10])
+assert np.array_equal(np.where(a>=5,"High","Low"),[["High","Low"],["Low","High"]])
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

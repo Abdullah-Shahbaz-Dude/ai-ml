@@ -2,6 +2,69 @@
 title: "1.4 Comprehensions"
 description: "Subtopics: List Comprehensions, Dict & Set Comprehensions and Generator Expressions."
 order: 4
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 2"
+reference: "Python 3 documentation"
 subtopics: ["List Comprehensions", "Dict & Set Comprehensions", "Generator Expressions"]
 ---
+
+## Start with a question
+
+You have a box of prices and want a new list containing only the discounted prices for expensive items. Can you express the loop and selection together?
+
+![1.4 visual explanation](/images/ai-ml/python-control-flow/1-4-concept.svg)
+
+### 1.4.1 List Comprehensions
+
+A list comprehension builds a new list by visiting items, optionally selecting them, and evaluating an expression for each selected item. Read [expression for item in source if condition] as: visit the source, retain matching items, then calculate their new values. The result is materialized immediately. Prefer a regular loop when logic or side effects make the expression hard to read.
+
+```python
+prices = [20, 40, 60]
+discounted = [p * 9 // 10 for p in prices if p >= 40]
+assert discounted == [36, 54]
+print(discounted)
+```
+
+### 1.4.2 Dict & Set Comprehensions
+
+A dictionary comprehension builds key-value pairs with {key: value for item in source}. Duplicate keys keep the last assigned value. A set comprehension builds a collection of unique hashable items; do not rely on its iteration order. The similar braces have different meanings depending on whether a colon appears.
+
+```python
+words = ["tea", "milk", "tea"]
+lengths = {w: len(w) for w in words}
+unique_lengths = {len(w) for w in words}
+assert lengths == {"tea": 3, "milk": 4}
+assert unique_lengths == {3, 4}
+print(lengths)
+```
+
+### 1.4.3 Generator Expressions
+
+A generator expression produces values lazily, as they are requested. Parentheses distinguish it from a list comprehension. It has a current position and is consumed by iteration, so a second pass may produce no results. Use it with sum, any or all for memory-efficient streaming. Lazy generation avoids storing all results, but it does not necessarily make calculations faster.
+
+```python
+squares = (n * n for n in range(4))
+assert next(squares) == 0
+assert list(squares) == [1, 4, 9]
+assert list(squares) == []
+assert sum(n * n for n in range(4)) == 14
+```
+
+### Example 1.4.1: Apply what you learned
+
+A reading list has pages [8, 13, 20, 5]. Build a list of double the page counts for books with at least 10 pages.
+
+:::question-visual{src="/images/ai-ml/python-control-flow/1-4-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Test each value; only 13 and 20 pass. Double them to get [26, 40].
+
+```python
+pages = [8, 13, 20, 5]
+result = [2 * p for p in pages if p >= 10]
+assert result == [26, 40]
+print(result)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

@@ -4,13 +4,15 @@ description: "Why logistic regression is trained with the log loss, how the loss
 order: 2
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Training and Cost Function"). Written in our own words.
-
 ## Introduction
+
+If a model predicts a 99% chance that a normal email is spam, that confidently wrong prediction should count as a bigger mistake than a prediction that is uncertain. How can we measure the difference?
+
+![Log loss penalizes assigning low probability to the true class.](/images/ai-ml/ml-supervised/5-2-training-and-cost-function.svg)
 
 Training a logistic regression model means finding weights θ that give **high probabilities to positive examples** and **low probabilities to negative examples**. To do that, we need a cost function that measures how good or bad the probabilities are.
 
-We can't reuse MSE — for logistic regression it creates a bumpy cost surface that's hard to optimise, and it doesn't punish confident mistakes strongly enough. Instead we use the **log loss** (also called **binary cross-entropy**). It's the cost function behind logistic regression and the output layer of countless neural networks.
+We could define squared error on probabilities, but for logistic regression that objective need not be convex and does not match the usual negative log-likelihood. The standard log loss strongly penalizes confident incorrect predictions. Instead we use the **log loss** (also called **binary cross-entropy**). It's the cost function behind logistic regression and the output layer of countless neural networks.
 
 ### 5.2.1 Log Loss
 
@@ -44,11 +46,13 @@ $$
 
 (When $y = 1$, the second term vanishes; when $y = 0$, the first one does — so this matches the two-case formula.)
 
-Why this cost? It follows from **maximum likelihood**: it's exactly the negative log of the probability the model assigns to all the observed labels, assuming the examples are independent. Minimising it = making the observed data as likely as possible. (See Math for AI → Statistics, topic 2.1.)
+Why this cost? It follows from **maximum likelihood**: it is the average of the negative log probabilities assigned to the observed labels. Under independent labels this is the negative log likelihood divided by the sample count. Minimising it = making the observed data as likely as possible. (See Math for AI → Statistics, topic 2.1.)
 
-#### Example 1: Compute the log loss
+### Example 5.2.1: Compute the log loss
 
 Three examples: (y = 1, p̂ = 0.8), (y = 0, p̂ = 0.3), (y = 1, p̂ = 0.4). Compute the average log loss (natural log).
+
+:::question-visual{src="/images/ai-ml/ml-supervised/5-2-training-and-cost-function-setup.svg" alt="Three given probabilities and observed labels."}
 
 **Solution**
 
@@ -62,7 +66,7 @@ Average = (0.223 + 0.357 + 0.916) / 3 ≈ **0.499**. The third example contribut
 
 Unlike linear regression, there's **no closed-form formula** (no Normal Equation) for the best θ. But the log loss has two great properties:
 
-1. It's **convex** — a single bowl with no false valleys — so gradient descent is guaranteed to approach the global minimum (with a suitable learning rate and enough steps).
+1. It's **convex** — there are no bad local minima. A finite optimum may not exist for unregularized perfectly separable data, and convergence depends on the solver and step size.
 2. Its gradient is **surprisingly simple**:
 
 $$
@@ -82,9 +86,7 @@ So you can train logistic regression with batch, stochastic or mini-batch gradie
 
 (This "inverse" convention is easy to mix up — SVMs use the same C.)
 
-> 🎬 **Animation idea:** a single positive example and a probability slider; as the predicted probability slides from 0.99 down to 0.01, a bar showing the log loss grows slowly at first, then shoots upward — confident mistakes are expensive.
-
-#### Example 2: One gradient step
+### Example 5.2.2: One gradient step
 
 A logistic model with one weight θ (no bias) has θ = 0. Two examples: (x = 2, y = 1) and (x = −1, y = 0). Compute the gradient and do one step with learning rate η = 0.5.
 
@@ -99,7 +101,7 @@ Gradient = (−1.0 − 0.5) / 2 = −0.75. Step: θ = 0 − 0.5 × (−0.75) = *
 
 The weight became positive, so larger x now means higher probability of class 1 — matching the data.
 
-#### Example 3: Choosing C
+### Example 5.2.3: Choosing C
 
 A logistic model has training accuracy 99.8% and validation accuracy 84%. Should you increase or decrease C?
 
@@ -116,7 +118,7 @@ from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-print(log_loss([1, 0, 1], [0.8, 0.3, 0.4]))          # 0.499, as computed above
+print(log_loss([1, 0, 1], [0.8, 0.3, 0.4]))          # approximately 0.499
 
 X, y = load_breast_cancer(return_X_y=True)
 for C in (0.01, 0.1, 1, 10, 100):
@@ -129,6 +131,24 @@ for C in (0.01, 0.1, 1, 10, 100):
 > ✅ **Check yourself:** Why is the log loss for a prediction of exactly p̂ = 0 on a positive example a problem?
 >
 > *Answer:* −log(0) is **infinite**. Real implementations clip probabilities slightly away from 0 and 1 to avoid this, and a well-behaved model rarely claims absolute certainty.
+
+
+
+### Example 5.2.4: Read binary cross-entropy
+
+The real label is 0, and the model gives class 1 probability 0.2. Calculate log loss.
+
+**Solution**
+
+Loss ≈ 0.223, based on probability of the true class 0.8.
+
+```python
+import math
+p=0.2
+loss=-math.log(1-p)
+assert abs(loss-0.2231435513142097)<1e-12
+print(round(loss,3))
+```
 
 > **Key takeaways**
 > - Logistic regression minimises the **log loss**: minus the log of the probability given to the true class.

@@ -4,13 +4,15 @@ description: "True and false positive rates, the ROC curve that shows every thre
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("The ROC Curve"). Written in our own words.
-
 ## Introduction
+
+A model gives every email a spam score. Slide the decision threshold from very strict to very loose and watch how many real spam messages and normal emails get blocked.
+
+![The ROC curve tracks two rates as the classification threshold changes.](/images/ai-ml/ml-supervised/2-4-roc-curve-and-auc.svg)
 
 The precision/recall trade-off depends on the threshold. To compare **models** (rather than thresholds), it helps to have a picture that shows **all thresholds at once**, and a single number that summarises it. The most widely used are the **ROC curve** and the **area under it (AUC)**.
 
-ROC stands for *receiver operating characteristic* — a name from radar engineers in World War II, who had to decide how sensitive to make radar receivers: too sensitive and every flock of birds triggered an alarm; not sensitive enough and enemy planes slipped through. Same trade-off, same tool.
+ROC stands for *receiver operating characteristic*. Imagine a kitchen timer whose sensor sometimes mistakes steam for smoke. As the alarm threshold changes, it catches different numbers of genuine signals and triggers different numbers of false alarms. ROC plots those two rates for each threshold.
 
 ### 2.4.1 True/False Positive Rates
 
@@ -37,9 +39,11 @@ Spam filter (TP 120, FN 30, FP 20, TN 830):
 
 Note the difference from precision: precision looks at **predicted** positives, FPR looks at **actual** negatives.
 
-#### Example 1: Compute TPR and FPR
+### Example 2.4.1: Compute TPR and FPR
 
 A medical test on 1,000 people (100 sick): it flags 90 of the sick people and 45 of the healthy people. Compute TPR and FPR.
+
+:::question-visual{src="/images/ai-ml/ml-supervised/2-4-roc-curve-and-auc-setup.svg" alt="Known sick and healthy counts and the flagged observations."}
 
 **Solution**
 
@@ -72,8 +76,6 @@ How to read it:
 - The **closer the curve bulges toward the top-left**, the better the model.
 - Each point is a possible operating threshold; you choose one based on how many false alarms you can tolerate.
 
-> 🎬 **Animation idea:** a threshold slider and the ROC plot side by side; as the threshold drops, a dot climbs along the curve from bottom-left to top-right, with the current confusion matrix updating underneath.
-
 ### 2.4.3 AUC
 
 The **area under the ROC curve (ROC AUC)** squeezes the whole curve into one number between 0 and 1:
@@ -81,12 +83,12 @@ The **area under the ROC curve (ROC AUC)** squeezes the whole curve into one num
 | AUC | Meaning |
 |---|---|
 | 1.0 | perfect ranking |
-| 0.9+ | excellent |
-| 0.7–0.9 | useful |
+| 0.9+ | strong ranking on the evaluated data; usefulness depends on the task |
+| 0.7–0.9 | better-than-random ranking, not necessarily good enough in practice |
 | 0.5 | no better than random |
-| < 0.5 | worse than random (predictions are reversed!) |
+| < 0.5 | worse than random (ranking is poor in the evaluated direction; investigate labels and scores) |
 
-A lovely interpretation: **AUC is the probability that the model gives a randomly chosen positive a higher score than a randomly chosen negative.** So AUC measures how well the model **ranks** cases, independent of any threshold.
+A useful interpretation: **AUC is the chance a randomly chosen positive gets a higher score than a randomly chosen negative, counting tied scores as half a win.** So AUC measures how well the model **ranks** cases, independent of any threshold.
 
 ```python
 from sklearn.datasets import load_breast_cancer
@@ -110,7 +112,7 @@ fpr, tpr, thresholds = roc_curve(y, s_log)                 # points to plot the 
 
 (Random forests have no `decision_function`, so we use the **probability of the positive class** as the score — any number that ranks examples works.)
 
-#### Example 2: AUC as a ranking probability
+### Example 2.4.2: AUC as a ranking probability
 
 A model scores 3 positive examples (0.9, 0.7, 0.4) and 2 negatives (0.6, 0.2). Compute the AUC by checking all positive–negative pairs.
 
@@ -132,7 +134,7 @@ When should you use the ROC curve, and when the **precision–recall (PR) curve*
 
 Why? With very few positives, there are **huge** numbers of negatives. Even many false positives are a tiny **fraction** of all negatives, so FPR stays small and the ROC curve looks great. Precision, however, directly shows how many alarms are false.
 
-#### Example 3: The rare-class trap
+### Example 2.4.3: The rare-class trap
 
 A fraud dataset has 100 frauds and 100,000 legitimate transactions. At some threshold the model catches 80 frauds and makes 1,000 false alarms. Compute TPR, FPR and precision. Does the model look good?
 
@@ -149,8 +151,26 @@ The PR view reveals what ROC hides: investigators would waste 93% of their time 
 >
 > *Answer:* Not quite — it ranks **backwards** more often than not. Flipping its predictions would give an AUC of 0.70. But it usually signals a bug, such as swapped labels or using the wrong probability column.
 
+
+
+### Example 2.4.4: Calculate AUC by comparing scores
+
+Positive scores are 0.9 and 0.3; negative scores are 0.6 and 0.3. Count ties as half a win.
+
+**Solution**
+
+There are 2.5 wins out of 4 comparisons; AUC = 0.625.
+
+```python
+pos, neg = [.9,.3], [.6,.3]
+wins = sum((p>n)+.5*(p==n) for p in pos for n in neg)
+auc = wins/(len(pos)*len(neg))
+assert auc == .625
+print(auc)
+```
+
 > **Key takeaways**
 > - **TPR** = recall; **FPR** = FP / (FP + TN), the share of negatives wrongly flagged.
 > - The **ROC curve** plots TPR vs FPR for all thresholds; the diagonal is random guessing, the top-left corner is perfect.
-> - **AUC** summarises ranking quality: the chance a random positive scores above a random negative.
+> - **AUC** summarises ranking quality: the probability of a higher positive score, with ties counted as half.
 > - For **rare positives**, prefer the **precision–recall curve** — ROC can look deceptively good.

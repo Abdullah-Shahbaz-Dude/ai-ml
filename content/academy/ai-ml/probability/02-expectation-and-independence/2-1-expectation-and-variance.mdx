@@ -4,11 +4,11 @@ description: "Expected value, variance and standard deviation, and the linearity
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.4.1 and §6.4.4.
-
 ## Introduction
 
-A full distribution can be complicated. Two numbers summarise it surprisingly well: the **expected value** (where it is centred) and the **variance** (how spread out it is). Loss functions are expectations, risk is an expectation, and the bias–variance trade-off is literally about these two quantities.
+A die never shows 3.5, yet the average of many fair rolls tends toward 3.5. Expectation is this probability-weighted average; variance measures spread around it.
+
+![Fair die probabilities](/images/ai-ml/math-probability/2-1-concept.svg)
 
 ### 2.1.1 Expected Value
 
@@ -26,9 +26,11 @@ $$
 
 The expected value need not be a value $X$ can actually take (a die never shows 3.5).
 
-#### Example 1: Expected value of a die
+### Example 1: Expected value of a die
 
 Find $\mathbb{E}[X]$ and $\mathbb{E}[X^2]$ for a fair six-sided die.
+
+:::question-visual{src="/images/ai-ml/math-probability/2-1-example-1.svg" alt="Fair die probabilities"}
 
 **Solution**
 
@@ -53,9 +55,11 @@ Rules:
 - $\mathbb{V}[aX + b] = a^2\,\mathbb{V}[X]$ — shifting doesn't change spread; scaling multiplies it by $a^2$.
 - $\mathbb{V}[X] \ge 0$, and $= 0$ only if $X$ is constant.
 
-#### Example 2: Variance of a die
+### Example 2: Variance of a die
 
 Using Example 1, find $\mathbb{V}[X]$ and $\sigma$.
+
+:::question-visual{src="/images/ai-ml/math-probability/2-1-example-2.svg" alt="Fair die probabilities"}
 
 **Solution**
 
@@ -81,11 +85,11 @@ This is extremely useful: the expectation of a sum is the sum of expectations. I
 - The **risk** of a model is an expected loss, $\mathbb{E}_{(\mathbf{x}, y)}[\ell(f(\mathbf{x}), y)]$; training minimises its sample average.
 - The average of $N$ independent samples has the same mean but variance $\sigma^2/N$ — why bigger batches give less noisy gradients, and why averaging models (ensembles) reduces variance.
 
-> 🎬 **Animation idea:** a histogram as a see-saw: the mean is the balance point, and dragging bars outward (more spread) visibly increases the variance meter while the balance point stays put.
-
-#### Example 3: Expected sum of dice
+### Example 3: Expected sum of dice
 
 Find the expected value and variance of the sum of two independent fair dice.
+
+:::question-visual{src="/images/ai-ml/math-probability/2-1-example-3.svg" alt="Two fair dice, possible outcomes"}
 
 **Solution**
 

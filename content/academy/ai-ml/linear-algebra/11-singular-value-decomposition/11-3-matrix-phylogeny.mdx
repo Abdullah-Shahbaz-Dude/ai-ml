@@ -4,9 +4,11 @@ description: "How the families of matrices relate to each other, and which decom
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.7.
-
 ## Introduction
+
+![Some matrices have several useful properties at once. Which of those properties tell us which factorization to use?](/images/ai-ml/math-linear-algebra-geometry/11-3-matrix-phylogeny-concept.svg)
+
+Some matrices have several useful properties at once. Which of those properties tell us which factorization to use?
 
 We have met many kinds of matrices — square, invertible, symmetric, positive definite, orthogonal, diagonal — and many decompositions. This closing topic arranges them into a family tree ("phylogeny") so you can see which properties imply which, and gives a practical guide for choosing a decomposition.
 
@@ -41,11 +43,11 @@ Notes:
 - Invertible does not imply diagonalizable (the shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is invertible but defective), and diagonalizable does not imply invertible (a zero eigenvalue is allowed).
 - Every non-square matrix still has an SVD.
 
-> 🎬 **Animation idea:** an interactive tree of matrix families. Type in a matrix and the nodes it belongs to light up, with the decompositions available to it listed next to each lit node.
-
-#### Example 1: Place a matrix in the tree
+### Example 11.3.1: Place a matrix in the tree
 
 Classify $A = \begin{bmatrix}2 & 1\\1 & 2\end{bmatrix}$ and list the decompositions it admits.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/11-3-matrix-phylogeny-example-1.svg" alt="Given input for Place a matrix in the tree"}
 
 **Solution**
 
@@ -68,18 +70,22 @@ Rules of thumb:
 
 - Never compute $A^{-1}$ explicitly just to solve a system.
 - Prefer decompositions with **orthogonal** factors (QR, SVD) when numerical stability matters.
-- Use the **symmetric** versions (`eigh`, Cholesky) whenever you know the matrix is symmetric — they are faster and give real, sorted results.
+- Use symmetry-aware algorithms when their assumptions hold: eigh for real symmetric matrices, Cholesky only for symmetric positive definite matrices.
 
-#### Example 2: Pick a decomposition
+### Example 11.3.2: Pick a decomposition
 
 You fit a Gaussian process and must repeatedly solve $K\boldsymbol{\alpha} = \mathbf{y}$ and compute $\log\det K$, where $K$ is a kernel matrix. Which decomposition should you use?
 
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/11-3-matrix-phylogeny-example-2.svg" alt="Given input for Pick a decomposition"}
+
 **Solution**
 
-$K$ is symmetric positive definite, so **Cholesky**: factor once, $K = LL^\top$; each solve is two triangular solves, and $\log\det K = 2\sum_i\log l_{ii}$ comes for free.
+If $K$ is symmetric positive definite (often after adding noise or jitter), use **Cholesky**: factor once, $K = LL^\top$; each solve is two triangular solves, and $\log\det K = 2\sum_i\log l_{ii}$ comes for free.
 
 ```python
 import numpy as np
+
+rng = np.random.default_rng(0)
 from scipy.linalg import cho_factor, cho_solve, lu_factor, lu_solve
 
 K = np.array([[4., 2.], [2., 3.]])
@@ -90,7 +96,7 @@ print(cho_solve(c, y))                             # SPD solve via Cholesky
 A = np.array([[0., 2.], [1., 1.]])
 print(lu_solve(lu_factor(A), y))                   # general solve via LU
 
-X = np.random.randn(100, 3); t = np.random.randn(100)
+X = rng.standard_normal((100, 3)); t = rng.standard_normal((100))
 Q, R = np.linalg.qr(X)
 print(np.linalg.solve(R, Q.T @ t))                 # least squares via QR
 ```
@@ -98,4 +104,4 @@ print(np.linalg.solve(R, Q.T @ t))                 # least squares via QR
 > **Key takeaways**
 > - Matrix families nest: square ⊃ symmetric ⊃ positive semi-definite ⊃ positive definite.
 > - Invertible, diagonalizable and symmetric are different properties — none implies the others in general.
-> - LU for general systems, Cholesky for SPD, QR for least squares, SVD for rank and compression, eigen for powers and PCA.
+> - pivoted LU for general nonsingular square systems, Cholesky for SPD, QR for least squares, SVD for rank and compression, eigen for powers and PCA.

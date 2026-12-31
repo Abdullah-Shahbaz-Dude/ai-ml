@@ -1,0 +1,85 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "In the printing-shop example, what is the input feature and what is the target?",
+      "parts": []
+    },
+    {
+      "number": 2,
+      "statement": "The price rule is 2 × pages + 3. Predict the price for 10 pages. If the actual price is Rs. 22, what is the absolute prediction error?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/images/ai-ml/ml-foundations/practice-price.svg",
+        "alt": "A print order of 10 pages, rule 2 × pages + 3, and actual price Rs. 22."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "A model has learned prices from orders of 2–6 pages. Why should you not automatically trust it to predict the price of 1,000 pages?",
+      "parts": []
+    },
+    {
+      "number": 4,
+      "statement": "Your labelled images each have a target name. You want to predict the name from a new image. What type of learning and task is this?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/images/ai-ml/ml-foundations/practice-labels.svg",
+        "alt": "A labelled image task"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "You group unlabelled rainfall patterns without target classes. What kind of learning is this?",
+      "parts": []
+    },
+    {
+      "number": 6,
+      "statement": "A language model predicts the next token from preceding tokens. Why can this be self-supervised?",
+      "parts": []
+    },
+    {
+      "number": 7,
+      "statement": "A simulated agent chooses actions and receives a reward after reaching a goal. What distinguishes this from supervised classification?",
+      "parts": []
+    },
+    {
+      "number": 8,
+      "statement": "A model is trained weekly. Visitors query it continuously. Is the model necessarily learning online?",
+      "parts": []
+    },
+    {
+      "number": 9,
+      "statement": "Starting from an estimate of 10 with update weight 0.5, update using observations 14 and 18. What are both estimates?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/images/ai-ml/ml-foundations/practice-update.svg",
+        "alt": "Apply two sequential updates"
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Why could a high learning rate make an incremental learner sensitive to a noisy measurement?",
+      "parts": []
+    },
+    {
+      "number": 11,
+      "statement": "For stored load values 2, 4, 6 N, which is nearest to a new load of 5.6 N?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/images/ai-ml/ml-foundations/practice-neighbour.svg",
+        "alt": "Compare distances on the number line"
+      }
+    },
+    {
+      "number": 12,
+      "statement": "Predict the spring length at 5.6 N using the fitted rule y = 2x + 3.",
+      "parts": []
+    },
+    {
+      "number": 13,
+      "statement": "Which method should be preferred for a nonlinear relationship: nearest-neighbour or a line? Can you decide without evaluation?",
+      "parts": []
+    }
+  ]
+}

@@ -4,9 +4,11 @@ description: "The normal equation, the general projection matrix, and linear reg
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.8.2 and §3.8.4; Ch. 9 (maximum likelihood as orthogonal projection).
-
 ## Introduction
+
+![A point floats above a plane. What is its closest point within the plane?](/images/ai-ml/math-linear-algebra-geometry/8-2-projection-onto-a-subspace-concept.svg)
+
+A point floats above a plane. What is its closest point within the plane?
 
 Projecting onto a line generalises to projecting onto any subspace — a plane, or an $m$-dimensional subspace of $\mathbb{R}^n$. The recipe is the same: the error must be orthogonal to the subspace. The result is one formula that powers least-squares fitting, linear regression and PCA reconstruction.
 
@@ -46,11 +48,11 @@ $$
 
 This is why we like ONBs — and why PCA reconstruction is just $\tilde{\mathbf{x}} = BB^\top\mathbf{x}$.
 
-> 🎬 **Animation idea:** a tilted plane in 3-D and a draggable point above it; a perpendicular drop line meets the plane at the projection, with the coordinates $\lambda_1, \lambda_2$ shown along the plane's two basis arrows.
-
-#### Example 1: Project onto a plane
+### Example 8.2.1: Project onto a plane
 
 Project $\mathbf{x} = [6, 0, 0]^\top$ onto $U = \operatorname{span}\left[[1, 1, 1]^\top, [0, 1, 2]^\top\right]$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-2-projection-onto-a-subspace-example-1.svg" alt="Given input for Project onto a plane"}
 
 **Solution**
 
@@ -80,9 +82,11 @@ $$
 - $H = X(X^\top X)^{-1}X^\top$ is called the **hat matrix** in statistics ("it puts the hat on $\mathbf{y}$").
 - The residuals $\mathbf{y} - \hat{\mathbf{y}}$ are orthogonal to every feature column — that is the defining property of the least-squares fit.
 
-#### Example 2: Regression in projection language
+### Example 8.2.2: Regression in projection language
 
 In Example 1, think of the columns of $B$ as features (a column of ones for the intercept, and inputs $t = 0, 1, 2$) and $\mathbf{x} = [6, 0, 0]^\top$ as targets. What line is fitted?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/8-2-projection-onto-a-subspace-example-2.svg" alt="Given input for Regression in projection language"}
 
 **Solution**
 

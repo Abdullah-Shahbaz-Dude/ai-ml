@@ -2,119 +2,69 @@
 title: "2.1 Encapsulation"
 description: "Subtopics: Encapsulation and Private Attributes & Name Mangling."
 order: 1
-reference: "Lutz, Learning Python (5th ed.)"
 subtopics: ["Encapsulation", "Private Attributes & Name Mangling"]
 ---
 
-> **Book reference:** Lutz, *Learning Python* (5th ed.). Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A ticket wallet contains three rides. Should any part of the program be allowed to change that number to minus five?
+
+![Visual question: 3 rides, use one, remaining?](/images/ai-ml/python-oop-advanced/object-oriented-python-2-1-encapsulation.svg)
 
 ### 2.1.1 Encapsulation
 
-#### Encapsulation (Python OOP)
+Encapsulation groups data and the safe operations that work on it. Rather than directly changing a wallet's balance, use a method that checks the requested change first. The invariant (a rule that should remain true) is that rides never become negative. This protects against accidental misuse, not hostile code.
 
-**Encapsulation** means keeping **data** and the **methods that use that data** together inside a class, and controlling how the data can be changed.
+### 2.1.2 Private Attributes & Name Mangling
 
-Beginner way to think:
+A leading underscore signals a nonpublic implementation detail by convention. A double leading underscore triggers name mangling in a class, largely to avoid accidental collisions in subclasses. Python does not provide strict private fields like an access-control boundary; a determined caller can still reach the mangled name. Expose safe public methods and avoid promising absolute secrecy.
 
-- You don’t want random code to directly change important variables.
-- You want changes to happen through **safe methods** that check rules.
+### Example 1: Predict the result
 
----
+What should happen when a wallet with zero rides is used?
 
-#### Real-Life Analogy
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-2-1-encapsulation-setup.svg" alt="Given objects and input values; the result is not shown."}
 
-A bank account has a balance.
+**Solution**
 
-- You should not be able to do: “balance = -999999” by mistake.
-- Instead you use: `deposit()` and `withdraw()` which apply rules.
+The method returns False and leaves the balance at zero; the invariant remains true.
 
----
+### Example 2: Try the Python program
 
-#### Example: A `BankAccount` with Rules
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
-```python
-class BankAccount:
-    def __init__(self, owner, balance=0):
-        self.owner = owner
-        self._balance = float(balance)  # underscore: treat as internal
-
-    def deposit(self, amount):
-        amount = float(amount)
-        if amount <= 0:
-            raise ValueError("Deposit amount must be positive")
-        self._balance += amount
-
-    def withdraw(self, amount):
-        amount = float(amount)
-        if amount <= 0:
-            raise ValueError("Withdraw amount must be positive")
-        if amount > self._balance:
-            raise ValueError("Insufficient funds")
-        self._balance -= amount
-
-    def get_balance(self):
-        return self._balance
-
-
-acc = BankAccount("Ayesha", 500)
-acc.deposit(250)
-acc.withdraw(100)
-print(acc.get_balance())
-```
-
-What encapsulation did for us:
-
-- `acc._balance` is treated as internal.
-- Users are guided to use `deposit()` / `withdraw()`.
-- The object protects itself from invalid states.
-
----
-
-#### Using `@property` (Pythonic Encapsulation)
-
-Python lets you expose a value like an attribute but still enforce rules.
+**Solution**
 
 ```python
-class Temperature:
-    def __init__(self, celsius):
-        self.celsius = celsius
+class RideWallet:
+    def __init__(self, rides):
+        if rides < 0:
+            raise ValueError("negative rides")
+        self.__rides = rides
 
-    @property
-    def celsius(self):
-        return self._celsius
+    def available(self):
+        return self.__rides
 
-    @celsius.setter
-    def celsius(self, value):
-        value = float(value)
-        if value < -273.15:
-            raise ValueError("Temperature can't go below absolute zero")
-        self._celsius = value
+    def use(self):
+        if self.__rides == 0:
+            return False
+        self.__rides -= 1
+        return True
 
-
-t = Temperature(25)
-t.celsius = 30
-print(t.celsius)
+wallet = RideWallet(3)
+assert wallet.use()
+assert wallet.available() == 2
+empty = RideWallet(0)
+assert not empty.use()
+assert empty.available() == 0
 ```
 
-Here the outside code uses `t.celsius`, but internally we still validate and store it safely.
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
----
+### Example 3: Apply the idea
 
-#### Common Beginner Mistakes
+A wallet holds one ride. What should two consecutive `use()` calls return?
 
-- **Thinking Python has strict private variables**
-  - Python uses conventions: `_name` means internal.
-  - You _can_ still access it, but you _shouldn’t_.
+**Solution**
 
-- **Making everything public**
-  - If you let everything be changed freely, your objects can become inconsistent.
-
----
-
-#### Quick Practice
-
-Create a class `Student`:
-
-- store `_marks` (0 to 100)
-- use a property `marks` that rejects invalid values
-- add a method `is_passed()` that returns `True` if marks >= 50
+First True, then False. The balance remains zero after the second call.

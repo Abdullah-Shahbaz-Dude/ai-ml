@@ -4,11 +4,13 @@ description: "Adding a prior to the likelihood, the MAP estimate, and why MAP is
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §8.3.2 (maximum a posteriori estimation).
-
 ## Introduction
 
-Maximum likelihood trusts the data completely, which goes wrong when data are scarce or models are flexible. **Maximum a posteriori (MAP)** estimation adds what we believed **before** seeing data — a **prior** — and picks the most probable parameters after combining both. It turns out that the familiar trick of **regularization** is exactly MAP estimation.
+Three coin flips all show heads. Before declaring the coin can never land tails, consider what you already know about ordinary coins. How should earlier information and a small sample work together?
+
+![Three observations + earlier belief](/images/ai-ml/math-stat-opt/statistics-2-2-map-estimation.svg)
+
+Maximum likelihood trusts the data completely, which goes wrong when data are scarce or models are flexible. **Maximum a posteriori (MAP)** estimation adds what we believed **before** seeing data — a **prior** — and picks the most probable parameters after combining both. It turns out that the familiar trick of **regularization** is equivalent to MAP under particular likelihood and prior choices.
 
 ### 2.2.1 Adding a Prior
 
@@ -31,13 +33,15 @@ $$
 
 The evidence $p(\mathcal{D})$ doesn't depend on $\boldsymbol{\theta}$, so it drops out.
 
-- With a **flat** prior, MAP = MLE.
-- As $N$ grows, the likelihood dominates and MAP → MLE.
+- With a constant nonzero prior density over the same parameter domain, MAP and MLE maximize the same objective.
+- With suitable regularity, identifiability and a nonzero prior near the truth, the likelihood can dominate as data grow. This is not automatic for every model.
 - MAP returns a single point; fully Bayesian methods keep the whole posterior to express uncertainty.
 
-#### Example 1: MAP for a coin
+### Example 1: MAP for a coin
 
-A coin shows 3 heads in 3 flips. With a $\operatorname{Beta}(\alpha, \beta)$ prior, the posterior is $\operatorname{Beta}(\alpha + h, \beta + t)$ and its mode is $\frac{\alpha + h - 1}{\alpha + \beta + N - 2}$. Compare the MLE with the MAP for a $\operatorname{Beta}(2, 2)$ prior.
+A coin shows 3 heads in 3 flips. With a $\operatorname{Beta}(\alpha, \beta)$ prior, the posterior is $\operatorname{Beta}(\alpha + h, \beta + t)$ and, when both posterior shape parameters exceed one, its interior mode is $\frac{\alpha + h - 1}{\alpha + \beta + N - 2}$. Compare the MLE with the MAP for a $\operatorname{Beta}(2, 2)$ prior.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-2-map-estimation-example-1.svg" alt="Beta(2,2) prior · 3 heads"}
 
 **Solution**
 
@@ -67,11 +71,11 @@ $$
 
 A **tighter** prior (smaller $\tau$) means **stronger** regularization (larger $\lambda$). Choosing $\lambda$ by validation is choosing how much to trust the prior.
 
-> 🎬 **Animation idea:** a 1-D posterior shown as the product of a likelihood curve and a prior curve; sliders for the amount of data and the prior width show the MAP point moving between the prior mean and the MLE.
-
-#### Example 2: One-dimensional ridge
+### Example 2: One-dimensional ridge
 
 With one feature, data $\sum_n x_n^2 = 10$, $\sum_n x_ny_n = 20$, compute the MLE weight and the MAP weight with $\lambda = 10$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-2-map-estimation-example-2.svg" alt="One-dimensional ridge: givens"}
 
 **Solution**
 
@@ -90,6 +94,6 @@ print(np.round(Ridge(alpha=10, fit_intercept=False).fit(X, y).coef_, 2))   # shr
 ```
 
 > **Key takeaways**
-> - MAP maximises likelihood × prior; it equals MLE with a flat prior or lots of data.
-> - Gaussian prior ⇔ L2 (ridge, weight decay); Laplace prior ⇔ L1 (lasso).
+> - MAP maximises likelihood × prior; it equals MLE for a constant prior over the same domain; they can become close under suitable large-sample conditions.
+> - Gaussian prior ⇔ L2 penalty (ridge; distinct from decoupled adaptive weight decay); Laplace prior ⇔ L1 (lasso).
 > - Regularization strength $\lambda$ = how strongly you trust the prior.

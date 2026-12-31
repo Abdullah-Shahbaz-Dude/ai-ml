@@ -2,6 +2,68 @@
 title: "2.3 pathlib & Context Managers"
 description: "Subtopics: pathlib, with Statements and Working with Directories."
 order: 3
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 10"
+reference: "https://docs.python.org/3/library/pathlib.html"
 subtopics: ["pathlib", "with Statements", "Working with Directories"]
 ---
+
+How can a Python program build a file path on both Windows and Linux?
+
+![reports/ — math.csv — notes.txt — Path — glob *.csv — matching names](/images/ai-ml/python-errors-files/2-3-concept.svg)
+
+### 2.3.1 pathlib
+
+A path specifies a file or directory location. A relative path begins at the current working directory; an absolute path starts at the root or drive. Path from pathlib understands your operating system's path conventions. Use the slash operator to join parts.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    report = Path(folder) / "reports" / "marks.csv"
+    assert report.name == "marks.csv"
+    assert report.suffix == ".csv"
+    assert report.parent.name == "reports"
+```
+
+### 2.3.2 with Statements
+
+A context manager acquires a resource on entry and runs its exit method after the body finishes, provided entry succeeded. An open file closes even if the body raises an exception. TemporaryDirectory cleans up its own directory on exit.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "note.txt"
+    with path.open("w", encoding="utf-8") as file:
+        file.write("hello")
+    assert file.closed
+    assert path.read_text(encoding="utf-8") == "hello"
+```
+
+### 2.3.3 Working with Directories
+
+Directories hold named entries. mkdir creates a directory, iterdir lists its immediate entries, and glob matches names. A path found by listing does not guarantee permission to open it; handle file errors.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    reports = Path(folder) / "reports"
+    reports.mkdir()
+    (reports / "math.csv").write_text("80", encoding="utf-8")
+    (reports / "notes.txt").write_text("review", encoding="utf-8")
+    names = sorted(p.name for p in reports.glob("*.csv"))
+    assert names == ["math.csv"]
+```
+
+### Example 2.3.1
+
+A reports folder has math.csv and notes.txt. Which path matches *.csv?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/2-3-setup.svg" alt="reports/ — math.csv"}
+
+**Solution**
+
+math.csv matches the pattern; notes.txt does not. Searching does not modify the folder.

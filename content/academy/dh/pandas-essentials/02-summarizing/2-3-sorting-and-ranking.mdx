@@ -2,6 +2,69 @@
 title: "2.3 Sorting & Ranking"
 description: "Subtopics: sort_values & sort_index, Ranking and Top-N Queries."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 5"
+reference: "pandas documentation"
 subtopics: ["sort_values & sort_index", "Ranking", "Top-N Queries"]
 ---
+
+## Start with a question
+
+Four students finish a quiz with two tied scores. Sorting places the highest values first, but how do we assign ranks fairly when marks match?
+
+![pandas-essentials 2.3 visual explanation](/images/ai-ml/data-foundations/pandas-essentials-2-3-concept.svg)
+
+The code in this lesson uses pandas (install pandas in your project environment).
+
+### 2.3.1 sort_values & sort_index
+
+sort_values orders rows by column values or a Series by its values. sort_index orders labels. Use ascending=False for descending order, a list of columns for tie-breaking, and na_position to choose missing placement. Sorting returns a new object by default. For a single sort key use kind='stable' when original tied order matters.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"score":[80,90,60],"name":["B","A","C"]},index=[3,1,2])
+assert df.sort_values("score",ascending=False).index.tolist()==[1,3,2]
+assert df.sort_index().index.tolist()==[1,2,3]
+```
+
+### 2.3.2 Ranking
+
+rank assigns numeric positions and handles ties by method. average gives tied observations their average position. min implements competition ranking (1,2,2,4), dense removes gaps (1,2,2,3), first orders ties by appearance, and max gives the highest tied position. Use ascending=False when bigger is better. Specify the ranking rule to make results interpretable.
+
+```python
+import pandas as pd
+s=pd.Series([90,80,80,60])
+assert s.rank(ascending=False,method="min").tolist()==[1.,2.,2.,4.]
+assert s.rank(ascending=False,method="dense").tolist()==[1.,2.,2.,3.]
+assert s.rank(ascending=False).tolist()==[1.,2.5,2.5,4.]
+```
+
+### 2.3.3 Top-N Queries
+
+nlargest and nsmallest efficiently select a requested number of numeric values or records without sorting all items in many cases. keep='all' includes all equal boundary values, so the output may contain more than N rows. For deterministic ties with several business criteria, sort_values by those criteria then head. Clarify whether a top-N report includes ties.
+
+```python
+import pandas as pd
+df=pd.DataFrame({"name":["A","B","C","D"],"score":[90,80,80,60]})
+assert df.nlargest(2,"score",keep="all")["name"].tolist()==["A","B","C"]
+assert df.nsmallest(1,"score")["name"].tolist()==["D"]
+```
+
+### Example 2.3.1: Apply what you learned
+
+Scores are [75, 95, 75, 60]. Sort descending and give competition ranks (highest is first). Who belongs in the top two places including ties?
+
+:::question-visual{src="/images/ai-ml/data-foundations/pandas-essentials-2-3-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Sorted order is B(95), A(75), C(75), D(60). Competition ranks for A,B,C,D are 2,1,2,4. Top two including ties gives B,A,C.
+
+```python
+import pandas as pd
+s=pd.Series([75,95,75,60],index=["A","B","C","D"])
+assert s.rank(method="min",ascending=False).tolist()==[2.,1.,2.,4.]
+assert s.nlargest(2,keep="all").index.tolist()==["B","A","C"]
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

@@ -2,6 +2,66 @@
 title: "3.1 Lists"
 description: "Subtopics: Creating Lists, List Methods and Iterating over Lists."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 3–4"
 subtopics: ["Creating Lists", "List Methods", "Iterating over Lists"]
 ---
+
+## Start with a question
+
+![Ali; Sara; Noor](/images/ai-ml/python-data-types/3-1-lists-concept.svg)
+
+A classroom queue changes as students arrive. How can you add and remove names while preserving their order?
+
+Think about the information in the picture before trying to write any code.
+
+### 3.1.1 Creating Lists
+
+A list is an ordered, mutable collection written in square brackets. Duplicates are allowed, indices start at zero, negative indices count from the end and slices create new lists of selected positions. A list may hold mixed types, although consistent types are easier to process. Assignment b = a does not copy a list.
+
+### 3.1.2 List Methods
+
+append(x) adds one item, extend(items) adds several, insert(i,x) adds at a position, remove(x) removes the first matching value, and pop(index) removes and returns an item (the last by default). sort() changes the list in place; sorted(items) makes a new list. Methods such as append and sort return None. copy() makes a shallow copy, still sharing nested mutable objects.
+
+### 3.1.3 Iterating over Lists
+
+A for loop visits items in order. enumerate gives the index and item. A comprehension such as [n * 2 for n in marks] builds a new list; add an if condition to filter. Avoid inserting or removing items in a list during iteration over it because positions shift.
+
+### Example 3.1.1: Update a queue
+
+Ali, Sara and Noor are in line. Add Iman, remove Sara.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-1-lists-example-1.svg" alt="Ali; Sara; Noor, then Iman"}
+
+**Solution**
+
+Append Iman; remove Sara by value. The remaining order is Ali, Noor, Iman.
+
+```python
+queue = ['Ali', 'Sara', 'Noor']
+queue.append('Iman')
+queue.remove('Sara')
+assert queue == ['Ali', 'Noor', 'Iman']
+assert queue[-1] == 'Iman'
+assert queue[1:] == ['Noor', 'Iman']
+```
+
+### Example 3.1.2: Select passing marks
+
+Marks are 35,72,49,81. Make a new list of marks at least 50.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-1-lists-example-2.svg" alt="35, 72; 49, 81; ≥ 50?"}
+
+**Solution**
+
+Keep only 72 and 81. The original remains unchanged.
+
+```python
+marks = [35, 72, 49, 81]
+passing = [mark for mark in marks if mark >= 50]
+assert passing == [72, 81]
+assert marks == [35, 72, 49, 81]
+assert list(enumerate(passing)) == [(0, 72), (1, 81)]
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

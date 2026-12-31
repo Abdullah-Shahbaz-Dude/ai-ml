@@ -2,6 +2,93 @@
 title: "3.2 Collisions"
 description: "Subtopics: Chaining, Open Addressing and Rehashing."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 11"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Chaining", "Open Addressing", "Rehashing"]
 ---
+
+## Start with a question
+
+Two keys lead to the same slot. Throwing away one would lose data. Chaining or probing supplies places for both while preserving correct lookup.
+
+![3.2 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-3-2-concept.svg)
+
+### 3.2.1 Chaining
+
+Each bucket can contain multiple key-value pairs. Use the hash to choose the bucket then compare keys inside that bucket. Updating an existing key replaces its value rather than appending another entry. Average time depends on bucket lengths; worst-case one bucket holds all keys. A toy list-based chain is easy to inspect.
+
+```python
+table=[[] for _ in range(5)]
+def put(k,v):
+    chain=table[k%len(table)]
+    for i,(key,_) in enumerate(chain):
+        if key==k:chain[i]=(k,v);return
+    chain.append((k,v))
+def get(k):
+    for key,v in table[k%len(table)]:
+        if key==k:return v
+    raise KeyError(k)
+put(12,"A");put(17,"B");put(12,"C")
+assert get(12)=="C" and get(17)=="B" and len(table[2])==2
+```
+
+### 3.2.2 Open Addressing
+
+Keep key-value pairs in slots themselves. With linear probing, start at hash mod m and advance modulo m until the key or an unused slot is found. Lookups must follow the same probe path. Deletion needs a tombstone or reinsertion to avoid breaking later lookups. Bound the probe loop so a full table cannot loop forever; a real implementation may use other probing strategies.
+
+```python
+slots=[None]*5
+def put(k,v):
+    for step in range(len(slots)):
+        i=(k+step)%len(slots)
+        if slots[i] is None or slots[i][0]==k:
+            slots[i]=(k,v);return
+    raise OverflowError
+def get(k):
+    for step in range(len(slots)):
+        item=slots[(k+step)%len(slots)]
+        if item is None:break
+        if item[0]==k:return item[1]
+    raise KeyError(k)
+put(12,"A");put(17,"B")
+assert slots[2]==(12,"A") and slots[3]==(17,"B")
+assert get(17)=="B"
+```
+
+### 3.2.3 Rehashing
+
+When capacity changes, the bucket index calculation changes. Allocate a larger table and reinsert every active key using the new capacity; copying old slot indices would be incorrect. Resizing costs Θ(n) work to reinsert the existing entries plus allocation; geometric growth makes ordinary insertion amortized efficient under standard hash assumptions. Tombstones can also trigger maintenance.
+
+```python
+pairs=[(12,"A"),(17,"B")]
+def create(cap):
+    b=[[] for _ in range(cap)]
+    for k,v in pairs:b[k%cap].append((k,v))
+    return b
+before=create(5);after=create(10)
+assert len(before[2])==2
+assert after[2]==[(12,"A")] and after[7]==[(17,"B")]
+```
+
+### Example 3.2.1: Apply what you learned
+
+In a 5-slot open addressing table, insert keys 4 and 9 by linear probing. Which slots are occupied?
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-3-2-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+Key 4 occupies slot 4. Key 9 starts at 4 but collides, so the next position wraps to slot 0. The occupied slots are 4 and 0.
+
+```python
+slots=[None]*5
+for k in [4,9]:
+    for step in range(5):
+        pos=(k+step)%5
+        if slots[pos] is None:
+            slots[pos]=k;break
+assert slots==[9,None,None,None,4]
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

@@ -4,9 +4,11 @@ description: "Diagonal matrices, diagonalization A = PDP⁻¹, and the spectral 
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.4.
-
 ## Introduction
+
+![If a map scales along special perpendicular directions, can we compute its repeated action by working in those directions?](/images/ai-ml/math-linear-algebra-geometry/10-2-eigendecomposition-concept.svg)
+
+If a map scales along special perpendicular directions, can we compute its repeated action by working in those directions?
 
 Diagonal matrices are the easiest matrices there are: they just scale each axis. **Eigendecomposition** shows that many matrices are secretly diagonal — if you look at them in the basis of their eigenvectors. For symmetric matrices (like covariances) this always works and the basis is even orthonormal. This is the mathematical core of PCA.
 
@@ -39,7 +41,7 @@ $$
 - the columns of $P$ are the **eigenvectors** $\mathbf{p}_1, \dots, \mathbf{p}_n$, and
 - $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ holds the matching **eigenvalues**.
 
-(Reason: $AP = PD$ says column by column $A\mathbf{p}_i = \lambda_i\mathbf{p}_i$.) Distinct eigenvalues guarantee diagonalizability; defective matrices like the shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ are not diagonalizable.
+(Reason: $AP = PD$ says column by column $A\mathbf{p}_i = \lambda_i\mathbf{p}_i$.) Distinct eigenvalues in the chosen scalar field guarantee diagonalizability; defective matrices like the shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ are not diagonalizable.
 
 **Reading $PDP^{-1}\mathbf{x}$ right to left:** change to eigen-coordinates ($P^{-1}$), scale each by its eigenvalue ($D$), change back ($P$).
 
@@ -49,9 +51,11 @@ $$
 A^k = PD^kP^{-1}
 $$
 
-#### Example 1: Diagonalize a matrix
+### Example 10.2.1: Diagonalize a matrix
 
 Diagonalize $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$ (eigenvalues $5, 2$; eigenvectors $[1,1]^\top$, $[1,-2]^\top$ from topic 10.1) and use it to compute $A^3$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-2-eigendecomposition-example-1.svg" alt="Given input for Diagonalize a matrix"}
 
 **Solution**
 
@@ -85,13 +89,15 @@ $$
 A = \sum_{i=1}^n \lambda_i\,\mathbf{p}_i\mathbf{p}_i^\top
 $$
 
-Geometrically: a symmetric matrix is a **rotation into the eigenbasis, a scaling along the axes, and a rotation back**. It maps the unit circle to an ellipse whose axes are the eigenvectors.
+Geometrically: a symmetric matrix is an **orthogonal change into the eigenbasis, a signed scaling along the axes, and an orthogonal change back**. It maps the unit circle to an ellipse (possibly degenerate) whose principal axes lie along eigenvectors.
 
 A symmetric matrix is SPD exactly when all $\lambda_i > 0$.
 
-#### Example 2: Spectral decomposition
+### Example 10.2.2: Spectral decomposition
 
 Write $A = \begin{bmatrix}2 & 1\\1 & 2\end{bmatrix}$ as $PDP^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-2-eigendecomposition-example-2.svg" alt="Given input for Spectral decomposition"}
 
 **Solution**
 
@@ -101,19 +107,19 @@ $$
 P = \frac{1}{\sqrt2}\begin{bmatrix}1 & 1\\1 & -1\end{bmatrix},\quad D = \begin{bmatrix}3 & 0\\0 & 1\end{bmatrix},\quad A = PDP^\top
 $$
 
-**PCA in one line:** for centred data with covariance $\Sigma = \frac1N X^\top X$, the spectral theorem gives $\Sigma = PDP^\top$. The columns of $P$ are the **principal components**, and $D$ holds the variance along each. Keeping the top $k$ eigenvectors and projecting, $X P_{:,1:k}$, is PCA.
-
-> 🎬 **Animation idea:** a 2-D data cloud with its covariance ellipse; the eigenvectors are drawn as the ellipse's axes with lengths $\sqrt{\lambda_i}$. Press "rotate to eigenbasis" and the cloud turns so its spread lines up with the axes (decorrelated).
+**PCA in one line:** for centred data with covariance $\Sigma = \frac1N X^\top X$, the spectral theorem gives $\Sigma = PDP^\top$. The columns of $P$ are the **principal components**, and $D$ holds the variance along each. Ordering the eigenvalues from largest to smallest, keeping the top $k$ eigenvectors and projecting, $X P_{:,1:k}$, is PCA.
 
 ```python
 import numpy as np
+
+rng = np.random.default_rng(0)
 
 A = np.array([[2., 1.], [1., 2.]])
 vals, P = np.linalg.eigh(A)          # eigh: for symmetric matrices, sorted ascending
 print(vals)                          # [1. 3.]
 print(np.allclose(P @ np.diag(vals) @ P.T, A))   # True
 
-X = np.random.randn(500, 2) @ np.array([[3., 0.], [1., 0.5]])
+X = rng.standard_normal((500, 2)) @ np.array([[3., 0.], [1., 0.5]])
 X -= X.mean(axis=0)
 evals, evecs = np.linalg.eigh(np.cov(X.T))
 pc1 = evecs[:, -1]                   # direction of largest variance

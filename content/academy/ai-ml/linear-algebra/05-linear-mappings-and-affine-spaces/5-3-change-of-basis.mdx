@@ -4,11 +4,12 @@ description: "Coordinates relative to a basis, the basis change matrix, and simi
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.7.1 and §2.7.2.
 
 ## Introduction
 
-The same vector can be described with different coordinates depending on the basis — like the same location given in kilometres north/east or along two diagonal streets. Choosing a clever basis can turn a messy matrix into a simple diagonal one. That idea is the heart of eigendecomposition, SVD and PCA.
+A compass may describe a location using north and east, or using two diagonal streets. The point stays the same, but its coordinates change. Choosing a different basis can simplify calculations without changing the geometric object.
+
+![Visual question for 5.3 ](/images/ai-ml/math-linear-core/5-3-concept.svg)
 
 ### 5.3.1 Coordinates in a Basis
 
@@ -24,9 +25,11 @@ So:
 - coordinates → vector: $\mathbf{x} = B\boldsymbol{\alpha}$
 - vector → coordinates: $\boldsymbol{\alpha} = B^{-1}\mathbf{x}$
 
-#### Example 1: Coordinates in a rotated basis
+### Example 5.3.1: Coordinates in a rotated basis
 
 Find the coordinates of $\mathbf{x} = [2, 4]^\top$ in the basis $\mathbf{b}_1 = [1, 1]^\top$, $\mathbf{b}_2 = [-1, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-3-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -55,7 +58,6 @@ Read right to left: convert new input coordinates to old ($S$), apply the map in
 
 Two matrices related this way ($\tilde{A} = T^{-1}AS$ for invertible $S, T$) are called **equivalent** — they describe the same linear map.
 
-> 🎬 **Animation idea:** the same transformation shown on two grids side by side — the standard grid and a tilted grid. The motion of space is identical; only the numbers in the matrix differ.
 
 ### 5.3.3 Similar Matrices
 
@@ -69,9 +71,11 @@ Matrices related like this are **similar**. Similar matrices share everything th
 
 The big payoff: if we pick the basis of **eigenvectors**, $\tilde{A}$ becomes **diagonal** — the map just stretches each new axis. (This is eigendecomposition, in Chapter 10.)
 
-#### Example 2: A diagonal view
+### Example 5.3.2: A diagonal view
 
 Let $A = \begin{bmatrix}2 & 1\\1 & 2\end{bmatrix}$ and $S = \begin{bmatrix}1 & -1\\1 & 1\end{bmatrix}$ (columns $[1,1]^\top$ and $[-1,1]^\top$). Compute $S^{-1}AS$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/5-3-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

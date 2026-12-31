@@ -2,6 +2,63 @@
 title: "1.4 Type Conversion"
 description: "Subtopics: Implicit Conversion and Explicit Conversion."
 order: 4
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Implicit Conversion", "Explicit Conversion"]
 ---
+
+## Start with a question
+
+!["24"; Convert?; 24](/images/ai-ml/python-data-types/1-4-type-conversion-concept.svg)
+
+A form returns the text '24', but you need to add six items. Why must you convert the text?
+
+Think about the information in the picture before trying to write any code.
+
+### 1.4.1 Implicit Conversion
+
+Compatible numeric types can combine automatically: int plus float gives float, and arithmetic with a complex number may produce complex. Python does not automatically turn arbitrary text into a number. Adding a string and integer raises TypeError.
+
+### 1.4.2 Explicit Conversion
+
+Call int, float, str or bool to request a conversion. int(3.9) truncates toward zero; int('3.9') raises ValueError. float('3.9') reads decimal text. str(24) produces display text. Validate external inputs and catch conversion exceptions when appropriate; a successful conversion does not establish whether the number is in the required range.
+
+### Example 1.4.1: Read a quantity
+
+Convert '24' to an integer and add six.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-4-type-conversion-example-1.svg" alt="&quot;24&quot;; Add 6; Total?"}
+
+**Solution**
+
+Convert the text first, then add. The result is 30.
+
+```python
+quantity = int('24')
+assert quantity + 6 == 30
+assert str(quantity + 6) == '30'
+```
+
+### Example 1.4.2: Read a sensor safely
+
+A sensor returns '2.75' or 'offline'. Convert the values safely.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-4-type-conversion-example-2.svg" alt="&quot;2.75&quot;; &quot;offline&quot;; Value?"}
+
+**Solution**
+
+Use float for numeric text. Catch ValueError and return None for the invalid reading.
+
+```python
+def read_measurement(text):
+    try:
+        return float(text)
+    except ValueError:
+        return None
+assert read_measurement('2.75') == 2.75
+assert read_measurement('offline') is None
+assert int(-3.9) == -3
+assert type(2 + 0.5) is float
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

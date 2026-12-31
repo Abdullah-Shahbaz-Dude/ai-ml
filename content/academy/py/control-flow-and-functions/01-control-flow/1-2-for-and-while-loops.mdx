@@ -2,6 +2,73 @@
 title: "1.2 for & while Loops"
 description: "Subtopics: for Loops, while Loops and range()."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 4 & 7"
+reference: "Python 3 documentation"
 subtopics: ["for Loops", "while Loops", "range()"]
 ---
+
+## Start with a question
+
+A fruit shop has three baskets. You want to count every mango, then keep refilling a basket until it holds five. These tasks use two different kinds of repetition.
+
+![1.2 visual explanation](/images/ai-ml/python-control-flow/1-2-concept.svg)
+
+### 1.2.1 for Loops
+
+A for loop visits each item in an iterable, in its iteration order. The loop variable refers to the current item. Initialize an accumulator before the loop, update it inside, and read it after. enumerate supplies both an index and a value, and zip pairs items from two iterables until the shorter one ends. Avoid changing the length of a list while looping through it.
+
+```python
+baskets = [2, 4, 3]
+total = 0
+for quantity in baskets:
+    total += quantity
+assert total == 9
+assert list(enumerate(baskets)) == [(0, 2), (1, 4), (2, 3)]
+print(total)
+```
+
+### 1.2.2 while Loops
+
+A while loop checks a condition before each repetition, so it can run zero times. Use it when the number of repeats depends on a changing state. Initialize the state, specify when to stop, and update the state toward that stopping point. A counter or threshold can prevent accidental endless loops.
+
+```python
+filled = 2
+while filled < 5:
+    filled += 1
+assert filled == 5
+print(filled)
+```
+
+### 1.2.3 range()
+
+range is a compact iterable of integers, with an inclusive start and exclusive stop. range(stop) starts at zero. An optional step skips values; a negative step counts downward. A zero step is invalid. Use range when the repeated positions, rather than items, matter.
+
+```python
+assert list(range(2, 8, 2)) == [2, 4, 6]
+assert list(range(4, 0, -1)) == [4, 3, 2, 1]
+print(list(range(3)))
+```
+
+### Example 1.2.1: Apply what you learned
+
+You load boxes weighing 3, 2 and 7 kg. Find the total using a loop, then count how many boxes weigh more than 2 kg.
+
+:::question-visual{src="/images/ai-ml/python-control-flow/1-2-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Visit each box once. Total = 3 + 2 + 7 = 12 kg. The first and third boxes exceed 2 kg, so the count is 2.
+
+```python
+boxes = [3, 2, 7]
+total = count = 0
+for weight in boxes:
+    total += weight
+    if weight > 2:
+        count += 1
+assert (total, count) == (12, 2)
+print(total, count)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

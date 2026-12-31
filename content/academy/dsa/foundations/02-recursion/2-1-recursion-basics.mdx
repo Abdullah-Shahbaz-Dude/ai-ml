@@ -2,6 +2,75 @@
 title: "2.1 Recursion Basics"
 description: "Subtopics: Base & Recursive Cases, The Call Stack and Recursion vs Iteration."
 order: 1
-reference: "Bhargava, Grokking Algorithms, Ch. 3"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Base & Recursive Cases", "The Call Stack", "Recursion vs Iteration"]
 ---
+
+## Start with a question
+
+You open a nesting toy, then a smaller toy, until no smaller one remains. Recursion repeats a problem on a smaller input and returns answers in reverse order.
+
+![2.1 algorithm illustration](/images/ai-ml/dsa-core/foundations-2-1-concept.svg)
+
+### 2.1.1 Base & Recursive Cases
+
+A recursive function solves a smaller version of the task and uses its result. A base case returns directly. A well-founded measure must decrease so the base is eventually reached. Define valid inputs before recursion and avoid silently recursing on negative values or missing boundaries.
+
+```python
+def total(n):
+    if n<0:raise ValueError("nonnegative required")
+    if n==0:return 0
+    return n+total(n-1)
+assert total(4)==10
+assert total(0)==0
+```
+
+### 2.1.2 The Call Stack
+
+Each active function call has its own local variables and pending operations. Calls push new frames; a return pops a frame and resumes the waiting caller. For total(3), four frames are active just before the base returns. Linear recursion has O(n) auxiliary stack space. Python limits deep recursion, so do not merely increase the recursion limit to avoid redesign.
+
+```python
+def trace(n,events):
+    events.append(("enter",n))
+    result=0 if n==0 else trace(n-1,events)+n
+    events.append(("leave",n))
+    return result
+events=[]
+assert trace(2,events)==3
+assert events==[("enter",2),("enter",1),("enter",0),("leave",0),("leave",1),("leave",2)]
+```
+
+### 2.1.3 Recursion vs Iteration
+
+Recursion naturally mirrors trees and nested structures. Iteration is usually preferable for long linear loops, where it can use constant auxiliary state instead of repeated frames. Translate recursion into an explicit stack when needed. Compare equivalent outputs on small inputs, then choose based on clarity and limits.
+
+```python
+def total_iter(n):
+    if n<0:raise ValueError("nonnegative required")
+    value=0
+    for x in range(1,n+1):
+        value+=x
+    return value
+assert total_iter(100)==5050 and total_iter(0)==0
+```
+
+### Example 2.1.1: Apply what you learned
+
+Trace factorial(3) until it reaches factorial(0)=1. What multiplications occur after the base returns?
+
+:::question-visual{src="/images/ai-ml/dsa-core/foundations-2-1-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+The calls descend 3,2,1,0. The results return 1,1,2,6. The final answer is 6.
+
+```python
+def f(n):
+    if n<0:raise ValueError
+    return 1 if n==0 else n*f(n-1)
+assert f(3)==6 and f(0)==1
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

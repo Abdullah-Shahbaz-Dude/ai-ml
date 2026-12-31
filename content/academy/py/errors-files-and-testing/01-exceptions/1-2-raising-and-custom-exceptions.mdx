@@ -2,6 +2,71 @@
 title: "1.2 Raising & Custom Exceptions"
 description: "Subtopics: raise, Custom Exception Classes and The Exception Hierarchy."
 order: 2
-reference: "Lutz, Learning Python (5th ed.), Ch. 34–35"
+reference: "https://docs.python.org/3/tutorial/errors.html"
 subtopics: ["raise", "Custom Exception Classes", "The Exception Hierarchy"]
 ---
+
+A library permits three books. How can the checkout reject a fourth?
+
+![2 books — 2 requested — Checkout rule — BaseException — Exception — ValueError → LimitError](/images/ai-ml/python-errors-files/1-2-concept.svg)
+
+### 1.2.1 raise
+
+Use raise when a function detects an invalid condition. A negative integer can be legal Python but an invalid order quantity. Raise a specific exception with a useful explanation so the caller can react.
+
+```python
+def reserve(quantity):
+    if quantity <= 0:
+        raise ValueError("Quantity must be positive")
+    return quantity
+
+assert reserve(2) == 2
+try:
+    reserve(0)
+except ValueError as error:
+    assert str(error) == "Quantity must be positive"
+```
+
+### 1.2.2 Custom Exception Classes
+
+A custom exception is a class derived from Exception or a more specific exception. It gives an application error a name.
+
+```python
+class CheckoutLimitError(ValueError):
+    pass
+
+def checkout(current, requested):
+    if current + requested > 3:
+        raise CheckoutLimitError("At most three books")
+    return current + requested
+
+assert checkout(1, 2) == 3
+try:
+    checkout(2, 2)
+except CheckoutLimitError:
+    pass
+else:
+    raise AssertionError("Should reject checkout")
+```
+
+### 1.2.3 The Exception Hierarchy
+
+Exceptions form a hierarchy. A handler for ValueError catches subclasses too, so place specific handlers before general ones. Most application errors inherit from Exception. Do not normally catch BaseException, which includes interruptions such as KeyboardInterrupt and SystemExit.
+
+```python
+class LimitError(ValueError):
+    pass
+
+assert issubclass(LimitError, ValueError)
+assert issubclass(ValueError, Exception)
+```
+
+### Example 1.2.1
+
+A student has two books and requests two more. What should checkout do?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/1-2-setup.svg" alt="2 books — 2 requested"}
+
+**Solution**
+
+Four exceeds the limit of three. Raise CheckoutLimitError so the caller can explain the refusal.

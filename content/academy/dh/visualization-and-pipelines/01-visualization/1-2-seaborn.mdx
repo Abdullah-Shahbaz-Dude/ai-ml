@@ -2,6 +2,60 @@
 title: "1.2 seaborn"
 description: "Subtopics: Distribution Plots, Categorical Plots and Relationship Plots."
 order: 2
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 9"
 subtopics: ["Distribution Plots", "Categorical Plots", "Relationship Plots"]
 ---
+
+## Start with a familiar question
+
+Two classroom groups have different quiz scores. A single average can hide whether one group has more spread. Look at the marks, then choose a chart to answer your question.
+
+![seaborn groups](/images/ai-ml/data-viz-pipelines/seaborn-groups.svg)
+
+### 1.2.1 Distribution Plots
+
+A histogram counts observations within numeric ranges. A density curve estimates the shape of a continuous distribution; its area, not its height at one point, represents probability. Bin widths and smoothing affect the picture.
+
+### 1.2.2 Categorical Plots
+
+A box plot summarizes medians, quartiles and possible unusually distant values. A strip plot displays each observation. A bar plot of means shows a different summary and may hide variation. Match the plot to the question.
+
+### 1.2.3 Relationship Plots
+
+A scatterplot compares numeric pairs; hue can distinguish groups by color. Line plots summarize ordered data. A visible association is not proof that one variable causes the other. Use both raw observations and summaries when helpful.
+
+### Example 1.2.1: Try it with a small dataset
+
+Compare four afternoon quiz marks with four morning marks without hiding the observations.
+
+:::question-visual{src="/images/ai-ml/data-viz-pipelines/seaborn-groups-setup.svg" alt="Two groups of quiz scores"}
+
+**Solution**
+
+Separate the groups, use a box plot for a summary and overlay individual points. The marks remain visible.
+
+```python
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+marks = pd.DataFrame({
+    "class": ["Morning"] * 4 + ["Afternoon"] * 4,
+    "marks": [5, 7, 7, 9, 4, 6, 8, 10],
+})
+fig, ax = plt.subplots()
+sns.boxplot(data=marks, x="class", y="marks", ax=ax)
+sns.stripplot(data=marks, x="class", y="marks", color="black",
+              jitter=False, ax=ax)
+assert marks.groupby("class")["marks"].mean().tolist() == [7, 7]
+plt.close(fig)
+```
+
+### Example 1.2.2: Check your understanding
+
+Both groups average 7. Is their spread the same?
+
+**Solution**
+
+No. The afternoon group spans 4 to 10 while the morning group spans 5 to 9.

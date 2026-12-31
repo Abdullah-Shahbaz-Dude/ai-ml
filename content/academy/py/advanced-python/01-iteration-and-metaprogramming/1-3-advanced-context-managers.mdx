@@ -2,6 +2,76 @@
 title: "1.3 Advanced Context Managers"
 description: "Subtopics: The Context Manager Protocol, contextlib and ExitStack."
 order: 3
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 18"
 subtopics: ["The Context Manager Protocol", "contextlib", "ExitStack"]
 ---
+
+## Introduction
+
+A laboratory student borrows goggles before an experiment. What should happen to the goggles if the experiment raises an error?
+
+![Visual question: Borrow, Experiment, return?](/images/ai-ml/python-oop-advanced/advanced-python-1-3-advanced-context-managers.svg)
+
+### 1.3.1 The Context Manager Protocol
+
+A context manager supports entering and exiting a block. `__enter__` acquires or prepares something and returns the value for `as`. `__exit__` receives the exception type, exception instance and traceback when an exception occurs. Returning a truthy value suppresses it; returning false or None allows it to propagate. Use `with` to reliably clean up after work.
+
+### 1.3.2 contextlib
+
+`contextlib.contextmanager` lets a generator define a context manager. Code before `yield` handles entry, and a `finally` block performs cleanup. The generator should yield exactly once. `try/finally` is particularly important when an exception occurs inside the managed block.
+
+### 1.3.3 ExitStack
+
+`ExitStack` is useful when the number of resources is determined at runtime. Enter each context through the stack, and it closes them in reverse order on exit. If acquiring a later resource fails, earlier registered contexts are still cleaned up. Do not suppress an error unintentionally.
+
+### Example 1: Predict the result
+
+If the experiment fails after taking goggles and gloves, which resource is returned first?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-1-3-advanced-context-managers-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+Gloves: ExitStack processes registered cleanups in reverse entry order, then goggles.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+from contextlib import contextmanager, ExitStack
+
+events = []
+
+@contextmanager
+def borrow(name):
+    events.append("take " + name)
+    try:
+        yield name
+    finally:
+        events.append("return " + name)
+
+try:
+    with ExitStack() as stack:
+        stack.enter_context(borrow("goggles"))
+        stack.enter_context(borrow("gloves"))
+        raise ValueError("experiment stopped")
+except ValueError:
+    pass
+
+assert events == [
+    "take goggles", "take gloves",
+    "return gloves", "return goggles",
+]
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+If `borrow('goggles')` exits normally, is cleanup still performed?
+
+**Solution**
+
+Yes, the `finally` block runs whether exiting normally or because of an exception.

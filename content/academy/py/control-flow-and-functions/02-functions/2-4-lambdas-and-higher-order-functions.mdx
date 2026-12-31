@@ -2,6 +2,78 @@
 title: "2.4 Lambdas & Higher-Order Functions"
 description: "Subtopics: lambda, map, filter & sorted and functools."
 order: 4
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 7"
+reference: "Python 3 documentation"
 subtopics: ["lambda", "map, filter & sorted", "functools"]
 ---
+
+## Start with a question
+
+A teacher has test scores. We want to convert marks, keep passes, and sort students by their score. Python can pass a calculation to another function.
+
+![2.4 visual explanation](/images/ai-ml/python-control-flow/2-4-concept.svg)
+
+### 2.4.1 lambda
+
+A lambda creates a function from a single expression. It can receive parameters and returns the expression result automatically. It is useful for a brief sorting key or transformation, but use def for multi-step logic, statements or helpful documentation. A lambda is still a normal function object and follows ordinary name binding rules.
+
+```python
+square = lambda x: x * x
+assert square(5) == 25
+names = ["Mina", "Ali", "Hassan"]
+assert sorted(names, key=lambda name: len(name)) == ["Ali", "Mina", "Hassan"]
+```
+
+### 2.4.2 map, filter & sorted
+
+map applies a function to each input; filter yields inputs for which a function is truthy. Both return lazy iterators in Python 3. sorted returns a new list; its key function computes the comparison key for each element. reverse=True reverses the order while preserving stability for tied keys. A comprehension is often clearer for a simple mapping or filter.
+
+```python
+scores = [32, 70, 45]
+assert list(map(lambda x: 2*x, scores)) == [64, 140, 90]
+assert list(filter(lambda x: x >= 50, scores)) == [70]
+assert sorted(scores, reverse=True) == [70, 45, 32]
+```
+
+### 2.4.3 functools
+
+functools offers tools for working with functions. partial fixes some arguments, creating a reusable callable. reduce combines items successively using a two-argument function; provide an initial value when an empty iterable is possible. lru_cache can reuse results for hashable arguments, so only use it when repeated calls should return the same value and no required side effects are skipped.
+
+```python
+from functools import partial, reduce, lru_cache
+
+def price(quantity, unit):
+    return quantity * unit
+
+at_five = partial(price, unit=5)
+assert at_five(4) == 20
+assert reduce(lambda a,b: a+b, [3,4,5], 0) == 12
+
+@lru_cache(maxsize=8)
+def double(x):
+    return x * 2
+
+assert double(3) == double(3) == 6
+assert double.cache_info().hits == 1
+```
+
+### Example 2.4.1: Apply what you learned
+
+Given students [('A', 72), ('B', 48), ('C', 63)], keep scores of at least 50 and sort highest first. What is the resulting order?
+
+:::question-visual{src="/images/ai-ml/python-control-flow/2-4-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+Filter marks first, then sort the records by the mark at index 1. A and C remain, in that order.
+
+```python
+students = [("A",72), ("B",48), ("C",63)]
+passed = list(filter(lambda row: row[1] >= 50, students))
+result = sorted(passed, key=lambda row: row[1], reverse=True)
+assert result == [("A",72), ("C",63)]
+print(result)
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

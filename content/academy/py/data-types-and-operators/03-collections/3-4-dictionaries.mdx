@@ -2,6 +2,65 @@
 title: "3.4 Dictionaries"
 description: "Subtopics: Dictionaries, Dictionary Methods and Nested Data."
 order: 4
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 6"
 subtopics: ["Dictionaries", "Dictionary Methods", "Nested Data"]
 ---
+
+## Start with a question
+
+![Ali → 123; Sara → 456; Noor → 789](/images/ai-ml/python-data-types/3-4-dictionaries-concept.svg)
+
+A phone book connects names to phone numbers. How can we retrieve a number by its name rather than counting positions?
+
+Think about the information in the picture before trying to write any code.
+
+### 3.4.1 Dictionaries
+
+A dictionary maps unique hashable keys to values: &#123;'Ali':'123'&#125;. book['Ali'] retrieves the corresponding value. Assigning an existing key replaces its value. Iteration follows insertion order in current Python, not automatic sorting. Square-bracket access to a missing key raises KeyError.
+
+### 3.4.2 Dictionary Methods
+
+get(key, default) offers a fallback, keys() and values() expose views, and items() provides key-value pairs. update(other) inserts or replaces entries; pop(key) removes and returns a value. get does not insert an absent key. setdefault inserts a missing key when intended. in checks dictionary keys.
+
+### 3.4.3 Nested Data
+
+Dictionaries can hold other dictionaries and lists. Read from the outside one step at a time: records['Ali']['marks'][0]. Check each key if input data may be incomplete. A shallow copy shares nested mutable objects. Do not assume a nested key exists unless a validated schema requires it.
+
+### Example 3.4.1: Look up a phone number
+
+Ali has 123 and Sara has 456. Add Noor at 789, retrieve Sara and handle a missing name.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-4-dictionaries-example-1.svg" alt="Ali → 123; Sara → 456; Noor → 789"}
+
+**Solution**
+
+Use name as the key. Insert Noor, then get Sara by key and use a fallback for an absent name.
+
+```python
+phone_book = {'Ali': '123', 'Sara': '456'}
+phone_book['Noor'] = '789'
+assert phone_book['Sara'] == '456'
+assert phone_book.get('Iman', 'Not found') == 'Not found'
+assert 'Iman' not in phone_book
+```
+
+### Example 3.4.2: Read nested marks
+
+Ali has marks [72,81], Sara [65,70]. Read Ali's second mark and average.
+
+:::question-visual{src="/images/ai-ml/python-data-types/3-4-dictionaries-example-2.svg" alt="Ali → [72,81]; Sara → [65,70]; Ali average?"}
+
+**Solution**
+
+Select Ali's record, then marks. Index 1 is 81; the average is 76.5.
+
+```python
+records = {'Ali': {'marks': [72, 81]}, 'Sara': {'marks': [65, 70]}}
+marks = records['Ali']['marks']
+assert marks[1] == 81
+assert sum(marks) / len(marks) == 76.5
+assert 'Ali' in records
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

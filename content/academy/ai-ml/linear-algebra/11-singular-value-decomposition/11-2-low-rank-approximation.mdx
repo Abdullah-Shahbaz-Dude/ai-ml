@@ -4,9 +4,11 @@ description: "Truncating the SVD to get the best rank-k approximation, the Eckar
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.6.
-
 ## Introduction
+
+![If most detail in an image comes from a few large singular values, how much can be kept while storing fewer numbers?](/images/ai-ml/math-linear-algebra-geometry/11-2-low-rank-approximation-concept.svg)
+
+If most detail in an image comes from a few large singular values, how much can be kept while storing fewer numbers?
 
 The SVD writes a matrix as a sum of rank-1 layers ordered by importance ($\sigma_1 \ge \sigma_2 \ge \dots$). Keep only the first few layers and you get a much smaller approximation that still captures most of the matrix. This is the idea behind image compression, denoising, recommender systems, PCA, and **LoRA** fine-tuning of large language models.
 
@@ -22,9 +24,11 @@ $$
 - **Storage:** an $m\times n$ matrix needs $mn$ numbers; the rank-$k$ version needs only $k(m + n + 1)$.
 - The error is everything you dropped: $A - \hat{A}(k) = \sum_{i > k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$.
 
-#### Example 1: Storage savings
+### Example 11.2.1: Storage savings
 
 A $1000\times800$ image is approximated with rank 50. How many numbers are stored, compared to the original?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/11-2-low-rank-approximation-example-1.svg" alt="Given input for Storage savings"}
 
 **Solution**
 
@@ -45,9 +49,11 @@ So the singular values tell you exactly how much you lose: if they drop off quic
 
 This theorem is also why PCA is optimal: projecting onto the top-$k$ principal components gives the best possible $k$-dimensional linear reconstruction of the data.
 
-#### Example 2: Rank-1 approximation
+### Example 11.2.2: Rank-1 approximation
 
 Using Example 1 of topic 11.1, $A = \begin{bmatrix}3 & 0\\4 & 5\end{bmatrix}$ with $\sigma_1 = 3\sqrt5$, $\mathbf{u}_1 = \tfrac{1}{\sqrt{10}}[1, 3]^\top$, $\mathbf{v}_1 = \tfrac{1}{\sqrt2}[1, 1]^\top$, find the best rank-1 approximation and its error.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/11-2-low-rank-approximation-example-2.svg" alt="Given input for Rank-1 approximation"}
 
 **Solution**
 
@@ -59,19 +65,17 @@ Spectral-norm error $= \sigma_2 = \sqrt5 \approx 2.24$.
 
 ### 11.2.3 Image Compression
 
-A grayscale image is a matrix of pixel intensities. Natural images have rapidly decaying singular values, so a few layers capture most of the picture:
+A grayscale image is a matrix of pixel intensities. Many images have rapidly decaying singular values, but quality depends on the particular image:
 
 - $k = 1$: a blurry pattern of light and dark bands;
 - $k = 10$–$20$: recognisable shapes;
-- $k = 50$–$100$: often hard to tell from the original.
+- $k = 50$–$100$: may capture fine detail, depending on resolution and singular-value decay.
 
 The same idea, in ML:
 
 - **Recommender systems:** a user × item rating matrix is approximately low-rank — a few hidden "taste" factors explain most ratings. Matrix factorization fills in missing ratings.
 - **LoRA:** instead of updating a huge weight matrix $W$, fine-tune a low-rank update $W + BA$ with $B \in \mathbb{R}^{d\times r}$, $A \in \mathbb{R}^{r\times d}$ and small $r$ — training only a tiny fraction of the parameters.
-- **Denoising:** small singular values often carry noise; dropping them cleans the data.
-
-> 🎬 **Animation idea:** an image next to a slider for $k$; as $k$ increases, rank-1 layers are added one by one, the picture sharpens, and a plot of singular values highlights how many have been kept along with the storage percentage.
+- **Denoising:** small singular values can carry noise or genuine detail; verify whether truncation improves the result.
 
 ```python
 import numpy as np
@@ -86,7 +90,7 @@ for k in (1, 5, 10):
     print(k, round(err, 4), round(s[k], 4))        # spectral error equals sigma_{k+1}
 
 energy = np.cumsum(s**2) / np.sum(s**2)
-print(np.argmax(energy >= 0.95) + 1)               # k needed for 95% of the energy
+print(int(np.searchsorted(energy, 0.95)) + 1)               # k needed for 95% of the energy
 ```
 
 > **Key takeaways**

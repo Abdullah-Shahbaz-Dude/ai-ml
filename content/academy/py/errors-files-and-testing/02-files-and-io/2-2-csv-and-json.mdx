@@ -2,6 +2,58 @@
 title: "2.2 CSV & JSON"
 description: "Subtopics: The csv Module, The json Module and Choosing a Format."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 10"
+reference: "https://docs.python.org/3/library/csv.html"
 subtopics: ["The csv Module", "The json Module", "Choosing a Format"]
 ---
+
+A shop stores prices and delivery settings. Should both use the same format?
+
+![CSV — name,marks — Ali,80 — JSON — classes — [9, 10]](/images/ai-ml/python-errors-files/2-2-concept.svg)
+
+### 2.2.1 The csv Module
+
+CSV represents tabular rows and columns. The first row can contain headers. A comma inside a value is handled by quoting, so manually splitting every line on commas is unreliable. DictReader and DictWriter work with named columns. The read values are strings unless converted. Open real CSV files with newline="" and a suitable encoding.
+
+```python
+import csv
+import io
+
+buffer = io.StringIO(newline="")
+writer = csv.DictWriter(buffer, fieldnames=["item", "price"])
+writer.writeheader()
+writer.writerow({"item": "Pen, blue", "price": 25})
+buffer.seek(0)
+row = next(csv.DictReader(buffer))
+assert row["item"] == "Pen, blue"
+assert int(row["price"]) == 25
+```
+
+### 2.2.2 The json Module
+
+JSON stores objects with string keys, arrays, strings, numbers, booleans and null. Python converts compatible dictionaries and lists with dumps and loads for strings, or dump and load for file-like objects. JSON is data, not executable Python.
+
+```python
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+settings = {"delivery": True, "items": ["pen", "paper"]}
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "order.json"
+    path.write_text(json.dumps(settings), encoding="utf-8")
+    assert json.loads(path.read_text(encoding="utf-8")) == settings
+```
+
+### 2.2.3 Choosing a Format
+
+Choose CSV for consistent rows and columns, spreadsheets or simple datasets. Choose JSON for nested structures and API payloads. Neither guarantees correct business data: check names, types and allowed values after parsing. Limit input size and handle malformed data from unknown sources.
+
+### Example 2.2.1
+
+A school stores names and marks along with nested class settings. Which format is appropriate?
+
+:::question-visual{src="/images/ai-ml/python-errors-files/2-2-setup.svg" alt="CSV — name,marks"}
+
+**Solution**
+
+CSV suits the marks table. JSON keeps the class settings and lists together without flattening them.

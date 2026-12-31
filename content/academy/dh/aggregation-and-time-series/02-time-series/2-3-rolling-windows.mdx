@@ -2,6 +2,86 @@
 title: "2.3 Rolling Windows"
 description: "Subtopics: Moving Averages, Exponentially Weighted Windows and Expanding Windows."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 11"
 subtopics: ["Moving Averages", "Exponentially Weighted Windows", "Expanding Windows"]
 ---
+
+## Introduction
+
+A sensor records four temperatures: 18, 24, 21 and 27°C. The readings jump as the room door opens and closes. Could a moving summary reveal the overall trend without erasing the original readings?
+
+![A sensor records four temperatures: 18, 24, 21 and 27°C. The readings jump as the room door opens and closes. Could a moving summary reveal the overall trend without erasing the original readings?](/images/ai-ml/dh-aggregation-time/2-3-rolling-windows.svg)
+
+### 2.3.1 Moving Averages
+
+A rolling calculation takes a moving set of nearby observations. For `rolling(3)`, the default trailing window uses the current and two earlier observations; a mean summarizes those three. With integer-sized windows, the default minimum number of observations required equals the window size. Set `min_periods` deliberately when partial windows are acceptable. For irregular timestamps, a time window such as `rolling('30min')` differs from a three-row window. Avoid centered windows for causal feature computation because they can incorporate later data.
+
+### Example 1: Understand the calculation
+
+Find the trailing three-reading average for the third and fourth observations, using 18, 24, 21, 27°C.
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-3-rolling-windows-example-1.svg" alt="Find the trailing three-reading average for the third and fourth observations, using 18, 24, 21, 27°C."}
+
+**Solution**
+
+Third: (18 + 24 + 21) / 3 = 21°C. Fourth: (24 + 21 + 27) / 3 = 24°C. The first two means are missing because a full window is not available.
+
+```python
+import pandas as pd
+sensor = pd.Series([18,24,21,27])
+moving = sensor.rolling(3).mean()
+assert moving.iloc[:2].isna().all()
+assert moving.iloc[2:].tolist() == [21,24]
+assert sensor.rolling(3,min_periods=1).mean().tolist() == [18,21,21,24]
+```
+
+### 2.3.2 Exponentially Weighted Windows
+
+Exponentially weighted calculations assign more weight to recent values while retaining a decreasing contribution from older readings. With `adjust=False` and no missing observations, an exponentially weighted mean follows a recurrence: new mean = alpha × new value + (1 − alpha) × previous mean. Alpha is between zero and one; a larger value responds faster to changes. `adjust=True` uses normalized weights across observed history instead. Missing values and irregular timestamps require additional choices; examine the method's assumptions before using it in a model.
+
+### Example 2: Work through the records
+
+Use alpha = 0.5 and initialize the mean at 18°C. Find the weighted means after the next values 24 and 21°C.
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-3-rolling-windows-example-2.svg" alt="Use alpha = 0.5 and initialize the mean at 18°C. Find the weighted means after the next values 24 and 21°C."}
+
+**Solution**
+
+Second mean: 0.5 × 24 + 0.5 × 18 = 21°C. Third mean: 0.5 × 21 + 0.5 × 21 = 21°C.
+
+```python
+import pandas as pd
+sensor = pd.Series([18,24,21,27])
+weighted = sensor.ewm(alpha=0.5,adjust=False).mean()
+assert weighted.tolist() == [18,21,21,24]
+# alpha=1, without missing values, follows the newest value
+assert sensor.ewm(alpha=1,adjust=False).mean().tolist() == sensor.tolist()
+```
+
+### 2.3.3 Expanding Windows
+
+An expanding window includes all observations from the start up to the current point, rather than dropping old ones as rolling windows do. It can answer changing cumulative averages, such as the average temperature over a day so far. Early observations have greater effect on early results; as more readings arrive, any single observation has less influence. When forecasting, shift a statistic by one row if it must exclude the current target reading. Decide whether the current value is actually known at prediction time.
+
+### Example 3: Check an important distinction
+
+What is the expanding mean after all four readings, and what would a trailing three-reading mean report for the same point?
+
+:::question-visual{src="/images/ai-ml/dh-aggregation-time/2-3-rolling-windows-example-3.svg" alt="What is the expanding mean after all four readings, and what would a trailing three-reading mean report for the same point?"}
+
+**Solution**
+
+Expanding: (18 + 24 + 21 + 27) / 4 = 22.5°C. Trailing three: (24 + 21 + 27) / 3 = 24°C. They answer different questions.
+
+```python
+import pandas as pd
+sensor = pd.Series([18,24,21,27])
+expanding = sensor.expanding().mean()
+assert expanding.tolist() == [18,21,21,22.5]
+assert sensor.rolling(3).mean().iloc[-1] == 24
+previous_mean = expanding.shift(1)
+assert pd.isna(previous_mean.iloc[0])
+assert previous_mean.iloc[-1] == 21
+```
+
+## Key takeaway
+
+Rolling, exponentially weighted and expanding means use different histories. Match the window to the question and keep future information out of forecasts.

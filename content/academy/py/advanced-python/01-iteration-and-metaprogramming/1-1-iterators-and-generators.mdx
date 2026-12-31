@@ -2,82 +2,61 @@
 title: "1.1 Iterators & Generators"
 description: "Subtopics: Iterators, Generators and yield from."
 order: 1
-reference: "Ramalho, Fluent Python (2nd ed.), Ch. 17"
 subtopics: ["Iterators", "Generators", "yield from"]
 ---
 
-> **Book reference:** Ramalho, *Fluent Python* (2nd ed.), Ch. 17. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A conveyor belt delivers packages one at a time. Do you need to keep every package on the desk before you can start inspecting them?
+
+![Visual question: Box 1, Box 2, next?](/images/ai-ml/python-oop-advanced/advanced-python-1-1-iterators-and-generators.svg)
 
 ### 1.1.1 Iterators
 
-A `for` loop in Python does not magically know your list. It asks an **iterator** for the next item until the iterator raises `StopIteration`.
+An iterable can supply an iterator through `iter`. The iterator returns values one at a time through `next`; when it runs out, it raises `StopIteration`. A list can supply a new iterator, while an iterator normally remembers its current position. A `for` loop handles these details for you.
 
-That protocol is why the same loop works for lists, files, ranges, and your own types:
+### 1.1.2 Generators
 
-```python
-for line in open("notes.txt"):
-    print(line, end="")
-```
+A generator function contains `yield`. Calling it returns a generator without immediately running the body. Each `next` resumes execution until the next yield, preserving local variables between calls. This is useful for producing large sequences without materializing them, although other stored data can still use memory.
 
-#### The iterator protocol
+### 1.1.3 yield from
 
-An **iterable** implements `__iter__()` and returns an iterator.
+`yield from` delegates to another iterable or generator, passing its values onward. It also forwards generator protocol operations, but for a beginner the main benefit is flattening separate sources in sequence. A generator is exhausted after consuming it; call the function again to create a fresh generator.
 
-An **iterator** implements `__next__()` (and usually `__iter__` returning `self`).
+### Example 1: Predict the result
 
-```python
-class Countdown:
-    def __init__(self, start):
-        self.current = start
+After taking the first box with `next`, what does converting the same iterator to a list return?
 
-    def __iter__(self):
-        return self
+:::question-visual{src="/images/ai-ml/python-oop-advanced/advanced-python-1-1-iterators-and-generators-setup.svg" alt="Given objects and input values; the result is not shown."}
 
-    def __next__(self):
-        if self.current <= 0:
-            raise StopIteration
-        self.current -= 1
-        return self.current + 1
+**Solution**
 
-print(list(Countdown(3)))  # [3, 2, 1]
-```
+Only boxes two and three. The first box has already been consumed.
 
-`iter(obj)` calls `__iter__`. `next(it)` calls `__next__`.
+### Example 2: Try the Python program
 
-#### Generators
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
-A **generator function** uses `yield` instead of building a class. Each `yield` pauses the function and hands a value to the caller. The next `next()` resumes just after that `yield`.
+**Solution**
 
 ```python
-def countdown(start):
-    current = start
-    while current > 0:
-        yield current
-        current -= 1
+def packages():
+    yield "box 1"
+    yield from ["box 2", "box 3"]
 
-for n in countdown(3):
-    print(n)
+belt = packages()
+assert next(belt) == "box 1"
+assert list(belt) == ["box 2", "box 3"]
+assert list(belt) == []
+assert list(packages()) == ["box 1", "box 2", "box 3"]
 ```
 
-Generators are **lazy**: they compute one value at a time. That matters for large files and infinite streams.
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-```python
-def read_numbers(path):
-    with open(path) as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield int(line)
-```
+### Example 3: Apply the idea
 
-A **generator expression** is the compact form:
+What happens if `next` is called again after all packages were consumed?
 
-```python
-squares = (n * n for n in range(10) if n % 2 == 0)
-```
+**Solution**
 
-Parentheses make a generator; square brackets make a list. Use a generator when you will consume the values once and do not need random access.
-
-#### Why this belongs in Advanced
-
-Once you can yield values, you can write pipelines: one generator reads, the next filters, the next transforms. Memory stays flat even when the source is huge.
+It raises StopIteration. A fresh `packages()` call makes a separate iterator.

@@ -12,7 +12,7 @@ export function isQuestionVisual(value: unknown): value is QuestionVisual {
   if (!value || typeof value !== "object") return false;
   const { src, alt } = value as Partial<QuestionVisual>;
   return typeof src === "string" &&
-    /^\/academy\/(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+\.(?:svg|webp|png|jpe?g)$/i.test(src) &&
+    /^\/(?:academy\/|images\/ai-ml\/)(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+\.(?:svg|webp|png|jpe?g)$/i.test(src) &&
     typeof alt === "string" && alt.trim().length > 0;
 }
 

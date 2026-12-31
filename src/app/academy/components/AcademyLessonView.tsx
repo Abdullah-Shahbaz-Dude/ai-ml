@@ -240,6 +240,7 @@ async function getChapterTopicBundle(
   subject: string,
   onDiskModule: string,
   t: AcademyTopicMeta,
+  trackReader = false,
 ): Promise<ChapterTopicBundle> {
   const build = async (): Promise<ChapterTopicBundle> => {
     const raw = await academyTryReadUtf8(
@@ -265,7 +266,7 @@ async function getChapterTopicBundle(
     );
     const chapter5Bundle = grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions";
     let tExplanation: string | null = null;
-    if (chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule)) {
+    if (trackReader || chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule)) {
       for (const file of [`${t.slug}-explanation.mdx`, "explanation.mdx", `explanation-${t.slug}.mdx`]) {
         const explanation = await academyTryReadUtf8(grade, subject, onDiskModule, file);
         if (explanation) {
@@ -294,7 +295,7 @@ async function getChapterTopicBundle(
       exerciseQuestions: tExercise.questions,
       exerciseMarkdown: tExercise.exerciseMarkdown,
       exerciseSlug: tExercise.exerciseSlug,
-      ...(chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule) ? {
+      ...(trackReader || chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule) ? {
         explanationMarkdown: tExplanation,
         video: getAcademyLessonVideo(grade, subject, academyModuleUrlSlug(onDiskModule), t.slug, String(t.frontmatter.title ?? t.slug)),
       } : {}),
@@ -329,6 +330,7 @@ export default async function AcademyLessonView({
   educationalLevel = `Class ${grade.toUpperCase()}`,
 }: Props) {
 
+  const trackReader = baseHref.startsWith("/ai-ml/");
   const topics = getAcademySubjectTopics(grade, subject);
 
   const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
@@ -578,6 +580,7 @@ export default async function AcademyLessonView({
         subject,
         onDiskModule,
         t,
+        trackReader,
       );
     }),
   );
@@ -585,7 +588,7 @@ export default async function AcademyLessonView({
   // Discover remaining chapter-level exercise manifests (e.g. physics short answers and numerical problems).
   // Reuse already-associated groups rather than serializing their solutions twice.
   const chapterExercises: AcademicExerciseGroup[] = [];
-  if (isNationalBoardReader(grade, subject, onDiskModule) && !(grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions") && initialTab !== "exercise") {
+  if ((trackReader || isNationalBoardReader(grade, subject, onDiskModule)) && !(grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions") && initialTab !== "exercise") {
     const seen = new Set(chapterTopics.map(topic => topic.exerciseSlug).filter(Boolean));
     const entries = await academyReaddir(grade, subject, onDiskModule).catch(() => []);
     const slugs = entries.filter(entry => entry.isFile() && entry.name.endsWith(".questions.json")).map(entry => entry.name.replace(/\.questions\.json$/, ""));

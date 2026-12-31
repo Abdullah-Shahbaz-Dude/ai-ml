@@ -2,6 +2,74 @@
 title: "1.2 Methods, __init__ & self"
 description: "Subtopics: The __init__ Method, Instance Methods and Class & Static Methods."
 order: 2
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 9"
 subtopics: ["The __init__ Method", "Instance Methods", "Class & Static Methods"]
 ---
+
+## Introduction
+
+Two shop receipts contain different numbers of pages. How does the same price calculation know which receipt to read?
+
+![Visual question: 3 pages, 5 pages, total?](/images/ai-ml/python-oop-advanced/object-oriented-python-1-2-methods-init-and-self.svg)
+
+### 1.2.1 The __init__ Method
+
+`__init__` initializes an instance that already has been created. It receives the instance as its first argument, conventionally `self`, and assigns starting attributes. It should return `None`, not a new object. This example also checks for invalid quantities.
+
+### 1.2.2 Instance Methods
+
+In an instance method, `self.pages` reads the specific receipt's page count. Calling `receipt.total()` binds `self` to that receipt automatically. The equivalent unbound call is `Receipt.total(receipt)`. This avoids repeating the stored values at each call.
+
+### 1.2.3 Class & Static Methods
+
+A `@classmethod` receives the class as `cls`, useful for an alternative constructor such as `from_text`. A `@staticmethod` is a helper grouped with the class; neither a class nor an instance is passed automatically. It can be an ordinary function if it has no meaningful relationship to the class.
+
+### Example 1: Predict the result
+
+A receipt has five pages, with a Rs 5 setup fee and Rs 2 per page. What does `total()` return?
+
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-1-2-methods-init-and-self-setup.svg" alt="Given objects and input values; the result is not shown."}
+
+**Solution**
+
+The method reads that instance's five pages, giving 5 + 5 × 2 = Rs 15.
+
+### Example 2: Try the Python program
+
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
+
+**Solution**
+
+```python
+class Receipt:
+    def __init__(self, pages):
+        if pages < 0:
+            raise ValueError("negative page count")
+        self.pages = pages
+
+    def total(self):
+        return 5 + 2 * self.pages
+
+    @classmethod
+    def from_text(cls, text):
+        return cls(int(text))
+
+    @staticmethod
+    def valid(pages):
+        return pages >= 0
+
+a = Receipt(3)
+b = Receipt.from_text("5")
+assert a.total() == 11
+assert b.total() == 15
+assert Receipt.valid(0)
+```
+
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
+
+### Example 3: Apply the idea
+
+A receipt contains zero pages. What does the price formula produce, and why?
+
+**Solution**
+
+Rs 5, because the setup charge is still included. Add `assert Receipt(0).total() == 5`.

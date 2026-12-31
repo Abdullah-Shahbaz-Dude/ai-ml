@@ -2,144 +2,67 @@
 title: "1.1 Classes, Objects & Attributes"
 description: "Subtopics: What Is OOP, Classes & Objects and Instance vs Class Attributes."
 order: 1
-reference: "Matthes, Python Crash Course (3rd ed.), Ch. 9"
 subtopics: ["What Is OOP", "Classes & Objects", "Instance vs Class Attributes"]
 ---
 
-> **Book reference:** Matthes, *Python Crash Course* (3rd ed.), Ch. 9. Original notes kept below; rewrite them in your own words.
+## Introduction
+
+A library lends two copies of a book. One is checked out; the other is on the shelf. How can a single definition describe two copies with different states?
+
+![Visual question: Copy A, Copy B, status?](/images/ai-ml/python-oop-advanced/object-oriented-python-1-1-classes-objects-and-attributes.svg)
 
 ### 1.1.1 What Is OOP
 
-OOP is a way of writing programs by modeling **real things** (like a student, a bank account, a shopping cart, or a game character) as **objects**.
+A program that keeps a list of titles and a separate list of loan states can easily mix them up. Object-oriented programming (OOP) keeps each copy’s data beside the operations that manage it. An object groups state (what it knows) and behavior (what it can do). Not every program needs OOP; a simple function may be enough.
 
-An object bundles two things together:
+### 1.1.2 Classes & Objects
 
-- **Data** (attributes) like `name`, `balance`, `position`.
-- **Behavior** (methods) like `deposit()`, `move()`, `print_receipt()`.
+A class describes the common structure. An instance is one object created from that class. Calling `BookCopy(...)` creates a new instance; `self` points at the one being operated on. Two instances can share a class while keeping separate state. A class is not the collection of its instances.
 
-This style becomes more helpful as your project grows, because you can keep related code in one place.
+### 1.1.3 Instance vs Class Attributes
 
----
+An instance attribute such as `self.borrowed` belongs to one copy. A class attribute such as `loan_days` is shared by lookup until an instance shadows it. Do not put a mutable list on a class when each object needs its own list; create that list in `__init__`.
 
-#### Why OOP is Useful (Beginner View)
+### Example 1: Predict the result
 
-- **Organization**: instead of many loose variables and functions, you group them into a class.
-- **Reusability**: you define a class once, then create many objects from it.
-- **Maintainability**: when something changes, you usually update a single class rather than many scattered places.
-- **Safety**: you can add checks inside methods so your data doesn’t become invalid.
+If copy A is borrowed, does B become borrowed too?
 
----
+:::question-visual{src="/images/ai-ml/python-oop-advanced/object-oriented-python-1-1-classes-objects-and-attributes-setup.svg" alt="Given objects and input values; the result is not shown."}
 
-#### The Basic Vocabulary
+**Solution**
 
-- **Class**: a blueprint (definition).
-- **Object (instance)**: a real thing built from the blueprint.
-- **`__init__` (constructor)**: runs when an object is created; used to set starting values.
-- **Instance attributes**: values that belong to one specific object.
-- **Methods**: functions that belong to a class and operate on an object’s data.
+No. Each copy owns a separate borrowed attribute; both resolve the shared loan period.
 
----
+### Example 2: Try the Python program
 
-#### A Real, Doable Example: A `Particle` You Can Simulate
+Predict what the assertions check before running this standalone script. Change one given value and update the expected result yourself.
 
-This is a small example you can actually run and extend later (physics, games, animations).
+**Solution**
 
 ```python
-import math
+class BookCopy:
+    loan_days = 14
 
+    def __init__(self, title):
+        self.title = title
+        self.borrowed = False
 
-class Particle:
-    def __init__(self, x, y, vx, vy, mass=1.0):
-        self.x = float(x)
-        self.y = float(y)
-        self.vx = float(vx)
-        self.vy = float(vy)
-        self.mass = float(mass)
+    def borrow(self):
+        self.borrowed = True
 
-    def speed(self):
-        return math.sqrt(self.vx ** 2 + self.vy ** 2)
-
-    def move(self, dt=1.0):
-        self.x += self.vx * dt
-        self.y += self.vy * dt
-
-    def apply_force(self, fx, fy, dt=1.0):
-        # F = m*a  =>  a = F/m
-        ax = fx / self.mass
-        ay = fy / self.mass
-        self.vx += ax * dt
-        self.vy += ay * dt
-
-
-p = Particle(x=0, y=0, vx=3, vy=4, mass=2)
-print(p.speed())  # 5.0
-
-p.apply_force(fx=2, fy=0, dt=1)
-p.move(dt=2)
-print(p.x, p.y, p.vx, p.vy)
+a = BookCopy("Stars")
+b = BookCopy("Stars")
+a.borrow()
+assert a.borrowed and not b.borrowed
+assert a.loan_days == b.loan_days == 14
 ```
 
-What to notice:
+The assertions check the result directly. If an assertion fails, read the failing expression and compare the actual behavior with your prediction.
 
-- `p` is an **object**.
-- `x`, `y`, `vx`, `vy` are **attributes** stored inside the object.
-- `move()` and `apply_force()` are **methods**.
-- All particle-related logic stays inside `Particle`.
+### Example 3: Apply the idea
 
----
+What happens if two new book copies are created and one changes its `title`?
 
-#### What You’ll Learn Next (Roadmap)
+**Solution**
 
-- **Classes & objects** (designing and creating them)
-- **Encapsulation** (protecting data; exposing safe methods)
-- **Inheritance** (reusing and extending existing classes)
-- **Polymorphism** (same method name, different behavior)
-- **Abstraction** (hiding details and exposing a clean interface)
-
----
-
-Object-Oriented Programming (OOP) is a way of designing and organizing code to make it easier to manage and understand.
-
-#### Class and Objects
-
-A class is like a template for creating things, and an object is an actual thing created from that template. Imagine you want to make a toy car. You first need a blueprint or a template that describes how the toy car should look and function. This template includes details like:
-
-- Color
-- Size
-- Number of wheels
-- Type of material
-
-The template is not an actual toy car; it's just a plan and it represents a class. Using the template, you can create multiple toy cars. Each object is an instance of the class, meaning it follows the plan to have its own specific characteristics.
-
-#### Defining Classes and Creating Objects
-
-In programming, we use classes as concepts to define what an object should be like.
-
-```python
-# Define a class called ToyCar
-class ToyCar:
-    # The __init__ method initializes the object with specific attributes
-    def __init__(self, color, size, wheels):
-        self.color = color   # Color of the toy car
-        self.size = size     # Size of the toy car
-        self.wheels = wheels # Number of wheels in the toy car
-
-    # Method to describe the toy car
-    def describe(self):
-        return f"This toy car is {self.color}, size {self.size}, and has {self.wheels} wheels."
-
-# Create objects of the ToyCar class
-car1 = ToyCar("red", "small", 4)
-car2 = ToyCar("blue", "large", 6)
-
-# Print descriptions of the toy cars
-print(car1.describe())
-print(car2.describe())
-```
-
-**Explanation:**
-
-- **Class Definition:** The "ToyCar" class is like the template for making toy cars. It describes what attributes a toy car should have: color, size, and wheels.
-- **Creating Objects:** "car1" and "car2" are specific toy cars object created using the ToyCar template. Each has its own unique attributes.
-- **Using Methods:** The `describe()` method allows us to get a description of the toy car.
-- **Self:** `self` is a convention used in Object-Oriented Programming (OOP) to represent the instance of a class within its methods.
+Only the changed instance has a new title. Verify `a.title` and `b.title` separately.

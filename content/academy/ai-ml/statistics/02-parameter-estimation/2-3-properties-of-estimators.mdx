@@ -4,9 +4,11 @@ description: "Bias, variance and mean squared error of estimators, and consisten
 order: 3
 ---
 
-> **Book reference:** Statistics extension; connects to *Mathematics for Machine Learning*, §8.2 (empirical risk) and §8.6 (model selection).
-
 ## Introduction
+
+Two thermometers are used repeatedly on the same stable room. One tends to read a little high every time. The other readings center on the true value but vary widely. What different errors are these?
+
+![Center and spread](/images/ai-ml/math-stat-opt/statistics-2-3-properties-of-estimators.svg)
 
 An **estimator** is a recipe that turns data into a guess of a parameter, like "take the sample mean". Since data are random, the guess is random too. Good estimators are right **on average** (low bias), don't jump around much between datasets (low variance), and get better with more data (consistency). The same trade-off between bias and variance governs model selection in ML.
 
@@ -24,9 +26,11 @@ where the expectation is over random datasets. **Unbiased** means $\mathbb{E}[\h
 - The divide-by-$N$ variance $\hat\sigma^2_{\text{ML}} = \frac1N\sum(x_n - \bar{x})^2$ is **biased low**: $\mathbb{E}[\hat\sigma^2_{\text{ML}}] = \frac{N - 1}{N}\sigma^2$. Measuring spread around $\bar{x}$ (which is fitted to the same data) instead of the true $\mu$ underestimates it.
 - **Bessel's correction** — dividing by $N - 1$ — gives the unbiased sample variance $s^2$.
 
-#### Example 1: Bias of the ML variance
+### Example 1: Bias of the ML variance
 
 With $N = 5$ samples from a population with $\sigma^2 = 10$, what is the expected value of $\hat\sigma^2_{\text{ML}}$?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-3-properties-of-estimators-example-1.svg" alt="Given N = 5, σ² = 10"}
 
 **Solution**
 
@@ -51,11 +55,11 @@ So a **slightly biased** estimator with much lower variance can have **lower MSE
 
 Cross-validation finds the complexity with the best balance.
 
-> 🎬 **Animation idea:** a dartboard view of estimators — four boards showing low/high bias × low/high variance, with darts from many simulated datasets; a second panel fits polynomials of increasing degree to fresh datasets and shows the curves spreading out (variance) or missing the truth (bias).
-
-#### Example 2: Shrinking can help
+### Example 2: Shrinking can help
 
 Estimate $\mu$ from one observation $x \sim \mathcal{N}(\mu, 1)$ with true $\mu = 0.5$. Compare $\hat\mu_1 = x$ with the shrunk $\hat\mu_2 = 0.5x$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-3-properties-of-estimators-example-2.svg" alt="True mean 0.5 · observation variance 1"}
 
 **Solution**
 
@@ -73,7 +77,7 @@ $$
 \hat\theta_N \;\xrightarrow{N\to\infty}\; \theta \quad\text{(in probability)}
 $$
 
-A sufficient condition: bias → 0 and variance → 0. The sample mean is consistent (variance $\sigma^2/N \to 0$); the ML variance estimator is biased but **still consistent**, since its bias $-\sigma^2/N$ vanishes. Under mild conditions, maximum likelihood estimators are consistent and asymptotically the most efficient.
+A sufficient condition: bias → 0 and variance → 0. The sample mean is consistent (variance $\sigma^2/N \to 0$); the ML variance estimator is biased but **still consistent**, since its bias $-\sigma^2/N$ vanishes. Under regularity and identifiability conditions with a correctly specified model, maximum likelihood estimators can be consistent and asymptotically efficient.
 
 Inconsistent estimators don't improve with more data — for example, "use only the first observation" has variance that never shrinks.
 

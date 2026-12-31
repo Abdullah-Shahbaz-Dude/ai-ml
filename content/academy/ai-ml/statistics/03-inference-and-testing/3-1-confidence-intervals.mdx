@@ -4,9 +4,11 @@ description: "What a confidence interval means, the interval for a mean, and the
 order: 1
 ---
 
-> **Book reference:** Statistics extension; builds on the central limit theorem (Statistics 1.2) and Gaussians (*Mathematics for Machine Learning*, §6.5).
-
 ## Introduction
+
+An accuracy test uses a sample of 1,000 predictions. A future test may give a slightly different accuracy. Instead of reporting one percentage with false precision, how can we describe its uncertainty?
+
+![Repeated sample intervals (illustration)](/images/ai-ml/math-stat-opt/statistics-3-1-confidence-intervals.svg)
 
 "Our model is 87% accurate" is incomplete — on a different test set it might be 85% or 89%. A **confidence interval** reports a range of plausible values together with how confident we are in the procedure. Reporting intervals instead of single numbers is how you tell real improvements from noise.
 
@@ -24,7 +26,7 @@ with $z^* = 1.96$ for 95% and $2.576$ for 99%.
 
 ⚠️ Common misreading: a 95% CI does **not** mean "there is a 95% probability the true value is in *this* interval" — in the frequentist view, the true value is fixed and the interval is random. (A Bayesian **credible interval** does have that interpretation.)
 
-Wider intervals mean more confidence but less precision; more data narrows them like $1/\sqrt N$.
+Holding data and method fixed, choosing a higher nominal confidence level makes the interval wider. Under regular independent sampling, precision often improves at about the rate $1/\sqrt N$.
 
 ### 3.1.2 CI for a Mean
 
@@ -36,11 +38,13 @@ $$
 
 where $t^*_{N-1}$ comes from the Student-$t$ distribution with $N - 1$ degrees of freedom (it accounts for estimating $\sigma$ by $s$; for $N \gtrsim 30$, $t^* \approx z^* = 1.96$).
 
-For a **proportion** (e.g. accuracy) with large $N$: $\;\hat p \pm 1.96\sqrt{\frac{\hat p(1 - \hat p)}{N}}$.
+For a **proportion** (e.g. accuracy) with independent trials and enough successes and failures, the approximate Wald interval is: $\;\hat p \pm 1.96\sqrt{\frac{\hat p(1 - \hat p)}{N}}$.
 
-#### Example 1: CI for accuracy
+### Example 1: CI for accuracy
 
 A model gets 870 of 1000 test examples right. Give a 95% confidence interval for its accuracy.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-3-1-confidence-intervals-example-1.svg" alt="1,000 predictions"}
 
 **Solution**
 
@@ -50,9 +54,11 @@ $$
 0.87 \pm 1.96\cdot0.0106 = 0.87 \pm 0.021 \;\Rightarrow\; [0.849,\; 0.891]
 $$
 
-#### Example 2: CI for a mean
+### Example 2: CI for a mean
 
 Latency measurements: $N = 25$, $\bar{x} = 120$ ms, $s = 15$ ms. Find a 95% CI ($t^*_{24} \approx 2.064$).
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-3-1-confidence-intervals-example-2.svg" alt="Latency measurements"}
 
 **Solution**
 
@@ -67,19 +73,19 @@ What if the statistic is complicated (median, F1 score, AUC) and there's no simp
 3. Repeat $B$ times (e.g. $B = 1000$–$10{,}000$).
 4. The **percentile interval** is the 2.5th to 97.5th percentiles of the $B$ values.
 
-The spread of the bootstrap statistics mimics the spread you'd see across new datasets. It needs no distributional assumptions — just that the sample represents the population reasonably well.
+The spread of the bootstrap statistics mimics the spread you'd see across new datasets. It avoids specifying a parametric population distribution, but it still needs assumptions. Ordinary row resampling assumes exchangeable independent units; time series or clustered samples require suitable block or cluster methods. Percentile intervals can be unreliable for rare events, small samples or nonregular statistics.
 
 In ML, bootstrap your **test set** to get error bars for any metric, and to compare two models on the same test examples (resample pairs together).
 
-> 🎬 **Animation idea:** dots for a dataset; each round, dots are drawn with replacement (some repeated, some missing), the statistic is computed and dropped into a growing histogram, and the middle 95% is shaded as the interval.
-
-#### Example 3: Interpreting a bootstrap interval
+### Example 3: Interpreting a bootstrap interval
 
 Bootstrapping the F1 score of a classifier 5,000 times gives 2.5th and 97.5th percentiles of 0.71 and 0.79. What do you report?
 
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-3-1-confidence-intervals-example-3.svg" alt="Bootstrap F1 quantiles"}
+
 **Solution**
 
-"F1 = (point estimate on the full test set), 95% bootstrap CI [0.71, 0.79]." A competing model whose F1 lies well inside this interval is not clearly better.
+"F1 = (point estimate on the full test set), 95% bootstrap CI [0.71, 0.79]." To compare with another model on the same examples, bootstrap the paired score difference instead of comparing one model's point estimate to the other's interval.
 
 ```python
 import numpy as np
@@ -99,4 +105,4 @@ print(stats.t.ppf(0.975, df=24))                        # 2.064
 > **Key takeaways**
 > - A 95% CI comes from a procedure that captures the true value 95% of the time: estimate ± $z^*\cdot$SE.
 > - Means use the $t$ distribution; proportions use $\sqrt{\hat p(1-\hat p)/N}$.
-> - The bootstrap gives intervals for any statistic by resampling with replacement.
+> - Bootstrap intervals can approximate uncertainty for many statistics using suitable resampling; verify assumptions and coverage.

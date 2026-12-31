@@ -4,11 +4,11 @@ description: "The chain rule for functions of many variables, and computation gr
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.2.1 and §5.2.2.
-
 ## Introduction
 
-In a neural network, a parameter affects the loss through a long chain of intermediate quantities, often along several paths at once. The **multivariate chain rule** tells us how to combine all those influences. Drawing the computation as a **graph** makes the rule mechanical — and that is exactly how automatic differentiation in PyTorch and JAX works.
+Think of a recipe where one measurement changes two ingredients, and both ingredients affect the result. To find the full effect, follow each route and add the contributions.
+
+![Two paths carry the input t toward the same output](/images/ai-ml/math-calculus/05-intro.svg)
 
 ### 2.2.1 Chain Rule for Many Variables
 
@@ -27,9 +27,11 @@ $$
 
 **The rule:** multiply derivatives along each path, then add over all paths. In matrix form it is just a product of gradient/Jacobian matrices — which is why writing gradients as row vectors is convenient.
 
-#### Example 1: Two paths
+### Example 2.2.1: Two paths
 
 Let $f(x_1, x_2) = x_1^2 + 2x_2$ with $x_1 = \sin t$ and $x_2 = \cos t$. Find $\frac{df}{dt}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/05-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -39,9 +41,11 @@ $$
 
 Check by substituting first: $f = \sin^2t + 2\cos t$, so $f' = 2\sin t\cos t - 2\sin t$ ✓.
 
-#### Example 2: Two inputs
+### Example 2.2.2: Two inputs
 
 Let $f(x_1, x_2) = x_1x_2$ with $x_1 = s + t$, $x_2 = s - t$. Find $\frac{\partial f}{\partial s}$ and $\frac{\partial f}{\partial t}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/05-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -80,8 +84,6 @@ $$
 $$
 
 Computing these from the output **backwards** — reusing $\frac{\partial f}{\partial a}$ for every input — is **reverse-mode differentiation**, i.e. **backpropagation** (Chapter 3).
-
-> 🎬 **Animation idea:** a computation graph where values flow forward (left to right) and then gradients flow backward (right to left), with each edge lighting up as its local derivative is multiplied in, and the two paths into $y$ merging with a "+".
 
 ```python
 import torch

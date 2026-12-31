@@ -4,11 +4,11 @@ description: "Linearizing functions of many variables, the multivariate Taylor s
 order: 3
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.8.
-
 ## Introduction
 
-The one-variable Taylor polynomial has a multivariate twin: near a point, any smooth function of many variables looks like a **plane** (first order) or a **bowl/saddle** (second order). These local models explain why gradient descent works, how Newton's method jumps straight to the minimum of a quadratic, and how methods like the Laplace approximation and some second-order optimizers are built.
+When you zoom into a smooth hill, a small region looks nearly flat. Zoom out slightly and its curvature matters. A linear approximation uses the slope; a quadratic approximation also uses curvature, which can guide better optimization steps.
+
+![Contours of a tilted quadratic valley and a starting point](/images/ai-ml/math-calculus/11-intro.svg)
 
 ### 3.3.1 Linearization
 
@@ -22,9 +22,11 @@ $$
 
 It is accurate only **close** to $\mathbf{x}_0$ — the reason gradient-descent steps must be small.
 
-#### Example 1: Linearize a function
+### Example 3.3.1: Linearize a function
 
 Linearize $f(x, y) = x^2 + xy$ at $(1, 2)$ and use it to estimate $f(1.1, 1.9)$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/11-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -49,11 +51,11 @@ Higher terms involve tensors of third, fourth, … derivatives, written compactl
 
 The quadratic model shows how the loss bends along each direction: along an eigenvector $\mathbf{u}$ of $H$ with eigenvalue $\lambda$, the curvature is $\lambda$.
 
-> 🎬 **Animation idea:** a curved 3-D surface with a movable point; overlay the tangent plane (first order) and the fitted paraboloid (second order), and show how far from the point each stays accurate.
-
-#### Example 2: Second-order Taylor
+### Example 3.3.2: Second-order Taylor
 
 Give the second-order Taylor polynomial of $f(x, y) = e^{x}\cos y$ at $(0, 0)$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/11-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -65,7 +67,7 @@ $$
 
 ### 3.3.3 Newton's Method
 
-Instead of a small step along the gradient, **minimise the quadratic model exactly**. Setting the gradient of the second-order approximation (with respect to $\boldsymbol{\delta}$) to zero gives $H\boldsymbol{\delta} = -\nabla f^\top$, so
+Instead of taking a gradient-only step, find a stationary point of the local quadratic model. When the Hessian is positive definite the point minimizes that model; if the Hessian is indefinite the step need not reduce the true loss. Setting the gradient of the second-order approximation (with respect to $\boldsymbol{\delta}$) to zero gives $H\boldsymbol{\delta} = -\nabla f^\top$, so
 
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - H(\mathbf{x}_k)^{-1}\,\nabla f(\mathbf{x}_k)^\top
@@ -75,15 +77,17 @@ $$
 |---|---|---|
 | uses | gradient | gradient + Hessian |
 | step | $-\eta\nabla f$ | $-H^{-1}\nabla f$ (no learning rate) |
-| on a quadratic | many steps | **one** step |
-| cost per step | $O(n)$ | $O(n^3)$ to solve with $H$ |
+| on a positive-definite quadratic | often many steps | one exact step |
+| cost after derivative formation | $O(n)$ vector step | $O(n^3)$ dense Hessian solve |
 | near saddle points | moves away slowly | can be attracted to them |
 
-Because $H$ has $n^2$ entries, pure Newton is infeasible for networks with millions of parameters. Practical methods approximate it: **quasi-Newton** (L-BFGS), Gauss–Newton, natural gradient, and diagonal curvature estimates — Adam's per-parameter scaling is a very rough cousin of this idea.
+Because $H$ has $n^2$ entries, pure Newton is infeasible for networks with millions of parameters. Practical methods approximate it: **quasi-Newton** (L-BFGS), Gauss–Newton, natural gradient, and diagonal curvature estimates — Adam instead tracks first and second moments of gradients; these are not generally Hessian curvature.
 
-#### Example 3: One Newton step
+### Example 3.3.3: One Newton step
 
 Apply one Newton step to $f(x, y) = 2x^2 + 2xy + y^2 - 2x$ from $(0, 0)$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/11-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -112,4 +116,4 @@ print(q)
 > **Key takeaways**
 > - Linearization: $f(\mathbf{x}) \approx f(\mathbf{x}_0) + \nabla f\,\boldsymbol{\delta}$; accurate only nearby.
 > - Second order adds $\tfrac12\boldsymbol{\delta}^\top H\boldsymbol{\delta}$ — the curvature.
-> - Newton's method minimises the quadratic model: $\mathbf{x} - H^{-1}\nabla f$; exact for quadratics but too costly for large networks.
+> - Newton's method solves for a stationary point of the quadratic model (a minimum if the Hessian is positive definite): $\mathbf{x} - H^{-1}\nabla f$; exact for quadratics but too costly for large networks.

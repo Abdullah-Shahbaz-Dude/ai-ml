@@ -4,9 +4,11 @@ description: "How logistic regression turns a linear score into a probability wi
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Logistic Regression", "Estimating Probabilities"). Written in our own words.
-
 ## Introduction
+
+An email filter says a message might be spam. A simple number from zero to one can describe how likely it considers spam, helping us choose a useful decision threshold.
+
+![A sigmoid converts any real-valued score into a number between zero and one.](/images/ai-ml/ml-supervised/5-1-estimating-probabilities.svg)
 
 **Logistic regression** is one of the most widely used classifiers in the world — in medicine, banking, marketing and as a baseline in almost every ML project. Despite its name, it's a **classification** model: it estimates the **probability** that an example belongs to a class.
 
@@ -61,11 +63,11 @@ $$
 
 **Odds** are what bookmakers use: a probability of 0.8 means odds of 0.8 / 0.2 = **4 to 1**. So each feature weight says how much one unit of that feature changes the **log-odds**. For example, a weight of 0.7 means each extra unit **multiplies the odds by** $e^{0.7} \approx 2$.
 
-> 🎬 **Animation idea:** a number line of scores feeding into an S-shaped curve; as a point slides along the score axis, its probability on the y-axis rises slowly, then quickly around 0, then slowly again — with a 0.5 line marking the decision point.
-
-#### Example 1: Compute a probability
+### Example 5.1.1: Compute a probability
 
 A spam model has $\theta_0 = -3$, a weight of 0.8 for "number of links" and 1.5 for "contains the word FREE (0/1)". An email has 4 links and contains FREE. What spam probability does the model give?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/5-1-estimating-probabilities-setup.svg" alt="Known input values and weights, leaving the probability to calculate."}
 
 **Solution**
 
@@ -77,7 +79,7 @@ $$
 
 About an **85%** chance of spam.
 
-#### Example 2: Interpret a weight
+### Example 5.1.2: Interpret a weight
 
 In a model predicting whether a customer buys, the weight for "visited the pricing page" (0/1) is 1.1. How does visiting the pricing page change the odds of buying?
 
@@ -93,13 +95,13 @@ $$
 \hat{y} = \begin{cases} 1 & \text{if } \hat{p} \ge 0.5 \\ 0 & \text{if } \hat{p} < 0.5 \end{cases}
 $$
 
-Because σ(t) ≥ 0.5 exactly when t ≥ 0, this is the same as: **predict positive when the linear score is positive**.
+Because σ(t) ≥ 0.5 exactly when t ≥ 0, this is the same as: **predict positive when the linear score is zero or above** under the threshold convention in this lesson.
 
 As in the Evaluating Classifiers chapter, you can choose **a different threshold** to trade precision against recall — the probabilities make that easy. A hospital might flag a patient when $\hat{p} \ge 0.1$; an automatic account-blocker might require $\hat{p} \ge 0.95$.
 
 **Calibration:** a logistic regression's probabilities are usually reasonably **well calibrated** — when it says "70%", roughly 70% of such cases really are positive. That's very useful when the probability itself matters (risk scores, expected costs). Many other models (SVMs, some tree ensembles) produce scores that need calibrating first (`CalibratedClassifierCV`).
 
-#### Example 3: Default vs custom threshold
+### Example 5.1.3: Default vs custom threshold
 
 Four patients have predicted disease probabilities 0.08, 0.35, 0.62, 0.15. Who is flagged with the default threshold 0.5? With a cautious threshold of 0.1?
 
@@ -128,10 +130,28 @@ print(log_reg.intercept_, log_reg.coef_)            # theta_0 and the weight (lo
 
 > ✅ **Check yourself:** A logistic model's score for an example is exactly 0. What probability does it give, and what is the predicted class with the default threshold?
 >
-> *Answer:* σ(0) = **0.5**. With "≥ 0.5 → positive", it's predicted **positive** — but it's really a coin flip; the example sits exactly on the decision boundary.
+> *Answer:* σ(0) = **0.5**. With our stated rule "≥ 0.5 → positive", it is predicted positive. Libraries may resolve exact ties differently. A probability of 0.5 describes uncertainty under the model, not a guaranteed real-world coin flip.
+
+
+
+### Example 5.1.4: Evaluate two sigmoid scores
+
+Compare the estimated probability at scores −1 and 1.
+
+**Solution**
+
+Approximately 0.269 and 0.731.
+
+```python
+import math
+sigmoid=lambda s:1/(1+math.exp(-s))
+a,b=sigmoid(-1),sigmoid(1)
+assert a<.5<b and abs(a+b-1)<1e-9
+print(round(a,3),round(b,3))
+```
 
 > **Key takeaways**
 > - Logistic regression = **linear score** + **sigmoid** → a probability between 0 and 1.
 > - σ(0) = 0.5; positive scores → probability above 0.5. The score is the **log-odds**.
 > - Each weight changes the log-odds; $e^{\text{weight}}$ is how much one unit multiplies the odds.
-> - Turn probabilities into classes with a threshold (default 0.5, adjustable); logistic probabilities are usually well calibrated.
+> - Turn probabilities into classes with a threshold (default 0.5, adjustable); check probability calibration on held-out data; probabilities are not automatically reliable.

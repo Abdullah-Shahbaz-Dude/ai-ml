@@ -4,11 +4,11 @@ description: "Partial derivatives of functions of many variables, the gradient v
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.2.
-
 ## Introduction
 
-A model's loss depends on **many** parameters at once — millions of them. To improve it, we need to know how the loss changes when each parameter moves. **Partial derivatives** answer this one variable at a time, and the **gradient** collects them into a single vector that points uphill. Gradient descent simply walks in the opposite direction.
+Imagine a hilly field. Walk east while keeping north fixed, then walk north while keeping east fixed. Each direction has its own slope. Put the slopes together into one arrow: the gradient.
+
+![Contour map showing a steepest ascent arrow](/images/ai-ml/math-calculus/04-intro.svg)
 
 ### 2.1.1 Partial Derivatives
 
@@ -20,9 +20,11 @@ $$
 
 All the single-variable rules (power, product, chain, …) still apply.
 
-#### Example 1: Partial derivatives
+### Example 2.1.1: Partial derivatives
 
 Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$ for $f(x, y) = x^2y + 3y^3$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/04-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -38,20 +40,22 @@ $$
 \nabla_{\mathbf{x}} f = \frac{df}{d\mathbf{x}} = \begin{bmatrix}\dfrac{\partial f}{\partial x_1} & \cdots & \dfrac{\partial f}{\partial x_n}\end{bmatrix}
 $$
 
-(*Mathematics for Machine Learning* writes the gradient as a **row** vector, which makes the chain rule work as ordinary matrix multiplication. Many ML libraries store it as a column with the same shape as $\mathbf{x}$ — same numbers, transposed.)
+Here the derivative is written as a **row** so a directional derivative is a matrix product. The same partial derivatives can be stacked into a gradient column. ML code generally stores the gradient in the shape of its input. We transpose this row when subtracting it from a column input.
 
 Key facts:
 
-- $\nabla f$ points in the direction of **steepest ascent**; $-\nabla f$ points steepest **downhill**.
+- $\nabla f$ points in the direction of steepest ascent and its negative in the direction of steepest descent, using Euclidean distance and a nonzero gradient.
 - $\|\nabla f\|$ is the slope in that direction.
 - $\nabla f$ is **perpendicular** to the contour (level) lines of $f$.
-- $\nabla f = \mathbf{0}$ at minima, maxima and saddle points.
+- For a differentiable function, any interior local minimum or maximum is stationary; stationary points can also be saddles. The zero gradient alone does not determine the type.
 
 **Gradient descent** uses exactly this: $\;\mathbf{x}_{\text{new}} = \mathbf{x} - \eta\,\nabla f(\mathbf{x})^\top$.
 
-#### Example 2: A gradient
+### Example 2.1.2: A gradient
 
 Compute $\nabla f$ for $f(x_1, x_2) = x_1^2x_2 + x_1x_2^3$ and evaluate it at $(1, 2)$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/04-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -63,9 +67,11 @@ $$
 \nabla f(1, 2) = \begin{bmatrix}4 + 8 & 1 + 12\end{bmatrix} = \begin{bmatrix}12 & 13\end{bmatrix}
 $$
 
-#### Example 3: Gradient of a loss
+### Example 2.1.3: Gradient of a loss
 
 For a single data point $(\mathbf{x}, y)$ and linear model $\hat{y} = \mathbf{w}^\top\mathbf{x}$, find the gradient of the squared loss $L(\mathbf{w}) = (\mathbf{w}^\top\mathbf{x} - y)^2$ with respect to $\mathbf{w}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/04-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -87,11 +93,11 @@ $$
 
 where $\theta$ is the angle between $\mathbf{u}$ and the gradient. This is largest when $\mathbf{u}$ points along the gradient ($\theta = 0$), zero along a contour line ($\theta = 90^\circ$), and most negative straight against the gradient — which proves the steepest-descent property.
 
-> 🎬 **Animation idea:** a contour map of a loss surface with the gradient arrow drawn at the cursor, always perpendicular to the contours. Click "step" to take gradient-descent steps and watch the path zig-zag down to the minimum.
-
-#### Example 4: Directional derivative
+### Example 2.1.4: Directional derivative
 
 For $f$ from Example 2 at $(1, 2)$, find the rate of change in the direction $\mathbf{u} = \tfrac{1}{\sqrt2}[1, -1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/04-ex4.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

@@ -4,9 +4,11 @@ description: "Fit curves with a linear model by adding powers of the features, a
 order: 4
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Polynomial Regression"). Written in our own words.
-
 ## Introduction
+
+The speed of a falling object changes over time, and the distance it travels is not generally a straight-line pattern. A curved fitted rule can describe some relationships better than a straight one.
+
+![Transformed features allow a line in feature space to represent a curve in the original input.](/images/ai-ml/ml-supervised/3-4-polynomial-regression.svg)
 
 Not every relationship is a straight line:
 
@@ -45,18 +47,18 @@ $$
 
 The $ab$ term lets the model learn that the effect of one feature depends on the other (e.g. "area matters more in expensive locations").
 
-> 🎬 **Animation idea:** noisy points along an arch; a straight line fails to follow them. A "+ x²" button adds a squared feature and the line bends into a parabola that hugs the points.
-
-#### Example 1: Expand the features
+### Example 3.4.1: Expand the features
 
 Expand x = 3 into degree-3 polynomial features (without the bias column). Then expand the two features a = 2, b = 5 to degree 2.
+
+:::question-visual{src="/images/ai-ml/ml-supervised/3-4-polynomial-regression-setup.svg" alt="Two feature-expansion problems with inputs but no computed values."}
 
 **Solution**
 
 x = 3 → [x, x², x³] = **[3, 9, 27]**.
 a = 2, b = 5 → [a, b, a², ab, b²] = **[2, 5, 4, 10, 25]**.
 
-#### Example 2: Predict with a polynomial model
+### Example 3.4.2: Predict with a polynomial model
 
 A fitted model is $\hat{y} = 2 + 1.0x + 0.5x^2$. Predict for x = −2, 0 and 2.
 
@@ -113,7 +115,7 @@ print(best[-1].intercept_, best[-1].coef_)   # close to 2, [1, 0.5]
 
 > 💡 **Scale after expanding.** x³ or x¹⁰ can be enormous compared with x. Put `StandardScaler` after `PolynomialFeatures` in the pipeline, especially when training with gradient descent.
 
-#### Example 3: Count the features
+### Example 3.4.3: Count the features
 
 How many polynomial features (including the bias) are created from 3 original features at degree 2?
 
@@ -124,6 +126,24 @@ $\frac{(3 + 2)!}{2!\,3!} = \frac{120}{2 \times 6} = 10$: the bias 1; a, b, c; a�
 > ✅ **Check yourself:** Why is polynomial regression still called *linear* regression?
 >
 > *Answer:* Because the prediction is still a **weighted sum of features** with the parameters θ — linear in θ. Only the features are non-linear transformations of the original inputs.
+
+
+
+### Example 3.4.4: Expand a numeric feature
+
+At x=2, calculate x, x², x³, then predict 1+3x−x².
+
+**Solution**
+
+Features [2,4,8]; prediction 3.
+
+```python
+x=2
+features=[x**d for d in (1,2,3)]
+y=1+3*x-x**2
+assert features==[2,4,8] and y==3
+print(features,y)
+```
 
 > **Key takeaways**
 > - **Polynomial regression** adds powers (and products) of features, then fits an ordinary linear model.

@@ -4,9 +4,11 @@ description: "Orthogonal and orthonormal vectors, orthogonal matrices, and ortho
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §3.4 and §3.5.
-
 ## Introduction
+
+![Can you move along one direction without changing how far you have moved along the other?](/images/ai-ml/math-linear-algebra-geometry/7-2-orthogonality-concept.svg)
+
+Can you move along one direction without changing how far you have moved along the other?
 
 **Orthogonal** means "perpendicular", generalised to any dimension and any inner product. Orthogonal directions don't interfere with each other: moving along one tells you nothing about the other. That makes orthogonal bases and orthogonal matrices the cleanest tools in numerical linear algebra — and the reason PCA's components are so easy to work with.
 
@@ -24,9 +26,11 @@ If additionally $\|\mathbf{x}\| = \|\mathbf{y}\| = 1$, they are **orthonormal**.
 
 **Pythagoras holds in any dimension:** if $\mathbf{x} \perp \mathbf{y}$, then $\|\mathbf{x} + \mathbf{y}\|^2 = \|\mathbf{x}\|^2 + \|\mathbf{y}\|^2$.
 
-#### Example 1: Find an orthogonal vector
+### Example 7.2.1: Find an orthogonal vector
 
 Find a non-zero vector orthogonal to both $\mathbf{a} = [1, 0, 1]^\top$ and $\mathbf{b} = [0, 1, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-2-orthogonality-example-1.svg" alt="Given input for Find an orthogonal vector"}
 
 **Solution**
 
@@ -40,7 +44,7 @@ $$
 Q^\top Q = QQ^\top = I \quad\Longleftrightarrow\quad Q^{-1} = Q^\top
 $$
 
-Inverting is free — just transpose. And orthogonal matrices **preserve lengths and angles**:
+Transposition gives the inverse without a general matrix inversion. And orthogonal matrices **preserve lengths and angles**:
 
 $$
 \|Q\mathbf{x}\|^2 = (Q\mathbf{x})^\top(Q\mathbf{x}) = \mathbf{x}^\top Q^\top Q\mathbf{x} = \mathbf{x}^\top\mathbf{x} = \|\mathbf{x}\|^2
@@ -48,9 +52,11 @@ $$
 
 Geometrically they are exactly **rotations** ($\det Q = 1$) and **reflections** ($\det Q = -1$).
 
-#### Example 2: Check an orthogonal matrix
+### Example 7.2.2: Check an orthogonal matrix
 
 Is $Q = \frac{1}{\sqrt{2}}\begin{bmatrix}1 & -1\\1 & 1\end{bmatrix}$ orthogonal? What does it do?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-2-orthogonality-example-2.svg" alt="Given input for Check an orthogonal matrix"}
 
 **Solution**
 
@@ -78,11 +84,11 @@ The standard basis is an ONB, and so are the columns of any orthogonal matrix. A
 
 In ML, PCA returns an ONB of principal directions, so projecting data onto them is just a set of dot products.
 
-> 🎬 **Animation idea:** a vector and a rotatable ONB; dashed perpendiculars drop onto each basis axis, and the coordinate readouts are the dot products — they always rebuild the same vector.
-
-#### Example 3: Coordinates in an ONB
+### Example 7.2.3: Coordinates in an ONB
 
 Find the coordinates of $\mathbf{x} = [3, 1]^\top$ in the ONB $\mathbf{b}_1 = \frac{1}{\sqrt2}[1, 1]^\top$, $\mathbf{b}_2 = \frac{1}{\sqrt2}[-1, 1]^\top$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/7-2-orthogonality-example-3.svg" alt="Given input for Coordinates in an ONB"}
 
 **Solution**
 

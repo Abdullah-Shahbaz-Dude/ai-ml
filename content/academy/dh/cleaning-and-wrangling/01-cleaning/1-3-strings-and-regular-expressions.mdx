@@ -2,6 +2,66 @@
 title: "1.3 Strings & Regular Expressions"
 description: "Subtopics: String Methods, Regular Expressions and Vectorized str Accessor."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 7"
 subtopics: ["String Methods", "Regular Expressions", "Vectorized str Accessor"]
 ---
+
+## Start with a question
+
+![Raw ID;   ab-07 ; AB-08; bad-id](/images/ai-ml/dh-cleaning-wrangling/1-3-strings-and-regular-expressions-concept.svg)
+
+Three ID codes arrive with extra spaces or inconsistent letter case. Which string tools convert them into one consistent format?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 1.3.1 String Methods
+
+Python strings provide strip(), lower(), upper(), split(), replace() and startswith(). Use these methods for known transformations, such as removing outside spaces. Strings are immutable, so the method returns new text. Do not remove meaningful spaces or case from a field simply because it looks untidy.
+
+### 1.3.2 Regular Expressions
+
+A regular expression is a pattern for finding or checking text. A raw string such as r'[A-Z]&#123;2&#125;-\d&#123;2&#125;' describes two uppercase ASCII letters, a hyphen and two digits, where \d also accepts Unicode decimal digits. re.fullmatch checks the whole string, search finds a matching part, and sub replaces matches. Prefer simple methods for simple tasks; use the regex version only when a pattern is necessary.
+
+### 1.3.3 Vectorized str Accessor
+
+pandas Series.str applies string methods to many values, such as str.strip(), str.upper(), str.contains() and str.extract(). Missing string values usually stay missing. Set na=False when a Boolean filter should treat missing text as nonmatching, and use regex=False for literal substring replacement/search. Use a named capture group to extract a field without relying on character positions.
+
+### Example 1.3.1: Normalize codes
+
+Normalize ' ab-07 ' and 'AB-08', then check both against the code pattern.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-3-strings-and-regular-expressions-example-1.svg" alt="Raw ID;  ab-07 ; AB-08"}
+
+**Solution**
+
+Strip surrounding spaces and uppercase the codes. A full match checks the whole resulting text, not just part of it.
+
+```python
+import pandas as pd
+codes = pd.Series([' ab-07 ', 'AB-08'], dtype='string')
+clean = codes.str.strip().str.upper()
+valid = clean.str.fullmatch(r'[A-Z]{2}-[0-9]{2}', na=False)
+assert clean.tolist() == ['AB-07', 'AB-08']
+assert valid.all()
+```
+
+### Example 1.3.2: Extract numeric parts
+
+Two IDs are AB-07 and ZX-19; a third is bad. Extract the two digits if the whole ID matches.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-3-strings-and-regular-expressions-example-2.svg" alt="ID; AB-07; ZX-19; bad"}
+
+**Solution**
+
+Use anchors and a named capture group. The invalid ID produces a missing extracted value.
+
+```python
+import pandas as pd
+codes = pd.Series(['AB-07', 'ZX-19', 'bad'], dtype='string')
+parts = codes.str.extract(r'^[A-Z]{2}-(?P<number>[0-9]{2})$')
+assert parts['number'].iloc[:2].tolist() == ['07', '19']
+assert pd.isna(parts['number'].iloc[2])
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

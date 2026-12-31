@@ -2,6 +2,75 @@
 title: "2.4 Shortest Paths"
 description: "Subtopics: Dijkstra, Bellman-Ford and All-Pairs Shortest Paths."
 order: 4
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 22–23"
 subtopics: ["Dijkstra", "Bellman-Ford", "All-Pairs Shortest Paths"]
 ---
+
+## Start with a question
+
+![Two routes between towns may have different travel times. Which route costs the least, not just the fewest edges?](/images/ai-ml/dsa-trees-graphs/2-4-shortest-paths-concept.svg)
+
+Two routes between towns may have different travel times. Which route costs the least, not just the fewest edges?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 2.4.1 Dijkstra
+
+Dijkstra finds single-source shortest paths for nonnegative edge weights. Initialize source distance to zero and others to infinity. Pop the smallest tentative distance from a min-heap; relax an outgoing edge if distance[u]+weight is smaller than distance[v]. Stale heap entries are skipped. The smallest current distance is final because no negative edge can later reduce it. A binary heap with lazy updates costs O((V+E) log(V+E)) time and O(V+E) storage.
+
+### 2.4.2 Bellman-Ford
+
+Bellman–Ford permits negative edges. Relax every edge for up to V−1 rounds; each round can extend the best known path by another edge, and a shortest simple path uses at most V−1 edges. An additional improving relaxation from a reachable vertex indicates a reachable negative cycle. Time O(VE) and O(V) distance storage. A reachable negative cycle may make affected distances unbounded below.
+
+### 2.4.3 All-Pairs Shortest Paths
+
+For all-pairs shortest paths, Floyd–Warshall starts with diagonal zeros, direct-edge weights and infinity elsewhere. For every intermediate vertex k, update d[i][j] to min(d[i][j], d[i][k]+d[k][j]). After stage k, paths may use intermediate vertices among the processed set. It takes O(V³) time and O(V²) space, works with negative edges but not finite shortest paths through negative cycles; a negative diagonal detects such a cycle.
+
+### Example 2.4.1: Shortest nonnegative route
+
+Find distances from A in the illustrated graph.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-4-shortest-paths-example-1.svg" alt="Find distances from A in the illustrated graph."}
+
+**Solution**
+
+A→C costs 2; via C reach B for 3, then D for 6, cheaper than the direct alternatives.
+
+```python
+import heapq
+g={'A':[('B',5),('C',2)],'B':[('D',3)],'C':[('B',1),('D',7)],'D':[]}
+d={v:float('inf') for v in g}; d['A']=0; h=[(0,'A')]
+while h:
+    du,u=heapq.heappop(h)
+    if du!=d[u]: continue
+    for v,w in g[u]:
+        assert w>=0
+        if du+w<d[v]: d[v]=du+w; heapq.heappush(h,(d[v],v))
+assert d=={'A':0,'B':3,'C':2,'D':6}
+```
+
+### Example 2.4.2: Negative edge and all-pairs check
+
+Use A→B=4, A→C=5 and B→C=−2. Find the shortest A-to-C distance without a negative cycle.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-4-shortest-paths-example-2.svg" alt="Use A→B=4, A→C=5 and B→C=−2. Find the shortest A-to-C distance without a negative cycle."}
+
+**Solution**
+
+Bellman–Ford finds A→B→C cost 2; Floyd–Warshall agrees. The graph has no cycle.
+
+```python
+edges=[(0,1,4),(0,2,5),(1,2,-2)]; inf=float('inf'); d=[0,inf,inf]
+for _ in range(2):
+    for u,v,w in edges: d[v]=min(d[v],d[u]+w)
+assert all(d[v]<=d[u]+w for u,v,w in edges) and d[2]==2
+M=[[0 if i==j else inf for j in range(3)] for i in range(3)]
+for u,v,w in edges: M[u][v]=min(M[u][v],w)
+for k in range(3):
+    for i in range(3):
+        for j in range(3): M[i][j]=min(M[i][j],M[i][k]+M[k][j])
+assert M[0][2]==2 and all(M[i][i]==0 for i in range(3))
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

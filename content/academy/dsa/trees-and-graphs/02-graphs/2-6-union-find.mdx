@@ -2,6 +2,75 @@
 title: "2.6 Union-Find"
 description: "Subtopics: Disjoint Sets, Union by Rank and Path Compression."
 order: 6
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 19"
 subtopics: ["Disjoint Sets", "Union by Rank", "Path Compression"]
 ---
+
+## Start with a question
+
+![Two student clubs merge when they share a member. How can a program quickly check whether two people belong to the same merged group?](/images/ai-ml/dsa-trees-graphs/2-6-union-find-concept.svg)
+
+Two student clubs merge when they share a member. How can a program quickly check whether two people belong to the same merged group?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 2.6.1 Disjoint Sets
+
+A disjoint-set structure partitions elements into non-overlapping groups. Each group is a rooted forest component, represented by a root whose parent is itself. find(x) follows parent links to that representative. union(a,b) joins two distinct roots. The invariant is that two elements belong to the same group exactly when their representatives match.
+
+### 2.6.2 Union by Rank
+
+Union by rank joins the root of lower rank below the root of higher rank. If equal, choose either as the parent and increase that root's rank by one. Rank is an upper bound on height, not necessarily the actual height after path compression; union by size is an alternative. This prevents long chains from repeated unions.
+
+### 2.6.3 Path Compression
+
+Path compression rewrites parent pointers encountered during find so later queries follow fewer links. With both compression and rank or size, a sequence of operations takes amortized O(α(n)) per operation, where the inverse Ackermann function grows extremely slowly; initialization uses O(n) memory. Union-find is useful for incremental connectivity and Kruskal, not arbitrary edge deletion.
+
+### Example 2.6.1: Merge classmates
+
+Initially groups are &#123;A,B,C&#125;, &#123;D,E&#125;, and &#123;F&#125;. Merge C with D and check group membership.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-6-union-find-example-1.svg" alt="Initially groups are {A,B,C}, {D,E}, and {F}. Merge C with D and check group membership."}
+
+**Solution**
+
+A and E now share a representative, while F is separate.
+
+```python
+class DSU:
+    def __init__(self,items): self.p={x:x for x in items}; self.rank=dict.fromkeys(items,0)
+    def find(self,x):
+        if self.p[x]!=x: self.p[x]=self.find(self.p[x])
+        return self.p[x]
+    def union(self,a,b):
+        a,b=self.find(a),self.find(b)
+        if a==b: return
+        if self.rank[a]<self.rank[b]: a,b=b,a
+        self.p[b]=a
+        if self.rank[a]==self.rank[b]: self.rank[a]+=1
+d=DSU('ABCDEF')
+for a,b in [('A','B'),('A','C'),('D','E'),('C','D')]: d.union(a,b)
+assert d.find('A')==d.find('E') and d.find('A')!=d.find('F')
+```
+
+### Example 2.6.2: Compress a path
+
+Given parent pointers C→B→A, with A its own parent, call find(C).
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/2-6-union-find-example-2.svg" alt="Given parent pointers C→B→A, with A its own parent, call find(C)."}
+
+**Solution**
+
+The representative is A. Compression changes C's parent directly to A.
+
+```python
+p={'A':'A','B':'A','C':'B'}
+def find(x):
+    if p[x]!=x: p[x]=find(p[x])
+    return p[x]
+assert find('C')=='A'
+assert p['C']=='A' and p['B']=='A'
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

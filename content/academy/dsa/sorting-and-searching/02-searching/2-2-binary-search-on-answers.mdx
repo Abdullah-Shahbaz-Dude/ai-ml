@@ -5,3 +5,70 @@ order: 2
 reference: "Beyond the book"
 subtopics: ["Monotonic Predicates", "Searching a Range", "Examples"]
 ---
+
+Suppose a delivery van must carry all packages in one trip. Instead of guessing every capacity, we can search for the smallest capacity that works.
+
+![Algorithm trace](/images/ai-ml/dsa-sorting/2-2-concept.svg)
+
+### 2.2.1 Monotonic Predicates
+
+A monotonic predicate switches truth value only once across an ordered range. For a capacity c, feasible(c) may be false at small capacities and true at all capacities greater than or equal to a threshold. Binary search finds that boundary. First confirm the monotonic property; it is not valid for arbitrary yes/no patterns.
+
+```python
+weights = [2,4,3]
+def feasible(capacity):
+    return sum(weights) <= capacity
+assert not feasible(8)
+assert feasible(9) and feasible(10)
+```
+
+### 2.2.2 Searching a Range
+
+Find the first true value in an inclusive integer range known to contain a feasible value. If the midpoint is feasible, the answer may be there or to its left, so keep mid. If not feasible, discard mid and smaller values. When low equals high, that is the first feasible value.
+
+```python
+def first_true(low,high,ok):
+    if low > high or not ok(high):
+        raise ValueError("No feasible value in range")
+    while low < high:
+        mid = (low+high)//2
+        if ok(mid): high=mid
+        else: low=mid+1
+    return low
+
+assert first_true(0,20,lambda c:c>=9) == 9
+assert first_true(5,5,lambda c:c>=5) == 5
+```
+
+A predicate costing T per evaluation and an integer range of R values gives O(T log R) time (plus the feasibility check at the upper bound).
+
+### 2.2.3 Examples
+
+Example: find the smallest integer whose square is at least a non-negative target. For non-negative integers, squaring is monotonic. Test mid² >= target, rather than computing a square root with floating point.
+
+```python
+def ceil_sqrt(n):
+    if n < 0: raise ValueError("non-negative only")
+    low,high=0,n
+    while low < high:
+        mid=(low+high)//2
+        if mid*mid >= n: high=mid
+        else: low=mid+1
+    return low
+
+assert ceil_sqrt(27)==6
+assert ceil_sqrt(25)==5
+assert ceil_sqrt(0)==0
+```
+
+Other examples include minimum feasible production time and maximum feasible partition spacing. The central question is always whether the feasibility predicate changes in only one direction.
+
+### Example 2.2.1
+
+Find the smallest capacity that can hold packages of weights 2,4,3 together.
+
+:::question-visual{src="/images/ai-ml/dsa-sorting/2-2-setup.svg" alt="Input to the worked algorithm example"}
+
+**Solution**
+
+The total is 9. Capacities less than 9 fail; 9 and above work, so the first true value is 9.

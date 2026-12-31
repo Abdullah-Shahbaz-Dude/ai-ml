@@ -2,6 +2,75 @@
 title: "3.3 Hashing Patterns"
 description: "Subtopics: Counting & Frequency, Two-Sum Pattern and Grouping by Key."
 order: 3
-reference: "Bhargava, Grokking Algorithms, Ch. 5"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Counting & Frequency", "Two-Sum Pattern", "Grouping by Key"]
 ---
+
+## Start with a question
+
+A stationery shop sees repeated orders. Instead of repeatedly scanning receipts, create a dictionary of counts, a dictionary for complement searches, or groups of related items.
+
+![3.3 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-3-3-concept.svg)
+
+### 3.3.1 Counting & Frequency
+
+Use a dictionary to store each value's count; get(key,0) handles first occurrence. collections.Counter is a standard-library object for frequency tasks. For hashable values, expected O(n) counting time and O(k) memory for k distinct elements. If the input is huge or keys adversarial, investigate streaming or alternative methods.
+
+```python
+from collections import Counter
+items=["pen","book","pen","bag"]
+counts={}
+for x in items:counts[x]=counts.get(x,0)+1
+assert counts==dict(Counter(items))=={"pen":2,"book":1,"bag":1}
+```
+
+### 3.3.2 Two-Sum Pattern
+
+For unsorted numbers, maintain a map from previously seen value to its index. At each x, check whether target−x has appeared; then insert x. This finds two distinct positions, handles duplicates, and uses expected O(n) time and O(n) memory. Return a clear no-match value. For all pairs or multiplicities, use a different specification.
+
+```python
+def two_sum(a,target):
+    seen={}
+    for i,x in enumerate(a):
+        if target-x in seen:return seen[target-x],i
+        seen[x]=i
+    return None
+assert two_sum([4,9,2,7],11)==(1,2)
+assert two_sum([3,3],6)==(0,1)
+assert two_sum([1],2) is None
+```
+
+### 3.3.3 Grouping by Key
+
+A dictionary can map a key to a list of items sharing that property. defaultdict(list) creates a fresh list on missing-key access; setdefault is another option. Choose the key carefully (normalized case, exact identifier, or tuple of properties). Grouping uses expected O(n) work and O(n+k) storage for all records and keys.
+
+```python
+from collections import defaultdict
+groups=defaultdict(list)
+for name,section in [("Ali","A"),("Sara","B"),("Mina","A")]:
+    groups[section].append(name)
+assert dict(groups)=={"A":["Ali","Mina"],"B":["Sara"]}
+```
+
+### Example 3.3.1: Apply what you learned
+
+Find two distinct indices summing to 10 in [2,6,4,8]. Use a complement map.
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-3-3-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+At 2, complement 8 is not yet present; store 2. At 6, complement 4 is missing; store 6. At 4, complement 6 is present at index 1. Return (1,2).
+
+```python
+seen={}
+for i,x in enumerate([2,6,4,8]):
+    if 10-x in seen:
+        pair=(seen[10-x],i);break
+    seen[x]=i
+assert pair==(1,2)
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

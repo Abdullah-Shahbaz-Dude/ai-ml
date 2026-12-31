@@ -4,16 +4,11 @@ description: "Predict from the most similar training examples: how k-NN works, h
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Instance-Based Learning") and Ch. 8 ("The Curse of Dimensionality"). Written in our own words.
-
 ## Introduction
 
-"Tell me who your friends are, and I'll tell you who you are." That old saying is the whole idea of **k-nearest neighbours (k-NN)**: to predict something about a new example, find the **k most similar examples** in the training data and go with what they say.
+![Query point (2,2) with three nearest points connected.](/images/ai-ml/ml-classic/4-1-concept.svg)
 
-- To guess a house's price, look at the prices of the 5 most similar houses nearby.
-- To guess whether a film suits you, look at what the most similar viewers thought.
-
-k-NN is the classic **instance-based** method (Foundations, topic 1.4): it doesn't build a model during training — it simply **stores the data** and does the work at prediction time. That makes it one of the easiest algorithms to understand, and a useful baseline.
+To predict a flat’s rent, compare nearby flats of similar size. K-nearest neighbors (k-NN) uses the same idea: find nearby training observations under a chosen distance, then use their labels or targets.
 
 ### 4.1.1 Predict by Neighbours
 
@@ -25,13 +20,13 @@ To predict for a new example:
 
 Optionally, **weight by distance** (`weights="distance"`): closer neighbours count more than distant ones.
 
-"Training" is just storing the data (`fit` is instant). All the computation happens at prediction time, which can be **slow** with large datasets — scikit-learn uses clever data structures (KD-trees, ball trees) to speed up the search.
+"Training" is just storing the data (`fit` may build a KD-tree or ball-tree index). Much of the computation happens at prediction time, which can be **slow** with large datasets — scikit-learn uses clever data structures (KD-trees, ball trees) to speed up the search.
 
-> 🎬 **Animation idea:** a new grey point drops onto a scatter of red and blue points; a circle grows around it until it contains k points, which light up; the grey point takes the colour of the majority. A k slider changes how big the circle needs to grow.
-
-#### Example 1: Classify with k-NN
+### Example 4.1.1: Classify with k-NN
 
 Training points (x₁, x₂, class): A (1, 1, red), B (2, 1, red), C (4, 4, blue), D (5, 4, blue), E (2, 3, blue). Classify the new point (2, 2) with k = 3 using Euclidean distance.
+
+:::question-visual{src="/images/ai-ml/ml-classic/4-1-example-setup.svg" alt="Five labeled observations and new point (2,2), without distances or answers."}
 
 **Solution**
 
@@ -54,7 +49,7 @@ The 3 nearest are **B (red), E (blue), A (red)** → 2 red vs 1 blue → **red**
 | small (e.g. 1) | follows individual points closely; very wiggly boundary | **overfitting** — sensitive to noise and outliers |
 | large | smooth boundary; averages over many points | **underfitting** — ignores local patterns |
 
-Choose k with **cross-validation**. For binary classification, an **odd** k avoids ties. A common starting point is around 5–15.
+Choose k with **cross-validation**. For binary classification, an odd k prevents ties in unweighted binary voting if selected neighbours are fixed. A common starting point is around 5–15.
 
 #### Choosing the distance
 
@@ -64,9 +59,9 @@ Choose k with **cross-validation**. For binary classification, an **odd** k avoi
 
 #### Scaling is essential
 
-k-NN is entirely based on distances, so **features must be scaled**. If income is in dollars (tens of thousands) and age in years, income alone decides who the "neighbours" are. Always put `StandardScaler` (or another scaler) in the pipeline.
+k-NN is entirely based on distances, so **features in incompatible units usually need scaling**. If income is in dollars (tens of thousands) and age in years, income alone decides who the "neighbours" are. Always put `StandardScaler` (or another scaler) in the pipeline.
 
-#### Example 2: Regression with k-NN
+### Example 4.1.2: Regression with k-NN
 
 The 4 nearest neighbours of a flat have rents of $900, $1,000, $1,100 and $1,400. Predict its rent with k = 4. What might you prefer if the $1,400 flat is much further away than the others?
 
@@ -92,7 +87,7 @@ So with hundreds of features, k-NN often performs poorly unless you first **redu
 | works for classification and regression; easy to update with new data | needs scaled features and a good distance |
 | | suffers in high dimensions |
 
-#### Example 3: Diagnose poor k-NN results
+### Example 4.1.3: Diagnose poor k-NN results
 
 A k-NN model on a dataset with 2,000 features performs barely better than guessing, while a random forest does well. Give two reasons and two fixes.
 
@@ -119,7 +114,21 @@ for k in (1, 5, 15, 51):
 
 > ✅ **Check yourself:** Why is k-NN called a "lazy" learner?
 >
-> *Answer:* It does no work at training time — it just stores the data — and postpones all computation until a prediction is requested.
+> *Answer:* It retains training examples and may build a lookup index instead of a compact parameterized rule, and postpones all computation until a prediction is requested.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+from math import dist
+from collections import Counter
+points=[((1,1),"red"),((2,1),"red"),((4,4),"blue"),
+        ((5,4),"blue"),((2,3),"blue")]
+near=sorted(points,key=lambda p:dist(p[0],(2,2)))[:3]
+assert Counter(label for _,label in near).most_common(1)[0]==("red",2)
+print(near)
+```
 
 > **Key takeaways**
 > - **k-NN** predicts from the **k most similar** training examples: majority vote (classification) or average (regression).

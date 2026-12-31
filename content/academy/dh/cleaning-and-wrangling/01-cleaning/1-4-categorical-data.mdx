@@ -2,6 +2,67 @@
 title: "1.4 Categorical Data"
 description: "Subtopics: Categorical dtype, Dummy Variables and Ordered Categories."
 order: 4
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 7"
 subtopics: ["Categorical dtype", "Dummy Variables", "Ordered Categories"]
 ---
+
+## Start with a question
+
+![Order / Priority; 01 / medium; 02 / high; 03 / low](/images/ai-ml/dh-cleaning-wrangling/1-4-categorical-data-concept.svg)
+
+A delivery service records low, medium and high priority. Why should it not sort them alphabetically?
+
+Start with the source data. Decide what should remain unchanged before transforming it.
+
+### 1.4.1 Categorical dtype
+
+Categorical dtype stores a small set of distinct category labels and codes pointing to those labels. It is useful for fields such as region or product type with a known set of labels, and can reduce memory for repeated values. Missing category values are permitted but cannot be added as a category label itself. Converting against defined categories turns unknown labels into missing values, so validate first.
+
+### 1.4.2 Dummy Variables
+
+Dummy variables represent categories using indicator columns, usually 0 or 1 (Boolean indicators are also possible). pd.get_dummies turns each category into its own column; dtype=int gives explicit 0/1. For model input, use consistent columns between training and later data and handle unknown categories. Never assign arbitrary ordered numbers to unordered labels and assume they express distance.
+
+### 1.4.3 Ordered Categories
+
+An ordered category defines a meaningful rank, such as low before medium before high. Specify CategoricalDtype(categories=[...], ordered=True). Sorting then uses the specified ordering instead of alphabetic order. Unordered categories support equality but not an arbitrary greater-than relationship; even ordered codes express order rather than equal numerical distance.
+
+### Example 1.4.1: Sort delivery priorities
+
+Three deliveries have medium, high and low priority. Sort with low first.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-4-categorical-data-example-1.svg" alt="Order / Priority; 01 / medium; 02 / high; 03 / low"}
+
+**Solution**
+
+Define the priority order explicitly, then sort. The first delivery is low and the last high.
+
+```python
+import pandas as pd
+from pandas.api.types import CategoricalDtype
+priority = CategoricalDtype(['low', 'medium', 'high'], ordered=True)
+s = pd.Series(['medium', 'high', 'low'], dtype=priority)
+assert s.sort_values().tolist() == ['low', 'medium', 'high']
+assert s.cat.ordered
+```
+
+### Example 1.4.2: Build indicators
+
+A delivery is assigned by bike, van or bike. Create one indicator column for each transport type.
+
+:::question-visual{src="/images/ai-ml/dh-cleaning-wrangling/1-4-categorical-data-example-2.svg" alt="Delivery / Vehicle; A / bike; B / van; C / bike"}
+
+**Solution**
+
+Create one column per vehicle. Bike rows have 1 in bike and 0 in van; van rows reverse that.
+
+```python
+import pandas as pd
+vehicles = pd.Series(['bike', 'van', 'bike'], dtype='category')
+dummies = pd.get_dummies(vehicles, dtype=int)
+assert dummies['bike'].tolist() == [1, 0, 1]
+assert dummies['van'].tolist() == [0, 1, 0]
+assert (dummies.sum(axis=1) == 1).all()
+```
+
+## Check your understanding
+
+Modify one input record in the second example. Predict which rows, labels and values should appear before running it. Check that the transformation does not silently count a record twice or discard a valid observation.

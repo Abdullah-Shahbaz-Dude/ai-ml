@@ -2,6 +2,71 @@
 title: "1.3 Vectorization & Broadcasting"
 description: "Subtopics: Vectorized Operations, Broadcasting Rules and Avoiding Python Loops."
 order: 3
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 4 & Appendix A"
+reference: "NumPy documentation"
 subtopics: ["Vectorized Operations", "Broadcasting Rules", "Avoiding Python Loops"]
 ---
+
+## Start with a question
+
+Two shops record three product quantities. Each product has a different unit price. Multiplying the entire table by the price row should calculate each shop's revenue without a Python loop.
+
+![numpy 1.3 visual explanation](/images/ai-ml/data-foundations/numpy-1-3-concept.svg)
+
+The code in this lesson uses NumPy (install numpy in your project environment).
+
+### 1.3.1 Vectorized Operations
+
+An array operation works on many elements in one expression. Elementwise addition or multiplication combines matching positions; @ denotes matrix multiplication instead. NumPy loops internally in optimized compiled routines rather than invoking Python for each scalar. Check the shape, dtype and overflow risk before applying operations.
+
+```python
+import numpy as np
+a = np.array([2,3,4])
+b = np.array([5,6,7])
+assert np.array_equal(a*b, [10,18,28])
+assert a @ b == 56
+```
+
+### 1.3.2 Broadcasting Rules
+
+NumPy compares shapes from their rightmost axes. Two dimensions are compatible if equal or one is 1. Missing leading axes are treated like size 1; the result uses the non-1 size (zero-length cases are possible). Broadcasting reuses values conceptually rather than copying repeated data. The result can still be large, so consider output size.
+
+```python
+import numpy as np
+qty = np.array([[2,3,1],[4,1,2]])
+price = np.array([5,10,20])
+assert np.array_equal(qty*price,[[10,30,20],[20,10,40]])
+assert (np.arange(2)[:,None] + np.arange(3)).shape == (2,3)
+```
+
+### 1.3.3 Avoiding Python Loops
+
+Vectorize arithmetic, comparisons and reductions where the operation naturally applies across elements. Do not force vectorization when it creates huge intermediate arrays or unclear algorithms. np.vectorize is a convenience wrapper around Python calls, not a typical speed optimization. Confirm results against a small loop and benchmark representative data before optimizing.
+
+```python
+import numpy as np
+a = np.arange(5)
+loop = [v*v + 2 for v in a]
+vectorized = a*a + 2
+assert np.array_equal(loop,vectorized)
+```
+
+### Example 1.3.1: Apply what you learned
+
+A shop sells two categories: quantities [3, 2] and [1, 4] for two days. Prices are [10, 5]. Calculate both daily totals.
+
+:::question-visual{src="/images/ai-ml/data-foundations/numpy-1-3-example.svg" alt="Given data for the worked example."}
+
+**Solution**
+
+Broadcast prices over both rows. The first day is 30+10=40; second day is 10+20=30.
+
+```python
+import numpy as np
+q=np.array([[3,2],[1,4]])
+p=np.array([10,5])
+assert np.array_equal((q*p).sum(axis=1),[40,30])
+```
+
+## Try it yourself
+
+Change one value or label in the worked example. Predict the new output, run the calculation, and verify your reasoning with an assertion. Explain the effect of the change on the output shape, values or labels.

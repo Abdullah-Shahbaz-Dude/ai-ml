@@ -4,19 +4,11 @@ description: "A fast probabilistic classifier built on Bayes' rule and one bold 
 order: 2
 ---
 
-> **Book reference:** Not a chapter of Géron Part I; added here to keep the track's coverage of probabilistic classifiers. Bayes' rule is explained in Math for AI → Probability, topic 1.3. Written in our own words.
-
 ## Introduction
 
-How does a doctor diagnose? They know how common each illness is, and how often each symptom appears with each illness. Then, for a patient with a set of symptoms, they ask: **"Which illness best explains these symptoms?"**
+![Bar groups show class priors and word probabilities.](/images/ai-ml/ml-classic/4-2-concept.svg)
 
-**Naive Bayes** classifiers reason exactly this way. They are:
-
-- **very fast** to train and predict — just counting and multiplying;
-- good with **little data** and with **huge numbers of features**;
-- a classic choice for **text classification** (spam filtering, topic labelling, sentiment).
-
-They rely on one bold simplification — the "naive" assumption — which is often wrong in reality, yet the classifier still works surprisingly well.
+A word in an email is not automatically evidence of spam. Combine how common a class is with how frequently certain words appear in that class. Naive Bayes simplifies the calculation by assuming features are independent conditional on the class.
 
 ### 4.2.1 Bayes' Rule for Classification
 
@@ -56,18 +48,18 @@ Variants for different feature types:
 | `BernoulliNB` | **binary** (word present or not) | short texts |
 | `ComplementNB` | counts; robust to imbalanced classes | text with imbalanced classes |
 
-> 🎬 **Animation idea:** an email's words light up one by one; for each word, two bars (spam vs ham) grow by that word's likelihood; at the end, the taller combined bar (with the prior) decides the label.
-
-#### Example 1: Classify an email by hand
+### Example 4.2.1: Classify an email by hand
 
 Of training emails, 30% are spam. The word "free" appears in 60% of spam and 5% of ham; "meeting" appears in 2% of spam and 20% of ham. An email contains both "free" and "meeting". Using naive Bayes (and ignoring other words), is it spam?
+
+:::question-visual{src="/images/ai-ml/ml-classic/4-2-example-setup.svg" alt="Email contains free and meeting with specified class priors and likelihoods."}
 
 **Solution**
 
 Spam score: P(spam) × P(free | spam) × P(meeting | spam) = 0.30 × 0.60 × 0.02 = **0.0036**.
 Ham score: 0.70 × 0.05 × 0.20 = **0.0070**.
 
-Ham's score is larger → predict **ham**. (Normalised, P(spam | email) = 0.0036 / (0.0036 + 0.0070) ≈ 34%.)
+Ham's score is larger → predict **ham**. (Normalised, P(spam | the two present-word features) = 0.0036 / (0.0036 + 0.0070) ≈ 34%.)
 
 ### 4.2.3 Text Classification
 
@@ -77,7 +69,7 @@ For text, each document becomes a vector of **word counts** (a "bag of words"): 
 
 **Working in logs.** Multiplying hundreds of small probabilities underflows to zero on a computer, so implementations add **log-probabilities** instead.
 
-#### Example 2: Laplace smoothing
+### Example 4.2.2: Laplace smoothing
 
 In 100 spam emails' worth of word counts (total 1,000 words, vocabulary of 50 words), the word "invoice" never appeared. What is P(invoice | spam) without and with Laplace smoothing (α = 1)?
 
@@ -86,7 +78,7 @@ In 100 spam emails' worth of word counts (total 1,000 words, vocabulary of 50 wo
 Without smoothing: 0 / 1,000 = **0** — one occurrence of "invoice" would rule out spam entirely.
 With smoothing: (0 + 1) / (1,000 + 50 × 1) = 1 / 1,050 ≈ **0.00095** — small, but not impossible.
 
-#### Example 3: When Naive Bayes struggles
+### Example 4.2.3: When Naive Bayes struggles
 
 Why might Naive Bayes do poorly at classifying movie reviews like "not good at all" vs "good"?
 
@@ -116,7 +108,19 @@ print(spam_clf.predict_proba(["free prize meeting"]).round(2))
 
 > ✅ **Check yourself:** Why can Naive Bayes classify well even though its independence assumption is usually false?
 >
-> *Answer:* For classification, it only has to make the **correct class score highest**. The errors from ignoring correlations often affect all classes similarly, so the ranking stays right even when the probabilities are off.
+> *Answer:* For classification, it only has to make the **correct class score highest**. The approximation can preserve the ranking on some data even when probabilities are inaccurate; validate it.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+spam=.30*.60*.02
+ham=.70*.05*.20
+posterior=spam/(spam+ham)
+assert ham>spam and round(posterior,2)==.34
+print(round(spam,4),round(ham,4))
+```
 
 > **Key takeaways**
 > - **Naive Bayes** picks the class with the largest prior × likelihood (Bayes' rule).

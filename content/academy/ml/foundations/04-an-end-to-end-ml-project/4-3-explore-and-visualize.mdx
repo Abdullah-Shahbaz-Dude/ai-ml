@@ -4,139 +4,55 @@ description: "Get to know the training data with histograms and summaries, geogr
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Explore and Visualize the Data to Gain Insights"). Written in our own words.
+## Look at the data before choosing a model
 
-## Introduction
+A chart can help us see things a summary number hides: a long tail, missing values, variation between branches and surprising relationships.
 
-Before you build a model, get to know your data the way a detective studies a crime scene. Which values are typical? Which are strange? What seems to go with what? This stage is called **exploratory data analysis (EDA)**.
+### 4.3.1 Histograms and numerical summaries
 
-Good exploration:
+![Synthetic histogram: daily print demand in five ranges.](/images/ai-ml/ml-foundations/project-histogram.svg)
 
-- reveals **data problems** (errors, caps, odd values) before they confuse the model;
-- suggests **useful features** and transformations;
-- gives you a feel for what a reasonable prediction looks like.
+A histogram groups a numeric variable into ranges and counts observations within each range. It helps us see the typical range, the spread and possible skew. Bin widths affect the appearance; investigate unusual values rather than automatically deleting them.
 
-Work on a **copy of the training set only** — the test set stays locked away (topic 4.2). If the training set is huge, explore a sample to keep things fast.
+Mean, median, quantiles and standard deviation summarize data in different ways. Use training data for exploratory decisions that affect modeling.
 
-```python
-from sklearn.datasets import fetch_california_housing
-from sklearn.model_selection import train_test_split
+### Example 4.3.1: Read the histogram
 
-df = fetch_california_housing(as_frame=True).frame
-train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
-housing = train_set.copy()                  # explore a copy, keep the original clean
-```
-
-### 4.3.1 Histograms & Summaries
-
-A **histogram** shows how often each range of values occurs. Plot one for every numeric column:
-
-```python
-import matplotlib.pyplot as plt
-
-housing.hist(bins=50, figsize=(12, 8))
-plt.show()
-```
-
-What to look for:
-
-| Pattern | What it suggests |
-|---|---|
-| tall spike at the maximum | values are **capped** (e.g. house value at 5.0, house age at 52) |
-| long tail to the right | **skewed** feature; consider a log transform (topic 4.5) |
-| two separate humps | maybe two different groups mixed together |
-| impossible values | data errors (e.g. negative ages) |
-| very different ranges between columns | features need **scaling** (topic 4.4) |
-
-#### Example 1: Interpret a histogram
-
-The histogram of `Population` has most districts below 3,000, but a thin tail stretching to over 35,000. What does this tell you and what might you do?
+The most populated range is 100–149 pages, while a few days have demand above 200. What might this suggest?
 
 **Solution**
 
-The feature is strongly **right-skewed**: a few districts are huge. Some models (especially linear ones) are thrown off by such tails. A common fix is to use the **logarithm** of population, which squeezes the tail and makes the distribution more bell-shaped.
-
-### 4.3.2 Geographic Plots
-
-Our data include latitude and longitude, so a scatter plot of them draws a **map of California**:
+Typical demand is lower than the busiest days. We should investigate peak dates, perhaps holidays or large orders, and ensure our evaluation includes high-demand periods.
 
 ```python
-housing.plot(kind="scatter", x="Longitude", y="Latitude", grid=True,
-             alpha=0.2,                                  # transparency reveals dense areas
-             s=housing["Population"] / 100,              # bubble size = population
-             c="MedHouseVal", cmap="jet", colorbar=True, # colour = house value
-             figsize=(10, 7))
-plt.show()
+pages = [25, 55, 60, 72, 90, 102, 105, 112, 117, 121, 128,
+         132, 146, 155, 165, 172, 180, 195, 212, 230]
+counts = [sum(low <= x < low + 50 for x in pages)
+          for low in range(0, 250, 50)]
+assert counts == [1, 4, 8, 5, 2]
+print(counts)
 ```
 
-Using transparency (`alpha`) makes **dense areas** stand out, and adding size and colour lets you see four variables at once. The picture shows clearly that:
+### 4.3.2 Geographic and group plots
 
-- house values are highest **near the coast** and around big cities such as San Francisco and Los Angeles;
-- population is concentrated in a few areas.
+When location affects a task, compare locations using meaningful measurements. Use maps for spatial questions and group plots for comparison. Check coordinate units, coverage and confounding differences between locations.
 
-This suggests that **location** matters a lot and that features like "distance to the coast" or "distance to the nearest big city" might help (feature engineering). It's also a reminder that the relationship is **not simple**: some coastal areas in the north are not expensive.
+![Illustrative branch positions and mean print demand by branch.](/images/ai-ml/ml-foundations/project-branch-map.svg)
 
-> 🎬 **Animation idea:** start with a plain scatter of district locations; fade in transparency to reveal dense regions, then grow bubbles by population, then colour them by value — the map of California's housing market "appears" step by step.
+The branch map is synthetic. It suggests a question to investigate, not proof that location causes demand.
 
-### 4.3.3 Correlations
+### 4.3.3 Correlation
 
-The **correlation coefficient** (Pearson's *r*) measures how strongly two variables move together **in a straight line**:
+Correlation describes a type of statistical association. Pearson correlation measures linear association, ranging from −1 to 1 for variables with nonzero variance. A near-zero Pearson coefficient does not rule out nonlinear relationships.
 
-- **r close to +1:** when one goes up, the other goes up (strong positive linear relationship);
-- **r close to −1:** when one goes up, the other goes down;
-- **r close to 0:** no *linear* relationship.
+### Example 4.3.2: Association is not causation
 
-```python
-corr = housing.corr()
-print(corr["MedHouseVal"].sort_values(ascending=False))
-```
-
-In this dataset, **median income** has by far the strongest correlation with house value (around 0.69). Plotting income against value shows a clear upward trend — plus horizontal lines at the 5.0 cap and a few other suspicious lines that might be data quirks worth investigating.
-
-You can also draw a **scatter matrix** of the most promising features:
-
-```python
-from pandas.plotting import scatter_matrix
-
-scatter_matrix(housing[["MedHouseVal", "MedInc", "AveRooms", "HouseAge"]], figsize=(12, 8))
-plt.show()
-```
-
-#### What correlation can't tell you
-
-| Limitation | Example |
-|---|---|
-| only measures **linear** relationships | data shaped like a U can have r ≈ 0 yet be strongly related |
-| says nothing about the **steepness** of the slope | r = 1 for both a gentle and a steep perfect line |
-| **correlation is not causation** | ice-cream sales and drownings both rise in summer |
-| sensitive to **outliers** | one extreme point can create or hide a correlation |
-
-So use correlations as **hints**, then look at the plots.
-
-#### Example 2: Read correlations
-
-Correlations with house value: `MedInc` 0.69, `AveRooms` 0.15, `HouseAge` 0.11, `Latitude` −0.14. Which feature looks most promising, and does `Latitude`'s small value mean location doesn't matter?
+Days with longer opening hours often have more pages printed. Does longer opening time necessarily cause higher demand?
 
 **Solution**
 
-`MedInc` is the most promising single feature. `Latitude`'s small correlation does **not** mean location is unimportant — the map showed location matters a lot, but in a **non-linear** way (expensive coast, cheap inland, expensive cities in both north and south). A straight-line measure like *r* misses that pattern.
+Not necessarily. A branch might stay open longer because expected demand is already higher. Calendar events or branch size could affect both. Investigate the mechanism and use an appropriate causal design if the decision requires causal evidence.
 
-#### Example 3: Correlation vs causation
+## Quick check
 
-Districts with more rooms per household have slightly higher prices. Does adding a room to houses cause the district's prices to rise?
-
-**Solution**
-
-Not necessarily. Bigger homes may simply be in richer areas, where incomes — not room counts — drive prices. Correlation shows the two move together; it doesn't prove that one causes the other.
-
-> 💡 **Common mistake:** ending exploration too early, or going on forever. Aim for a reasonable understanding, build a first model, then come back to explore further when the results raise new questions. It's an iterative process.
-
-> ✅ **Check yourself:** Why do we use `alpha=0.2` in the map plot?
->
-> *Answer:* With thousands of overlapping points, a solid plot looks like one big blob. Making points semi-transparent lets areas with many districts appear darker, revealing where they're concentrated.
-
-> **Key takeaways**
-> - Explore a copy of the **training set** only.
-> - Histograms reveal caps, skew, odd values and differing scales.
-> - Plots with size, colour and transparency can show several variables at once — here, that location strongly affects price.
-> - Correlation measures **linear** relationships only and never proves causation; always confirm with plots.
+Why might an extreme demand day be important rather than a mistake? A real peak may be exactly the event the owner needs to plan for. Check data quality and retain valid observations.

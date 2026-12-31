@@ -4,9 +4,11 @@ description: "Put clustering to work: customer segmentation, image segmentation 
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Using Clustering for Image Segmentation", "Using Clustering for Semi-Supervised Learning"). Written in our own words.
-
 ## Introduction
+
+![A sixteen-pixel scene with varied blues and greens becomes two palette colours.](/images/ai-ml/ml-unsupervised/color-quantization.svg)
+
+Clustering makes a compact description of similar observations. A palette can represent many nearby pixel colours using a few typical colours. Customer and document datasets can likewise be summarized by representative groups.
 
 Clustering is not just a way to draw coloured blobs on a plot. It solves real problems — often as one step inside a bigger system. This topic walks through three practical uses:
 
@@ -32,13 +34,15 @@ A typical result might be:
 | 3 | new customers, one purchase | onboarding offers |
 | 4 | used to buy, inactive for months | win-back campaign |
 
-Clusters are only useful if they lead to **different actions**. A segmentation that's mathematically perfect but can't be explained or acted on is worthless.
+Clusters are only useful if they lead to **different actions**. Evaluate the segmentation against the intended task and whether its groups can be interpreted and acted upon.
 
 The cluster IDs (or distances to each centroid) can also become **new features** for a supervised model — e.g. predicting who will respond to a campaign.
 
-#### Example 1: Profile a cluster
+### Example 2.5.1: Profile a cluster
 
 A cluster's averages: 1.2 purchases per year, last purchase 14 months ago, average basket $35. The overall averages are 6 purchases per year, 3 months, $60. How would you describe this cluster, and what action makes sense?
+
+:::question-visual{src="/images/ai-ml/ml-unsupervised/customer-profile-setup.svg" alt="Three cluster averages compared with overall averages; no recommended action shown."}
 
 **Solution**
 
@@ -54,11 +58,9 @@ Rare, low-spending customers who haven't bought in over a year — **lapsed cust
 
 The image is now drawn with only 8 colours. Uses: simplifying images, **colour quantization** (compressing an image's palette), finding regions like "sky", "grass", "road" in satellite photos.
 
-Limitations: small objects with a unique colour may disappear (k-means prefers big clusters), and real **semantic segmentation** (knowing which pixels belong to "person" or "car") needs deep learning.
+Limitations: small objects with a unique colour may disappear (k-means prefers big clusters), and semantic segmentation needs additional context; deep learning is a common approach.
 
-> 🎬 **Animation idea:** a colourful photo with a k slider from 2 to 16; at k = 2 it becomes a two-colour poster, and as k grows, more and more of the original colours return. A small 3-D scatter of pixels in RGB space shows the k centroids moving.
-
-#### Example 2: Compression from colour quantization
+### Example 2.5.2: Compression from colour quantization
 
 A 500 × 500 photo stores 3 bytes (R, G, B) per pixel. After k-means with k = 16, each pixel stores only its cluster number (half a byte), plus a palette of 16 colours. Roughly how much smaller is it?
 
@@ -74,23 +76,27 @@ Labelling data is often the most expensive part of ML — experts' time costs mo
 
 **Step 2 — label representatives.** In each cluster, pick the example **closest to the centroid** — a **representative example** — and label just those 50 by hand.
 
-**Step 3 — train.** A model trained on 50 *representative* examples usually beats one trained on 50 *random* examples, because representatives cover all the different types of data.
+**Step 3 — train.** A model trained on 50 representative examples may beat one trained on 50 random examples, because representatives cover all the different types of data.
 
 **Step 4 — propagate labels.** Copy each representative's label to the other examples in its cluster (**label propagation**). Now you have thousands of (approximately) labelled examples.
 
 **Step 5 — refine.** Propagating to the **whole** cluster adds some wrong labels (points near cluster boundaries). Propagating only to, say, the **20% closest** to each centroid often gives cleaner labels and better accuracy.
 
-On the small 8×8 digits dataset, this approach takes a classifier from around 80% accuracy with 50 random labels to around 90% with 50 representative labels plus propagation (exact numbers depend on the run).
+On the 8×8 digits dataset, test the representative-label and propagation methods against a seeded random-label baseline. Improvements are not guaranteed; cluster boundaries and label purity matter.
 
 You can push further with **active learning**: let the model point out the examples it's **least sure** about, have a human label only those, retrain, and repeat. scikit-learn's `LabelSpreading` and `SelfTrainingClassifier` offer ready-made semi-supervised methods.
 
-#### Example 3: Labelling budget
+### Example 2.5.3: Labelling budget
 
 You have 100,000 unlabelled support tickets and budget for 200 labels. Describe a clustering-based plan.
 
 **Solution**
 
-Convert tickets to vectors (e.g. TF-IDF or embeddings), cluster them into ~200 clusters, label the ticket closest to each centroid, train a classifier on those 200, then propagate labels to the closest tickets in each cluster and retrain. Finally, use active learning to spend any remaining budget on the tickets the model is least sure about.
+Convert tickets to vectors (e.g. TF-IDF or embeddings), cluster them into ~200 clusters, label the ticket closest to each centroid, train a classifier on those 200, then propagate labels only to high-confidence tickets, validate these pseudo-labels, then retrain. Finally, use active learning to spend any remaining budget on the tickets the model is least sure about.
+
+## Library demonstration
+
+This example uses NumPy and scikit-learn. Run it in an environment with those packages installed. Inspect the reported outputs; exact stochastic results depend on the settings and software version.
 
 ```python
 import numpy as np
@@ -102,7 +108,8 @@ X, y = load_digits(return_X_y=True)
 X_train, y_train, X_test, y_test = X[:1400], y[:1400], X[1400:], y[1400:]
 k = 50
 
-baseline = LogisticRegression(max_iter=10_000).fit(X_train[:k], y_train[:k])
+random_ids = np.random.default_rng(0).choice(len(X_train), k, replace=False)
+baseline = LogisticRegression(max_iter=10_000).fit(X_train[random_ids], y_train[random_ids])
 print("50 random labels:", round(baseline.score(X_test, y_test), 3))
 
 kmeans = KMeans(n_clusters=k, n_init=10, random_state=42)
@@ -124,8 +131,20 @@ print("propagated labels:", round(model.score(X_test, y_test), 3))
 >
 > *Answer:* Random picks may oversample common types and miss rare ones. Centroid-nearest examples are the most **typical member of each group**, so 50 of them cover 50 different kinds of data.
 
+## Try it with Python
+
+Compare uncompressed RGB bytes and packed four-bit palette indices.
+
+```python
+pixels = 100 * 200
+original = 3 * pixels
+quantized = pixels // 2 + 16 * 3
+print(original, quantized, round(original/quantized,2))
+assert quantized == 10048
+```
+
 > **Key takeaways**
 > - **Customer segmentation:** cluster scaled behaviour features, profile each cluster and act on it.
 > - **Image segmentation / colour quantization:** cluster pixels by colour and repaint with centroid colours.
-> - **Semi-supervised learning:** label representatives of each cluster, propagate labels, and refine — far better than random labelling.
+> - **Semi-supervised learning:** label representatives of each cluster, propagate labels, and refine — which may improve coverage compared with random labelling.
 > - Clusters are useful when they lead to decisions; validate them rather than trusting them blindly.

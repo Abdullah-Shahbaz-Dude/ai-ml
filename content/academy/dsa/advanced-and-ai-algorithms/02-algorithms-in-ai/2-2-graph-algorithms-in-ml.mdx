@@ -2,6 +2,57 @@
 title: "2.2 Graph Algorithms in ML"
 description: "Subtopics: PageRank, Graph Search in Planning and Knowledge Graphs."
 order: 2
-reference: "Beyond the book"
 subtopics: ["PageRank", "Graph Search in Planning", "Knowledge Graphs"]
 ---
+
+## Start with a familiar problem
+
+A library connects books to subjects, authors and related records. The links tell us more than each name alone. Graph algorithms follow those links to find important objects, paths and relevant information.
+
+![graph](/images/ai-ml/dsa-advanced/graph-intro.svg)
+
+### 2.2.1 PageRank
+
+PageRank is a link-structure score. A random walker follows outgoing links with probability alpha and teleports according to a distribution otherwise. A node distributes its score across outgoing edges; dangling nodes need a defined redistribution rule. Repeated multiplication computes a stationary distribution, not a semantic relevance guarantee. A damping factor between zero and one and positive teleport probabilities make the finite chain well-behaved.
+
+### 2.2.2 Graph Search in Planning
+
+Represent states as vertices, valid transitions as edges and possible costs as weights. BFS finds a shortest route by number of edges in an unweighted graph. Dijkstra finds shortest paths with nonnegative edge costs. A* can prioritize states using a lower-bound estimate; with consistent heuristic graph search avoids unnecessary reopenings. Use realistic costs and constraints; a planned path need not be feasible unless edges encode them.
+
+### 2.2.3 Knowledge Graphs
+
+A knowledge graph uses entities and typed relations (e.g. book–about–topic). Graph traversals can answer relation queries; embeddings and graph neural networks offer learned ways to rank or predict missing links. A relation in data is evidence, not automatically ground truth. Verify provenance, authorization and whether a prediction is supported by records.
+
+### Example 2.2.1: Work through a small case
+
+Compute PageRank for A→B,C; B→D; C→D; D→A. Run sixty steps with damping 0.85.
+
+:::question-visual{src="/images/ai-ml/dsa-advanced/graph-setup.svg" alt="Given input for the example."}
+
+**Solution**
+
+Start with equal shares, distribute each node’s score across its outgoing links, add teleport mass and repeat. Scores stay normalized.
+
+```python
+links={"A":["B","C"],"B":["D"],"C":["D"],"D":["A"]}
+rank={v:1/len(links) for v in links}
+a=.85
+for _ in range(60):
+    new={v:(1-a)/len(links) for v in links}
+    for u,neighbors in links.items():
+        targets=neighbors or list(links)
+        for v in targets:
+            new[v]+=a*rank[u]/len(targets)
+    rank=new
+assert abs(sum(rank.values())-1)<1e-12
+assert abs(rank["B"]-rank["C"])<1e-12
+assert max(rank,key=rank.get)=="D"
+```
+
+### Example 2.2.2: Think a little further
+
+The highest PageRank entity is not topically relevant to a user’s search. Should it automatically appear first?
+
+**Solution**
+
+No. Link popularity is only one signal. Check relevance to the query and use other evidence.

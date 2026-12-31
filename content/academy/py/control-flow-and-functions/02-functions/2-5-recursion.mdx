@@ -2,6 +2,80 @@
 title: "2.5 Recursion"
 description: "Subtopics: Recursive Functions, Base Cases and Recursion Limits."
 order: 5
-reference: "Lutz, Learning Python (5th ed.), Ch. 19"
+reference: "Python 3 documentation"
 subtopics: ["Recursive Functions", "Base Cases", "Recursion Limits"]
 ---
+
+## Start with a question
+
+Imagine opening a box that contains a smaller box. You repeat until you reach an empty box. A recursive function solves a problem by asking itself to handle a smaller version.
+
+![2.5 visual explanation](/images/ai-ml/python-control-flow/2-5-concept.svg)
+
+### 2.5.1 Recursive Functions
+
+A recursive function calls itself, directly or through another function. Each invocation has its own local variables and waiting operations. A useful method defines the answer for a smaller case, then combines it with current information. For factorial of a nonnegative integer, n! = n × (n−1)! for n>0, and 0! = 1.
+
+```python
+def factorial(n):
+    if n < 0:
+        raise ValueError("Expected nonnegative integer")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+assert factorial(4) == 24
+assert factorial(0) == 1
+```
+
+### 2.5.2 Base Cases
+
+A base case stops recursion without making another call. Every valid path should reach a base case, normally by decreasing a size or moving toward a boundary. For an ordered list, the empty list can be the base case for a recursive sum. Using an index avoids copying the list at each recursive step.
+
+```python
+def recursive_sum(values, i=0):
+    if i == len(values):
+        return 0
+    return values[i] + recursive_sum(values, i + 1)
+
+assert recursive_sum([2, 5, 7]) == 14
+assert recursive_sum([]) == 0
+```
+
+### 2.5.3 Recursion Limits
+
+Each nested call needs resources on the call stack. Python enforces a recursion limit, and large inputs can raise RecursionError. Do not casually raise the limit: the operating system and interpreter may still have stack constraints. A loop or explicit stack avoids many recursive calls. Choose recursion when the problem naturally splits into smaller cases; for long linear sequences prefer iteration.
+
+```python
+def factorial_iterative(n):
+    if n < 0:
+        raise ValueError("Expected nonnegative integer")
+    result = 1
+    for value in range(2, n + 1):
+        result *= value
+    return result
+
+assert factorial_iterative(5) == 120
+```
+
+### Example 2.5.1: Apply what you learned
+
+Find 3! using the recursive rule, showing the calls and results.
+
+:::question-visual{src="/images/ai-ml/python-control-flow/2-5-example.svg" alt="Given information for the worked example."}
+
+**Solution**
+
+The calls descend from 3 to 2 to 1 to 0. Return 1 at the base, then multiply by 1, 2 and 3 in reverse call order, giving 6.
+
+```python
+def factorial(n):
+    return 1 if n == 0 else n * factorial(n - 1)
+
+assert factorial(3) == 6
+print(factorial(3))
+```
+
+## Try it yourself
+
+Change one input to the worked example. Predict the result before running the code, then write an assertion for your predicted result. Explain which part of the code controls the change.

@@ -4,9 +4,11 @@ description: "Markov chains and stationary distributions, and the intuition behi
 order: 3
 ---
 
-> **Book reference:** Statistics extension — MCMC is the standard way to sample from Bayesian posteriors.
-
 ## Introduction
+
+Weather tomorrow can be modeled as a chance of sun or rain depending on today's weather. If we repeat the transitions many times, what fraction of days might be sunny? That idea also helps us sample difficult probability distributions.
+
+![Weather transitions](/images/ai-ml/math-stat-opt/statistics-4-3-markov-chain-monte-carlo.svg)
 
 Bayesian inference needs samples from a posterior $p(\boldsymbol{\theta} \mid \mathcal{D}) \propto p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})$ that we can only evaluate **up to a constant**, often in many dimensions. Importance sampling breaks down there. **Markov chain Monte Carlo (MCMC)** instead builds a random walk that, after a while, visits each region in proportion to its probability. Its samples can then be averaged like ordinary Monte Carlo samples.
 
@@ -20,11 +22,13 @@ $$
 
 $T$ is the **transition kernel** (for finitely many states, a matrix whose rows sum to 1).
 
-A distribution $\pi$ is **stationary** if one step of the chain leaves it unchanged: $\pi T = \pi$ — it is a left **eigenvector** of $T$ with eigenvalue 1. Under mild conditions (the chain can reach every state and doesn't cycle periodically), the chain converges to $\pi$ from **any** starting point.
+A distribution $\pi$ is **stationary** if one step of the chain leaves it unchanged: $\pi T = \pi$ — it is a left **eigenvector** of $T$ with eigenvalue 1. For a finite irreducible and aperiodic chain, the distribution converges to its unique stationary distribution from any starting state. General state spaces need additional recurrence and regularity assumptions.
 
-#### Example 1: A weather chain
+### Example 1: A weather chain
 
 Tomorrow's weather depends only on today's: from sun, 90% sun / 10% rain; from rain, 50% / 50%. Find the stationary distribution.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-4-3-markov-chain-monte-carlo-example-1.svg" alt="Find long-run fraction in each state"}
 
 **Solution**
 
@@ -44,20 +48,20 @@ $$
    (for a symmetric proposal the $q$ terms cancel: $a = \min(1, \tilde p(\mathbf{x}')/\tilde p(\mathbf{x}))$ — plain **Metropolis**).
 3. With probability $a$, move to $\mathbf{x}'$; otherwise **stay** at $\mathbf{x}$ (and record $\mathbf{x}$ again).
 
-Intuition: **always** accept moves uphill; accept downhill moves **sometimes**, in proportion to how much less probable the new point is. The unknown normalising constant cancels in the ratio — that's why MCMC works for posteriors.
+For symmetric proposals, moves to a higher target density are accepted, and moves to a lower density are accepted with a corresponding ratio. With asymmetric proposals, the full Hastings ratio determines acceptance. The unknown normalising constant cancels in the ratio — that's why MCMC works for posteriors.
 
 Practical points:
 
-- **Burn-in:** discard early samples taken before the chain reached the high-probability region.
+- **Burn-in:** discard a planned warm-up period; reaching a high-density region alone is not evidence of equilibrium.
 - **Step size:** too small → the chain crawls; too large → most proposals are rejected. Tune for a moderate acceptance rate.
 - **Correlation:** successive samples are correlated, so $S$ MCMC samples carry less information than $S$ independent ones; check convergence with several chains.
 - Modern samplers such as **Hamiltonian Monte Carlo** (used in Stan and PyMC) use gradients of $\log p$ to make long, well-directed moves in high dimensions.
 
-> 🎬 **Animation idea:** a walker on a 2-D contour map of a banana-shaped posterior; green arrows for accepted proposals, red crosses for rejected ones, and a histogram of visited points slowly filling in the shape.
-
-#### Example 2: One Metropolis step
+### Example 2: One Metropolis step
 
 Target $\tilde p(x) = e^{-x^2/2}$ (an unnormalised standard normal). Current $x = 1$, proposal $x' = 2$. What is the acceptance probability? What about $x' = 0.5$?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-4-3-markov-chain-monte-carlo-example-2.svg" alt="Current x=1; proposals x=2 and 0.5"}
 
 **Solution**
 
@@ -84,6 +88,6 @@ print(samples.mean(), samples.var(), accepted / 50_000)   # ~0, ~1, ~0.7
 ```
 
 > **Key takeaways**
-> - A Markov chain's next state depends only on the current one; it converges to a stationary distribution $\pi T = \pi$.
+> - A Markov chain's next state depends only on the current one; under suitable conditions it converges to a stationary distribution $\pi T = \pi$.
 > - MCMC builds a chain whose stationary distribution is the target, using only an unnormalised density.
 > - Metropolis–Hastings: propose, accept with $\min(1, \text{ratio})$; discard burn-in and mind correlation.

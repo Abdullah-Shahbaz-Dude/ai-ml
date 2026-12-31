@@ -2,6 +2,90 @@
 title: "1.2 Binary Search Trees"
 description: "Subtopics: BST Property, Insert & Search and Delete."
 order: 2
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 12"
 subtopics: ["BST Property", "Insert & Search", "Delete"]
 ---
+
+## Start with a question
+
+![A library keeps numbered catalogue entries. How can it skip half of an appropriately arranged search tree at each comparison?](/images/ai-ml/dsa-trees-graphs/1-2-binary-search-trees-concept.svg)
+
+A library keeps numbered catalogue entries. How can it skip half of an appropriately arranged search tree at each comparison?
+
+Look at the connections first. Think about which nodes must be visited or updated before choosing an algorithm.
+
+### 1.2.1 BST Property
+
+A binary search tree (BST) satisfies a stronger rule than a binary tree: every value in a node's left subtree is smaller and every value in its right subtree is larger, under a no-duplicates policy. The rule applies to entire subtrees, not only direct children. Duplicate policy must be explicit, e.g. storing a count at a node.
+
+### 1.2.2 Insert & Search
+
+Search compares the key to the current node, moving left for smaller and right for larger; stop at the key or an empty child. Insert follows the same path, creating a leaf. The invariant is that all remaining candidates lie within the selected subtree. Each takes O(h) time for tree height h: O(log n) if balanced, O(n) in a chain.
+
+### 1.2.3 Delete
+
+Deleting a leaf removes it; a node with one child is replaced by that child. For a node with two children, replace its key by its inorder successor (the minimum of the right subtree), then remove the successor at its original position. This preserves the ordering invariant and takes O(h) time.
+
+### Example 1.2.1: Find and insert a key
+
+Search for 6, then insert 5 into the illustrated BST.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-2-binary-search-trees-example-1.svg" alt="Search for 6, then insert 5 into the illustrated BST."}
+
+**Solution**
+
+6 is found by comparing with 8 then 4. Insert 5 at the empty left child of 6.
+
+```python
+class Node:
+    def __init__(self,x): self.x=x; self.left=self.right=None
+def insert(t,x):
+    if t is None: return Node(x)
+    if x<t.x: t.left=insert(t.left,x)
+    elif x>t.x: t.right=insert(t.right,x)
+    return t
+def search(t,x):
+    while t is not None:
+        if x==t.x: return True
+        t=t.left if x<t.x else t.right
+    return False
+root=None
+for x in [8,4,12,2,6,10,14]: root=insert(root,x)
+assert search(root,6) and not search(root,5)
+insert(root,5)
+assert root.left.right.left.x == 5
+```
+
+### Example 1.2.2: Delete the root
+
+Delete 8 without breaking the BST order.
+
+:::question-visual{src="/images/ai-ml/dsa-trees-graphs/1-2-binary-search-trees-example-2.svg" alt="Delete 8 without breaking the BST order."}
+
+**Solution**
+
+Its right-subtree minimum is 10. Replace 8 with 10 and remove original 10.
+
+```python
+class Node:
+    def __init__(self,x,l=None,r=None): self.x=x; self.left=l; self.right=r
+def delete(t,x):
+    if not t: return None
+    if x<t.x: t.left=delete(t.left,x)
+    elif x>t.x: t.right=delete(t.right,x)
+    elif not t.left: return t.right
+    elif not t.right: return t.left
+    else:
+        s=t.right
+        while s.left: s=s.left
+        t.x=s.x
+        t.right=delete(t.right,s.x)
+    return t
+def inorder(t): return inorder(t.left)+[t.x]+inorder(t.right) if t else []
+r=Node(8,Node(4,Node(2),Node(6)),Node(12,Node(10),Node(14)))
+r=delete(r,8)
+assert r.x==10 and inorder(r)==[2,4,6,10,12,14]
+```
+
+## Check your understanding
+
+Change one edge, node, or insertion order in the examples. Predict whether the algorithm still applies, and what the result should be. Test your prediction, noting which invariant must remain true.

@@ -4,9 +4,11 @@ description: "The definition of eigenvalues and eigenvectors, how to compute the
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §4.2.
-
 ## Introduction
+
+![A linear map may turn many arrows, but some stay on their original line. Which directions have this special property?](/images/ai-ml/math-linear-algebra-geometry/10-1-eigenvalues-and-eigenvectors-concept.svg)
+
+A linear map may turn many arrows, but some stay on their original line. Which directions have this special property?
 
 Most vectors change direction when a matrix acts on them. A few special ones don't — they only get stretched or shrunk. These are **eigenvectors**, and the stretch factors are **eigenvalues**. They reveal the "natural axes" of a transformation and are behind PCA, Google's PageRank, the stability of training dynamics, and spectral clustering.
 
@@ -28,9 +30,11 @@ The following are equivalent:
 - $A - \lambda I$ has a non-trivial null space;
 - $A - \lambda I$ is singular, i.e. $\det(A - \lambda I) = 0$.
 
-#### Example 1: Check an eigenvector
+### Example 10.1.1: Check an eigenvector
 
 Is $\mathbf{x} = [1, 1]^\top$ an eigenvector of $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$?
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-1-eigenvalues-and-eigenvectors-example-1.svg" alt="Given input for Check an eigenvector"}
 
 **Solution**
 
@@ -42,9 +46,11 @@ $A\mathbf{x} = [4 + 1, 2 + 3]^\top = [5, 5]^\top = 5\mathbf{x}$. Yes, with eigen
 
 **Step 2 — eigenvectors:** for each $\lambda$, solve the homogeneous system $(A - \lambda I)\mathbf{x} = \mathbf{0}$ (find the null space).
 
-#### Example 2: Full computation
+### Example 10.1.2: Full computation
 
 Find all eigenvalues and eigenvectors of $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-1-eigenvalues-and-eigenvectors-example-2.svg" alt="Given input for Full computation"}
 
 **Solution**
 
@@ -79,9 +85,11 @@ Useful facts:
 - Triangular matrices have their eigenvalues on the diagonal.
 - $A$ and $A^\top$ have the same eigenvalues (but generally different eigenvectors).
 
-#### Example 3: A defective matrix
+### Example 10.1.3: A defective matrix
 
 Find the eigenspaces of the shear $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-algebra-geometry/10-1-eigenvalues-and-eigenvectors-example-3.svg" alt="Given input for A defective matrix"}
 
 **Solution**
 
@@ -89,7 +97,7 @@ Triangular, so $\lambda = 1$ with algebraic multiplicity 2. $A - I = \begin{bmat
 
 ### 10.1.4 Geometric Meaning
 
-Picture $A$ acting on the unit circle. Eigenvectors are the directions that stay on their own line; eigenvalues tell how much they are stretched. For a **symmetric** matrix, the circle becomes an **ellipse whose axes are the eigenvectors**, with semi-axis lengths $|\lambda_i|$.
+Picture $A$ acting on the unit circle. Eigenvectors are the directions that stay on their own line; eigenvalues tell how much they are stretched. For a **symmetric** matrix, the circle becomes an **ellipse whose axes can be chosen along the eigenvectors** (potentially degenerate), with semi-axis lengths $|\lambda_i|$.
 
 **In ML:**
 
@@ -98,17 +106,17 @@ Picture $A$ acting on the unit circle. Eigenvectors are the directions that stay
 - **Repeated multiplication:** $A^k\mathbf{x}$ is dominated by the eigenvector with the largest $|\lambda|$ — the idea behind **power iteration**, and behind exploding/vanishing gradients in RNNs (eigenvalues above/below 1).
 - **Optimization:** the eigenvalues of the Hessian describe the curvature of a loss surface.
 
-> 🎬 **Animation idea:** many arrows around the unit circle are transformed by $A$; most of them rotate off their original line, while the eigenvector arrows glow and only stretch. A slider applies $A$ repeatedly and every arrow swings toward the dominant eigenvector.
-
 ```python
 import numpy as np
+
+rng = np.random.default_rng(0)
 
 A = np.array([[4., 1.], [2., 3.]])
 vals, vecs = np.linalg.eig(A)
 print(vals)                      # [5. 2.]
 print(vecs)                      # columns proportional to [1,1] and [1,-2]
 
-x = np.random.randn(2)
+x = rng.standard_normal((2))
 for _ in range(50):              # power iteration
     x = A @ x
     x /= np.linalg.norm(x)

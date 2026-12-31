@@ -2,6 +2,69 @@
 title: "1.1 CSV & Text Files"
 description: "Subtopics: read_csv Options, Writing CSV and Handling Messy Text Files."
 order: 1
-reference: "McKinney, Python for Data Analysis (3rd ed.), Ch. 6"
+reference: "https://pandas.pydata.org/docs/user_guide/io.html"
 subtopics: ["read_csv Options", "Writing CSV", "Handling Messy Text Files"]
 ---
+
+A shop exports receipts as text. How can Python turn them into rows and columns without losing a product code?
+
+![code;price;qty / 007;50;2 / 014;25;4](/images/ai-ml/data-loading/1-1-concept.svg)
+
+### 1.1.1 read_csv Options
+
+CSV is a text representation of a table. Every line is a record, except when quoted fields contain newlines. The separator divides columns; quotes protect values with separators. In pandas, read_csv creates a DataFrame. Set sep for a non-comma delimiter, dtype for columns whose meaning depends on their type, na_values for missing markers, and usecols if only a few columns are required. A product code such as 007 is an identifier, not a number to calculate with.
+
+All examples with pandas require it in your Python environment. The small CSV below lives in memory, so no external file is needed.
+
+```python
+from io import StringIO
+import pandas as pd
+
+raw = StringIO("code;price;qty\n007;50;2\n014;25;4\n")
+df = pd.read_csv(raw, sep=";", dtype={"code": "string"})
+assert df["code"].tolist() == ["007", "014"]
+assert (df["price"] * df["qty"]).sum() == 200
+```
+
+### 1.1.2 Writing CSV
+
+DataFrames can be written with to_csv. The DataFrame index is an internal row label unless it has a business meaning. Using index=False avoids exporting an accidental extra column. Choose an encoding and separator appropriate to the consumer; re-import a sample to check.
+
+```python
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import pandas as pd
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "stock.csv"
+    original = pd.DataFrame({"item": ["pen", "paper"], "qty": [2, 4]})
+    original.to_csv(path, index=False)
+    recovered = pd.read_csv(path)
+    assert recovered.to_dict("records") == original.to_dict("records")
+```
+
+### 1.1.3 Handling Messy Text Files
+
+Real files may contain blank lines, inconsistent separators, invalid records or spaces around fields. Inspect a few rows before choosing options. Declare missing markers with na_values instead of turning them into fake zeroes. Use on_bad_lines="error" by default; skipping a malformed row silently can change totals. Keep rejected records for review and check row counts.
+
+The built-in csv module also understands quoted values. This runnable example verifies the row logic without pandas.
+
+```python
+from io import StringIO
+import csv
+
+raw = StringIO('code,price\n007,50\n"014, blue",25\n')
+rows = list(csv.DictReader(raw))
+assert rows[1]["code"] == "014, blue"
+assert sum(int(row["price"]) for row in rows) == 75
+```
+
+### Example 1.1.1
+
+Two product codes are 007 and 014. Which type should the reader preserve?
+
+:::question-visual{src="/images/ai-ml/data-loading/1-1-setup.svg" alt="code;price;qty / 007;50;2 / 014;25;4"}
+
+**Solution**
+
+Use string for the codes so leading zeroes survive. Convert quantity and price to numeric columns for arithmetic.

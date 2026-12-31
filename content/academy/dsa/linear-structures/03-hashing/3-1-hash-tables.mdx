@@ -2,6 +2,66 @@
 title: "3.1 Hash Tables"
 description: "Subtopics: Hash Functions, Python dict & set and Load Factor."
 order: 1
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 11"
+reference: "Algorithm analysis and Python documentation"
 subtopics: ["Hash Functions", "Python dict & set", "Load Factor"]
 ---
+
+## Start with a question
+
+A library stores book IDs in bins. A rule converts each ID to a bin number, making expected lookup faster than searching an entire shelf. What happens when two IDs share a bin?
+
+![3.1 algorithm illustration](/images/ai-ml/dsa-core/linear-structures-3-1-concept.svg)
+
+### 3.1.1 Hash Functions
+
+A hash function maps a key to an integer; a table converts that integer into a slot or bucket. Equal keys must have equal hashes, but unequal keys can collide. A hash table must still compare actual keys. Good distribution, stable hashability and bounded load help expected efficient lookup; adversarial collisions can degrade performance. Python hash values may differ between processes.
+
+```python
+def bucket(key,capacity):
+    if capacity<=0:raise ValueError
+    return hash(key)%capacity
+assert bucket(12,5)==bucket(17,5)==2
+assert bucket(3,5)==3
+```
+
+### 3.1.2 Python dict & set
+
+A dict associates unique hashable keys with values; a set stores unique hashable elements. Python dictionaries preserve insertion order, while set iteration order should not be relied upon. In typical cases get/set/membership are expected O(1); worst-case collision behavior may be linear. Mutable list objects are not hashable; tuples are hashable if their elements are hashable.
+
+```python
+prices={"pen":5,"book":10}
+prices["pen"]=6
+assert prices["pen"]==6
+assert prices.get("bag",0)==0
+assert len(set(["pen","pen","book"]))==2
+```
+
+### 3.1.3 Load Factor
+
+For n entries and m slots/buckets, load factor α=n/m. In separate chaining α is average entries per bucket; in open addressing α must stay below one for insertion without resizing. When many entries crowd a table, probes or chain scans become longer. Resizing grows capacity and reinserts keys; frequency and threshold depend on implementation.
+
+```python
+def load(entries,buckets):
+    if buckets<=0:raise ValueError
+    return entries/buckets
+assert load(6,8)==.75
+assert load(6,16)==.375
+```
+
+### Example 3.1.1: Apply what you learned
+
+A toy table with 7 buckets stores keys 8,15,9 using key mod 7. Find the bucket of each key.
+
+:::question-visual{src="/images/ai-ml/dsa-core/linear-structures-3-1-example.svg" alt="Given inputs and operations for the example."}
+
+**Solution**
+
+8 and 15 map to 1, so they collide. 9 maps to 2. A collision strategy must keep both keys accessible.
+
+```python
+assert [x%7 for x in [8,15,9]]==[1,1,2]
+```
+
+## Try it yourself
+
+Change the example input, including an empty input or repeated value when applicable. Predict the output and count representative operations before executing. Add an assertion and explain the expected time and extra space needed as the input grows.

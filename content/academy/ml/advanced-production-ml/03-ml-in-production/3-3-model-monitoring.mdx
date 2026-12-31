@@ -4,9 +4,11 @@ description: "Keep deployed models healthy: detect data drift with statistical t
 order: 3
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Launch, Monitor, and Maintain Your System"). Written in our own words.
-
 ## Introduction
+
+A model was trained on half short study sessions and half long ones. This week's data show more short sessions. The model hasn't necessarily failed, but monitoring can flag the shift for review.
+
+![A two-bin chart compares reference proportions 50/50 and recent 70/30. These shares are inputs to the PSI calculation.](/images/ai-ml/ml-production/3-3-model-monitoring.svg)
 
 Once a model is live, it **quietly starts to age**. Customers change, products change, sensors get replaced, upstream systems get updated. Unlike a crashed server, a degrading model gives no error message — it just gets **worse predictions**, sometimes for months before anyone notices.
 
@@ -34,7 +36,7 @@ $$
 \text{PSI} = \sum_{\text{bins}} (p_{\text{recent}} - p_{\text{ref}})\,\ln\frac{p_{\text{recent}}}{p_{\text{ref}}}
 $$
 
-Rule of thumb: PSI < 0.1 → stable; 0.1–0.25 → moderate shift, investigate; > 0.25 → significant shift.
+Informal heuristics: PSI below 0.1 is often considered small, 0.1–0.25 worth investigating, and above 0.25 large. These are not significance tests; calibrate thresholds and document smoothing for zero-share bins.
 
 **For categorical features**
 
@@ -42,17 +44,17 @@ Rule of thumb: PSI < 0.1 → stable; 0.1–0.25 → moderate shift, investigate;
 
 **Data quality checks** (often catch the most painful problems): missing-value rate, out-of-range values, wrong types, renamed columns, sudden constant values.
 
-> 🎬 **Animation idea:** two overlaid histograms for one feature — training (grey) and this week (blue). As weeks pass, the blue histogram slides to the right, a PSI gauge climbs from green through amber to red, and an alert banner appears.
-
-#### Example 1: Compute PSI
+### Example 1: Compute PSI
 
 A feature is split into 2 bins. Reference shares: 50% / 50%. This week: 70% / 30%. Compute the PSI.
+
+:::question-visual{src="/images/ai-ml/ml-production/3-3-model-monitoring-setup.svg" alt="Same bin boundaries; calculate each contribution and add them."}
 
 **Solution**
 
 Bin 1: (0.7 − 0.5) × ln(0.7 / 0.5) = 0.2 × 0.336 ≈ 0.067.
 Bin 2: (0.3 − 0.5) × ln(0.3 / 0.5) = (−0.2) × (−0.511) ≈ 0.102.
-PSI ≈ 0.067 + 0.102 = **0.17** → **moderate shift**: worth investigating.
+PSI ≈ 0.067 + 0.102 = **0.17** → **worth investigating under common heuristics**: worth investigating.
 
 ### 3.3.2 Performance Decay
 
@@ -71,7 +73,7 @@ While waiting for labels, use **proxy signals**:
 
 When labels arrive, compute the real metric over time — and **by segment** (region, device, customer type): a model can stay fine on average while failing badly for one group.
 
-#### Example 2: No labels yet
+### Example 2: No labels yet
 
 A credit model's labels (default or not) take 12 months. Last month, the share of applicants it scored as "high risk" jumped from 8% to 19%, while the applicant population looks similar. What could be going on, and what would you check?
 
@@ -92,7 +94,7 @@ Not every drift needs retraining: if a feature drifts but performance stays fine
 
 Tools: **Evidently**, **WhyLabs**, **Arize**, **Fiddler**, **NannyML**, plus general monitoring stacks (Prometheus + Grafana) for service metrics.
 
-#### Example 3: Design an alert
+### Example 3: Design an alert
 
 A recommendation model's click-through rate (CTR) is normally 4.0% ± 0.3% per day. Write a sensible alert rule.
 
@@ -100,31 +102,31 @@ A recommendation model's click-through rate (CTR) is normally 4.0% ± 0.3% per d
 
 For example: "Alert the recommendations team if **daily CTR falls below 3.2%** (well outside normal variation) for **two consecutive days**, or below 2.5% on any single day." Two-day confirmation reduces false alarms from random dips; the lower one-day threshold catches severe breakages quickly.
 
+## Try it in Python: Compute PSI for a two-bin example
+
+Reference and recent distributions must use the same bin boundaries. Here all shares are positive. Production methods need a documented smoothing choice for zero shares.
+
 ```python
-import numpy as np
-from scipy.stats import ks_2samp
-
-rng = np.random.default_rng(0)
-reference = rng.normal(50, 10, 10_000)            # feature values at training time
-recent = rng.normal(55, 12, 2_000)                # this week's values (drifted)
-
-stat, p = ks_2samp(reference, recent)
-print("KS statistic:", round(stat, 3), "p-value:", p)
-
-def psi(ref, cur, bins=10):
-    edges = np.quantile(ref, np.linspace(0, 1, bins + 1))
-    edges[0], edges[-1] = -np.inf, np.inf
-    p_ref = np.histogram(ref, edges)[0] / len(ref)
-    p_cur = np.histogram(cur, edges)[0] / len(cur)
-    p_ref, p_cur = np.clip(p_ref, 1e-6, None), np.clip(p_cur, 1e-6, None)
-    return np.sum((p_cur - p_ref) * np.log(p_cur / p_ref))
-
-print("PSI:", round(psi(reference, recent), 3))   # > 0.25 would mean a significant shift
+from math import log
+reference = [0.5, 0.5]
+recent = [0.7, 0.3]
+psi = sum((q-p)*log(q/p) for p,q in zip(reference,recent))
+assert round(psi, 2) == 0.17
+assert sum(reference) == sum(recent) == 1
+print('PSI:', round(psi, 3))
 ```
 
-> ✅ **Check yourself:** Why monitor input data if you can just monitor accuracy?
->
-> *Answer:* Accuracy needs labels, which can take months or never arrive automatically. Input drift and data-quality checks can warn you **immediately** that something has changed — often before performance visibly drops.
+
+### Example 4: Quick practice
+
+Why monitor input data if you can just monitor accuracy?
+
+**Solution**
+
+Accuracy needs labels, which can take months or never arrive automatically. Input drift and data-quality checks can warn you **immediately** that something has changed — often before performance visibly drops.
+
+
+**What to check in practice:** PSI thresholds are heuristics; validate them against real error and costs. Drift in input data does not necessarily mean accuracy has declined.
 
 > **Key takeaways**
 > - Monitor four pillars: **service health, data quality/drift, predictions, performance**.

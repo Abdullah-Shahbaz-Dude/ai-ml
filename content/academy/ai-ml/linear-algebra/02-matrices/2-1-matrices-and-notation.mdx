@@ -4,11 +4,12 @@ description: "What a matrix is, its shape, row and column vectors, special matri
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.2 (Definition 2.1).
 
 ## Introduction
 
-A vector is a list of numbers; a **matrix** is a *table* of numbers. Matrices let us store a whole dataset at once, describe transformations of space (rotations, stretches, projections), and write large systems of equations in one short line. Every layer of a neural network is a matrix.
+A classroom records three measurements for each of two students. How do we organize them so a computer can access a particular student's measurement? A matrix stores numbers in rows and columns.
+
+![Visual question for 2.1 ](/images/ai-ml/math-linear-core/2-1-concept.svg)
 
 ### 2.1.1 Rows, Columns & Shape
 
@@ -27,9 +28,11 @@ $$
 - $m \times n$ is the **shape** (or size). "Rows by columns".
 - Matrices are written with **bold uppercase** letters: $A$, $W$, $X$.
 
-#### Example 1: Reading a matrix
+### Example 2.1.1: Reading a matrix
 
 For $A = \begin{bmatrix} 4 & -1 & 0 \\ 2 & 7 & 3 \end{bmatrix}$, give its shape and the entries $a_{12}$ and $a_{23}$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-1-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -66,9 +69,11 @@ A matrix can also be **reshaped** into one long vector by stacking its columns: 
 
 The **diagonal** of a square matrix is $a_{11}, a_{22}, \dots, a_{nn}$. Covariance matrices in statistics are always symmetric; the identity is the "do nothing" matrix.
 
-#### Example 2: Classify the matrix
+### Example 2.1.2: Classify the matrix
 
 Is $S = \begin{bmatrix} 1 & 4 & -2 \\ 4 & 0 & 7 \\ -2 & 7 & 5 \end{bmatrix}$ symmetric?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-1-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -99,11 +104,12 @@ print(X[1])      # second house (a row)
 print(X[:, 0])   # the "area" feature for every house (a column)
 ```
 
-> 🎬 **Animation idea:** start with three separate house vectors, then slide them up into a table; highlight a row (one house) and then a column (one feature).
 
-#### Example 3: Shape of a dataset
+### Example 2.1.3: Shape of a dataset
 
 A dataset has 1,000 patients, each described by age, blood pressure, cholesterol and heart rate. What is the shape of $X$?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/2-1-example-3.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 

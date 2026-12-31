@@ -4,11 +4,11 @@ description: "What conjugacy means, the Beta–Binomial model, and the Gaussian�
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.6.1.
-
 ## Introduction
 
-Bayes' theorem says posterior ∝ likelihood × prior, but the normalising integral is usually impossible to compute by hand. For special pairs of prior and likelihood — **conjugate pairs** — the posterior has the **same form** as the prior, and updating is just adjusting a few numbers. These cases build intuition for all of Bayesian ML and are used directly in A/B testing, bandits and Bayesian linear regression.
+Before an ad goes live, suppose we think its click rate is around 20%. After 100 views we update this belief. A conjugate model uses a few parameters for the update.
+
+![Click-rate update](/images/ai-ml/math-probability/4-1-concept.svg)
 
 ### 4.1.1 Conjugacy
 
@@ -47,11 +47,11 @@ $$
 
 **Update rule:** add successes to $\alpha$, failures to $\beta$. So $\alpha$ and $\beta$ act like counts of successes and failures seen *before* the data.
 
-> 🎬 **Animation idea:** a Beta density curve starting flat; each click of "success" or "failure" updates $\alpha$ or $\beta$ and the curve sharpens around the observed rate.
-
-#### Example 1: Click-through rate
+### Example 1: Click-through rate
 
 A new ad's click rate $\mu$ has prior $\operatorname{Beta}(2, 8)$ (prior mean 0.2). It gets 30 clicks in 100 views. Find the posterior and its mean.
+
+:::question-visual{src="/images/ai-ml/math-probability/4-1-example-1.svg" alt="Click data"}
 
 **Solution**
 
@@ -79,9 +79,11 @@ where $\bar{x}$ is the sample mean.
 - The posterior mean is a **precision-weighted average** of the prior mean and the data mean.
 - As $N \to \infty$, $\mu_N \to \bar{x}$: the data overwhelm the prior.
 
-#### Example 2: Updating a Gaussian belief
+### Example 2: Updating a Gaussian belief
 
 Prior $\mu \sim \mathcal{N}(0, 1)$. Noise variance $\sigma^2 = 4$. We observe $N = 4$ points with mean $\bar{x} = 3$. Find the posterior.
+
+:::question-visual{src="/images/ai-ml/math-probability/4-1-example-2.svg" alt="Gaussian update"}
 
 **Solution**
 

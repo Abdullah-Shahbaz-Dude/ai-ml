@@ -2,6 +2,100 @@
 title: "3.2 Branch & Bound"
 description: "Subtopics: Bounding Functions, Pruning the Search and Examples."
 order: 2
-reference: "Beyond the book"
 subtopics: ["Bounding Functions", "Pruning the Search", "Examples"]
 ---
+
+## Introduction
+
+A delivery planner tries many possible routes. Some partial routes are already longer than the best complete route found. If every extra segment has nonnegative cost, continuing that route cannot produce a better answer. Can a careful mathematical bound avoid exploring useless branches?
+
+![Compare optimistic bounds against the best known solution](/images/ai-ml/dsa-algorithm-design/3-2-branch-and-bound.svg)
+
+### 3.2.1 Bounding Functions
+
+Branch and bound solves optimization problems by splitting partial decisions into branches and computing an optimistic estimate of the best possible completion. For minimization it uses a lower bound; for maximization it uses an upper bound. The incumbent is the best feasible complete solution found so far. In a minimization problem with nonnegative remaining cost, current partial cost is a simple valid lower bound. A stronger bound can incorporate unavoidable remaining work. A bound that is too pessimistic can incorrectly discard the optimum, so admissibility matters more than speed.
+
+### Example 1: Work out the result
+
+A minimization branch has already cost 12, and every completion adds at least 3. The incumbent costs 14. Can we improve on it from this branch?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-2-branch-and-bound-example-1.svg" alt="Compare optimistic completion with incumbent"}
+
+**Solution**
+
+No. The lower bound 12+3=15 exceeds the incumbent 14. Equality can be pruned if we need only one optimal solution rather than every tied optimum.
+
+```python
+def lower_bound(current,unavoidable):
+    if unavoidable<0:raise ValueError("assumed nonnegative")
+    return current+unavoidable
+assert lower_bound(12,3)==15
+assert lower_bound(12,3)>14
+assert lower_bound(4,3)<14
+```
+
+### 3.2.2 Pruning the Search
+
+For maximum value knapsack, a valid upper bound may ignore capacity and include every remaining nonnegative value. That bound is loose but cannot underestimate achievable value; if current value plus remaining values is no greater than the incumbent, prune. Check capacity feasibility first. A stronger bound can use a fractional knapsack relaxation with remaining capacity, since fractional selection permits all integer solutions and possibly more. Worst-case branch and bound still visits exponential order states. The pruning rule proves skipped subtrees cannot beat the incumbent.
+
+### Example 2: Work out the result
+
+A partial selection has value 7. Remaining items have values 2 and 3. The best known feasible value is 13. Can this branch beat it even if weight is ignored?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-2-branch-and-bound-example-2.svg" alt="Incumbent value 13; ignore remaining capacity"}
+
+**Solution**
+
+No. Its upper bound is 7+2+3=12, below 13. It is safe to prune because all remaining item values are included in the optimistic total.
+
+```python
+def upper_bound(value,remaining_values):
+    if any(v<0 for v in remaining_values):raise ValueError("requires nonnegative")
+    return value+sum(remaining_values)
+assert upper_bound(7,[2,3])==12
+assert upper_bound(7,[2,3])<=13
+assert upper_bound(7,[2,3])>10
+```
+
+### 3.2.3 Examples
+
+Consider 0/1 knapsack solved using depth-first branch and bound. Each state stores the item index, current weight and value. Reject overweight states immediately. Precompute suffix sums of nonnegative values for a constant-time upper bound that ignores weight; update the incumbent at each feasible state. Explore taking and skipping each item, pruning when maximum possible value cannot beat the current best. O(2^n) worst-case time, O(n) recursion and suffix storage. This exact method handles nonnegative values and positive weights; dynamic programming may be better with a small integer capacity.
+
+### Example 3: Work out the result
+
+Capacity 5, items (2,3),(3,4),(4,5). Find the maximum value using branch and bound.
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/3-2-branch-and-bound-example-3.svg" alt="Capacity 5 and an optimistic value bound"}
+
+**Solution**
+
+Take items weighing 2 and 3 for value 7. Once value 7 is known, any branch whose optimistic bound is at most 7 can be removed.
+
+```python
+from itertools import combinations
+def bound_knapsack(items,capacity):
+    if capacity<0 or any(w<=0 or v<0 for w,v in items):raise ValueError("invalid")
+    suffix=[0]*(len(items)+1)
+    for i in range(len(items)-1,-1,-1):suffix[i]=suffix[i+1]+items[i][1]
+    best=0
+    def visit(i,w,v):
+        nonlocal best
+        if w>capacity:return
+        best=max(best,v)
+        if i==len(items) or v+suffix[i]<=best:return
+        weight,value=items[i]
+        visit(i+1,w+weight,v+value)
+        visit(i+1,w,v)
+    visit(0,0,0);return best
+items=[(2,3),(3,4),(4,5)]
+assert bound_knapsack(items,5)==7
+for c in range(9):
+    exact=max(sum(v for w,v in s) for n in range(len(items)+1)
+              for s in combinations(items,n) if sum(w for w,v in s)<=c)
+    assert bound_knapsack(items,c)==exact
+assert bound_knapsack([],5)==0
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

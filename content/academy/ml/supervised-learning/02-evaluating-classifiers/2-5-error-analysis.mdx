@@ -4,9 +4,11 @@ description: "Look inside a model's mistakes with normalised confusion-matrix he
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Error Analysis"). Written in our own words.
-
 ## Introduction
+
+A digit reader makes 20 mistakes. Does it confuse 3 with 5, or 1 with 7? Finding the kind of mistake helps us decide what extra examples to collect.
+
+![Compare rates within actual classes before looking for recurring errors.](/images/ai-ml/ml-supervised/2-5-error-analysis.svg)
 
 Metrics tell you **how much** a model gets wrong. **Error analysis** tells you **what** it gets wrong and **why** — which is what you need to know to improve it.
 
@@ -29,12 +31,13 @@ Two tricks make the heat map much more useful:
 
 ```python
 import matplotlib.pyplot as plt
+import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.model_selection import cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import SGDClassifier
-from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 
 X, y = load_digits(return_X_y=True)
 model = make_pipeline(StandardScaler(), SGDClassifier(random_state=42))
@@ -43,10 +46,10 @@ y_pred = cross_val_predict(model, X, y, cv=3)
 ConfusionMatrixDisplay.from_predictions(y, y_pred, normalize="true", values_format=".0%")
 plt.show()                                                  # each row sums to 100%
 
-sample_weight = (y_pred != y)                               # count only the errors
-ConfusionMatrixDisplay.from_predictions(y, y_pred, sample_weight=sample_weight,
-                                        normalize="true", values_format=".0%")
-plt.show()                                                  # now the bright cells are the common confusions
+matrix = confusion_matrix(y, y_pred, normalize="true")
+np.fill_diagonal(matrix, 0)    # hide correct cells AFTER dividing by all actual examples
+ConfusionMatrixDisplay(matrix).plot(values_format=".0%")
+plt.show()                     # remaining cells retain error rates for each actual class
 ```
 
 How to read the error heat map (normalised by row):
@@ -56,11 +59,11 @@ How to read the error heat map (normalised by row):
 - A **bright row** means that class is often misclassified in general — the model struggles with it.
 - Errors aren't always **symmetric**: 3s may often become 5s while 5s rarely become 3s.
 
-> 🎬 **Animation idea:** a 10 × 10 grid of grey cells; as predictions arrive, cells glow brighter where confusions pile up. Hiding the diagonal makes the "3 ↔ 5" and "4 ↔ 9" hot spots light up clearly.
-
-#### Example 1: Normalise a row
+### Example 2.5.1: Normalise a row
 
 In a confusion matrix, the actual "3" row is: predicted 3 → 450, predicted 5 → 40, predicted 8 → 10. What share of 3s are confused with 5?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/2-5-error-analysis-setup.svg" alt="The 450, 40 and 10 counts as bars, before normalizing."}
 
 **Solution**
 
@@ -84,33 +87,36 @@ Each pattern suggests a fix:
 | wrong labels | **clean the labels** |
 | model too simple to capture the difference | try a **more powerful model** (e.g. a CNN for images) |
 
-A good habit: take a sample of, say, **100 misclassified examples**, put them in a spreadsheet, and tag each with a reason ("blurry", "rotated", "wrong label", "genuinely ambiguous"). Then count the tags. If 40% are "rotated", augmentation is worth trying first; if only 2% are "wrong label", cleaning labels won't help much.
+A good habit: take a sample of, say, **100 misclassified examples**, put them in a spreadsheet, and tag each with a reason ("blurry", "rotated", "wrong label", "genuinely ambiguous"). Then count the tags. If 40% are "rotated", augmentation is worth trying first; if only 2% are "wrong label", a pilot can test whether cleaning or another fix is the more useful improvement.
 
-#### Example 2: Prioritise fixes
+### Example 2.5.2: Prioritise fixes
 
 You inspected 200 errors of an animal classifier: 90 are photos taken at night, 50 show only part of the animal, 40 are genuinely ambiguous breeds, 20 have wrong labels. Which fix would you try first?
 
 **Solution**
 
-Night photos explain **45%** of the errors (90 / 200), so start there: collect or simulate more dark/low-light photos (e.g. augment training images by darkening them). Fixing labels could help at most 10%, and the ambiguous breeds may be close to irreducible error.
+Night photos explain **45%** of the errors (90 / 200), so start there: collect or simulate more dark/low-light photos (e.g. augment training images by darkening them). Only 10% of the inspected errors had wrong labels; improving training labels could also affect other predictions, so measure the effect on independent validation data. Ambiguous breeds may still benefit from clearer categories or additional features.
 
-#### Example 3: Reading an asymmetric matrix
+### Example 2.5.3: Reading an asymmetric matrix
 
 In a normalised error matrix, cell (row 9, column 4) is 12% and cell (row 4, column 9) is 3%. What does that tell you?
 
 **Solution**
 
-Actual **9s** are often predicted as **4** (12% of all 9s), but actual 4s are rarely predicted as 9 (3%). Focus on what makes some 9s look like 4s — perhaps open-topped 9s — rather than treating it as a symmetric "4 vs 9" problem.
+Actual **9s** are more often predicted as **4** (12% of all 9s), but actual 4s are rarely predicted as 9 (3%). Focus on what makes some 9s look like 4s — perhaps open-topped 9s — rather than treating it as a symmetric "4 vs 9" problem.
 
 ```python
 import numpy as np
 
 wrong = np.where((y == 3) & (y_pred == 5))[0]          # indices of 3s predicted as 5s
-fig, axes = plt.subplots(1, min(8, len(wrong)), figsize=(10, 2))
-for ax, i in zip(np.atleast_1d(axes), wrong[:8]):
-    ax.imshow(X[i].reshape(8, 8), cmap="binary")
-    ax.axis("off")
-plt.show()                                             # look for what these images have in common
+if len(wrong) > 0:
+    fig, axes = plt.subplots(1, min(8, len(wrong)), figsize=(10, 2))
+    for ax, i in zip(np.atleast_1d(axes), wrong[:8]):
+        ax.imshow(X[i].reshape(8, 8), cmap="binary")
+        ax.axis("off")
+    plt.show()
+else:
+    print("No 3 predicted as 5 in this evaluation.")
 ```
 
 > 💡 **Common mistake:** jumping straight to a bigger model or more tuning when results disappoint. Spend an hour looking at errors first — it often reveals a data issue that no amount of tuning would fix.
@@ -118,6 +124,24 @@ plt.show()                                             # look for what these ima
 > ✅ **Check yourself:** Why normalise the confusion matrix by row before comparing classes?
 >
 > *Answer:* Classes can have very different numbers of examples. Raw counts make big classes look like they have more errors. Dividing by the row total turns counts into **rates**, so classes can be compared fairly.
+
+
+
+### Example 2.5.4: Locate the largest misclassification
+
+A classifier predicts 40 cases correctly, confuses 6 with B and 4 with C. What error rate is largest?
+
+**Solution**
+
+B is the larger confusion, 12% of all examples in this actual class.
+
+```python
+counts = {"correct":40, "B":6, "C":4}
+total = sum(counts.values())
+rates = {k:v/total for k,v in counts.items()}
+assert rates["B"] == .12 and rates["C"] == .08
+print(rates)
+```
 
 > **Key takeaways**
 > - Error analysis tells you **what** to improve next, not just how good the model is.

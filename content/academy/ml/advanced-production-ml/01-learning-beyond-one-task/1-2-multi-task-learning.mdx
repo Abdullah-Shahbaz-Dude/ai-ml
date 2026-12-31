@@ -4,9 +4,11 @@ description: "Train one model on several related tasks at once so they share wha
 order: 2
 ---
 
-> **Book reference:** Beyond Géron Part I — a widely used technique in deep learning systems. Written in our own words.
-
 ## Introduction
+
+A school app needs to predict both a student's time to complete a quiz and whether the quiz needs another practice session. Both predictions can learn from some of the same input features.
+
+![One shared trunk produces features used by two separate output heads. The shared gradients receive contributions from both losses.](/images/ai-ml/ml-production/1-2-multi-task-learning.svg)
 
 A medical student doesn't learn anatomy, physiology and pathology in total isolation — each subject helps the others. Knowing how the heart works makes heart disease easier to understand.
 
@@ -19,8 +21,8 @@ A medical student doesn't learn anatomy, physiology and pathology in total isola
 
 Benefits:
 
-- **better accuracy**, especially for tasks with little data — they borrow strength from related tasks;
-- **less overfitting** — the shared part must be useful for all tasks, which acts like regularization;
+- **potentially better accuracy**, especially for tasks with little data — they borrow strength from related tasks;
+- **potentially less overfitting** — the shared part must be useful for all tasks, which acts like regularization;
 - **efficiency** — one model to train, store and run instead of several.
 
 ### 1.2.1 Shared Representations
@@ -46,9 +48,7 @@ Benefits:
 
 When does sharing help? When the tasks rely on **similar underlying patterns**. Predicting "click" and "buy" both depend on how interested the user is; detecting cars and pedestrians both need good edge and shape features.
 
-> 🎬 **Animation idea:** one tree trunk with three branches. Training examples for each task flow up through the trunk and into their own branch; the trunk thickens with shared knowledge while each branch specialises.
-
-#### Example 1: Share or separate?
+### Example 1: Share or separate?
 
 Should these tasks share a model? (a) Predicting a product's category and its price from its description. (b) Predicting a customer's churn and the weather in their city.
 
@@ -76,21 +76,23 @@ Common approaches:
 |---|---|
 | **manual weights** | tune the weights like hyperparameters, using validation scores of each task |
 | **normalise losses** | scale each loss so they're comparable (e.g. divide by its initial value) |
-| **uncertainty weighting** | learn the weights: noisier tasks automatically get lower weight |
+| **uncertainty weighting** | learn the weights: weights are learned under specific likelihood assumptions |
 | **GradNorm** | adjust weights so each task trains at a similar speed |
 | **PCGrad / gradient surgery** | when two tasks' gradients conflict, remove the conflicting part |
 
 Always track **each task's validation score separately** — an improved total loss can hide one task getting worse.
 
-#### Example 2: Unbalanced losses
+### Example 2: Unbalanced losses
 
 Task A's loss (MSE on prices in dollars) is about 2,000,000; task B's (log loss) is about 0.6. With equal weights, what happens?
 
+:::question-visual{src="/images/ai-ml/ml-production/1-2-multi-task-learning-setup.svg" alt="Which scales influence the objective? Gradients must be checked separately."}
+
 **Solution**
 
-Task A's loss is millions of times larger, so the shared layers learn almost only for A; B is effectively **ignored**. Rescale the target for A (e.g. prices in $100k), normalise the losses, or give B a much larger weight.
+Task A’s loss magnitude is far larger. Its gradients may dominate, but loss magnitude alone cannot prove this; inspect gradient norms and per-task validation results. Rescale the target for A (e.g. prices in $100k), normalise the losses, or give B a much larger weight.
 
-#### Example 3: Monitor per task
+### Example 3: Monitor per task
 
 After switching to multi-task training, the total validation loss improved 8%, task A's accuracy rose 3 points, and task C's fell 4 points. Is the change a success?
 
@@ -98,31 +100,36 @@ After switching to multi-task training, the total validation loss improved 8%, t
 
 Not clearly — task C got worse. Investigate whether C conflicts with the others (maybe give it more weight, its own extra layers, or train it separately). Judge multi-task models by **each task's** metric, not just the total loss.
 
+## Try it in Python: Balance two learning objectives
+
+This example uses one shared parameter to see how two task losses contribute gradients. These are simple mathematical tasks rather than a full neural network.
+
 ```python
-import numpy as np
-from sklearn.datasets import make_regression
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split
-
-X, Y = make_regression(n_samples=400, n_features=20, n_informative=8, n_targets=3,
-                       noise=10, random_state=0)                 # three related targets
-Y = (Y - Y.mean(axis=0)) / Y.std(axis=0)                         # normalise so no task dominates
-X_tr, X_te, Y_tr, Y_te = train_test_split(X, Y, train_size=120, random_state=0)
-
-shared = MLPRegressor(hidden_layer_sizes=(32,), alpha=1e-2, max_iter=3000, random_state=0)
-shared.fit(X_tr, Y_tr)                                           # one shared hidden layer, three outputs
-print("multi-task R^2:", round(shared.score(X_te, Y_te), 3))
-
-singles = [MLPRegressor(hidden_layer_sizes=(32,), alpha=1e-2, max_iter=3000, random_state=0)
-           .fit(X_tr, Y_tr[:, k]).score(X_te, Y_te[:, k]) for k in range(3)]
-print("separate models R^2:", np.round(singles, 3))
+w = 0.0
+# Task A wants w = 4; task B wants w = 0.
+# Give each task equal weight in a squared-error objective.
+wa, wb = 0.5, 0.5
+for _ in range(50):
+    grad_a = 2 * (w - 4)
+    grad_b = 2 * (w - 0)
+    w -= 0.1 * (wa * grad_a + wb * grad_b)
+assert abs(w - 2.0) < 0.001
+print(round(w, 3))
+print('Task A loss:', round((w-4)**2, 3))
+print('Task B loss:', round(w**2, 3))
 ```
 
-(Real multi-task systems are usually built with deep-learning frameworks, where each head can have its own layers and loss.)
 
-> ✅ **Check yourself:** Why can multi-task learning reduce overfitting?
->
-> *Answer:* The shared layers must produce features that work for **all** tasks, so they can't latch onto quirks that only help one task's training data. This acts like a regularizer.
+### Example 4: Quick practice
+
+Why can multi-task learning reduce overfitting?
+
+**Solution**
+
+The shared layers must produce features that work for **all** tasks, so they can't latch onto quirks that only help one task's training data. This acts like a regularizer.
+
+
+**What to check in practice:** Track both losses even if the total improves. Different task weights change the shared optimum.
 
 > **Key takeaways**
 > - **Multi-task learning** trains one model on several related tasks, sharing what they learn.

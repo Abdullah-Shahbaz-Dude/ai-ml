@@ -2,6 +2,90 @@
 title: "2.1 Memoization & Tabulation"
 description: "Subtopics: Overlapping Subproblems, Top-Down Memoization and Bottom-Up Tabulation."
 order: 1
-reference: "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, Ch. 14"
 subtopics: ["Overlapping Subproblems", "Top-Down Memoization", "Bottom-Up Tabulation"]
 ---
+
+## Introduction
+
+A staircase has several possible routes to the top using one or two steps. To count routes to step 6, a recursive calculation keeps asking the same smaller questions. Can remembering their answers save repeated work?
+
+![Repeated staircase subproblems](/images/ai-ml/dsa-algorithm-design/2-1-memoization-and-tabulation.svg)
+
+### 2.1.1 Overlapping Subproblems
+
+Dynamic programming is useful when a state has a well-defined answer determined by smaller states and these states repeat across choices. For reaching step n with strides of 1 or 2, every route ends in one of those strides, so ways(n)=ways(n−1)+ways(n−2). Base cases ways(0)=1 (the empty route) and ways(1)=1. The naive recursion duplicates states, giving exponential time O(2^n) as a safe upper bound and O(n) call-stack depth. The recurrence and base cases, not caching alone, define correctness.
+
+### Example 1: Work out the result
+
+To calculate ways(4), which smaller state occurs twice in the first two levels of recursion?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-1-memoization-and-tabulation-example-1.svg" alt="Identify repeated subproblems"}
+
+**Solution**
+
+ways(2) appears directly as a child of 4 and via ways(3). Both calls solve exactly the same state.
+
+```python
+calls=[]
+def ways(n):
+    if n<0:return 0
+    calls.append(n)
+    if n<=1:return 1
+    return ways(n-1)+ways(n-2)
+assert ways(4)==5
+assert calls.count(2)==2
+```
+
+### 2.1.2 Top-Down Memoization
+
+Memoization saves the answer for each state after computing it once. A recursive function can use `functools.lru_cache(maxsize=None)`. Each argument tuple must capture the entire relevant state and be hashable. Avoid caching answers dependent on mutable external data unless the cache is invalidated when that data changes. For staircase n, there are n+1 states, each O(1) work, O(n) total time and O(n) memory; Python recursion depth limits very large n.
+
+### Example 2: Work out the result
+
+How many distinct states from 0 to 6 need evaluating to find ways(6) when cached?
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-1-memoization-and-tabulation-example-2.svg" alt="Each distinct state gets one cached answer"}
+
+**Solution**
+
+Seven distinct values, 0 through 6. Repeated calls reuse the cached results instead of recomputing them.
+
+```python
+from functools import lru_cache
+@lru_cache(maxsize=None)
+def ways(n):
+    if n<0:return 0
+    if n<=1:return 1
+    return ways(n-1)+ways(n-2)
+assert ways(6)==13
+assert ways.cache_info().misses==7
+assert ways.cache_info().hits>0
+```
+
+### 2.1.3 Bottom-Up Tabulation
+
+Tabulation computes base cases first, then each state in dependency order. For stairs, fill from step 0 upward, knowing the last two states are ready before computing the next. This removes recursion overhead. The basic table uses O(n) memory; because each new value depends only on the previous two, two variables suffice, O(1) auxiliary space. For other recurrences, retain enough states for all dependencies and reconstructing choices. An invalid state should never be confused with a valid zero result.
+
+### Example 3: Work out the result
+
+Given ways(0)=1 and ways(1)=1, fill steps 2 to 5.
+
+:::question-visual{src="/images/ai-ml/dsa-algorithm-design/2-1-memoization-and-tabulation-example-3.svg" alt="Base values: ways(0)=ways(1)=1"}
+
+**Solution**
+
+The sequence is 1, 1, 2, 3, 5, 8; each cell sums the two preceding cells.
+
+```python
+def ways(n):
+    if n<0:raise ValueError("negative stairs")
+    a,b=1,1
+    for _ in range(2,n+1):a,b=b,a+b
+    return b
+assert [ways(n) for n in range(6)]==[1,1,2,3,5,8]
+assert ways(10)==89
+```
+
+## Check your understanding
+
+Before choosing an algorithm, state exactly what your state or greedy invariant means, how its transitions maintain correctness, and what happens for empty or impossible inputs. Compare results with a small exhaustive baseline whenever practicable.

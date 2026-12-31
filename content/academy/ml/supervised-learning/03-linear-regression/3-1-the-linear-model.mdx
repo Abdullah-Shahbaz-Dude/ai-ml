@@ -4,9 +4,11 @@ description: "How linear regression predicts with a weighted sum of features, an
 order: 1
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Linear Regression"). Written in our own words.
-
 ## Introduction
+
+Remember the printing-shop example in Foundations: a few page counts and prices let us estimate a price for a new order. A straight-line model learns that relationship from data.
+
+![Linear regression predicts along a line; the vertical gap from a point is its error.](/images/ai-ml/ml-supervised/3-1-the-linear-model.svg)
 
 So far we have mostly treated models as black boxes: call `fit`, call `predict`. This chapter opens the box for the simplest and most widely used model of all — **linear regression** — so you understand **what** it learns and **how**.
 
@@ -44,11 +46,11 @@ $$
 
 where $\boldsymbol{\theta} = [\theta_0, \theta_1, \dots, \theta_n]$ and $\mathbf{x} = [1, x_1, \dots, x_n]$. The extra **1** at the start of $\mathbf{x}$ (often written $x_0 = 1$) is a trick: it makes $\theta_0 \times 1$ appear in the sum, so the bias fits into the same neat formula.
 
-> 🎬 **Animation idea:** a scatter plot of house sizes vs prices with a line whose intercept and slope are controlled by two sliders; as the user drags them, the predictions (points on the line) and the vertical error bars to each real house update live.
-
-#### Example 1: Predict with a linear model
+### Example 3.1.1: Predict with a linear model
 
 A model predicts a taxi fare as $\hat{y} = 2.5 + 1.2 \times \text{km} + 0.3 \times \text{minutes waiting}$. What fare does it predict for an 8 km ride with 5 minutes waiting?
+
+:::question-visual{src="/images/ai-ml/ml-supervised/3-1-the-linear-model-setup.svg" alt="The taxi fare coefficients and trip inputs."}
 
 **Solution**
 
@@ -78,7 +80,7 @@ Why MSE and not RMSE (which we used to *report* performance in the Foundations t
 
 A cost function measures badness; a **performance measure** (like RMSE or accuracy) is what you report. They're often related, but not always the same.
 
-#### Example 2: Compute the MSE
+### Example 3.1.2: Compute the MSE
 
 Three houses (size in 100 m², price in $100k): (1, 2), (2, 3), (3, 5). Compute the MSE of the line $\hat{y} = 0.5 + 1.5x$.
 
@@ -91,7 +93,7 @@ $$
 \text{MSE} = \frac{0 + 0.25 + 0}{3} \approx 0.083
 $$
 
-#### Example 3: Compare two lines
+### Example 3.1.3: Compare two lines
 
 For the same three houses, compute the MSE of $\hat{y} = 1 + x$. Which line fits better?
 
@@ -125,6 +127,24 @@ print(lin_reg.predict([[2.5]]))            # prediction for a 250 m² house
 > ✅ **Check yourself:** If every weight θ₁…θₙ is zero, what does the model predict for every example?
 >
 > *Answer:* Always **θ₀**, the bias. The best such constant (under MSE) is simply the average target value — a useful baseline to beat.
+
+
+
+### Example 3.1.4: Estimate a value and calculate its error
+
+Suppose y=1+2x and x=3. Actual y=8. Compute prediction, residual and squared error.
+
+**Solution**
+
+Prediction 7; actual minus predicted = 1; squared error 1.
+
+```python
+x, actual = 3, 8
+pred = 1 + 2*x
+residual = actual-pred
+assert (pred,residual,residual**2)==(7,1,1)
+print(pred,residual,residual**2)
+```
 
 > **Key takeaways**
 > - Linear regression predicts with a **weighted sum** of features plus a bias: $\hat{y} = \boldsymbol{\theta}^\top\mathbf{x}$.

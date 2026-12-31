@@ -4,9 +4,11 @@ description: "Populations and samples, sampling distributions and standard error
 order: 2
 ---
 
-> **Book reference:** Statistics extension; builds on *Mathematics for Machine Learning*, §6.4 and §6.5.
-
 ## Introduction
+
+A delivery company wants to know the usual delivery time for all its orders. Checking every order is expensive, so it samples some orders. Would another sample give the same average?
+
+![Population → sample → estimate](/images/ai-ml/math-stat-opt/statistics-1-2-sampling.svg)
 
 We almost never see the whole population — all users, all images, all future data. We see a **sample** and use it to estimate population quantities. The key question is: **how much would our estimate change if we drew a different sample?** The answer comes from sampling distributions and the central limit theorem, the foundation of confidence intervals, A/B tests and error bars on model accuracy.
 
@@ -41,9 +43,11 @@ $$
 
 Precision improves only with $\sqrt N$: **4× the data halves the error**.
 
-#### Example 1: Standard error of accuracy
+### Example 1: Standard error of accuracy
 
 A classifier is correct on 900 of 1000 test examples. Estimate its accuracy and standard error.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-1-2-sampling-example-1.svg" alt="1,000 test predictions"}
 
 **Solution**
 
@@ -53,7 +57,7 @@ $$
 \operatorname{SE} = \frac{0.3}{\sqrt{1000}} \approx 0.0095
 $$
 
-Accuracy $\approx 90\% \pm 0.95\%$ (one standard error). Two models whose accuracies differ by 0.3% on this test set are not reliably different.
+Accuracy $\approx 90\% \pm 0.95\%$ (one standard error). A difference of 0.3 percentage points needs its own uncertainty estimate. For two models scored on the same examples, compare paired outcomes rather than treating the two accuracies as independent.
 
 ### 1.2.3 Central Limit Theorem
 
@@ -65,7 +69,7 @@ $$
 \frac{\bar{x} - \mu}{\sigma/\sqrt N} \;\approx\; \mathcal{N}(0, 1)
 $$
 
-Rule of thumb: $N \ge 30$ is often enough, more for very skewed data.
+Thirty observations is only a rough starting point, not a guarantee. Strong skew, dependence, or heavy tails can require different methods.
 
 Why it matters:
 
@@ -73,11 +77,11 @@ Why it matters:
 - explains why Gaussian noise is such a good default: measurement errors are sums of many small effects;
 - mini-batch gradients are averages, so they are approximately Gaussian around the full gradient, with noise shrinking like $1/\sqrt{B}$ for batch size $B$.
 
-> 🎬 **Animation idea:** start with a very skewed distribution (e.g. exponential). Repeatedly draw samples of size $N$ and drop each sample mean into a histogram. With $N = 1$ the histogram is skewed; as a slider raises $N$, it becomes a narrow bell curve.
-
-#### Example 2: Applying the CLT
+### Example 2: Applying the CLT
 
 Delivery times have mean 30 minutes and standard deviation 12 minutes (and are skewed). For a random sample of 36 deliveries, what is the approximate probability that the sample mean exceeds 34 minutes?
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-1-2-sampling-example-2.svg" alt="Mean 30 min · σ 12 min · n 36"}
 
 **Solution**
 
@@ -96,4 +100,4 @@ for N in (1, 5, 36):
 > **Key takeaways**
 > - Samples estimate population parameters; representativeness matters more than size.
 > - $\bar{x}$ has mean $\mu$ and standard error $\sigma/\sqrt N$ — accuracy improves with $\sqrt N$.
-> - CLT: sample means are approximately Gaussian for large $N$, whatever the data's shape.
+> - CLT: for independent identically distributed observations with finite positive variance, standardized sample means approach a Gaussian as N grows.

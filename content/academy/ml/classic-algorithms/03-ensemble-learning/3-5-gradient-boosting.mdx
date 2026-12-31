@@ -4,44 +4,34 @@ description: "Each new tree predicts the errors (residuals) left by the previous
 order: 5
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Gradient Boosting", "Histogram-Based Gradient Boosting"). Written in our own words.
-
 ## Introduction
 
-**Gradient boosting** is arguably the most powerful classic ML algorithm for **tabular data** (spreadsheets, databases). Popular implementations — **XGBoost**, **LightGBM**, **CatBoost** and scikit-learn's **HistGradientBoosting** — win a huge share of competitions and power many real systems: credit scoring, ranking search results, predicting delivery times.
+![Targets 3,5,7 and baseline 5 with residual arrows.](/images/ai-ml/ml-classic/3-5-concept.svg)
 
-Like AdaBoost, it adds models **one after another**, each correcting the previous ones. But instead of re-weighting examples, each new model directly learns **the errors that are still left**.
-
-Imagine estimating a friend's height by guessing in rounds:
-
-1. "I guess 170 cm." — The truth is 182 cm; you're **12 cm short**.
-2. Next round you don't guess the height again — you guess the **remaining error**: "+10 cm".
-3. Now you're 2 cm short, so the next guess is "+2 cm"…
-
-Each round corrects what's left over. That's gradient boosting.
+Suppose an initial model predicts too low for one observation and too high for another. A later model can learn those corrections, then another learns the remaining errors. Gradient boosting repeats this process, often using small steps.
 
 ### 3.5.1 Fitting Residuals
 
 For regression with squared error, gradient boosting works like this:
 
-1. **Model 1** — fit a tree to the targets $y$.
-2. Compute the **residuals**: what's left over, $r_1 = y - \text{prediction}_1$.
-3. **Model 2** — fit a new tree to predict $r_1$ (the mistakes of model 1).
-4. Compute the new residuals $r_2 = r_1 - \text{prediction}_2$, fit **model 3** to $r_2$, and so on.
-5. **Final prediction** = the **sum** of all the trees' predictions.
+1. **Initial prediction** $F_0$ — for squared-error regression, start with the mean target (or a supplied initial estimator).
+2. Compute residuals: $r_1 = y - F_0$.
+3. **First correction** — fit a tree $h_1$ to predict $r_1$ (the difference between the observed target and initial prediction).
+4. Update $F_1 = F_0 + \eta h_1$, then compute $r_2 = y - F_1$. Fit a second tree $h_2$ to $r_2$ and repeat.
+5. Final prediction = initial value plus added tree corrections, scaled by the learning rate.
 
-Why "gradient"? For squared error, the residuals are exactly the **negative gradient** of the loss with respect to the predictions. So each tree takes a **gradient-descent step** — not on the parameters, but on the predictions themselves. The same recipe works with any differentiable loss (absolute error, Huber, log loss for classification…), which makes gradient boosting very flexible.
+Why "gradient"? For squared error, the residuals are exactly the **negative gradient** of the loss with respect to the predictions. So each tree takes a **gradient-descent step** — not on the parameters, but on the predictions themselves. The same recipe works with other supported losses via suitable gradients or subgradients, such as Huber, absolute error or log loss, which makes gradient boosting very flexible.
 
-> 🎬 **Animation idea:** a noisy curve; the first tree's staircase prediction leaves residuals shown as vertical bars. The second tree fits those bars; adding it shrinks the bars. After many rounds the summed prediction hugs the curve.
+### Example 3.5.1: Two rounds by hand
 
-#### Example 1: Two rounds by hand
+Three houses have prices (in $100k) 3, 5, 7. The initial model predicts the average, 5, for all of them. The first correction is a tree that predicts the residuals exactly. What are the initial residuals and the predictions after the first correction (with learning rate 1)?
 
-Three houses have prices (in $100k) 3, 5, 7. Model 1 predicts the average, 5, for all of them. Model 2 is a tree that predicts the residuals exactly. What are the residuals after model 1, and the final predictions after model 2 (with learning rate 1)?
+:::question-visual{src="/images/ai-ml/ml-classic/3-5-example-setup.svg" alt="Actual values and first predictions for three training examples."}
 
 **Solution**
 
-Residuals after model 1: 3 − 5 = **−2**, 5 − 5 = **0**, 7 − 5 = **+2**.
-Model 2 predicts −2, 0, +2 → final predictions: 5 − 2 = **3**, 5 + 0 = **5**, 5 + 2 = **7**.
+Initial residuals: 3 − 5 = **−2**, 5 − 5 = **0**, 7 − 5 = **+2**.
+The first correction predicts −2, 0, +2 → final predictions: 5 − 2 = **3**, 5 + 0 = **5**, 5 + 2 = **7**.
 
 (Real trees can't usually fit residuals exactly, so it takes many rounds.)
 
@@ -49,15 +39,15 @@ Model 2 predicts −2, 0, +2 → final predictions: 5 − 2 = **3**, 5 + 0 = **5
 
 #### Shrinkage
 
-Adding each tree's full prediction makes the model fit the training data very quickly — too quickly, so it **overfits**. Gradient boosting therefore scales each tree's contribution by a **learning rate** η (e.g. 0.1):
+Adding each tree's full prediction can make the model fit the training data too quickly and **overfit**. Gradient boosting therefore scales each tree's contribution by a **learning rate** η (e.g. 0.1):
 
 $$
-\text{prediction} = \text{tree}_1 + \eta\,\text{tree}_2 + \eta\,\text{tree}_3 + \dots
+\text{prediction} = F_0 + \eta\,\text{tree}_1 + \eta\,\text{tree}_2 + \dots
 $$
 
 This **shrinkage** means each tree only makes a small correction:
 
-- **small learning rate** (e.g. 0.05) → needs **more trees**, but usually **generalises better**;
+- **small learning rate** (e.g. 0.05) → needs **more trees**, and may **generalise better**;
 - **large learning rate** (e.g. 0.5) → fewer trees, but higher risk of overfitting.
 
 #### How many trees? Early stopping
@@ -74,14 +64,14 @@ Other important hyperparameters:
 | `subsample` (< 1.0) | each tree trains on a random fraction of examples → faster, more diverse, less overfitting (**stochastic gradient boosting**) |
 | `min_samples_leaf` | regularizes each tree |
 
-#### Example 2: Shrinkage
+### Example 3.5.2: Shrinkage
 
-In Example 1, suppose the learning rate is 0.5 instead of 1. What are the predictions after model 2? After a model 3 that again fits the remaining residuals exactly?
+In Example 3.5.1, suppose the learning rate is 0.5 instead of 1. What are the predictions after the first correction? After a second correction that again fits the remaining residuals exactly?
 
 **Solution**
 
-After model 2: 5 + 0.5(−2) = **4**, 5, 5 + 0.5(2) = **6**. Residuals now: −1, 0, +1.
-After model 3: 4 + 0.5(−1) = **3.5**, 5, 6 + 0.5(1) = **6.5**. Each round closes half the remaining gap — slower but steadier.
+After the first correction: 5 + 0.5(−2) = **4**, 5, 5 + 0.5(2) = **6**. Residuals now: −1, 0, +1.
+After the second correction: 4 + 0.5(−1) = **3.5**, 5, 6 + 0.5(1) = **6.5**. Each round closes half the remaining gap — slower but steadier.
 
 ### 3.5.3 Histogram-Based Boosting
 
@@ -91,12 +81,12 @@ Benefits:
 
 - **much faster** on large datasets (hundreds of thousands of rows and more);
 - handles **missing values** natively — no imputation needed;
-- supports **categorical features** directly (`categorical_features=...`);
+- supports categorical features within its documented category-count and encoding constraints (`categorical_features=...`);
 - built-in **early stopping** (on by default for large datasets).
 
-The binning slightly reduces precision, but in practice it rarely hurts — and it even acts as a mild regularizer.
+Binning trades precision for speed; select settings based on validation performance.
 
-#### Example 3: Choose an implementation
+### Example 3.5.3: Choose an implementation
 
 You have 3 million rows, 60 features (some with missing values, some categorical). Which scikit-learn gradient-boosting class would you choose?
 
@@ -105,20 +95,20 @@ You have 3 million rows, 60 features (some with missing values, some categorical
 **`HistGradientBoostingRegressor`** (or `...Classifier`): it's built for large datasets, handles missing values natively and supports categorical features. (XGBoost, LightGBM and CatBoost are popular external alternatives.)
 
 ```python
-from sklearn.datasets import fetch_california_housing
+from sklearn.datasets import make_friedman1
 from sklearn.model_selection import cross_val_score
 from sklearn.ensemble import GradientBoostingRegressor, HistGradientBoostingRegressor
 
-X, y = fetch_california_housing(return_X_y=True)
+X, y = make_friedman1(n_samples=400, n_features=6, noise=1.0, random_state=42)
 
-gbrt = GradientBoostingRegressor(max_depth=3, learning_rate=0.1, n_estimators=500,
+gbrt = GradientBoostingRegressor(max_depth=3, learning_rate=0.1, n_estimators=50,
                                  n_iter_no_change=10, subsample=0.8, random_state=42)
-hgb = HistGradientBoostingRegressor(learning_rate=0.1, max_iter=500, early_stopping=True,
+hgb = HistGradientBoostingRegressor(learning_rate=0.1, max_iter=50, early_stopping=True,
                                     random_state=42)
 
 for model in (gbrt, hgb):
     rmse = -cross_val_score(model, X, y, cv=3, scoring="neg_root_mean_squared_error").mean()
-    print(type(model).__name__, round(rmse, 3))     # both clearly beat a single tree or linear model
+    print(type(model).__name__, round(rmse, 3))     # compare actual cross-validation errors
 
 gbrt.fit(X, y)
 print(gbrt.n_estimators_)                             # trees actually kept thanks to early stopping
@@ -129,6 +119,19 @@ print(gbrt.n_estimators_)                             # trees actually kept than
 > ✅ **Check yourself:** Why does gradient boosting use shallow trees (depth 3–8) while random forests use deep ones?
 >
 > *Answer:* In boosting, each tree only needs to make a **small correction**, and the ensemble builds complexity over many rounds — deep trees would overfit quickly. In a forest, each tree must be a full model on its own; averaging then removes their variance.
+
+## Quick calculation in Python
+
+This standalone check illustrates the key calculation without fitting a full model or needing extra packages.
+
+```python
+y=[3,5,7]
+prediction=[5,5,5]
+residual=[a-b for a,b in zip(y,prediction)]
+half=[p+.5*r for p,r in zip(prediction,residual)]
+assert residual==[-2,0,2] and half==[4,5,6]
+print(residual,half)
+```
 
 > **Key takeaways**
 > - **Gradient boosting** adds trees sequentially, each fitting the **residuals** (negative gradients) of the current ensemble.

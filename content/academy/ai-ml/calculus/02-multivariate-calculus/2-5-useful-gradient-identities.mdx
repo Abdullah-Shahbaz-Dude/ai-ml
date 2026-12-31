@@ -4,11 +4,11 @@ description: "Gradients of linear and quadratic forms, trace and determinant ide
 order: 5
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §5.5.
-
 ## Introduction
 
-Deriving every gradient entry by entry is slow. A small table of **identities** covers most of what appears in ML: linear models, quadratic losses, Gaussian likelihoods. Learn these and you can derive the normal equations, the Gaussian MLE, and many loss gradients in a few lines.
+Imagine fitting a line through noisy measurements. As we move the line, the squared prediction error changes. Familiar derivative identities make it easier to find where that error stops decreasing.
+
+![Squared-error curve with zero slope at its minimum](/images/ai-ml/math-calculus/08-intro.svg)
 
 Convention below: gradients of a scalar with respect to a column vector $\mathbf{x}$ are written as **columns** (same shape as $\mathbf{x}$), the convention most ML code uses.
 
@@ -21,13 +21,15 @@ Convention below: gradients of a scalar with respect to a column vector $\mathbf
 | $\mathbf{x}^\top B\mathbf{x}$ | $(B + B^\top)\mathbf{x}$, which is $2B\mathbf{x}$ if $B$ is symmetric |
 | $A\mathbf{x}$ (vector output) | Jacobian $A$ |
 | $\|A\mathbf{x} - \mathbf{b}\|^2$ | $2A^\top(A\mathbf{x} - \mathbf{b})$ |
-| $(\mathbf{x} - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ | $2\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ ($\Sigma$ symmetric) |
+| $(\mathbf{x} - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ | $2\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ ($\Sigma$ symmetric and invertible) |
 
 These mirror one-variable calculus: $\frac{d}{dx}ax = a$, $\frac{d}{dx}bx^2 = 2bx$.
 
-#### Example 1: The normal equations
+### Example 2.5.1: The normal equations
 
 Minimise the least-squares loss $L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/08-ex1.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -37,11 +39,13 @@ $$
 X^\top X\,\mathbf{w} = X^\top\mathbf{y} \quad\Longrightarrow\quad \hat{\mathbf{w}} = (X^\top X)^{-1}X^\top\mathbf{y}
 $$
 
-— the same answer we got geometrically with projections.
+This explicit inverse requires X to have full column rank. For rank deficiency, the normal equations can still hold for a minimizer, but use a least-squares solver or pseudoinverse rather than assuming an inverse exists.
 
-#### Example 2: Ridge regression
+### Example 2.5.2: Ridge regression
 
 Find the minimiser of $L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2 + \lambda\|\mathbf{w}\|^2$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/08-ex2.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 
@@ -51,7 +55,7 @@ $$
 (X^\top X + \lambda I)\,\mathbf{w} = X^\top\mathbf{y} \quad\Longrightarrow\quad \hat{\mathbf{w}} = (X^\top X + \lambda I)^{-1}X^\top\mathbf{y}
 $$
 
-The $+\lambda I$ makes the matrix invertible even when features are collinear.
+When $\lambda>0$, the $+\lambda I$ makes the matrix positive definite and invertible even when features are collinear.
 
 ### 2.5.2 Trace & Determinant
 
@@ -64,8 +68,8 @@ For matrices (gradients with respect to $X$ have the shape of $X$):
 | $\operatorname{tr}(X^\top A)$ | $A$ |
 | $\operatorname{tr}(X^\top AX)$ | $(A + A^\top)X$ |
 | $\mathbf{a}^\top X\mathbf{b}$ | $\mathbf{a}\mathbf{b}^\top$ |
-| $\det(X)$ | $\det(X)\,(X^{-1})^\top$ |
-| $\log\det(X)$ | $(X^{-1})^\top$ (for SPD $X$: $X^{-1}$) |
+| $\det(X)$ | $\det(X)\,(X^{-1})^\top$ (invertible square X) |
+| $\log\det(X)$ | $(X^{-1})^\top$ for real square X with positive determinant; for symmetric positive definite X: $X^{-1}$ |
 
 The trick behind many of these: rewrite a scalar as a trace, use the cyclic property to move the variable to the end, then read off the gradient.
 
@@ -83,11 +87,11 @@ $$
 
 A consequence for scalar functions: $\frac{\partial}{\partial X}\mathbf{a}^\top X^{-1}\mathbf{b} = -(X^{-1})^\top\mathbf{a}\mathbf{b}^\top(X^{-1})^\top$.
 
-> 🎬 **Animation idea:** an "identity lookup" card game — show a loss expression, let the learner pick the matching rows of the table, and animate how they chain into the final gradient.
-
-#### Example 3: Gaussian MLE for the mean
+### Example 2.5.3: Gaussian MLE for the mean
 
 For data $\mathbf{x}_1, \dots, \mathbf{x}_N$, minimise $L(\boldsymbol{\mu}) = \sum_n(\mathbf{x}_n - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x}_n - \boldsymbol{\mu})$ over $\boldsymbol{\mu}$.
+
+:::question-visual{src="/images/ai-ml/math-calculus/08-ex3.svg" alt="Visual setup for the stated example, before the solution."}
 
 **Solution**
 

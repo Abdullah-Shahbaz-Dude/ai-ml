@@ -2,6 +2,66 @@
 title: "1.1 Numbers"
 description: "Subtopics: Integers, Floating-Point Numbers and Complex Numbers."
 order: 1
-reference: "Lutz, Learning Python (5th ed.), Ch. 5"
 subtopics: ["Integers", "Floating-Point Numbers", "Complex Numbers"]
 ---
+
+## Start with a question
+
+![12 notebooks; 1.25 L; 3 + 4j](/images/ai-ml/python-data-types/1-1-numbers-concept.svg)
+
+A shop counts 12 notebooks and measures 1.25 litres of ink. Why do the numbers need different representations?
+
+Think about the information in the picture before trying to write any code.
+
+### 1.1.1 Integers
+
+An integer (int) is a whole number: 12, 0, or -5. Use it for counts and positions. Python integers can grow as large as available memory allows. Underscores separate digits for readability: 1_000_000 is one million.
+
+### 1.1.2 Floating-Point Numbers
+
+A float represents numbers with fractional amounts, such as 1.25. Even 2.0 is a float. Scientific notation 1.2e3 means 1200.0. Binary floating-point is approximate; use math.isclose for comparing measurements, and integer minor currency units or Decimal constructed from strings when exact decimal amounts matter.
+
+### 1.1.3 Complex Numbers
+
+A complex number has a real and imaginary part. Python writes 3 + 4j. Draw it as a point at x=3, y=4; its magnitude is 5. Access parts with .real and .imag. Complex numbers support arithmetic but not ordering with &lt; or &gt;.
+
+### Example 1.1.1: Count and measure
+
+Three notebooks cost Rs. 125 each; each uses 0.75 litres of packing liquid. Find both totals.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-1-numbers-example-1.svg" alt="3 notebooks; Rs. 125 each; 0.75 L each"}
+
+**Solution**
+
+Multiply the count by each rate. The price is Rs. 375 and liquid is 2.25 litres.
+
+```python
+items = 3
+assert items * 125 == 375
+assert items * 0.75 == 2.25
+assert type(items * 125) is int
+assert type(items * 0.75) is float
+```
+
+### Example 1.1.2: Two-component signal
+
+A signal is 3 + 4j. Find its components and magnitude.
+
+:::question-visual{src="/images/ai-ml/python-data-types/1-1-numbers-example-2.svg" alt="3 + 4j; Real axis; Imaginary axis"}
+
+**Solution**
+
+The components are 3 and 4. The right triangle has length sqrt(9 + 16) = 5.
+
+```python
+from math import isclose
+signal = 3 + 4j
+assert signal.real == 3
+assert signal.imag == 4
+assert abs(signal) == 5
+assert isclose(0.1 + 0.2, 0.3)
+```
+
+## Check your understanding
+
+Before you run either example again, change one input and predict what will happen. Explain why the operation or type you chose is appropriate, then run the assertion with an updated expected result.

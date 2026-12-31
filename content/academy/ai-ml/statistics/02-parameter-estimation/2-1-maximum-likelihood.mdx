@@ -4,11 +4,13 @@ description: "The likelihood function, the log-likelihood, and maximum likelihoo
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §8.3.1 (maximum likelihood estimation).
-
 ## Introduction
 
-Given data and a model family, which parameters are best? **Maximum likelihood estimation (MLE)** answers: choose the parameters under which the observed data are **most probable**. Nearly every standard loss function — mean squared error, cross-entropy — is a negative log-likelihood in disguise, so MLE is how most models are trained.
+A coin is tossed ten times. Seven results are heads. Which proposed chance of heads makes these observed tosses more plausible: one half or seven tenths?
+
+![Which chance of heads fits?](/images/ai-ml/math-stat-opt/statistics-2-1-maximum-likelihood.svg)
+
+Given data and a model family, which parameters are best? **Maximum likelihood estimation (MLE)** answers: choose the parameters under which the observed data are **most probable** (or have highest density for continuous observations). Squared-error and cross-entropy losses have likelihood interpretations under specific distributional assumptions.
 
 ### 2.1.1 Likelihood
 
@@ -26,9 +28,11 @@ $$
 \hat{\boldsymbol{\theta}}_{\text{ML}} = \arg\max_{\boldsymbol{\theta}}\;\mathcal{L}(\boldsymbol{\theta})
 $$
 
-#### Example 1: Coin flips
+### Example 1: Coin flips
 
 A coin shows 7 heads in 10 flips. Compare the likelihood of $\mu = 0.5$ and $\mu = 0.7$.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-1-maximum-likelihood-example-1.svg" alt="Compare p = 0.5 and p = 0.7"}
 
 **Solution**
 
@@ -52,14 +56,16 @@ $$
 
 | Model assumption | NLL becomes |
 |---|---|
-| Gaussian noise around predictions | mean squared error |
+| Gaussian noise with fixed variance | scaled squared error |
 | Bernoulli labels | binary cross-entropy |
 | Categorical labels | cross-entropy (softmax) |
-| Laplace noise | mean absolute error |
+| Laplace noise with fixed scale | scaled absolute error |
 
-#### Example 2: MLE for a coin
+### Example 2: MLE for a coin
 
 Find the MLE of $\mu$ for $h$ heads in $N$ flips.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-1-maximum-likelihood-example-2.svg" alt="h heads in N flips"}
 
 **Solution**
 
@@ -69,7 +75,7 @@ $$
 \frac{h}{\mu} - \frac{N - h}{1 - \mu} = 0 \;\Longrightarrow\; \hat\mu = \frac{h}{N}
 $$
 
-For 7 heads in 10 flips, $\hat\mu = 0.7$ — the observed frequency.
+For 7 heads in 10 flips, $\hat\mu = 0.7$ — the observed frequency. If h is 0 or N, the maximum occurs at the boundary rather than at an interior derivative zero.
 
 ### 2.1.3 MLE for a Gaussian
 
@@ -85,17 +91,17 @@ $$
 \hat\mu = \frac1N\sum_n x_n, \qquad \hat\sigma^2 = \frac1N\sum_n(x_n - \hat\mu)^2
 $$
 
-the sample mean and the (divide-by-$N$) sample variance.
+the sample mean and the (divide-by-$N$) sample variance, for nonidentical observations. If all observations coincide, the normal likelihood is unbounded as the variance goes to zero.
 
 **Linear regression as MLE:** if $y_n = \mathbf{w}^\top\mathbf{x}_n + \varepsilon_n$ with $\varepsilon_n \sim \mathcal{N}(0, \sigma^2)$, the NLL is $\frac{1}{2\sigma^2}\sum_n(y_n - \mathbf{w}^\top\mathbf{x}_n)^2 + \text{const}$ — so least squares **is** maximum likelihood under Gaussian noise.
 
-**Caveat:** with little data or flexible models, MLE **overfits** — e.g. a coin that showed 3 heads in 3 flips gets $\hat\mu = 1$, claiming tails is impossible. Priors (next topic) fix this.
+**Caveat:** with little data or flexible models, MLE **overfits** — e.g. a coin that showed 3 heads in 3 flips gets $\hat\mu = 1$, claiming tails is impossible. A suitable prior or other regularization can moderate this boundary estimate, as the next topic shows.
 
-> 🎬 **Animation idea:** a histogram of data with a Gaussian curve on top and sliders for $\mu$ and $\sigma$; a log-likelihood meter rises to its peak exactly when the curve matches the sample mean and spread.
-
-#### Example 3: Gaussian MLE
+### Example 3: Gaussian MLE
 
 Data: $2, 4, 6, 8$. Find the Gaussian MLE.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/statistics-2-1-maximum-likelihood-example-3.svg" alt="Observed data: find Gaussian parameters"}
 
 **Solution**
 

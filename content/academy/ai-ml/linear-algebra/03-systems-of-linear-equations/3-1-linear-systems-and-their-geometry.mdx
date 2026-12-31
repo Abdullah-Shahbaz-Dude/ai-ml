@@ -4,11 +4,12 @@ description: "What a linear system is, why it has none, one or infinitely many s
 order: 1
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §2.1.
 
 ## Introduction
 
-Many real problems boil down to *"find numbers that satisfy several conditions at the same time."* When every condition is a weighted sum of the unknowns equal to a constant, we have a **system of linear equations**. Linear regression, network flows, balancing chemical equations and computer graphics all reduce to such systems.
+A bakery has a limited stock of flour and sugar. How many cakes and cookie batches can it make while using both stocks exactly? A system describes the simultaneous conditions; a graph lets us see where the conditions meet.
+
+![Visual question for 3.1 ](/images/ai-ml/math-linear-core/3-1-concept.svg)
 
 ### 3.1.1 What Is a Linear System?
 
@@ -35,9 +36,11 @@ The $a_{ij}$ (coefficients) and $b_i$ (right-hand side) are known; the $x_j$ are
 
 "Linear" means each unknown appears only to the first power, multiplied by a constant — no $x^2$, $x_1x_2$ or $\sin x$.
 
-#### Example 1: Solve the bakery system
+### Example 3.1.1: Solve the bakery system
 
 Solve $2x_1 + x_2 = 10$, $x_1 + x_2 = 7$.
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-1-example-1.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -51,13 +54,15 @@ A real linear system always has **exactly one** of three outcomes:
 |---|---|---|
 | **No solution** | the equations contradict each other | $x + y = 1$ and $x + y = 3$ |
 | **Exactly one** | the conditions pin down a single point | the bakery system |
-| **Infinitely many** | some equations are redundant | $x + y = 2$ and $2x + 2y = 4$ |
+| **Infinitely many** | the consistent system has free variables | $x + y = 2$ and $2x + 2y = 4$ |
 
 There is never "exactly two": if $\mathbf{p}$ and $\mathbf{q}$ both solve a linear system, then so does every point on the line through them.
 
-#### Example 2: Spot the outcome
+### Example 3.1.2: Spot the outcome
 
 How many solutions does $x_1 + x_2 + x_3 = 3$, $x_1 - x_2 + 2x_3 = 2$, $2x_1 + 3x_3 = 1$ have?
+
+:::question-visual{src="/images/ai-ml/math-linear-core/3-1-example-2.svg" alt="Given mathematical setup for the worked example."}
 
 **Solution**
 
@@ -65,8 +70,8 @@ Adding the first two equations gives $2x_1 + 3x_3 = 5$, but the third says $2x_1
 
 ### 3.1.3 Lines & Planes
 
-- With **2 unknowns**, each equation is a **line** in the plane. Solutions are where all lines meet: a single point, a whole line (the same line twice), or nothing (parallel lines).
-- With **3 unknowns**, each equation is a **plane** in space. Planes can meet in a point, a line, a plane, or not at all.
+- With **2 unknowns**, each nontrivial equation describes a **line** in the plane. Solutions are where all lines meet: a point, a line, or nothing. A redundant equation with all-zero coefficients imposes no constraint if its right-hand side is zero; otherwise the system is inconsistent.
+- With **3 unknowns**, each nontrivial equation describes a **plane** in space. Planes can meet in a point, a line, a plane, or not at all.
 
 For example $4x_1 + 4x_2 = 5$ and $2x_1 - 4x_2 = 1$ are two lines crossing at the single point $(1, \tfrac14)$.
 

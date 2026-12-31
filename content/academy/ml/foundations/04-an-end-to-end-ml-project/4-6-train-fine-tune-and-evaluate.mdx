@@ -4,168 +4,67 @@ description: "Train first models, compare them fairly with cross-validation, tun
 order: 6
 ---
 
-> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Select and Train a Model", "Fine-Tune Your Model", "Evaluate Your System on the Test Set"). Written in our own words.
+## Compare a few simple approaches first
 
-## Introduction
+A useful baseline is a simple rule you can beat, such as predicting the median demand observed in training. A complex algorithm should give a measurable benefit over a reasonable baseline.
 
-We have a framed problem, a clean training set and a preprocessing pipeline. Now comes the part most people think of as "machine learning": training models. It is actually the **easy** part — thanks to all the preparation, each model is just a few lines of code.
+### 4.6.1 Fit and compare candidates
 
-The process:
+![Illustrative validation MAE scores for a median baseline, linear model and tree-based model.](/images/ai-ml/ml-foundations/project-baseline-models.svg)
 
-1. **Train a few quick models** and compare them fairly with cross-validation.
-2. **Shortlist** the 2–5 most promising.
-3. **Fine-tune** their hyperparameters.
-4. **Evaluate the final model once** on the test set.
+Use the same validation design, features available at prediction time and relevant metric for each model. Compare cost, speed and reliability along with error. Baseline first; then compare a linear model and a tree-based model with appropriate preprocessing.
 
-```python
-import numpy as np
-from sklearn.datasets import fetch_california_housing
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+### Example 4.6.1: Set a baseline
 
-df = fetch_california_housing(as_frame=True).frame
-train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
-X_train, y_train = train_set.drop(columns="MedHouseVal"), train_set["MedHouseVal"]
-X_test, y_test = test_set.drop(columns="MedHouseVal"), test_set["MedHouseVal"]
-```
-
-### 4.6.1 Training First Models
-
-Start with something simple — a **linear regression**:
-
-```python
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import root_mean_squared_error
-
-lin_reg = make_pipeline(StandardScaler(), LinearRegression()).fit(X_train, y_train)
-print(root_mean_squared_error(y_train, lin_reg.predict(X_train)))   # about 0.72 -> ~$72,000
-```
-
-An RMSE of about 0.72 (target in $100,000s) means typical errors of around **$72,000**, when typical prices are $100,000–$300,000. That's not great — the model is **underfitting**: a straight-line combination is too simple.
-
-Try a more powerful model, a **decision tree**:
-
-```python
-from sklearn.tree import DecisionTreeRegressor
-
-tree_reg = DecisionTreeRegressor(random_state=42).fit(X_train, y_train)
-print(root_mean_squared_error(y_train, tree_reg.predict(X_train)))  # 0.0 !
-```
-
-An error of **zero** on the training set doesn't mean it's perfect — it almost certainly means the tree has **memorised** the training data (overfitting). We must not trust training scores. Use **cross-validation** instead (topic 3.2):
-
-```python
-from sklearn.model_selection import cross_val_score
-from sklearn.ensemble import RandomForestRegressor
-
-for name, model in [("linear", lin_reg), ("tree", tree_reg),
-                    ("forest", RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1))]:
-    rmse = -cross_val_score(model, X_train, y_train, cv=5,
-                            scoring="neg_root_mean_squared_error")
-    print(f"{name:7s} {rmse.mean():.3f} ± {rmse.std():.3f}")
-```
-
-Typical results (exact numbers vary slightly):
-
-| Model | Training RMSE | 5-fold CV RMSE | Diagnosis |
-|---|---|---|---|
-| Linear regression | ≈ 0.72 | ≈ 0.73 | underfitting |
-| Decision tree | 0.00 | ≈ 0.72 | badly overfitting |
-| Random forest | ≈ 0.19 | ≈ 0.51 | much better, still some overfitting |
-
-The **random forest** (many trees averaged — Classic Algorithms tab) is clearly the most promising. Its training error is still much lower than its CV error, so regularizing it or giving it more data could help.
-
-> 💡 scikit-learn's scoring uses "greater is better", so error metrics are given as **negative** values (`neg_root_mean_squared_error`). That's why we put a minus sign in front.
-
-#### Example 1: Pick the shortlist
-
-CV RMSE (in $100,000s): linear 0.73 ± 0.01, k-NN 0.64 ± 0.02, tree 0.72 ± 0.02, random forest 0.51 ± 0.01, gradient boosting 0.49 ± 0.01. Which would you shortlist?
+Training demands are 70, 110, 90, 130, 100. Predict the training median for two new days whose actual demand is 95 and 140.
 
 **Solution**
 
-**Gradient boosting and random forest** clearly beat the others (0.49 and 0.51, with small spreads). Keep the linear model as a simple **baseline** to show how much the complex models add.
-
-### 4.6.2 Grid & Randomized Search
-
-Now **fine-tune** the shortlisted models' hyperparameters.
-
-**Grid search** tries **every combination** of values you list, scoring each with cross-validation:
+The training median is 100. The absolute mistakes are 5 and 40, so MAE is 22.5 pages. A more complicated model should improve the measured validation outcome rather than just look impressive.
 
 ```python
-from sklearn.model_selection import GridSearchCV
-
-param_grid = {"max_features": [2, 4, 6], "min_samples_leaf": [1, 3, 10]}
-grid = GridSearchCV(RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1),
-                    param_grid, cv=3, scoring="neg_root_mean_squared_error")
-grid.fit(X_train, y_train)            # 3 x 3 combinations x 3 folds = 27 trainings
-print(grid.best_params_, -grid.best_score_)
+from statistics import median
+train = [70, 110, 90, 130, 100]
+validation = [95, 140]
+baseline = median(train)
+mae = sum(abs(x-baseline) for x in validation)/len(validation)
+assert baseline == 100 and mae == 22.5
+print(mae)
 ```
 
-**Randomized search** tries a **fixed number of random combinations** drawn from ranges you specify. It's usually better when there are many hyperparameters:
+### 4.6.2 Tune model settings
 
-- with 3 hyperparameters × 10 values each, a full grid needs 1,000 combinations;
-- randomized search with 50 tries explores each hyperparameter at 50 different values instead of only 10, at a fraction of the cost.
+![Three tree depths crossed with three minimum leaf-size settings.](/images/ai-ml/ml-foundations/project-grid-search.svg)
 
-```python
-from sklearn.model_selection import RandomizedSearchCV
-from scipy.stats import randint
+A grid search compares enumerated setting combinations. Randomized search samples configurations from specified choices or distributions; it is useful when the search space is large. Evaluate preprocessing and model fitting together inside the chosen validation method. Do not use final test data to choose settings.
 
-rnd = RandomizedSearchCV(RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1),
-                         {"max_features": randint(2, 8), "min_samples_leaf": randint(1, 20)},
-                         n_iter=20, cv=3, scoring="neg_root_mean_squared_error", random_state=42)
-rnd.fit(X_train, y_train)
-print(rnd.best_params_, -rnd.best_score_)
-```
+### Example 4.6.2: Count the fits
 
-Tips:
-
-- If the best value is at the **edge** of your range, extend the range — the true best may lie beyond.
-- You can tune preprocessing too: put the whole pipeline in the search (e.g. `"simpleimputer__strategy": ["mean", "median"]`).
-- **Ensembles** of your best models often beat each individual model.
-- Look at what the best model learned, e.g. a random forest's **feature importances**, to spot useless features you could drop.
-
-> 🎬 **Animation idea:** a 2-D grid of hyperparameter combinations; grid search lights up every cell in order, randomized search drops random dots across the space. A heat map of CV scores fills in, and the best cell or dot pulses.
-
-#### Example 2: Count the cost
-
-A grid has 4 values of `max_depth`, 3 of `min_samples_leaf` and 2 of `max_features`, with 5-fold CV. How many models are trained? How many would a randomized search with `n_iter=10` train?
+We want to compare three depths and three leaf sizes using five-fold cross-validation. How many fits are needed, excluding a final refit?
 
 **Solution**
 
-Grid: 4 × 3 × 2 = 24 combinations × 5 folds = **120** trainings (plus one final refit). Randomized: 10 × 5 = **50** trainings (plus one refit).
-
-### 4.6.3 Final Test-Set Evaluation
-
-When you're happy with the tuned model, evaluate it **once** on the test set:
+3 × 3 = 9 combinations and 9 × 5 = 45 fits. A randomized search using four sampled settings would use 4 × 5 = 20 fits before refitting, assuming four evaluated configurations.
 
 ```python
-final_model = rnd.best_estimator_            # already refit on the full training set
-y_pred = final_model.predict(X_test)
-print(root_mean_squared_error(y_test, y_pred))
+from itertools import product
+candidates = list(product([2, 4, 6], [2, 4, 8]))
+assert len(candidates) == 9
+assert 5 * len(candidates) == 45
 ```
 
-Report not just one number but how **precise** it is — for example a **95% confidence interval** for the test RMSE (it can be computed with `scipy.stats` or by bootstrapping the test set; see the Statistics tab in Math for AI).
+### 4.6.3 Final test-set evaluation
 
-Important rules:
+Once preprocessing, model choice and settings are fixed, use the independent final test set for evaluation. Report the error metric, dataset definition, uncertainty and limitations. If the final test is repeatedly reused during iteration, reserve new independent evaluation data.
 
-- The test score is usually **a bit worse** than the cross-validation score, because you tuned toward the validation data. That's normal.
-- **Don't** go back and tweak the model to improve the test score — that turns the test set into another validation set, and the number is no longer an honest estimate.
-- Present results clearly: what worked, what didn't, the assumptions, the system's limitations (e.g. it can't predict above the $500,000 cap), and how it compares with the experts' 30% error.
+### Example 4.6.3: Validation and test differ
 
-#### Example 3: Interpret the gap
-
-The tuned model has CV RMSE 0.48 and test RMSE 0.50. Should you worry?
+A selected model has validation MAE 15 and final test MAE 17 pages. Is that automatically a problem?
 
 **Solution**
 
-No — a slightly higher test error is expected after tuning. The small gap (about $2,000) suggests the model generalises as hoped. If the test error were dramatically worse (say 0.70), you'd suspect leakage, a bad split, or overfitting to the validation folds.
+No. Differences are expected. Investigate how the data differ, confidence in the measured errors, performance on rare cases and whether the result meets the intended decision's needs. Do not select a new model using the final test result without acknowledging that it is now part of development.
 
-> ✅ **Check yourself:** Why is a training RMSE of 0.0 bad news rather than good news?
->
-> *Answer:* Real data are noisy, so a perfect fit almost always means the model has **memorised** the training examples, including their noise. Cross-validation reveals how poorly such a model really generalises.
+## Quick check
 
-> **Key takeaways**
-> - Start simple, then try more powerful models; judge them by **cross-validation**, never by training error.
-> - Shortlist the best few, then tune them with **grid search** (small spaces) or **randomized search** (large spaces).
-> - Evaluate the final model **once** on the test set, report its uncertainty, and don't tune further afterwards.
+What is the final test set used for? Evaluating the fixed candidate after training and selection, not choosing which settings to use.

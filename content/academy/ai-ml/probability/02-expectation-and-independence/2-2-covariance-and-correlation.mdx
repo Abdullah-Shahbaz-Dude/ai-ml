@@ -4,11 +4,11 @@ description: "Covariance between two variables, the correlation coefficient, and
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.4.1 and §6.4.3.
-
 ## Introduction
 
-Variance describes one variable. **Covariance** describes how two variables move **together**: do they rise and fall in sync, in opposition, or independently? Collected for many variables, covariances form the **covariance matrix** — the central object of PCA, Gaussian models, and the Mahalanobis distance.
+When practice time increases, scores may also increase. Covariance measures joint movement, while correlation scales it to remove units.
+
+![Paired observations](/images/ai-ml/math-probability/2-2-concept.svg)
 
 ### 2.2.1 Covariance
 
@@ -27,9 +27,11 @@ $$
 \mathbb{V}[X + Y] = \mathbb{V}[X] + \mathbb{V}[Y] + 2\operatorname{Cov}[X, Y]
 $$
 
-#### Example 1: Covariance from a table
+### Example 1: Covariance from a table
 
 $X$ and $Y$ take the values below, each pair with probability $\tfrac14$: $(1, 2), (2, 3), (3, 5), (4, 6)$. Find $\operatorname{Cov}[X, Y]$.
+
+:::question-visual{src="/images/ai-ml/math-probability/2-2-example-1.svg" alt="Paired observations"}
 
 **Solution**
 
@@ -55,9 +57,11 @@ $$
 
 ⚠️ **Correlation ≠ causation.** Ice-cream sales and drownings are correlated because both rise in summer.
 
-#### Example 2: Correlation
+### Example 2: Correlation
 
 Continue Example 1: $\mathbb{V}[X] = 1.25$ and $\mathbb{V}[Y] = 2.5$. Find the correlation.
+
+:::question-visual{src="/images/ai-ml/math-probability/2-2-example-2.svg" alt="Correlation inputs"}
 
 **Solution**
 
@@ -83,8 +87,6 @@ $$
 Under a linear map: $\operatorname{Cov}[A\mathbf{x} + \mathbf{b}] = A\,\Sigma\,A^\top$.
 
 **In ML:** PCA diagonalises $\Sigma$ — its eigenvectors are the directions of maximum variance. **Whitening** transforms data so $\Sigma = I$. Multivariate Gaussians are parameterised by $\boldsymbol{\mu}$ and $\Sigma$.
-
-> 🎬 **Animation idea:** a scatter plot with a slider for correlation from $-1$ to $1$; the cloud tilts and stretches from a downward line through a round blob to an upward line, with the 2×2 covariance matrix updating alongside.
 
 ```python
 import numpy as np

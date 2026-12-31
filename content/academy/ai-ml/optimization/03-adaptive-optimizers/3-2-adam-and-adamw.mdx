@@ -4,9 +4,11 @@ description: "The Adam optimizer, why it needs bias correction, and AdamW's deco
 order: 2
 ---
 
-> **Book reference:** Beyond MML Part I — Adam and AdamW are the default optimizers for modern deep learning.
-
 ## Introduction
+
+A parameter receives a sequence of gradients of different sizes. Adam tracks the average direction and the typical squared size, then uses both to choose a step. Why does starting both averages at zero matter?
+
+![Gradient history](/images/ai-ml/math-stat-opt/optimization-3-2-adam-and-adamw.svg)
 
 **Adam** combines the two best ideas so far: **momentum** (a moving average of gradients, for direction) and **RMSProp** (a moving average of squared gradients, for per-parameter scale). It works well out of the box on a huge range of problems. Its variant **AdamW**, which fixes how weight decay interacts with adaptivity, is the standard optimizer for training Transformers and large language models.
 
@@ -41,9 +43,11 @@ $$
 
 Dividing by $1 - \beta^t$ removes that bias exactly in this case. The correction matters most for $v$: with $\beta_2 = 0.999$, the uncorrected $v_t$ would stay tiny for hundreds of steps, making $\sqrt{v_t}$ small and the **early steps far too large**. As $t$ grows, $\beta^t \to 0$ and the correction fades away.
 
-#### Example 1: First Adam step
+### Example 1: First Adam step
 
 At $t = 1$, the gradient is $g_1 = 0.5$. With default betas and $\eta = 0.001$ (ignore $\epsilon$), compute $m_1, v_1, \hat m_1, \hat v_1$ and the update.
+
+:::question-visual{src="/images/ai-ml/math-stat-opt/optimization-3-2-adam-and-adamw-example-1.svg" alt="First Adam step, η = 0.001"}
 
 **Solution**
 
@@ -51,7 +55,7 @@ $m_1 = 0.1\cdot0.5 = 0.05$, $\;v_1 = 0.001\cdot0.25 = 0.00025$.
 
 $\hat m_1 = \frac{0.05}{0.1} = 0.5$, $\;\hat v_1 = \frac{0.00025}{0.001} = 0.25$.
 
-Update $= -0.001\cdot\frac{0.5}{\sqrt{0.25}} = -0.001$. The first step has size exactly $\eta$, whatever the gradient's scale.
+Update $= -0.001\cdot\frac{0.5}{\sqrt{0.25}} = -0.001$. For a nonzero gradient and ignoring ε, the first step has magnitude η; with ε included it is slightly smaller.
 
 Without correction: $\frac{m_1}{\sqrt{v_1}} = \frac{0.05}{0.0158} \approx 3.16$ — a step more than 3× too large.
 
@@ -59,15 +63,13 @@ Without correction: $\frac{m_1}{\sqrt{v_1}} = \frac{0.05}{0.0158} \approx 3.16$ 
 
 **L2 regularization** adds $\frac\lambda2\|\boldsymbol\theta\|^2$ to the loss, so the gradient gains a term $\lambda\boldsymbol\theta$. In plain SGD this is the same as **weight decay** — shrinking weights by a factor each step.
 
-In Adam they are **not** the same: the $\lambda\boldsymbol\theta$ term passes through the adaptive scaling $1/\sqrt{\hat v}$, so parameters with large gradient history are barely regularized. **AdamW** decouples the decay from the gradient:
+In Adam they are **not** the same: the $\lambda\boldsymbol\theta$ term passes through the adaptive scaling $1/\sqrt{\hat v}$, so its effective contribution varies with the adaptive moments and gradient history. **AdamW** decouples the decay from the gradient:
 
 $$
 \theta_t = \theta_{t-1} - \eta\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\,\theta_{t-1}\right)
 $$
 
-where $\hat m, \hat v$ are computed from the loss gradient **without** the L2 term. Every weight now shrinks at the same relative rate. AdamW typically generalizes better, and is the default for Transformers (e.g. $\lambda \approx 0.01$–$0.1$, with warm-up and cosine decay). Biases and normalization parameters are often excluded from weight decay.
-
-> 🎬 **Animation idea:** the same loss landscape with SGD+momentum, RMSProp and Adam racing from the same start; side panels show each parameter's $\hat m$ and $\sqrt{\hat v}$ evolving.
+where $\hat m, \hat v$ are computed from the loss gradient **without** the L2 term. Every weight in the same nonzero-decay parameter group receives the same relative shrinkage from the decay term. AdamW typically generalizes better, and is the default for Transformers (e.g. $\lambda \approx 0.01$–$0.1$, with warm-up and cosine decay). Biases and normalization parameters are often excluded from weight decay.
 
 | Optimizer | Direction | Per-parameter scale | Typical use |
 |---|---|---|---|
@@ -79,6 +81,7 @@ where $\hat m, \hat v$ are computed from the loss gradient **without** the L2 te
 ```python
 import torch
 
+torch.manual_seed(0)
 model = torch.nn.Linear(10, 1)
 opt = torch.optim.AdamW(model.parameters(), lr=1e-3, betas=(0.9, 0.999), weight_decay=0.01)
 
@@ -89,9 +92,10 @@ for step in range(100):
     loss.backward()
     opt.step()
 print(loss.item())
+assert torch.isfinite(loss)
 ```
 
 > **Key takeaways**
 > - Adam = momentum (first moment) + RMSProp (second moment) + bias correction.
-> - Bias correction prevents oversized early steps caused by zero-initialised averages.
+> - Bias correction adjusts zero-initialized first and second moment estimates; its effect on step size depends on the gradient history.
 > - AdamW applies weight decay directly to the weights, not through the adaptive scaling — the standard for Transformers.

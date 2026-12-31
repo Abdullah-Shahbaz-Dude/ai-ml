@@ -4,11 +4,11 @@ description: "The univariate and multivariate Gaussian distributions and how the
 order: 2
 ---
 
-> **Book reference:** *Mathematics for Machine Learning*, §6.5.
-
 ## Introduction
 
-The **Gaussian** (normal) distribution is the most important distribution in ML. It appears naturally whenever many small independent effects add up (central limit theorem), it has simple formulas for almost every operation, and it is the default model for noise. Linear regression, Gaussian processes, VAEs, diffusion models and Kalman filters are all built on it.
+Measurements often cluster near a middle value. The Gaussian is a bell-shaped model for such data. Its mean moves the centre and standard deviation changes its width.
+
+![Same centre, different spread](/images/ai-ml/math-probability/3-2-concept.svg)
 
 ### 3.2.1 Univariate
 
@@ -29,9 +29,11 @@ $$
 
 So minimising mean squared error **is** maximum likelihood under Gaussian noise.
 
-#### Example 1: Using the 68–95–99.7 rule
+### Example 1: Using the 68–95–99.7 rule
 
 Exam scores are $\mathcal{N}(70, 10^2)$. Roughly what fraction of students score above 90?
+
+:::question-visual{src="/images/ai-ml/math-probability/3-2-example-1.svg" alt="Exam scores, tail above 90"}
 
 **Solution**
 
@@ -66,11 +68,11 @@ The contours (lines of equal density) are **ellipses** (ellipsoids in higher dim
 
 For Gaussians, **uncorrelated ⇔ independent** — a special property not true for distributions in general.
 
-> 🎬 **Animation idea:** a 2-D Gaussian heat map with sliders for $\sigma_1, \sigma_2$ and correlation $\rho$; the ellipse grows, shrinks and tilts, its eigenvector axes drawn on top, and samples are sprinkled to match.
-
-#### Example 2: Evaluate a 2-D density
+### Example 2: Evaluate a 2-D density
 
 Evaluate $\mathcal{N}(\mathbf{x} \mid \mathbf{0}, \Sigma)$ at $\mathbf{x} = [1, 0]^\top$ with $\Sigma = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$.
+
+:::question-visual{src="/images/ai-ml/math-probability/3-2-example-2.svg" alt="Density inputs"}
 
 **Solution**
 
