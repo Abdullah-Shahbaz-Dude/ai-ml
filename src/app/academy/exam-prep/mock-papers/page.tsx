@@ -21,11 +21,11 @@ export default function MockPaperCatalogPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <Link href="/academy/exam-prep" prefetch={false} className="text-sm font-semibold text-teal-700 dark:text-teal-300">← Board Exam Prep</Link>
       {draftMockPreviewEnabled() && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">Private draft preview · not published</p>}
-      <header className="rounded-lg bg-[#0F172A] px-5 py-6 text-white sm:px-7">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#00D2B4]">Theory of Intelligence Academy</p>
+      <header className="rounded-lg border border-slate-200 bg-white px-5 py-6 text-slate-900 dark:border-slate-800 dark:bg-[#0F172A] dark:text-white sm:px-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-[#00D2B4]">Theory of Intelligence Academy</p>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Original Punjab Board Mock Papers 2027</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300">Practise with independently authored, board-format papers. Download the question sheet, sit a timed mock, then review a separate worked marking key. These are practice papers, not official board papers or predicted questions.</p>
-        <p className="mt-3 text-sm font-semibold text-[#00D2B4]">{papers.length} available papers · Punjab BISE</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">Practise with independently authored, board-format papers. Download the question sheet, sit a timed mock, then review a separate worked marking key. These are practice papers, not official board papers or predicted questions.</p>
+        <p className="mt-3 text-sm font-semibold text-teal-700 dark:text-[#00D2B4]">{papers.length} available papers · Punjab BISE</p>
       </header>
       {grades.map(grade => <section key={grade} aria-label={`Class ${grade.replace("th", "")} mock papers`} className="space-y-3">
         <h2 className="border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-800">Class {grade.replace("th", "")}</h2>

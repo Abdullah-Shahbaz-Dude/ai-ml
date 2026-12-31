@@ -173,3 +173,7 @@
 .watchWorkspace .empty{margin:0;}
 @media(max-width:767px){.watchWorkspace .playlistRows{max-height:none;}.watchWorkspace{gap:12px;}.watchWorkspace .filterBar{padding:10px 12px;}}
 :global(.dark) .watchWorkspace .filterBar,:global(.dark) .watchWorkspace .videoNav{border-color:#303743;}
+/* Public video header uses the site's established light slate/white shell; dark unchanged. */
+:global(html:not(.dark)) .header{background:#fff;color:#0f172a;border:1px solid #e2e8f0;}
+:global(html:not(.dark)) .header p{color:#475569;}
+:global(html:not(.dark)) .header .counts{color:#0f766e;}

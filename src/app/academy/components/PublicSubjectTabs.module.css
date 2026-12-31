@@ -186,3 +186,8 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 .roadmapNodes:not([hidden]) .roadmapStep:nth-child(n)::before{background:#64748b;width:2px;}
 .roadmapNodes:not([hidden]) .roadmapStep::after{background:#0f766e;width:12px;height:12px;left:1px;top:calc(50% - 6px);border-color:#fff;}
 :global(.dark) .roadmapNodes:not([hidden]) .roadmapStep::after{background:#00d2b4;border-color:#0f172a;}
+/* Keep dark branding for dark mode, use the existing white/slate surface on these light public tabs. */
+:global(html:not(.dark)) .header,:global(html:not(.dark)) .syllabusWireframe>header,:global(html:not(.dark)) .conceptBanner{background:#fff;color:#0f172a;border:1px solid #e2e8f0;}
+:global(html:not(.dark)) .header p,:global(html:not(.dark)) .syllabusWireframe>header p,:global(html:not(.dark)) .conceptBanner p{color:#475569!important;}
+:global(html:not(.dark)) .header .count,:global(html:not(.dark)) .conceptBanner [class*="font-mono"]{color:#0f766e!important;}
+:global(html:not(.dark)) .syllabusWireframe>header h1,:global(html:not(.dark)) .conceptBanner h2{color:#0f172a!important;}
