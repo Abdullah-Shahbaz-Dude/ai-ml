@@ -5,14 +5,14 @@ import FocusRoomsClient from "./FocusRoomsClient";
 export const metadata: Metadata = buildPageMetadata({
   title: "Study With Me Focus Rooms",
   description:
-    "Silent Pomodoro focus rooms for Matric, FSc, and STEM students. Shared timers, live peer presence, daily streaks, and a weekly focus leaderboard.",
+    "Free private Pomodoro focus timers and daily study goals for Matric, FSc, and STEM students. Premium hosts can create invitation-only group study rooms with synchronized timers.",
   path: "/focus-rooms",
   keywords: [
     "Study With Me",
     "Focus Rooms",
     "Pomodoro Study Timer",
     "FSc Study Streak",
-    "Matric Focus Hall",
+    "Matric Focus Timer",
     "Silent Study Room",
   ],
 });

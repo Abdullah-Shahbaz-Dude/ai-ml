@@ -19,6 +19,11 @@ interface PrimaryNavLink {
 const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
+];
+
+// Keep Focus Rooms directly accessible in the mobile navigation.
+const MOBILE_NAV_LINKS: PrimaryNavLink[] = [
+  ...PRIMARY_NAV_LINKS,
   { href: "/focus-rooms", label: "Focus Rooms" },
 ];
 
@@ -88,10 +93,10 @@ const MORE_DROPDOWN_SECTIONS = [
       },
       {
         title: "Study With Me Focus Rooms",
-        desc: "Silent Pomodoro halls, live peer presence, and daily streaks",
+        desc: "Private focus timers and invite-only group study rooms",
         href: "/focus-rooms",
         icon: "self_improvement",
-        badge: "Live",
+        badge: "Study",
       },
       {
         title: "Practical & Viva Examiner",
@@ -1669,6 +1674,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMoreDropdownOpen((prev) => !prev)}
+              aria-expanded={moreDropdownOpen}
               className={`whitespace-nowrap transition-colors flex items-center gap-1 py-2 cursor-pointer ${
                 moreDropdownOpen ||
                 [
@@ -1988,7 +1994,7 @@ export default function Header() {
               </Link>
             </li>
 
-            {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
+            {MOBILE_NAV_LINKS.map(({ href, label, isLab }) => {
               if (href === "/ai-ml") {
                 return (
                   <li

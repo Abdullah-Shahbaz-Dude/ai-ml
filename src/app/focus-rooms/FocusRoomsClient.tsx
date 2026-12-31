@@ -270,16 +270,6 @@ export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: 
     Math.round((state.todayMinutes / Math.max(state.dailyTargetMinutes, 1)) * 100),
   );
 
-  const groupedRooms = [
-    "Matric (9th & 10th)",
-    "FSc Part 1 (11th)",
-    "FSc Part 2 (12th)",
-    "General STEM Focus",
-  ].map((label) => ({
-    label,
-    rooms: FOCUS_ROOMS.filter((item) => item.groupLabel === label && (!scopedRoom || item.id === scopedRoom)),
-  })).filter(group => group.rooms.length > 0);
-
   const compact = Boolean(studyGrade);
   const dashboardMode = compact;
   const goalsPanel=(
@@ -351,30 +341,23 @@ export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: 
   );
   const shell = (
     <div>
+      {!studyGrade&&<section className="border-b border-slate-200/60 bg-[#f7f9fb] px-4 py-10 sm:px-6 sm:py-14 dark:border-neutral-800 dark:bg-[#000000]">
+        <div className="mx-auto max-w-7xl">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">Study tools / Focus Room</p>
+          <h1 className="mt-4 text-5xl font-black uppercase leading-[0.95] tracking-tighter text-[#0F172A] sm:text-7xl lg:text-8xl dark:text-white">Focus <span className="font-serif font-normal lowercase italic tracking-normal text-[#00A890] dark:text-[#00D2B4]">room.</span></h1>
+          <p className="mt-2 text-2xl font-black uppercase tracking-tight text-slate-400 sm:text-4xl lg:text-5xl dark:text-slate-500">Study with purpose.</p>
+          <div className="mt-6 grid grid-cols-1 items-end gap-4 border-t border-slate-200/60 pt-5 lg:grid-cols-12 lg:gap-8 dark:border-neutral-800">
+            <p className="max-w-3xl text-base font-medium leading-snug text-slate-700 sm:text-lg lg:col-span-7 dark:text-slate-300">Build a focused study habit with a free private timer, session goals and daily progress. Premium hosts can create an invitation-only study room; signed-in friends can join for free.</p>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+              <a href="#focus-workspace" onClick={()=>setMode("personal")} className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-bold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:bg-white dark:text-slate-950">Open personal timer <span aria-hidden="true" className="font-mono text-[#00D2B4]">↓</span></a>
+              <a href="#focus-workspace" onClick={()=>setMode("shared")} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-[#0F172A] hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-700 dark:bg-[#121212] dark:text-white">Private group study <span aria-hidden="true" className="font-mono text-[#00D2B4]">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </section>}
       <div className={studyGrade ? "w-full" : "mx-auto max-w-7xl px-4 py-10 sm:px-6"}>
 
         {dashboardMode && <DashboardToolHeading title="Focus Rooms & Daily Streaks" description="Study privately for free, or invite friends into a private group room." />}
-
-        {!studyGrade && (
-          <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">
-                Study With Me
-              </p>
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-[#0F172A] dark:text-white sm:text-4xl">
-                Focus Rooms & Daily Streaks
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-                Free private personal focus timers, plus private group study rooms for friends. Keep your checklist and daily focus goal.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-300">
-                {user ? `${isPro ? "Pro" : "Free"} · ${displayName}` : displayName}
-              </span>
-            </div>
-          </div>
-        )}
 
         {(notice||pendingBlock) && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
@@ -384,55 +367,33 @@ export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: 
         )}
 
         {!compact && (
-          <div className={studyGrade?"mb-5 grid gap-3":"mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4"}>
-            {groupedRooms.map((group) => (
-              <div
-                key={group.label}
-                className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]"
-              >
-                <div className="mb-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  {group.label}
-                </div>
-                {group.rooms.map((item) => {
-                  const active = item.id === roomId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => selectRoom(item.id)}
-                      className={`w-full rounded-xl border px-3 py-3 text-left transition ${
-                        active
-                          ? "border-[#00D2B4] bg-teal-50 dark:bg-[#00D2B4]/10"
-                          : "border-transparent hover:bg-slate-50 dark:hover:bg-[#161616]"
-                      }`}
-                    >
-                      <div className="text-sm font-black text-[#0F172A] dark:text-white">
-                        {item.title}
-                      </div>
-                      <div className="mt-1 text-xs text-slate-500">{item.subtitle}</div>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
+          <section id="focus-workspace" className="mb-6 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+            <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-white">Study context</h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Choose what you are studying. This sets your personal timer context, not a public study hall.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="Study context">
+              {FOCUS_ROOMS.map(item=>{
+                const active=item.id===roomId;
+                return <button key={item.id} type="button" aria-pressed={active} onClick={()=>selectRoom(item.id)} className={`min-w-0 rounded-lg border px-3 py-3 text-left text-xs font-bold transition-colors sm:text-sm ${active?"border-[#00D2B4] bg-teal-50 text-[#0F172A] dark:bg-teal-950 dark:text-white":"border-slate-200 bg-white text-slate-700 hover:border-teal-500 dark:border-neutral-700 dark:bg-[#121212] dark:text-slate-200"}`}>{item.groupLabel}</button>;
+              })}
+            </div>
+          </section>
         )}
 
         <div className={`grid ${dashboardMode ? "min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : "gap-6"} ${dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
-          <section className={dashboardMode ? "min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : `rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d] `}>
-            <div className="flex items-center justify-between gap-3"><div><p className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><Timer size={14} aria-hidden/> Focus room</p><h2 className="mt-1 text-lg font-extrabold text-[#0F172A] dark:text-white">{room.title}</h2></div></div>
+          <section className={dashboardMode ? "min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "min-w-0 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
+            <div className="flex items-center justify-between gap-3"><div><p className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><Timer size={14} aria-hidden/> Focus room</p><h2 className="mt-1 text-lg font-extrabold text-[#0F172A] dark:text-white">{studyGrade?room.title:room.groupLabel}</h2></div></div>
             <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]">
               <button type="button" aria-pressed={mode==="personal"} onClick={()=>setMode("personal")} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="personal"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Personal timer</button>
               <button type="button" aria-pressed={mode==="shared"} onClick={()=>{setMode("shared");setFullFocus(false);}} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="shared"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Group study</button>
             </div>
-            <PersonalFocusTimer owner={owner} roomId={roomId} scope={(studyGrade??"public")+":"+(studyBoard??"none")} defaultCycle={room.defaultCycle} ready={authReady} active={mode==="personal"} logging={logging} fullFocus={fullFocus} goalsPanel={goalsPanel} onFullFocus={()=>setFullFocus(v=>!v)} onComplete={block=>void completeSession(block)}/>
+            <PersonalFocusTimer owner={owner} roomId={roomId} scope={(studyGrade??"public")+":"+(studyBoard??"none")} defaultCycle={room.defaultCycle} contextTitle={studyGrade?undefined:room.groupLabel} ready={authReady} active={mode==="personal"} logging={logging} fullFocus={fullFocus} goalsPanel={goalsPanel} onFullFocus={()=>setFullFocus(v=>!v)} onComplete={block=>void completeSession(block)}/>
             {mode==="shared"&&<div className="mt-4"><GroupFocusRoom user={user} isPro={isPro} authReady={authReady}/></div>}
             {!fullFocus&&goalsPanel}
           </section>
 
             <aside className={dashboardMode ? "flex min-w-0 flex-col gap-3" : "space-y-6"}>
               <section className="order-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]"><h3 className="text-sm font-black">Personal study privacy</h3><p className="mt-1 text-xs text-slate-500">Your personal timer and daily goals are not shown in a group room. Group participants see only the room activity you share.</p><Link href={studyGrade?"/dashboard/tools/ai-tutor":"/ai-tutor"} className="mt-3 inline-flex rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold dark:border-neutral-700">Open AI Tutor</Link></section>
-              <section className={dashboardMode ? "order-1 rounded-2xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
+              <section className={dashboardMode ? "order-1 rounded-2xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                   Daily focus goal
                 </h3>
