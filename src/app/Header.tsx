@@ -1003,8 +1003,8 @@ export default function Header() {
             </Link>
           )}
 
-          <WhatsAppSupportLink label="Help" labelClassName="hidden min-[1360px]:inline 2xl:hidden"
-            className="hidden xl:inline-flex h-9 min-w-9 gap-1.5 border border-emerald-200 bg-emerald-50 px-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
+          <WhatsAppSupportLink label="WhatsApp support" labelClassName="sr-only" iconClassName="h-[22px] w-[22px]"
+            className="hidden xl:inline-flex h-9 min-w-9 text-[#128C7E] hover:text-[#075E54] dark:text-[#25D366] dark:hover:text-[#83edaa]" />
 
           {/* Theme Switcher Toggle */}
           <div className="hidden xl:block">
@@ -1139,8 +1139,8 @@ export default function Header() {
             </li>
 
             <li className="pb-2">
-              <WhatsAppSupportLink onClick={() => setMenuOpen(false)}
-                className="flex w-full border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
+              <WhatsAppSupportLink onClick={() => setMenuOpen(false)} iconClassName="h-[22px] w-[22px]"
+                className="flex w-full px-4 py-2.5 text-sm font-bold text-[#128C7E] hover:text-[#075E54] dark:text-[#25D366] dark:hover:text-[#83edaa]" />
             </li>
 
             {/* Mobile Live Classes Link */}
