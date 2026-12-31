@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
+import { getPublishedAcademyBooks } from "@/lib/content/academyPublishedBooks";
 import { generateAcademyGradeShortcutParams } from "@/lib/content/academyRouteIndex";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
@@ -36,6 +37,7 @@ export default async function AcademyBiologyPage({ params }: Props) {
   return (
     <AcademySubjectIndexClient
       grade={grade}
+      publicSubjectBooks={await getPublishedAcademyBooks(grade)}
       subjectSlug="biology"
       subjectKicker={kicker}
       subjectTitle={title}

@@ -1,6 +1,7 @@
 import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 import type { Metadata } from "next";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
+import { getPublishedAcademyBooks } from "@/lib/content/academyPublishedBooks";
 import { generateAcademyGradeShortcutParams } from "@/lib/content/academyRouteIndex";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
@@ -37,6 +38,7 @@ export default async function AcademyComputerPage({ params }: Props) {
   return (
     <AcademySubjectIndexClient
       grade={grade}
+      publicSubjectBooks={await getPublishedAcademyBooks(grade)}
       mockPaperLink={/^(9|10|11|12)th$/.test(grade) ? getPublished2027MockLink(grade, "computer") : null}
       subjectSlug="computer"
       subjectKicker={kicker}

@@ -181,3 +181,18 @@
 .editorial :is(.exampleList,.exerciseList) [data-curriculum-item] > :last-child { margin-inline-end:var(--drawer-inline); }
 .editorial :is(.exampleList,.exerciseList) [data-curriculum-item]:focus-visible { outline-offset:-2px; }
 @media(max-width:639px) { .editorial [data-curriculum-drawer] { --drawer-inline:.875rem; } }
+/* Native disclosure accommodates any number of actual published books. */
+.subjectSwitch { display:grid; gap:7px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #e2e8f0; flex-shrink:0; }
+.subjectSwitchSummary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:36px; list-style:none; cursor:pointer; padding:7px 10px; border-radius:6px; color:white; background:#0F172A; font-size:13px; font-weight:700; }
+.subjectSwitchSummary::-webkit-details-marker { display:none; }
+.subjectSwitchSummary svg { flex:none; color:#00D2B4; }
+.subjectSwitchDetails[open] .subjectSwitchSummary svg { transform:rotate(180deg); }
+.subjectSwitchSummary:focus-visible, .subjectSwitchLink:focus-visible { outline:2px solid #126450; outline-offset:2px; }
+.subjectSwitchLinks { display:grid; max-height:min(30vh,220px); overflow-y:auto; margin-top:4px; border:1px solid #e2e8f0; border-radius:6px; }
+.subjectSwitchLink { display:block; padding:8px 10px; border-bottom:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; text-decoration:none; }
+.subjectSwitchLink:last-child { border-bottom:0; }
+.subjectSwitchLink:hover { background:#f8fafc; color:#0f766e; text-decoration:none; }
+.subjectSwitchLink[aria-current=page] { color:#0f766e; font-weight:700; background:#f2f7f3; }
+:global(.dark) .subjectSwitch, :global(.dark) .subjectSwitchLinks, :global(.dark) .subjectSwitchLink { border-color:#303743; }
+:global(.dark) .subjectSwitchLink { color:#cbd5e1; }
+:global(.dark) .subjectSwitchLink:hover, :global(.dark) .subjectSwitchLink[aria-current=page] { background:#1e293b; color:#94d8bf; }

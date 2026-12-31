@@ -77,6 +77,7 @@ type Props = {
   heroLine?: string;
   /** Sibling subjects shown as a pill row above the chapter list. */
   subjectTabs?: SubjectTab[];
+  publicSubjectBooks?: Array<{ slug: string; label: string; href: string }>;
   /** A verified public paper or catalog link, provided by the server only. */
   mockPaperLink?: { href: string; label: string } | null;
 };
@@ -222,6 +223,7 @@ export default function AcademySubjectIndexClient({
   baseHref = `/academy/${grade}/${subjectSlug}`,
   heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
   subjectTabs,
+  publicSubjectBooks = [],
   mockPaperLink = null,
 }: Props) {
   const [viewOverride, setViewOverride] = useState<AcademyIndexView | null>(null);
@@ -404,6 +406,9 @@ export default function AcademySubjectIndexClient({
   const activeModule = modules[activeModuleIdx] || modules[0];
   // Public numbered STEM books only; unrelated subjects and non-curriculum views remain unchanged.
   const redesignedCurriculum = /^(9|10|11|12)th$/.test(grade) && ["physics", "math", "computer"].includes(subjectSlug) && rawActiveView === "theory" && baseHref === `/academy/${grade}/${subjectSlug}` && modules.some(module => module.lessons.length > 0);
+  const currentPublicBook = rawActiveView === "theory" && baseHref === `/academy/${grade}/${subjectSlug}`
+    ? publicSubjectBooks.find(book => book.slug === subjectSlug)
+    : undefined;
   const chapterSlug = activeModule?.lessons[0]?.href.split("/")[4];
   const chapterArt = redesignedCurriculum && chapterSlug
     ? (chapterHeroManifest as Record<string, { src: string; alt: string }>)[`${grade}/${subjectSlug}/${chapterSlug}`]
@@ -753,6 +758,24 @@ export default function AcademySubjectIndexClient({
                 <div className="lg:col-span-4 h-full min-h-0">
                   <div className={`h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs ${redesignedCurriculum ? styles.chapterRail : ""}`}>
                     {/* Active Chapter Header matching Right Card */}
+                    {currentPublicBook && publicSubjectBooks.length > 1 && (
+                      <nav aria-label={`Class ${grade.replace("th", "")} subject books`} data-public-subject-switch className={styles.subjectSwitch}>
+                        <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Class {grade.replace("th", "")} books</span>
+                        <details className={styles.subjectSwitchDetails}>
+                          <summary className={styles.subjectSwitchSummary}>
+                            <span className="min-w-0 truncate">{currentPublicBook.label}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+                          </summary>
+                          <div className={styles.subjectSwitchLinks}>
+                            {publicSubjectBooks.map(book => (
+                              <Link key={book.slug} href={book.href} prefetch={false} aria-current={book.slug === subjectSlug ? "page" : undefined} className={styles.subjectSwitchLink} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
+                                {book.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </details>
+                      </nav>
+                    )}
                     <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between">
                       <div>
                         <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">

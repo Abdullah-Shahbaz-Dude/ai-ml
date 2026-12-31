@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { generateAcademyGradeSubjectParams } from "@/lib/content/academyRouteIndex";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
+import { getPublishedAcademyBooks } from "@/lib/content/academyPublishedBooks";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
@@ -48,6 +49,7 @@ export default async function AcademySubjectPage({ params }: Props) {
   return (
     <AcademySubjectIndexClient
       grade={grade}
+      publicSubjectBooks={await getPublishedAcademyBooks(grade)}
       mockPaperLink={/^(9|10|11|12)th$/.test(grade) && ["physics","math","computer"].includes(normalizedSubject) ? getPublished2027MockLink(grade, normalizedSubject) : null}
       subjectSlug={subject}
       subjectKicker={kicker}
