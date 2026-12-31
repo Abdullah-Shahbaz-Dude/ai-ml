@@ -1,0 +1,23 @@
+/* Shared public academy palette; the approved video and chapter navy header. */
+.tab{display:grid;gap:18px;min-width:0;color:#0f172a;font-family:var(--font-ui),system-ui,sans-serif;}
+.header{background:#0f172a;color:#fff;border-radius:6px;padding:18px 24px;}
+.header h2{font-size:1.5rem;line-height:1.2;margin:0;font-weight:700;}
+.header p{font-size:13px;color:#cbd5e1;line-height:1.55;margin:5px 0 0;}
+.header .count{font-weight:600;color:#00d2b4;}
+.directory{background:#fff;border:1px solid #e2e8f0;border-radius:6px;min-width:0;}
+.directory>h3{font-size:17px;font-weight:700;padding:14px 18px;border-bottom:1px solid #e2e8f0;}
+.chapterRow{display:grid;grid-template-columns:minmax(180px,30%) minmax(0,1fr);gap:18px;padding:15px 18px;border-bottom:1px solid #e2e8f0;}
+.chapterRow:last-child{border-bottom:0;}
+.chapterLabel{display:flex;align-items:flex-start;gap:10px;}
+.chapterLabel>span{display:grid;place-items:center;min-width:32px;height:32px;border-radius:5px;background:#0f172a;color:white;font-size:13px;font-weight:700;}
+.chapterLabel h4{font-size:15px;line-height:1.5;margin:4px 0 0;font-weight:700;}
+.lessonList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 18px;list-style:none;padding:0;margin:0;}
+.lessonList a,.lessonList li>span{display:block;padding:6px 8px;border-radius:4px;font-size:14px;line-height:1.4;color:#475569;text-decoration:none;overflow-wrap:anywhere;}
+.lessonList a:hover{color:#0f766e;background:#f8fafc;text-decoration:none;}
+.lessonList a:focus-visible{outline:2px solid #126450;outline-offset:1px;}
+:global(.dark) .tab{color:#e2e8f0;}
+:global(.dark) .directory{background:#171b23;border-color:#303743;}
+:global(.dark) .directory>h3,:global(.dark) .chapterRow{border-color:#303743;}
+:global(.dark) .lessonList a,:global(.dark) .lessonList li>span{color:#cbd5e1;}
+:global(.dark) .lessonList a:hover{background:#1e293b;color:#94d8bf;}
+@media(max-width:767px){.header{padding:14px 16px;}.header h2{font-size:1.25rem;}.chapterRow{grid-template-columns:1fr;gap:6px;padding:12px 14px;}.lessonList{grid-template-columns:1fr;padding-left:32px;}}

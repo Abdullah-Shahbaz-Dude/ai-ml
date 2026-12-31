@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import PublicSubjectSyllabus from "./PublicSubjectSyllabus";
 import chapterHeroManifest from "@/components/dashboard/chapter-hero-manifest.json";
 import styles from "./PublicStemCurriculum.module.css";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -748,7 +749,7 @@ export default function AcademySubjectIndexClient({
               </div>
             ) : showSyllabus ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
-                <CourseSyllabusView
+                {currentPublicBook ? <PublicSubjectSyllabus track={syllabusTrackFromModules(modules, { title: copy.title, description: copy.description, phaseTitle: subjectTitle })} /> : <CourseSyllabusView
                   title={copy.title}
                   description={copy.description}
                   tracks={[
@@ -759,7 +760,7 @@ export default function AcademySubjectIndexClient({
                     }),
                   ]}
                   activeTrackId="main"
-                />
+                />}
               </div>
             ) : showLecturesGallery ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
