@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import styles from "./PublicAcademyLectures.module.css";
-import type { CourseIndexModule } from "../../ai-ml/components/CourseIndexClient";
+import type { AcademyCourseIndexModule as CourseIndexModule } from "@/lib/content/academy";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import AcademyVideoCard from "./AcademyVideoCard";
 

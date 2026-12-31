@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { getBookExamResources } from "@/lib/content/academyExamResources";
 import PublicSubjectResources from "./PublicSubjectResources";
 import chapterHeroManifest from "@/components/dashboard/chapter-hero-manifest.json";
 import styles from "./PublicStemCurriculum.module.css";
@@ -740,7 +741,7 @@ export default function AcademySubjectIndexClient({
               </div>
             ) : showExtras && extrasKind ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
-                {currentPublicBook && extrasKind === "resources" ? <PublicSubjectResources title={copy.title} description={copy.description} items={extras?.items ?? []} /> : <CourseExtrasView
+                {currentPublicBook && extrasKind === "resources" ? <PublicSubjectResources title={copy.title} description={copy.description} items={getBookExamResources(grade,subjectSlug,mockPaperLink,extras?.items ?? [])} /> : <CourseExtrasView
                   kind={extrasKind}
                   title={copy.title}
                   description={copy.description}

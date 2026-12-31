@@ -160,3 +160,7 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 .syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{font-size:16px;text-align:left;min-height:0;padding:5px 10px;}
 :global(.dark) .roadmapNodes:not([hidden]){border-color:#303743;}
 @media(max-width:639px){.roadmapChapterToggle .roadmapTitle{font-size:15px;}.roadmapChapterToggle{gap:7px;}.roadmapNodes:not([hidden]){padding:10px 0 0;}.syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{font-size:15px;}.roadmapArt{width:min(30%,100px);}}
+/* Strengthen the expanded, user-approved topic track without adding boxes. */
+.roadmapNodes:not([hidden]) .roadmapStep:nth-child(n)::before{background:#64748b;width:2px;}
+.roadmapNodes:not([hidden]) .roadmapStep::after{background:#0f766e;width:12px;height:12px;left:1px;top:calc(50% - 6px);border-color:#fff;}
+:global(.dark) .roadmapNodes:not([hidden]) .roadmapStep::after{background:#00d2b4;border-color:#0f172a;}
