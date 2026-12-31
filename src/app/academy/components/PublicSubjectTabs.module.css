@@ -113,3 +113,33 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 .roadmapChapter>h3{padding-bottom:7px;margin-bottom:8px;}
 :global(.dark) .roadmapDown,:global(.dark) .roadmapRight{color:#64748b;}
 @media(max-width:639px){.roadmapRight{width:17px;height:17px;}.roadmapArt{height:40px;}}
+/* Timeline alternative: links sit on a shared track, not in repeated card boxes. */
+.roadmapNodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px 0;align-items:start;}
+.roadmapStep{position:relative;display:flex;align-items:center;flex-direction:column;gap:0;padding:18px 5px 0;min-width:0;max-width:none;}
+.roadmapStep>.roadmapRight{display:none;}
+.roadmapStep::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:#cbd5e1;pointer-events:none;}
+.roadmapStep::after{content:"";position:absolute;top:4px;left:calc(50% - 5px);width:10px;height:10px;background:#0f172a;border:2px solid #fff;border-radius:100%;pointer-events:none;}
+.roadmapStep:nth-child(5n+1)::before{left:50%;}
+.roadmapStep:nth-child(5n)::before,.roadmapStep:last-child::before{right:50%;}
+.syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{display:block;width:100%;text-align:center;min-height:30px;background:none;border:0;border-radius:4px;color:#475569;box-shadow:none;padding:4px 5px;font-size:13px;line-height:1.4;}
+.syllabusWireframe .roadmapStep a:hover{background:#f1f5f9;color:#0f766e;text-decoration:none;}
+.syllabusWireframe .roadmapStep a:focus-visible{outline:2px solid #0f766e;outline-offset:1px;}
+:global(.dark) .roadmapStep::before{background:#475569;}
+:global(.dark) .roadmapStep::after{background:#00d2b4;border-color:#0f172a;}
+:global(.dark) .syllabusWireframe .roadmapStep a,:global(.dark) .syllabusWireframe .roadmapStep>span{color:#cbd5e1;}
+:global(.dark) .syllabusWireframe .roadmapStep a:hover{background:#1e293b;color:#94d8bf;}
+@media(min-width:640px) and (max-width:1000px){
+ .roadmapNodes{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .roadmapStep:nth-child(n)::before{left:0;right:0;}
+ .roadmapStep:nth-child(3n+1)::before{left:50%;}
+ .roadmapStep:nth-child(3n)::before,.roadmapStep:last-child::before{right:50%;}
+}
+@media(max-width:639px){
+ .roadmapNodes{display:flex;flex-direction:column;gap:0;align-items:stretch;}
+ .roadmapStep{display:block;padding:4px 0 4px 20px;}
+ .roadmapStep:nth-child(n)::before{top:0;bottom:0;left:5px;right:auto;height:auto;width:1px;}
+ .roadmapStep:first-child::before{top:50%;}
+ .roadmapStep:last-child::before{bottom:50%;}
+ .roadmapStep::after{top:calc(50% - 5px);left:1px;}
+ .syllabusWireframe .roadmapStep a,.syllabusWireframe .roadmapStep>span{text-align:left;min-height:0;padding:3px 5px;}
+}
