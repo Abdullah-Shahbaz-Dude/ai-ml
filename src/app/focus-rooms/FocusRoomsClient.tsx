@@ -475,8 +475,8 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
           </div>
         )}
 
-        <div className={`grid ${dashboardMode ? "gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : "gap-6"} ${fullFocus || dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
-          <section className={dashboardMode ? "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
+        <div className={`grid ${dashboardMode ? "min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : fullFocus && studyGrade ? "min-w-0 grid-cols-1 gap-6" : "gap-6"} ${fullFocus || dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
+          <section className={dashboardMode ? "min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : `${fullFocus && studyGrade ? "min-w-0" : ""} rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d] `}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 {!dashboardMode && <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -513,7 +513,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
               </div>}
             </div>
 
-            <div className={dashboardMode ? "py-9 sm:py-12 flex flex-col items-center" : "mt-8 flex flex-col items-center"}>
+            <div className={dashboardMode ? "flex flex-col items-center py-3 sm:py-5" : "mt-8 flex flex-col items-center"}>
               <div className="text-xs font-mono uppercase tracking-[0.3em] text-[#0F766E] dark:text-[#00D2B4]">
                 {!clockReady
                   ? "Syncing room clock"
@@ -532,6 +532,12 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 />
               </div>
             </div>
+
+            {dashboardMode && <div className="mt-1 mb-2 flex flex-wrap items-center justify-center gap-2">
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]" aria-label="Focus timer length">
+                {(["classic","deep"] as const).map(mode=><button type="button" key={mode} aria-pressed={cycle===mode} onClick={()=>setCycle(mode)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${cycle===mode?"bg-[#0F172A] text-white":"text-slate-600 hover:text-teal-700 dark:text-slate-300"}`}>{mode==="classic"?"25 / 5 min":"50 / 10 min"}</button>)}
+              </div>
+            </div>}
 
             <div className={dashboardMode ? "flex flex-wrap items-center justify-center gap-2" : "mt-6 flex flex-wrap items-center justify-center gap-2"}>
               {!dashboardMode && <button
@@ -559,17 +565,11 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 onClick={() => void completeSession()}
                 className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-60 dark:border-neutral-700 dark:text-slate-200"
               >
-                {logging ? "Saving…" : "Log this block"}
+                {logging ? "Saving…" : dashboardMode ? "Log completed block" : "Log this block"}
               </button>
             </div>
 
-            {dashboardMode && <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]" aria-label="Focus timer length">
-                {(["classic","deep"] as const).map(mode=><button type="button" key={mode} aria-pressed={cycle===mode} onClick={()=>setCycle(mode)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${cycle===mode?"bg-[#0F172A] text-white":"text-slate-600 hover:text-teal-700 dark:text-slate-300"}`}>{mode==="classic"?"25 / 5 min":"50 / 10 min"}</button>)}
-              </div>
-              <button type="button" onClick={()=>setChimeEnabled(value=>!value)} aria-pressed={chimeEnabled} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-neutral-700">Chime {chimeEnabled?"on":"off"}</button>
-            </div>}
-            <div className={dashboardMode ? "mt-6 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
+            <div className={dashboardMode ? "mt-4 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                   Session goals
@@ -583,7 +583,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 />
               </div>
               <form
-                className="flex gap-2"
+                className={studyGrade ? "flex min-w-0 gap-2" : "flex gap-2"}
                 onSubmit={(event) => {
                   event.preventDefault();
                   addGoal();
@@ -597,7 +597,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                   }}
                   onBlur={() => setActivity("reading")}
                   placeholder='e.g. Finish Chapter 3 numericals'
-                  className={`flex-1 rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#00D2B4] ${
+                  className={`flex-1 ${studyGrade ? "min-w-0" : ""} rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#00D2B4] ${
                     fullFocus
                       ? "border-slate-300 bg-white text-[#0F172A] placeholder:text-slate-500"
                       : "border-slate-200 bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
@@ -605,7 +605,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white"
+                  className={`${studyGrade ? "shrink-0" : ""} rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white`}
                 >
                   Add
                 </button>
@@ -640,9 +640,13 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
           </section>
 
           {!fullFocus && (
-            <aside className={dashboardMode ? "flex flex-col gap-3" : "space-y-6"}>
+            <aside className={dashboardMode ? "flex min-w-0 flex-col gap-3" : "space-y-6"}>
               <section className={dashboardMode ? "order-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
-                {dashboardMode && <><h3 className="text-sm font-extrabold">Your room status</h3><div className="mt-2 grid grid-cols-4 gap-1.5">{(Object.keys(PULSE_LABELS) as FocusPulse[]).map(pulse=><button key={pulse} type="button" aria-pressed={ownPulse===pulse} onClick={()=>void sendPulse(pulse)} className={`rounded-lg border px-1 py-2 text-xs font-semibold capitalize ${ownPulse===pulse?"border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300":"border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-200"}`}>{pulse}</button>)}</div></>}
+                {dashboardMode && <FocusDisclosure compact title="Room controls">
+                  <button type="button" onClick={()=>setChimeEnabled(value=>!value)} aria-pressed={chimeEnabled} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-neutral-700">Chime {chimeEnabled?"on":"off"}</button>
+                  <h3 className="mt-3 text-sm font-extrabold">Your room status</h3>
+                  <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">{(Object.keys(PULSE_LABELS) as FocusPulse[]).map(pulse=><button key={pulse} type="button" aria-pressed={ownPulse===pulse} onClick={()=>void sendPulse(pulse)} className={`min-w-0 break-words rounded-lg border px-1 py-2 text-xs font-semibold capitalize ${ownPulse===pulse?"border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300":"border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-200"}`}>{pulse}</button>)}</div>
+                </FocusDisclosure>}
                 <div className={dashboardMode?"mt-3":""}><FocusDisclosure compact={dashboardMode} title="Who’s studying">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
