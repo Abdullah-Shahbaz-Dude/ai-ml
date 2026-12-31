@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Layers } from "lucide-react";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 import DashboardToolHeading from "./DashboardToolHeading";
 import DashboardChapterHero from "./DashboardChapterHero";
+import chapterHeroManifest from "./chapter-hero-manifest.json";
 
 type Props = {
   grade: string;
@@ -13,10 +15,7 @@ type Props = {
   backHref?: string;
 };
 
-const samplePhysicsHeroes: Record<string,{src:string;alt:string}> = {
-  "measurements": {src:"/images/dashboard-chapters/11th-physics-measurements.svg",alt:"Precision measurements using marked instruments, a caliper and a stopwatch."},
-  "force and motion": {src:"/images/dashboard-chapters/11th-physics-force-and-motion.svg",alt:"A dynamics cart pushed along a track, with applied force, velocity and successive positions illustrated."},
-};
+const chapterHeroes: Record<string,{src:string;alt:string}> = chapterHeroManifest;
 
 const actionStyle = "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-500 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-neutral-700 dark:text-slate-200 dark:hover:text-[#00D2B4]";
 
@@ -32,6 +31,7 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
         eyebrow="Academy"
         title={title}
         description="Explore textbook lessons, worked examples and practice in chapter order."
+        illustration={subject === "physics" ? <Image src="/images/dashboard-subjects/physics.svg" alt="Pendulum motion, prism refraction and a wave trace" width={360} height={132} unoptimized className="h-auto w-[100px] shrink-0 sm:w-36 xl:w-44" data-dashboard-subject-hero /> : undefined}
         actions={<>{backHref && <Link href={backHref} prefetch={false} className={actionStyle}>← Academy subjects</Link>}<span className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-300"><BookOpen size={16} aria-hidden />{modules.length} {modules.length === 1 ? "chapter" : "chapters"} · {lessonCount} {lessonCount === 1 ? "lesson" : "lessons"}</span></>}
       />
       {modules.length === 0 ? (
@@ -42,7 +42,8 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
       ) : (
         <div className="space-y-3">
           {modules.map((module, index) => {
-            const hero = grade === "11th" && subject === "physics" ? samplePhysicsHeroes[module.title.trim().toLowerCase()] : undefined;
+            const moduleSlug = module.lessons[0]?.href.slice(baseHref.replace(/\/$/,"").length + 1).split("/")[0];
+            const hero = moduleSlug ? chapterHeroes[`${grade}/${subject}/${moduleSlug}`] : undefined;
             return (
             <details key={module.numberLabel + module.title} open={index === 0} className="group overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d]">
               <summary className="flex cursor-pointer list-none items-center gap-3 p-4 outline-none hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 dark:hover:bg-neutral-900 [&::-webkit-details-marker]:hidden">
