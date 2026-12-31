@@ -52,7 +52,7 @@ export default async function DashboardToolPage({params,searchParams}: {params:P
   <DashboardShell role="student" initialSection={tool === "parent-report" ? "parent" : "overview"} guest={false} name={preview ? "Ayesha Khan" : user?.name} fullBleed={tool === "ai-tutor"} scope={scope} isPreview={preview} studySubject={tool==="ai-tutor" ? studySubject?.slug : undefined}>
     <div className={tool==="ai-tutor"?"dashboard-tool-surface h-full":tool==="academy"?undefined:"dashboard-tool-surface"}><Suspense fallback={<PageSkeleton label="Loading study tool" />}>
       {tool === "ai-tutor" && <AiTutorWorkstationClient studyScope={scope} studySubject={studySubject?.label} />}
-      {tool === "focus-rooms" && <FocusRoomsClient studyGrade={scope.grade} />}
+      {tool === "focus-rooms" && <FocusRoomsClient studyGrade={scope.grade} studyBoard={scope.board} />}
       {tool === "test-session" && (queryValues.view === "mock-papers" ? <DashboardMockPapers scope={scope} paperSlug={typeof queryValues.paper === "string" ? queryValues.paper : undefined} /> : <TestSessionExperience scope={scope} practicePreview={preview} />)}
       {tool === "parent-report" && <ParentReportClient embedded scope={scope} previewMode={preview} displayNameOverride={preview ? "Ayesha Khan" : user?.name} />}
       {tool === "mistakes" && <MistakeBankClient scope={scope} />}

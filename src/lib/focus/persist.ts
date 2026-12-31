@@ -1,23 +1,20 @@
 import "server-only";
 
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import { hasSupabaseAdminConfig, hasSupabasePublicConfig } from "@/lib/supabase/env";
+import { hasSupabasePublicConfig } from "@/lib/supabase/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { getEntitlementsForUser } from "@/lib/billing/entitlements";
 import { FEATURE_AI_TUTOR_PRO } from "@/lib/billing/plans";
-import { addDays, computeStreak, weekStartMonday } from "./clock";
+import { addDays, computeStreak } from "./clock";
 import { isFocusRoomId } from "./rooms";
+import { isFocusStudyDate, normalizeFocusSessionId, reconcileFocusTotals, sameFocusSessionPayload, type FocusCreditTotals, type FocusSessionPayload } from "./idempotency";
 import {
   DEFAULT_DAILY_TARGET,
-  FREE_DAILY_SESSION_LIMIT,
-  FREE_HISTORY_DAYS,
-  FREE_TARGET_PRESETS,
-  PRO_HISTORY_DAYS,
+  FOCUS_HISTORY_DAYS,
+  normalizeFocusDailyTarget,
   type FocusCycleKind,
   type FocusDailyStat,
   type FocusGoal,
-  type FocusLeaderboardEntry,
   type FocusRoomId,
   type FocusStateSnapshot,
 } from "./types";
@@ -54,7 +51,7 @@ function asGoals(value: unknown): FocusGoal[] {
 }
 
 export function isIsoDate(value: string): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(value);
+  return isFocusStudyDate(value);
 }
 
 async function getFocusActor() {
@@ -75,8 +72,7 @@ export async function loadFocusState(studyDate: string): Promise<
 
   try {
     const supabase = await createServerSupabaseClient();
-    const historyDays = isPro ? PRO_HISTORY_DAYS : FREE_HISTORY_DAYS;
-    const fromDate = addDays(studyDate, -(historyDays - 1));
+    const fromDate = addDays(studyDate, -(FOCUS_HISTORY_DAYS - 1));
 
     const [{ data: prefs, error: prefsError }, { data: stats, error: statsError }] =
       await Promise.all([
@@ -92,6 +88,7 @@ export async function loadFocusState(studyDate: string): Promise<
           )
           .eq("user_id", user.id)
           .gte("study_date", fromDate)
+          .lte("study_date", studyDate)
           .order("study_date", { ascending: false }),
       ]);
 
@@ -134,9 +131,7 @@ export async function loadFocusState(studyDate: string): Promise<
           (streakRows ?? []).map((row) => row.study_date as string),
           studyDate,
         ),
-        remainingFreeSessions: isPro
-          ? null
-          : Math.max(0, FREE_DAILY_SESSION_LIMIT - todaySessions),
+        remainingFreeSessions: null,
         history,
       },
     };
@@ -150,23 +145,15 @@ export async function saveDailyTarget(params: {
   dailyTargetMinutes: number;
   isCustom: boolean;
 }): Promise<{ ok: true } | { ok: false; status: number; error: string; fallback?: boolean }> {
-  const { user, isPro } = await getFocusActor();
+  const user = await getAuthenticatedUser();
   if (!user) {
     return { ok: false, status: 401, error: "Sign in to save a daily focus target." };
   }
 
-  const minutes = Math.round(params.dailyTargetMinutes);
-  if (!Number.isFinite(minutes) || minutes < 15 || minutes > 240) {
+  const minutes = normalizeFocusDailyTarget(params.dailyTargetMinutes);
+  if (minutes === null) {
     return { ok: false, status: 400, error: "Daily target must be between 15 and 240 minutes." };
   }
-  if (!isPro && !FREE_TARGET_PRESETS.includes(minutes as (typeof FREE_TARGET_PRESETS)[number])) {
-    return {
-      ok: false,
-      status: 403,
-      error: "Custom daily targets are included with AI Tutor Pro. Free accounts can choose 60, 90, or 120 minutes.",
-    };
-  }
-
   if (!hasSupabasePublicConfig()) {
     return { ok: false, status: 503, error: "Focus storage is not configured.", fallback: true };
   }
@@ -192,16 +179,120 @@ export async function saveDailyTarget(params: {
   }
 }
 
+type FocusClient = Awaited<ReturnType<typeof createServerSupabaseClient>>;
+
+async function readFocusLedger(
+  supabase: FocusClient,
+  userId: string,
+  studyDate: string,
+): Promise<FocusCreditTotals> {
+  // Count the two allowed credit values directly: no result-row limit or
+  // reading arbitrary user data. Each row is counted by its unique UUID.
+  const countByMinutes = (minutes: number) =>
+    supabase.from("focus_sessions").select("id", { count: "exact", head: true })
+      .eq("user_id", userId).eq("study_date", studyDate).eq("focus_minutes", minutes);
+  const [classic, deep] = await Promise.all([countByMinutes(25), countByMinutes(50)]);
+  if (classic.error) throw classic.error;
+  if (deep.error) throw deep.error;
+  if (classic.count === null || deep.count === null) throw new Error("Focus ledger count unavailable.");
+  return {
+    focusMinutes: classic.count * 25 + deep.count * 50,
+    sessionsCompleted: classic.count + deep.count,
+  };
+}
+
+async function readFocusDailyRow(supabase: FocusClient, userId: string, studyDate: string) {
+  const { data, error } = await supabase.from("focus_daily_stats")
+    .select("focus_minutes, sessions_completed, daily_target_minutes, target_met")
+    .eq("user_id", userId).eq("study_date", studyDate).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+function totalsFromRow(row: Awaited<ReturnType<typeof readFocusDailyRow>>): FocusCreditTotals | null {
+  return row ? { focusMinutes: row.focus_minutes, sessionsCompleted: row.sessions_completed } : null;
+}
+
+/** Repair daily totals from session rows. Conditional writes never overwrite
+ * a newer/larger aggregate with stale counts. */
+async function reconcileDailyFocus(
+  supabase: FocusClient,
+  userId: string,
+  studyDate: string,
+  dailyTargetMinutes: number,
+) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const current = await readFocusDailyRow(supabase, userId, studyDate);
+    const ledger = await readFocusLedger(supabase, userId, studyDate);
+    const next = reconcileFocusTotals(totalsFromRow(current), ledger);
+    const targetMet = next.focusMinutes >= dailyTargetMinutes;
+    if (current &&
+        current.focus_minutes === next.focusMinutes &&
+        current.sessions_completed === next.sessionsCompleted &&
+        current.daily_target_minutes === dailyTargetMinutes &&
+        current.target_met === targetMet) return;
+
+    const values = {
+      focus_minutes: next.focusMinutes,
+      sessions_completed: next.sessionsCompleted,
+      daily_target_minutes: dailyTargetMinutes,
+      target_met: targetMet,
+      updated_at: new Date().toISOString(),
+    };
+    if (!current) {
+      const { error } = await supabase.from("focus_daily_stats")
+        .insert({ user_id: userId, study_date: studyDate, ...values });
+      if (!error) return;
+      if (error.code === "23505") continue;
+      throw error;
+    }
+    // Compare-and-set, rather than an unconditional upsert that could erase a
+    // concurrent aggregate. RLS and explicit ownership filters both apply.
+    const { data, error } = await supabase.from("focus_daily_stats")
+      .update(values)
+      .eq("user_id", userId).eq("study_date", studyDate)
+      .eq("focus_minutes", current.focus_minutes)
+      .eq("sessions_completed", current.sessions_completed)
+      .eq("daily_target_minutes", current.daily_target_minutes)
+      .eq("target_met", current.target_met)
+      .select("study_date");
+    if (error) throw error;
+    if (data?.length === 1) return;
+  }
+  throw new Error("Focus aggregate changed during reconciliation; retry the same session ID.");
+}
+
+async function classifyPriorSession(
+  supabase: FocusClient,
+  userId: string,
+  sessionId: string,
+  payload: FocusSessionPayload,
+): Promise<"absent" | "same" | "conflict"> {
+  const { data, error } = await supabase.from("focus_sessions")
+    .select("room_id, cycle_kind, focus_minutes, study_date, goals")
+    .eq("id", sessionId).eq("user_id", userId).maybeSingle();
+  if (error) throw error;
+  if (!data) return "absent";
+  return sameFocusSessionPayload({
+    roomId: data.room_id,
+    cycleKind: data.cycle_kind,
+    focusMinutes: data.focus_minutes,
+    studyDate: data.study_date,
+    goals: asGoals(data.goals),
+  }, payload) ? "same" : "conflict";
+}
+
 export async function logFocusSession(params: {
   roomId: string;
   cycleKind: string;
   studyDate: string;
   goals: unknown;
+  sessionId?: unknown;
 }): Promise<
-  | { ok: true; state: FocusStateSnapshot }
+  | { ok: true; state: FocusStateSnapshot; created: boolean }
   | { ok: false; status: number; error: string; fallback?: boolean }
 > {
-  const { user, isPro } = await getFocusActor();
+  const user = await getAuthenticatedUser();
   if (!user) {
     return { ok: false, status: 401, error: "Sign in to save streaks to your account." };
   }
@@ -214,196 +305,80 @@ export async function logFocusSession(params: {
   if (!isIsoDate(params.studyDate)) {
     return { ok: false, status: 400, error: "studyDate must be YYYY-MM-DD." };
   }
+  const sessionId = params.sessionId === undefined ? undefined : normalizeFocusSessionId(params.sessionId);
+  if (sessionId === null) return { ok: false, status: 400, error: "Invalid focus session ID." };
 
   const cycleKind = params.cycleKind as FocusCycleKind;
   const roomId = params.roomId as FocusRoomId;
   const focusMinutes = cycleKind === "deep" ? 50 : 25;
   const goals = asGoals(params.goals);
+  const payload: FocusSessionPayload = { roomId, cycleKind, focusMinutes, studyDate: params.studyDate, goals };
+  const conflict = {
+    ok: false as const, status: 409, error: "Focus session ID conflicts with a previous session.",
+  };
+  // Legacy clients keep their historical fallback behavior. Idempotent clients
+  // must retry the same ID, not claim local credit if server outcome is uncertain.
+  const fallback = sessionId === undefined;
 
   if (!hasSupabasePublicConfig()) {
-    return { ok: false, status: 503, error: "Focus storage is not configured.", fallback: true };
+    return { ok: false, status: 503, error: "Focus storage is not configured.", fallback };
   }
 
   try {
     const supabase = await createServerSupabaseClient();
-    const { data: prefs } = await supabase
+    const { data: prefs, error: prefsError } = await supabase
       .from("focus_preferences")
       .select("daily_target_minutes")
       .eq("user_id", user.id)
       .maybeSingle();
+    if (prefsError) throw prefsError;
     const dailyTargetMinutes = prefs?.daily_target_minutes ?? DEFAULT_DAILY_TARGET;
+    const prior = sessionId ? await classifyPriorSession(supabase, user.id, sessionId, payload) : "absent";
+    if (prior === "conflict") return conflict;
 
-    const { data: todayRow, error: todayError } = await supabase
-      .from("focus_daily_stats")
-      .select("focus_minutes, sessions_completed")
-      .eq("user_id", user.id)
-      .eq("study_date", params.studyDate)
-      .maybeSingle();
-
-    if (isMissingRelation(todayError)) {
-      return { ok: false, status: 503, error: "Focus tables are not migrated yet.", fallback: true };
-    }
-    if (todayError) throw todayError;
-
-    const todaySessions = todayRow?.sessions_completed ?? 0;
-    if (!isPro && todaySessions >= FREE_DAILY_SESSION_LIMIT) {
-      return {
-        ok: false,
-        status: 429,
-        error: `Free focus rooms include ${FREE_DAILY_SESSION_LIMIT} completed sessions per day. Upgrade to AI Tutor Pro from /pricing for unlimited sessions.`,
-      };
-    }
-
-    const { error: insertError } = await supabase.from("focus_sessions").insert({
-      user_id: user.id,
-      room_id: roomId,
-      grade_group: roomId,
-      cycle_kind: cycleKind,
-      focus_minutes: focusMinutes,
-      study_date: params.studyDate,
-      goals,
-    });
-    if (isMissingRelation(insertError)) {
-      return { ok: false, status: 503, error: "Focus tables are not migrated yet.", fallback: true };
-    }
-    if (insertError) throw insertError;
-
-    const nextMinutes = (todayRow?.focus_minutes ?? 0) + focusMinutes;
-    const nextSessions = todaySessions + 1;
-    const { error: statsError } = await supabase.from("focus_daily_stats").upsert(
-      {
+    let created = false;
+    if (prior === "absent") {
+      // The existing UUID primary key is the durable deduplication boundary.
+      const { error: insertError } = await supabase.from("focus_sessions").insert({
+        ...(sessionId ? { id: sessionId } : {}),
         user_id: user.id,
+        room_id: roomId,
+        grade_group: roomId,
+        cycle_kind: cycleKind,
+        focus_minutes: focusMinutes,
         study_date: params.studyDate,
-        focus_minutes: nextMinutes,
-        sessions_completed: nextSessions,
-        daily_target_minutes: dailyTargetMinutes,
-        target_met: nextMinutes >= dailyTargetMinutes,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id,study_date" },
-    );
-    if (statsError) throw statsError;
+        goals,
+      });
+      if (insertError) {
+        if (sessionId && insertError.code === "23505") {
+          const afterConflict = await classifyPriorSession(supabase, user.id, sessionId, payload);
+          // RLS hides rows owned by other users. Do not reveal their data.
+          if (afterConflict !== "same") return conflict;
+        } else {
+          throw insertError;
+        }
+      } else {
+        created = true;
+      }
+    }
 
-    await refreshLeaderboard({
-      userId: user.id,
-      displayName: user.name,
-      isPro,
-      roomId,
-      studyDate: params.studyDate,
-    });
+    // Never increment an aggregate on retry. Re-read durable rows so a retry
+    // also repairs a prior partial failure between session insert and stats.
+    await reconcileDailyFocus(supabase, user.id, params.studyDate, dailyTargetMinutes);
 
+    // Personal sessions are private; never publish names, progress or credit to a public leaderboard.
     const loaded = await loadFocusState(params.studyDate);
     if (!loaded.ok) {
-      return { ok: false, status: 503, error: "Session saved locally only.", fallback: true };
+      return { ok: false, status: 503, error: "Session saved; unable to load progress. Retry the same session ID.", fallback };
     }
-    return { ok: true, state: loaded.state };
+    return { ok: true, state: loaded.state, created };
   } catch (error) {
     console.error("logFocusSession failed", error);
-    return { ok: false, status: 503, error: "Unable to save this focus session.", fallback: true };
-  }
-}
-
-async function refreshLeaderboard(params: {
-  userId: string;
-  displayName: string;
-  isPro: boolean;
-  roomId: FocusRoomId;
-  studyDate: string;
-}) {
-  if (!hasSupabaseAdminConfig()) return;
-  const admin = createAdminSupabaseClient();
-  const weekStart = weekStartMonday(params.studyDate);
-  const weekEnd = addDays(weekStart, 6);
-
-  const { data: weekSessions, error } = await admin
-    .from("focus_sessions")
-    .select("room_id, focus_minutes")
-    .eq("user_id", params.userId)
-    .gte("study_date", weekStart)
-    .lte("study_date", weekEnd);
-  if (error || !weekSessions) return;
-
-  const { data: streakRows } = await admin
-    .from("focus_daily_stats")
-    .select("study_date")
-    .eq("user_id", params.userId)
-    .gt("sessions_completed", 0)
-    .order("study_date", { ascending: false })
-    .limit(120);
-
-  const currentStreak = computeStreak(
-    (streakRows ?? []).map((row) => row.study_date as string),
-    params.studyDate,
-  );
-
-  const groups: Array<FocusRoomId | "overall"> = [params.roomId, "overall"];
-  for (const gradeGroup of groups) {
-    const scoped =
-      gradeGroup === "overall"
-        ? weekSessions
-        : weekSessions.filter((row) => row.room_id === gradeGroup);
-    const focusMinutes = scoped.reduce((sum, row) => sum + (row.focus_minutes as number), 0);
-    await admin.from("focus_weekly_leaderboard").upsert(
-      {
-        user_id: params.userId,
-        week_start: weekStart,
-        grade_group: gradeGroup,
-        display_name: params.displayName.slice(0, 80),
-        focus_minutes: focusMinutes,
-        sessions_completed: scoped.length,
-        current_streak: currentStreak,
-        is_pro: params.isPro,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id,week_start,grade_group" },
-    );
-  }
-}
-
-export async function loadLeaderboard(params: {
-  gradeGroup: string;
-  studyDate: string;
-}): Promise<{ persisted: boolean; entries: FocusLeaderboardEntry[] }> {
-  const gradeGroup =
-    params.gradeGroup === "overall" || isFocusRoomId(params.gradeGroup)
-      ? params.gradeGroup
-      : "overall";
-  const weekStart = weekStartMonday(params.studyDate);
-
-  if (!hasSupabasePublicConfig()) {
-    return { persisted: false, entries: [] };
-  }
-
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from("focus_weekly_leaderboard")
-      .select(
-        "user_id, display_name, focus_minutes, sessions_completed, current_streak, is_pro",
-      )
-      .eq("week_start", weekStart)
-      .eq("grade_group", gradeGroup)
-      .order("focus_minutes", { ascending: false })
-      .order("current_streak", { ascending: false })
-      .limit(20);
-
-    if (isMissingRelation(error) || error) {
-      return { persisted: false, entries: [] };
-    }
-
+    const missing = isMissingRelation(error as { code?: string; message?: string } | null);
     return {
-      persisted: true,
-      entries: (data ?? []).map((row, index) => ({
-        userId: row.user_id,
-        displayName: row.display_name,
-        focusMinutes: row.focus_minutes,
-        sessionsCompleted: row.sessions_completed,
-        currentStreak: row.current_streak,
-        isPro: row.is_pro,
-        rank: index + 1,
-      })),
+      ok: false, status: 503,
+      error: missing ? "Focus tables are not migrated yet." : "Unable to confirm this focus session. Retry the same session ID.",
+      fallback,
     };
-  } catch {
-    return { persisted: false, entries: [] };
   }
 }

@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { privateGroupDisplayName as name } from "../src/lib/focus/privateGroupIdentity";
+assert.equal(name("Amina Noor", "a.noor@example.test"), "Amina");
+assert.equal(name("Amina Noor", "amina@example.test"), "Learner");
+assert.equal(name("USER123", "user123@example.test"), "Learner");
+assert.equal(name("secretlogin", "secretlogin@example.test"), "Learner");
+assert.equal(name("private@example.test", "other@example.test"), "Learner");
+assert.equal(name("person＠example.test", null), "Learner");
+assert.equal(name(" ", null), "Learner");
+assert.equal(name("李 小明", null), "李");
+assert.equal(name("Anne-Marie Doe", null), "Anne-Marie");
+assert.equal(name("https://example.test", null), "Learner");
+assert.equal(name("12345", null), "Learner");
+assert.equal(name("x".repeat(33), null), "Learner");
+assert.equal(name("ＯＭＡＲ", "omar@example.test"), "Learner");
+console.log("Private group identity tests passed: first-name-only, Unicode and login/email fallback protection.");

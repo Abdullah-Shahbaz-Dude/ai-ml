@@ -1,7 +1,9 @@
-import { computeStreak, localStudyDate, weekStartMonday } from "./clock";
+import { addDays, computeStreak, localStudyDate, weekStartMonday } from "./clock";
+import { isFocusStudyDate, normalizeFocusSessionId, sameFocusSessionPayload } from "./idempotency";
 import {
   DEFAULT_DAILY_TARGET,
-  FREE_DAILY_SESSION_LIMIT,
+  FOCUS_HISTORY_DAYS,
+  normalizeFocusDailyTarget,
   type FocusDailyStat,
   type FocusGoal,
   type FocusLeaderboardEntry,
@@ -9,9 +11,16 @@ import {
   type FocusStateSnapshot,
 } from "./types";
 
-const STORAGE_KEY = "toi-focus-rooms-v1";
+// The old v1 store mixed every learner using this browser. Its ownership
+// cannot be inferred safely: retain it untouched and start distinct stores.
+function storageKey(accountId?: string): string {
+  return accountId
+    ? `toi-focus-rooms-v2:account:${encodeURIComponent(accountId)}`
+    : "toi-focus-rooms-v2:guest";
+}
 
 type LocalSession = {
+  sessionId?: string;
   roomId: FocusRoomId;
   cycleKind: "classic" | "deep";
   focusMinutes: number;
@@ -35,10 +44,10 @@ function emptyStore(): LocalFocusStore {
   };
 }
 
-function readStore(): LocalFocusStore {
+function readStore(accountId?: string): LocalFocusStore {
   if (typeof window === "undefined") return emptyStore();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey(accountId));
     if (!raw) return emptyStore();
     const parsed = JSON.parse(raw) as Partial<LocalFocusStore>;
     return {
@@ -58,9 +67,9 @@ function readStore(): LocalFocusStore {
   }
 }
 
-function writeStore(store: LocalFocusStore) {
+function writeStore(store: LocalFocusStore, accountId?: string) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  window.localStorage.setItem(storageKey(accountId), JSON.stringify(store));
 }
 
 export function getOrCreateGuestName(): string {
@@ -72,21 +81,23 @@ export function getOrCreateGuestName(): string {
   return guestName;
 }
 
-export function loadLocalGoals(roomId: FocusRoomId): FocusGoal[] {
-  return readStore().goalsByRoom[roomId] ?? [];
+export function loadLocalGoals(roomId: FocusRoomId, accountId?: string): FocusGoal[] {
+  return readStore(accountId).goalsByRoom[roomId] ?? [];
 }
 
-export function saveLocalGoals(roomId: FocusRoomId, goals: FocusGoal[]) {
-  const store = readStore();
+export function saveLocalGoals(roomId: FocusRoomId, goals: FocusGoal[], accountId?: string) {
+  const store = readStore(accountId);
   writeStore({
     ...store,
     goalsByRoom: { ...store.goalsByRoom, [roomId]: goals },
-  });
+  }, accountId);
 }
 
-export function setLocalDailyTarget(minutes: number) {
-  const store = readStore();
-  writeStore({ ...store, dailyTargetMinutes: minutes });
+export function setLocalDailyTarget(minutes: number, accountId?: string) {
+  const target = normalizeFocusDailyTarget(minutes);
+  if (target === null) return;
+  const store = readStore(accountId);
+  writeStore({ ...store, dailyTargetMinutes: target }, accountId);
 }
 
 export function logLocalSession(params: {
@@ -94,30 +105,46 @@ export function logLocalSession(params: {
   cycleKind: "classic" | "deep";
   focusMinutes: number;
   isPro: boolean;
-}): { ok: true } | { ok: false; error: string } {
-  const store = readStore();
-  const today = localStudyDate();
-  const todaySessions = store.sessions.filter((s) => s.studyDate === today).length;
-  if (!params.isPro && todaySessions >= FREE_DAILY_SESSION_LIMIT) {
-    return {
-      ok: false,
-      error: `Free focus rooms include ${FREE_DAILY_SESSION_LIMIT} completed sessions per day. Upgrade to AI Tutor Pro from /pricing for unlimited sessions.`,
-    };
+  sessionId?: string;
+  studyDate?: string;
+  accountId?: string;
+}): { ok: true; created: boolean } | { ok: false; error: string } {
+  const store = readStore(params.accountId);
+  const studyDate = params.studyDate ?? localStudyDate();
+  if (!isFocusStudyDate(studyDate)) {
+    return { ok: false, error: "studyDate must be a valid YYYY-MM-DD date." };
+  }
+  const sessionId = params.sessionId === undefined
+    ? undefined
+    : normalizeFocusSessionId(params.sessionId);
+  if (sessionId === null) return { ok: false, error: "Invalid focus session ID." };
+
+  const payload = {
+    roomId: params.roomId,
+    cycleKind: params.cycleKind,
+    focusMinutes: params.focusMinutes,
+    studyDate,
+  };
+  if (sessionId) {
+    const existing = store.sessions.find((s) => normalizeFocusSessionId(s.sessionId) === sessionId);
+    if (existing) {
+      return sameFocusSessionPayload(existing, payload)
+        ? { ok: true, created: false }
+        : { ok: false, error: "Focus session ID conflicts with a previous session." };
+    }
   }
   writeStore({
     ...store,
     sessions: [
       ...store.sessions,
       {
-        roomId: params.roomId,
-        cycleKind: params.cycleKind,
-        focusMinutes: params.focusMinutes,
-        studyDate: today,
+        ...payload,
+        ...(sessionId ? { sessionId } : {}),
         completedAt: new Date().toISOString(),
       },
     ],
-  });
-  return { ok: true };
+  }, params.accountId);
+  return { ok: true, created: true };
 }
 
 function statsFromSessions(
@@ -147,8 +174,10 @@ export function readLocalFocusState(params: {
   isAuthenticated: boolean;
   isPro: boolean;
   displayName: string;
+  accountId?: string;
 }): FocusStateSnapshot {
-  const store = readStore();
+  // A signed-in client missing its identity must not see the guest cache.
+  const store = params.isAuthenticated && !params.accountId ? emptyStore() : readStore(params.isAuthenticated ? params.accountId : undefined);
   const today = localStudyDate();
   const history = statsFromSessions(store.sessions, store.dailyTargetMinutes);
   const todayStat = history.find((row) => row.studyDate === today);
@@ -165,17 +194,16 @@ export function readLocalFocusState(params: {
       history.filter((row) => row.sessionsCompleted > 0).map((row) => row.studyDate),
       today,
     ),
-    remainingFreeSessions: params.isPro
-      ? null
-      : Math.max(0, FREE_DAILY_SESSION_LIMIT - todaySessions),
-    history: history.slice(0, params.isPro ? 56 : 7),
+    remainingFreeSessions: null,
+    history: history.filter(row => row.studyDate >= addDays(today, -(FOCUS_HISTORY_DAYS - 1)) && row.studyDate <= today),
   };
 }
 
 export function readLocalLeaderboard(
   gradeGroup: FocusRoomId | "overall",
+  accountId?: string,
 ): FocusLeaderboardEntry[] {
-  const store = readStore();
+  const store = readStore(accountId);
   const today = localStudyDate();
   const weekStart = weekStartMonday(today);
   const weekSessions = store.sessions.filter(

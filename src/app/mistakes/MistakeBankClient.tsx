@@ -690,7 +690,7 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
               {meta.demoMode ? "Hide demo mistakes" : "Show demo mistakes"}
             </button>
             <Link
-              href={scope ? "/academy/exam-prep?grade="+scope.grade+"&board="+scope.board : "/academy/exam-prep"}
+              href="/academy/exam-prep"
               className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold"
             >
               Practise board MCQs

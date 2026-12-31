@@ -2,25 +2,21 @@
 
 import Link from "next/link";
 import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
-import { ChevronDown, Maximize2, Timer } from "lucide-react";
+import { ChevronDown, Timer } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
-import { playFocusChime } from "@/lib/focus/chime";
-import { getProStartingPriceLabel } from "@/lib/billing/plans";
-import { formatClock, getRoomClock, localStudyDate } from "@/lib/focus/clock";
+import { localStudyDate } from "@/lib/focus/clock";
 import {
   getOrCreateGuestName,
   loadLocalGoals,
   logLocalSession,
   readLocalFocusState,
-  readLocalLeaderboard,
   saveLocalGoals,
   setLocalDailyTarget,
 } from "@/lib/focus/localStore";
@@ -28,27 +24,18 @@ import { cycleDurations, FOCUS_ROOMS, getFocusRoom } from "@/lib/focus/rooms";
 import {
   DEFAULT_DAILY_TARGET,
   FREE_TARGET_PRESETS,
-  type FocusActivity,
-  type FocusCycleKind,
   type FocusGoal,
-  type FocusLeaderboardEntry,
-  type FocusPulse,
   type FocusRoomId,
   type FocusStateSnapshot,
 } from "@/lib/focus/types";
-import { useFocusPresence } from "./useFocusPresence";
+import PersonalFocusTimer from "./PersonalFocusTimer";
+import GroupFocusRoom,{getGroupFocusInvite,hasPendingGroupFocusInvite} from "./GroupFocusRoom";
+import type {CompletedFocusBlock} from "@/lib/focus/useDualFocusTimer";
 
 type SessionUser = {
   id: string;
   name: string;
   email: string | null;
-};
-
-const PULSE_LABELS: Record<FocusPulse, string> = {
-  focused: "Focused",
-  stuck: "Stuck",
-  break: "Break",
-  done: "Done",
 };
 
 function FocusDisclosure({compact,title,children}: {compact:boolean;title:string;children:ReactNode}) {
@@ -70,22 +57,20 @@ function emptyState(displayName: string): FocusStateSnapshot {
     todayMinutes: 0,
     todaySessions: 0,
     currentStreak: 0,
-    remainingFreeSessions: 4,
+    remainingFreeSessions: null,
     history: [],
   };
 }
 
-export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th"|"11th"|"12th"} = {}) {
+export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: "9th"|"10th"|"11th"|"12th";studyBoard?:string} = {}) {
   const scopedRoom = studyGrade === "11th" ? "fsc1" : studyGrade === "12th" ? "fsc2" : studyGrade ? "matric" : undefined;
   const [roomId, setRoomId] = useState<FocusRoomId>(scopedRoom ?? "stem");
   const room = getFocusRoom(roomId) ?? FOCUS_ROOMS[3];
-  const [cycle, setCycle] = useState<FocusCycleKind>(room.defaultCycle);
-  const [nowMs, setNowMs] = useState<number | null>(null);
-  const [ownPulse, setOwnPulse] = useState<FocusPulse | null>(null);
-  const [chimeEnabled, setChimeEnabled] = useState(true);
+  const [mode,setMode]=useState<"personal"|"shared">("personal");
   const [fullFocus, setFullFocus] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isPro, setIsPro] = useState(false);
+  const [authReady,setAuthReady]=useState(false);
   const guestName = useSyncExternalStore(
     subscribeToNothing,
     getOrCreateGuestName,
@@ -95,48 +80,29 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
   const [usingFallback, setUsingFallback] = useState(true);
   const [goals, setGoals] = useState<FocusGoal[]>([]);
   const [goalDraft, setGoalDraft] = useState("");
-  const [activity, setActivity] = useState<FocusActivity>("reading");
-  const [leaderboard, setLeaderboard] = useState<FocusLeaderboardEntry[]>([]);
-  const [leaderboardScope, setLeaderboardScope] = useState<FocusRoomId | "overall">(
-    scopedRoom ?? "overall",
-  );
   const [customTarget, setCustomTarget] = useState("75");
   const [notice, setNotice] = useState<string | null>(null);
   const [logging, setLogging] = useState(false);
-  const lastPhaseRef = useRef<"focus" | "break" | null>(null);
-  const lastFocusStampRef = useRef<string | null>(null);
+  const [pendingBlock,setPendingBlock]=useState<CompletedFocusBlock|null>(null);
   const loggingRef = useRef(false);
 
   const displayName = user?.name || guestName;
-  const presenceKey = user?.id || `guest:${guestName}`;
-  const clock = useMemo(
-    () => getRoomClock(nowMs ?? 0, cycle),
-    [nowMs, cycle],
-  );
-  const clockReady = nowMs !== null;
-  const durations = cycleDurations(cycle);
-
-  const presence = useFocusPresence({
-    roomId,
-    presenceKey,
-    displayName,
-    isGuest: !user,
-    isPro,
-    activity,
-  });
-
+  const owner=user?.id??"guest";
+  const ownerRef=useRef<string|null>(null);
+  ownerRef.current=authReady?owner:null;
   const refreshState = useCallback(async () => {
+    if(!authReady||ownerRef.current!==owner)return;
     const studyDate = localStudyDate();
     const local = readLocalFocusState({
       isAuthenticated: Boolean(user),
       isPro,
       displayName,
+      accountId:user?.id,
     });
 
     if (!user) {
       setUsingFallback(true);
       setState(local);
-      setLeaderboard(readLocalLeaderboard(leaderboardScope));
       return;
     }
 
@@ -145,6 +111,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
         cache: "no-store",
       });
       const data = await res.json().catch(() => null);
+      if(ownerRef.current!==owner)return;
       if (data?.state) {
         setUsingFallback(false);
         setState(data.state as FocusStateSnapshot);
@@ -153,33 +120,24 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
         setState(local);
       }
     } catch {
+      if(ownerRef.current!==owner)return;
       setUsingFallback(true);
       setState(local);
     }
 
-    try {
-      const boardRes = await fetch(
-        `/api/focus/leaderboard?grade=${leaderboardScope}&studyDate=${studyDate}`,
-        { cache: "no-store" },
-      );
-      const board = await boardRes.json().catch(() => null);
-      if (board?.persisted && Array.isArray(board.entries) && board.entries.length > 0) {
-        setLeaderboard(board.entries as FocusLeaderboardEntry[]);
-      } else {
-        setLeaderboard(readLocalLeaderboard(leaderboardScope));
-      }
-    } catch {
-      setLeaderboard(readLocalLeaderboard(leaderboardScope));
-    }
-  }, [displayName, isPro, leaderboardScope, user]);
+  }, [displayName, isPro, user,authReady,owner]);
 
   useEffect(() => {
     let cancelled = false;
+    let requestVersion=0;
     const loadSession = async () => {
+      const version=++requestVersion;
+      ownerRef.current=null;setAuthReady(false);setGoals([]);setGoalDraft("");setState(emptyState("Guest"));setNotice(null);setPendingBlock(null);
       try {
         const res = await fetch("/api/auth/session", { cache: "no-store" });
         const data = await res.json().catch(() => null);
-        if (cancelled) return;
+        if (cancelled||version!==requestVersion) return;
+        if (!res.ok||!data)throw new Error("Unable to verify the current account.");
         if (data?.user) {
           setUser({
             id: data.user.id,
@@ -191,10 +149,10 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
           setUser(null);
           setIsPro(false);
         }
+        setAuthReady(true);
       } catch {
-        if (!cancelled) {
-          setUser(null);
-          setIsPro(false);
+        if (!cancelled&&version===requestVersion) {
+          setUser(null);setIsPro(false);setNotice("Unable to verify the current account. Reload to use the timer.");
         }
       }
     };
@@ -207,136 +165,65 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
   }, []);
 
   useEffect(() => {
+    if(!authReady)return;
     const handle = window.setTimeout(() => {
-      setGoals(loadLocalGoals(roomId));
+      if(ownerRef.current!==owner)return;
+      setGoals(loadLocalGoals(roomId,user?.id));
       void refreshState();
     }, 0);
     return () => window.clearTimeout(handle);
-  }, [refreshState, roomId]);
+  }, [refreshState, roomId,authReady,owner,user?.id]);
 
-  const selectRoom = (nextRoomId: FocusRoomId) => {
-    setRoomId(nextRoomId);
-    setGoals(loadLocalGoals(nextRoomId));
-    const nextRoom = getFocusRoom(nextRoomId);
-    if (nextRoom) setCycle(nextRoom.defaultCycle);
-    lastPhaseRef.current = null;
-  };
-
-  useEffect(() => {
-    const tick = () => setNowMs(Date.now());
-    const start = window.setTimeout(tick, 0);
-    const timer = window.setInterval(tick, 250);
-    return () => {
-      window.clearTimeout(start);
-      window.clearInterval(timer);
+  const selectRoom=(nextRoomId:FocusRoomId)=>{setRoomId(nextRoomId);setGoals(authReady?loadLocalGoals(nextRoomId,user?.id):[]);};
+  useEffect(()=>{if(getGroupFocusInvite(window.location.hash)||hasPendingGroupFocusInvite())setMode("shared");},[]);
+  const completeSession=useCallback(async(block:CompletedFocusBlock)=>{
+    if(loggingRef.current||!authReady||ownerRef.current!==owner)return;
+    const key="toi-focus-receipt-v1:"+encodeURIComponent(user?.id??guestName)+":"+block.sessionId;
+    let payload={roomId:block.roomId,cycleKind:block.cycleKind,studyDate:localStudyDate(new Date(block.completedAt)),goals,sessionId:block.sessionId};
+    try{
+      const prior=JSON.parse(localStorage.getItem(key)??"null");
+      if(["cloud","local","rejected"].includes(prior?.status))return;
+      if(prior?.payload)payload=prior.payload;
+      localStorage.setItem(key,JSON.stringify({status:"pending",payload,block}));
+    }catch{}
+    const mark=(status:string)=>{try{localStorage.setItem(key,JSON.stringify({status,payload,block}));}catch{} if(status!=="pending"&&ownerRef.current===owner)setPendingBlock(current=>current?.sessionId===block.sessionId?null:current);};
+    loggingRef.current=true;setLogging(true);setNotice(null);
+    const recordLocal=()=>{
+      const result=logLocalSession({...payload,focusMinutes:cycleDurations(block.cycleKind).focusMinutes,isPro,accountId:user?.id});
+      if(!result.ok){if(ownerRef.current===owner)setNotice(result.error);return false;}return true;
     };
-  }, []);
-
-  const completeSession = useCallback(async () => {
-    if (loggingRef.current) return;
-    if (!isPro && state.remainingFreeSessions !== null && state.remainingFreeSessions <= 0) {
-      setNotice(
-        "Free focus rooms include 4 completed sessions per day. Upgrade to AI Tutor Pro for unlimited sessions.",
-      );
-      return;
-    }
-
-    loggingRef.current = true;
-    setLogging(true);
-    setNotice(null);
-    const studyDate = localStudyDate();
-    const localResult = logLocalSession({
-      roomId,
-      cycleKind: cycle,
-      focusMinutes: durations.focusMinutes,
-      isPro,
-    });
-    if (!localResult.ok) {
-      setNotice(localResult.error);
-      loggingRef.current = false;
-      setLogging(false);
-      return;
-    }
-
-    if (user) {
-      try {
-        const res = await fetch("/api/focus/session", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            roomId,
-            cycleKind: cycle,
-            studyDate,
-            goals,
-          }),
-        });
-        const data = await res.json().catch(() => null);
-        if (res.status === 429) {
-          setNotice(data?.error || "Daily free session limit reached.");
-        } else if (data?.state) {
-          setState(data.state as FocusStateSnapshot);
-          setUsingFallback(false);
+    try{
+      if(user){
+        let res:Response|null=null;
+        try{res=await fetch("/api/focus/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});}catch{}
+        const data=await res?.json().catch(()=>null);
+        if(ownerRef.current!==owner){if(res?.ok&&data?.state){mark("cloud");recordLocal();}return;}
+        if(res?.ok&&data?.state){mark("cloud");recordLocal();setState(data.state);setUsingFallback(false);setNotice("Focus block completed and saved.");}
+        else if(res?.status===503&&data?.fallback===true){if(recordLocal()){mark("local");setUsingFallback(true);setState(readLocalFocusState({isAuthenticated:true,isPro,displayName,accountId:user?.id}));setNotice("Focus block saved on this device.");}}
+        else if(!res||res.status>=500){setPendingBlock(block);setNotice("Your completed block is retained. Retry saving the same session when connected.");}
+        else{mark("rejected");setNotice(data?.error||"The completed block could not be saved.");}
+      }else if(recordLocal()){mark("local");setState(readLocalFocusState({isAuthenticated:false,isPro,displayName}));setNotice("Focus block completed and saved on this device.");}
+    }finally{loggingRef.current=false;setLogging(false);}
+  },[authReady,user,guestName,goals,isPro,displayName,owner]);
+  useEffect(()=>{
+    if(!authReady)return;
+    try{
+      const prefix="toi-focus-receipt-v1:"+encodeURIComponent(user?.id??guestName)+":";
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;
+        const item=JSON.parse(localStorage.getItem(key)??"null");
+        if(item?.status==="pending"&&item.block?.sessionId===item.payload?.sessionId&&Number.isSafeInteger(item.block.completedAt)){
+          setPendingBlock(item.block);break;
         }
-      } catch {
-        setUsingFallback(true);
       }
-    }
+    }catch{}
+  },[authReady,user?.id,guestName]);
 
-    await refreshState();
-    loggingRef.current = false;
-    setLogging(false);
-  }, [
-    cycle,
-    durations.focusMinutes,
-    goals,
-    isPro,
-    refreshState,
-    roomId,
-    state.remainingFreeSessions,
-    user,
-  ]);
-
-  useEffect(() => {
-    if (!clockReady) return;
-    const previous = lastPhaseRef.current;
-    lastPhaseRef.current = clock.phase;
-    if (!previous || previous === clock.phase) return;
-    if (chimeEnabled) playFocusChime();
-    if (previous === "focus" && clock.phase === "break") {
-      const cycleMs =
-        (durations.focusMinutes + durations.breakMinutes) * 60_000;
-      const stamp = `${roomId}:${cycle}:${Math.floor(nowMs / cycleMs)}`;
-      if (lastFocusStampRef.current !== stamp) {
-        lastFocusStampRef.current = stamp;
-        window.setTimeout(() => {
-          void completeSession();
-        }, 0);
-      }
-    }
-  }, [
-    clock.phase,
-    clockReady,
-    chimeEnabled,
-    completeSession,
-    cycle,
-    durations.breakMinutes,
-    durations.focusMinutes,
-    nowMs,
-    roomId,
-  ]);
-
-  useEffect(() => {
-    if (!fullFocus) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullFocus(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [fullFocus]);
 
   const persistGoals = (next: FocusGoal[]) => {
+    if(!authReady||ownerRef.current!==owner)return;
     setGoals(next);
-    saveLocalGoals(roomId, next);
+    saveLocalGoals(roomId, next,user?.id);
   };
 
   const addGoal = () => {
@@ -347,12 +234,13 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
       { id: `${Date.now()}`, text: text.slice(0, 160), done: false },
     ]);
     setGoalDraft("");
-    setActivity("reading");
   };
 
   const saveTarget = async (minutes: number) => {
+    if(!Number.isInteger(minutes)||minutes<15||minutes>240){setNotice("Daily target must be between 15 and 240 minutes.");return;}
+    if(!authReady||ownerRef.current!==owner)return;
     setNotice(null);
-    setLocalDailyTarget(minutes);
+    setLocalDailyTarget(minutes,user?.id);
     if (!user) {
       setState((current) => ({ ...current, dailyTargetMinutes: minutes }));
       return;
@@ -364,19 +252,15 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
         body: JSON.stringify({ dailyTargetMinutes: minutes }),
       });
       const data = await res.json().catch(() => null);
+      if(ownerRef.current!==owner)return;
       if (!res.ok) {
         setNotice(data?.error || "Unable to save that target.");
         return;
       }
       await refreshState();
     } catch {
-      setState((current) => ({ ...current, dailyTargetMinutes: minutes }));
+      if(ownerRef.current===owner)setState((current) => ({ ...current, dailyTargetMinutes: minutes }));
     }
-  };
-
-  const sendPulse = async (pulse: FocusPulse) => {
-    setOwnPulse(pulse);
-    await presence.sendPulse(pulse);
   };
 
   const completedGoals = goals.filter((goal) => goal.done).length;
@@ -397,14 +281,14 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
   })).filter(group => group.rooms.length > 0);
 
   const compact = Boolean(studyGrade);
-  const dashboardMode = compact && !fullFocus;
+  const dashboardMode = compact;
   const shell = (
-    <div className={fullFocus ? "min-h-screen bg-[#0b1220] text-white" : ""}>
-      <div className={studyGrade && !fullFocus ? "w-full" : `mx-auto max-w-7xl px-4 py-8 sm:px-6 ${fullFocus ? "py-6" : "py-10"}`}>
+    <div>
+      <div className={studyGrade ? "w-full" : "mx-auto max-w-7xl px-4 py-10 sm:px-6"}>
 
-        {dashboardMode && <DashboardToolHeading title="Focus Rooms & Daily Streaks" description="Study with a shared Pomodoro timer and track your daily focus target." />}
+        {dashboardMode && <DashboardToolHeading title="Focus Rooms & Daily Streaks" description="Study privately for free, or invite friends into a private group room." />}
 
-        {!fullFocus && !studyGrade && (
+        {!studyGrade && (
           <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">
@@ -414,16 +298,10 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 Focus Rooms & Daily Streaks
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-                Silent shared Pomodoro halls for Matric, FSc, and STEM. See who is studying
-                live, keep a session checklist, and send one-word status pulses. No video and
-                no voice.
+                Free private personal focus timers, plus private group study rooms for friends. Keep your checklist and daily focus goal.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-200">
-                <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
-                {presence.liveCount} studying now
-              </span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-300">
                 {user ? `${isPro ? "Pro" : "Free"} · ${displayName}` : displayName}
               </span>
@@ -431,16 +309,14 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
           </div>
         )}
 
-        {notice && (
+        {(notice||pendingBlock) && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
-            {notice}{" "}
-            <Link href="/pricing" className="font-bold underline">
-              View Pro from {getProStartingPriceLabel()}
-            </Link>
+            {notice??"A completed focus block is waiting to be saved."}
+            {pendingBlock&&<button type="button" disabled={logging} onClick={()=>void completeSession(pendingBlock)} className="ml-3 rounded-lg border border-current px-3 py-1.5 font-semibold disabled:opacity-50">Retry save</button>}
           </div>
         )}
 
-        {!fullFocus && !compact && (
+        {!compact && (
           <div className={studyGrade?"mb-5 grid gap-3":"mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4"}>
             {groupedRooms.map((group) => (
               <div
@@ -475,100 +351,15 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
           </div>
         )}
 
-        <div className={`grid ${dashboardMode ? "min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : fullFocus && studyGrade ? "min-w-0 grid-cols-1 gap-6" : "gap-6"} ${fullFocus || dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
-          <section className={dashboardMode ? "min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : `${fullFocus && studyGrade ? "min-w-0" : ""} rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d] `}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                {!dashboardMode && <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  {room.groupLabel}
-                </div>}
-                {dashboardMode && <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><Timer size={14} aria-hidden/> Focus room</p>}
-                <h2 className={dashboardMode ? "mt-1 text-lg font-extrabold text-[#0F172A] dark:text-white" : "text-2xl font-black text-[#0F172A] dark:text-white"}>
-                  {room.title}
-                </h2>
-              </div>
-              {dashboardMode ? <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><span className="h-2 w-2 rounded-full bg-teal-500"/>{presence.liveCount} studying now</div> : <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCycle("classic")}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold ${
-                    cycle === "classic"
-                      ? "bg-[#0F172A] text-white"
-                      : "border border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-300"
-                  }`}
-                >
-                  Classic 25/5
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCycle("deep")}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold ${
-                    cycle === "deep"
-                      ? "bg-[#0F172A] text-white"
-                      : "border border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-300"
-                  }`}
-                >
-                  Deep work 50/10
-                </button>
-              </div>}
+        <div className={`grid ${dashboardMode ? "min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : "gap-6"} ${dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
+          <section className={dashboardMode ? "min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : `rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d] `}>
+            <div className="flex items-center justify-between gap-3"><div><p className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><Timer size={14} aria-hidden/> Focus room</p><h2 className="mt-1 text-lg font-extrabold text-[#0F172A] dark:text-white">{room.title}</h2></div></div>
+            <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]">
+              <button type="button" aria-pressed={mode==="personal"} onClick={()=>setMode("personal")} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="personal"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Personal timer</button>
+              <button type="button" aria-pressed={mode==="shared"} onClick={()=>{setMode("shared");setFullFocus(false);}} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="shared"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Group study</button>
             </div>
-
-            <div className={dashboardMode ? "flex flex-col items-center py-3 sm:py-5" : "mt-8 flex flex-col items-center"}>
-              <div className="text-xs font-mono uppercase tracking-[0.3em] text-[#0F766E] dark:text-[#00D2B4]">
-                {!clockReady
-                  ? "Syncing room clock"
-                  : clock.phase === "focus"
-                    ? "Focus block"
-                    : "Short break"}
-              </div>
-              <div className="mt-3 font-mono text-7xl font-black tracking-tight text-[#0F172A] dark:text-white sm:text-8xl">
-                {clockReady ? formatClock(clock.remainingMs) : "--:--"}
-              </div>
-              <p className="mt-3 text-center text-xs text-slate-500">{dashboardMode ? `${durations.focusMinutes} min focus · ${durations.breakMinutes} min break · Shared countdown` : <>Synced to the room clock. Everyone on {cycle === "classic" ? "25/5" : "50/10"} shares the same countdown.</>}</p>
-              <div className="mt-5 h-2 w-full max-w-md overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
-                <div
-                  className="h-full rounded-full bg-[#00D2B4] transition-[width] duration-300"
-                  style={{ width: `${Math.round(clock.progress * 100)}%` }}
-                />
-              </div>
-            </div>
-
-            {dashboardMode && <div className="mt-1 mb-2 flex flex-wrap items-center justify-center gap-2">
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]" aria-label="Focus timer length">
-                {(["classic","deep"] as const).map(mode=><button type="button" key={mode} aria-pressed={cycle===mode} onClick={()=>setCycle(mode)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${cycle===mode?"bg-[#0F172A] text-white":"text-slate-600 hover:text-teal-700 dark:text-slate-300"}`}>{mode==="classic"?"25 / 5 min":"50 / 10 min"}</button>)}
-              </div>
-            </div>}
-
-            <div className={dashboardMode ? "flex flex-wrap items-center justify-center gap-2" : "mt-6 flex flex-wrap items-center justify-center gap-2"}>
-              {!dashboardMode && <button
-                type="button"
-                onClick={() => setChimeEnabled((value) => !value)}
-                className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 dark:border-neutral-700 dark:text-slate-200"
-              >
-                Chime {chimeEnabled ? "on" : "off"}
-              </button>}
-              <button
-                type="button"
-                onClick={() => setFullFocus((value) => !value)}
-                className="rounded-xl bg-[#00D2B4] px-3 py-2 text-xs font-black text-[#0F172A]"
-              >
-                {dashboardMode ? <span className="inline-flex items-center gap-2"><Maximize2 size={15}/> Enter focus mode</span> : fullFocus ? "Exit full-focus" : "Distraction-free full-focus"}
-              </button>
-              <button
-                type="button"
-                disabled={logging || !clockReady || clock.phase !== "focus"}
-                title={
-                  clock.phase !== "focus"
-                    ? "Available during the focus block"
-                    : "Log this completed focus block"
-                }
-                onClick={() => void completeSession()}
-                className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-60 dark:border-neutral-700 dark:text-slate-200"
-              >
-                {logging ? "Saving…" : dashboardMode ? "Log completed block" : "Log this block"}
-              </button>
-            </div>
-
+            <PersonalFocusTimer owner={owner} roomId={roomId} scope={(studyGrade??"public")+":"+(studyBoard??"none")} defaultCycle={room.defaultCycle} ready={authReady} active={mode==="personal"} logging={logging} fullFocus={fullFocus} onFullFocus={()=>setFullFocus(v=>!v)} onComplete={block=>void completeSession(block)}/>
+            {mode==="shared"&&<div className="mt-4"><GroupFocusRoom user={user} isPro={isPro} authReady={authReady}/></div>}
             <div className={dashboardMode ? "mt-4 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
@@ -593,14 +384,10 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                   value={goalDraft}
                   onChange={(event) => {
                     setGoalDraft(event.target.value);
-                    setActivity(event.target.value ? "typing" : "reading");
                   }}
-                  onBlur={() => setActivity("reading")}
                   placeholder='e.g. Finish Chapter 3 numericals'
                   className={`flex-1 ${studyGrade ? "min-w-0" : ""} rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#00D2B4] ${
-                    fullFocus
-                      ? "border-slate-300 bg-white text-[#0F172A] placeholder:text-slate-500"
-                      : "border-slate-200 bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
+                    "border-slate-200 bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
                   }`}
                 />
                 <button
@@ -639,105 +426,8 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
             </div>
           </section>
 
-          {!fullFocus && (
             <aside className={dashboardMode ? "flex min-w-0 flex-col gap-3" : "space-y-6"}>
-              <section className={dashboardMode ? "order-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
-                {dashboardMode && <FocusDisclosure compact title="Room controls">
-                  <button type="button" onClick={()=>setChimeEnabled(value=>!value)} aria-pressed={chimeEnabled} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-neutral-700">Chime {chimeEnabled?"on":"off"}</button>
-                  <h3 className="mt-3 text-sm font-extrabold">Your room status</h3>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">{(Object.keys(PULSE_LABELS) as FocusPulse[]).map(pulse=><button key={pulse} type="button" aria-pressed={ownPulse===pulse} onClick={()=>void sendPulse(pulse)} className={`min-w-0 break-words rounded-lg border px-1 py-2 text-xs font-semibold capitalize ${ownPulse===pulse?"border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300":"border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-200"}`}>{pulse}</button>)}</div>
-                </FocusDisclosure>}
-                <div className={dashboardMode?"mt-3":""}><FocusDisclosure compact={dashboardMode} title="Who’s studying">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
-                    Silent peer presence
-                  </h3>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                    {presence.realtimeAvailable
-                      ? presence.connected
-                        ? "Live"
-                        : "Connecting"
-                      : "Local only"}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-slate-500">
-                  Calm avatars only. Guests appear with an anonymous badge.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {(presence.peers.length > 0
-                    ? presence.peers
-                    : [
-                        {
-                          presenceKey,
-                          displayName,
-                          isGuest: !user,
-                          isPro,
-                          activity,
-                          pulse: null,
-                          pulseAt: null,
-                          onlineAt: new Date().toISOString(),
-                        },
-                      ]
-                  ).map((peer) => (
-                    <div key={peer.presenceKey} className="flex w-[88px] flex-col items-center text-center">
-                      <div className="relative">
-                        <span className="absolute inset-0 rounded-full bg-[#00D2B4]/30 animate-ping" />
-                        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#0F172A] text-sm font-black text-white">
-                          {peer.displayName.charAt(0).toUpperCase()}
-                        </div>
-                      </div>
-                      <div className="mt-2 truncate text-[11px] font-bold text-slate-700 dark:text-slate-200">
-                        {peer.displayName}
-                      </div>
-                      <div className="text-[10px] text-slate-400">
-                        {peer.isGuest ? "Guest" : peer.activity === "typing" ? "Writing" : "Reading"}
-                      </div>
-                      {peer.pulse && (
-                        <span className="mt-1 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]">
-                          {peer.pulse}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5">
-                  {!dashboardMode && <><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    One-tap status pulse
-                  </div>
-                  <div className="grid grid-cols-4 gap-2">
-                    {(Object.keys(PULSE_LABELS) as FocusPulse[]).map((pulse) => (
-                      <button
-                        key={pulse}
-                        type="button"
-                        onClick={() => void sendPulse(pulse)}
-                        className="rounded-xl border border-slate-200 px-2 py-2 text-[11px] font-bold capitalize text-slate-700 hover:border-[#00D2B4] dark:border-neutral-700 dark:text-slate-200"
-                      >
-                        {pulse}
-                      </button>
-                    ))}
-                  </div></>}
-                  {(ownPulse === "stuck" || presence.recentPulse?.pulse === "stuck") && (
-                    <Link
-                      href={studyGrade ? "/dashboard/tools/ai-tutor" : "/ai-tutor"}
-                      className="mt-3 inline-flex text-xs font-bold text-[#0F766E] underline dark:text-[#00D2B4]"
-                    >
-                      Stuck? Open the AI Tutor for a hint
-                    </Link>
-                  )}
-                  <p className="mt-2 text-[11px] text-slate-500">
-                    Tap stuck yourself to jump to a hint without opening chat.
-                  </p>
-                  <Link
-                    href={studyGrade ? "/dashboard/tools/ai-tutor" : "/ai-tutor"}
-                    className="mt-2 inline-flex rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 dark:border-neutral-700 dark:text-slate-200"
-                  >
-                    Open AI Tutor
-                  </Link>
-                </div>
-                </FocusDisclosure></div>
-              </section>
-
+              <section className="order-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]"><h3 className="text-sm font-black">Personal study privacy</h3><p className="mt-1 text-xs text-slate-500">Your personal timer and daily goals are not shown in a group room. Group participants see only the room activity you share.</p><Link href={studyGrade?"/dashboard/tools/ai-tutor":"/ai-tutor"} className="mt-3 inline-flex rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold dark:border-neutral-700">Open AI Tutor</Link></section>
               <section className={dashboardMode ? "order-1 rounded-2xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                   Daily focus goal
@@ -766,8 +456,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                     </button>
                   ))}
                 </div>
-                {isPro ? (
-                  <form
+                <form
                     className="mt-3 flex gap-2"
                     onSubmit={(event) => {
                       event.preventDefault();
@@ -789,17 +478,7 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                       Custom target
                     </button>
                   </form>
-                ) : (
-                  <p className="mt-3 text-xs text-slate-500">
-                    Free rooms include 4 completed sessions per day and the 60 / 90 / 120
-                    targets.{" "}
-                    <Link href="/pricing" className="font-bold underline">
-                      Pro from {getProStartingPriceLabel()}
-                    </Link>{" "}
-                    unlocks unlimited sessions, custom targets, full streak history, and
-                    leaderboard badges.
-                  </p>
-                )}
+                  <p className="mt-3 text-xs text-slate-500">Personal focus blocks, custom goals and study history are free. Premium is only required to host private group rooms.</p>
                 {!user && (
                   <p className="mt-2 text-xs text-slate-500">
                     Guests can try a session on this device.{" "}
@@ -815,14 +494,8 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                     until the migration is applied.
                   </p>
                 )}
-                {state.remainingFreeSessions !== null && (
-                  <p className="mt-2 text-xs text-slate-500">
-                    {state.remainingFreeSessions} free session
-                    {state.remainingFreeSessions === 1 ? "" : "s"} left today.
-                  </p>
-                )}
-                <ul className="mt-3 space-y-1">
-                  {state.history.slice(0, isPro ? 14 : 7).map((row) => (
+                <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto">
+                  {state.history.map((row) => (
                     <li
                       key={row.studyDate}
                       className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300"
@@ -837,63 +510,11 @@ export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th
                 </FocusDisclosure></div>
               </section>
 
-              <section className={dashboardMode ? "order-3" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
-                <FocusDisclosure compact={dashboardMode} title="Weekly leaderboard">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
-                    Weekly streak leaderboard
-                  </h3>
-                  <select
-                    value={leaderboardScope}
-                    onChange={(event) =>
-                      setLeaderboardScope(event.target.value as FocusRoomId | "overall")
-                    }
-                    className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
-                  >
-                    {!scopedRoom && <option value="overall">Overall</option>}{FOCUS_ROOMS.filter(item => !scopedRoom || item.id === scopedRoom).map(item => <option key={item.id} value={item.id}>{item.groupLabel}</option>)}
-                  </select>
-                </div>
-                <ol className="mt-3 space-y-2">
-                  {leaderboard.length === 0 && (
-                    <li className="text-xs text-slate-500">
-                      Complete a focus block to appear on this week&apos;s board.
-                    </li>
-                  )}
-                  {leaderboard.map((entry) => (
-                    <li
-                      key={`${entry.userId}-${entry.rank}`}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2 text-xs dark:border-neutral-800"
-                    >
-                      <div>
-                        <div className="font-bold text-slate-800 dark:text-slate-100">
-                          #{entry.rank} {entry.displayName}
-                          {entry.isPro && (
-                            <span className="ml-2 rounded-full bg-[#00D2B4]/20 px-1.5 py-0.5 text-[10px] font-black text-[#0F766E] dark:text-[#00D2B4]">
-                              PRO
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-slate-500">
-                          {entry.currentStreak} day streak · {entry.sessionsCompleted} blocks
-                        </div>
-                      </div>
-                      <div className="font-mono font-bold text-[#0F172A] dark:text-white">
-                        {entry.focusMinutes}m
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                </FocusDisclosure>
-              </section>
             </aside>
-          )}
         </div>
       </div>
     </div>
   );
 
-  if (fullFocus) {
-    return <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#0b1220]">{shell}</div>;
-  }
   return shell;
 }

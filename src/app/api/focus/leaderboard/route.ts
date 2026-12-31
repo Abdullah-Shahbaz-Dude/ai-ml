@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isIsoDate, loadLeaderboard } from "@/lib/focus/persist";
+import { isFocusStudyDate } from "@/lib/focus/idempotency";
 import { localStudyDate } from "@/lib/focus/clock";
 
 export const runtime = "nodejs";
@@ -7,11 +7,13 @@ export const runtime = "nodejs";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const studyDate = url.searchParams.get("studyDate") ?? localStudyDate();
-  const gradeGroup = url.searchParams.get("grade") ?? "overall";
-  if (!isIsoDate(studyDate)) {
+  if (!isFocusStudyDate(studyDate)) {
     return NextResponse.json({ error: "studyDate must be YYYY-MM-DD." }, { status: 400 });
   }
 
-  const result = await loadLeaderboard({ gradeGroup, studyDate });
-  return NextResponse.json(result);
+  // Legacy clients receive an empty list. Personal progress is never public.
+  return NextResponse.json(
+    { persisted: false, entries: [] },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }

@@ -10,6 +10,7 @@ export async function POST(request: Request) {
         cycleKind?: string;
         studyDate?: string;
         goals?: unknown;
+        sessionId?: unknown;
       }
     | null;
 
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
     cycleKind: body.cycleKind,
     studyDate: body.studyDate,
     goals: body.goals,
+    sessionId: body.sessionId,
   });
 
   if (!result.ok) {
@@ -31,5 +33,5 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json({ state: result.state });
+  return NextResponse.json({ state: result.state, created: result.created });
 }

@@ -85,5 +85,13 @@ export type FocusStateSnapshot = {
 export const FREE_DAILY_SESSION_LIMIT = 4;
 export const FREE_TARGET_PRESETS = [60, 90, 120] as const;
 export const DEFAULT_DAILY_TARGET = 60;
-export const FREE_HISTORY_DAYS = 7;
-export const PRO_HISTORY_DAYS = 56;
+export const FOCUS_HISTORY_DAYS = 56;
+// Compatibility aliases for older callers. Personal Focus history is equal
+// for free and paid accounts; no legacy data is removed.
+export const FREE_HISTORY_DAYS = FOCUS_HISTORY_DAYS;
+export const PRO_HISTORY_DAYS = FOCUS_HISTORY_DAYS;
+
+export function normalizeFocusDailyTarget(value: number): number | null {
+  const minutes = Math.round(value);
+  return Number.isFinite(minutes) && minutes >= 15 && minutes <= 240 ? minutes : null;
+}

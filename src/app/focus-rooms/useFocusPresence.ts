@@ -26,6 +26,8 @@ export function useFocusPresence(params: {
   isGuest: boolean;
   isPro: boolean;
   activity: FocusActivity;
+  enabled?: boolean;
+  participating?: boolean;
 }) {
   const [peers, setPeers] = useState<FocusPresencePayload[]>([]);
   const [connected, setConnected] = useState(false);
@@ -58,17 +60,12 @@ export function useFocusPresence(params: {
   );
 
   useEffect(() => {
+    setPeers([]);
+    setConnected(false);
+    if (params.enabled === false) { setRealtimeAvailable(false); return; }
     const supabase = tryCreateBrowserSupabaseClient();
     if (!supabase) {
       setRealtimeAvailable(false);
-      setConnected(false);
-      setPeers([
-        {
-          ...payload,
-          pulse: pulseRef.current,
-          pulseAt: pulseAtRef.current,
-        },
-      ]);
       return;
     }
 
@@ -103,14 +100,15 @@ export function useFocusPresence(params: {
       .subscribe(async (status) => {
         if (status === "SUBSCRIBED") {
           setConnected(true);
-          await channel.track({
+          if (params.participating !== false) await channel.track({
             ...payload,
             pulse: pulseRef.current,
             pulseAt: pulseAtRef.current,
             onlineAt: new Date().toISOString(),
           });
-        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
           setConnected(false);
+          setPeers([]);
         }
       });
 
@@ -121,20 +119,21 @@ export function useFocusPresence(params: {
     };
     // Rejoin when the room or identity changes. Activity/pulse updates use track() below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.roomId, params.presenceKey, params.displayName, params.isGuest, params.isPro]);
+  }, [params.roomId, params.presenceKey, params.displayName, params.isGuest, params.isPro, params.enabled, params.participating]);
 
   useEffect(() => {
     const channel = channelRef.current;
-    if (!channel || !connected) return;
+    if (!channel || !connected || params.participating === false) return;
     void channel.track({
       ...payload,
       pulse: pulseRef.current,
       pulseAt: pulseAtRef.current,
     });
-  }, [connected, payload]);
+  }, [connected, payload, params.participating]);
 
   const sendPulse = useCallback(
     async (pulse: FocusPulse) => {
+      if (params.participating === false) return;
       const at = new Date().toISOString();
       pulseRef.current = pulse;
       pulseAtRef.current = at;
@@ -165,15 +164,16 @@ export function useFocusPresence(params: {
         } satisfies FocusPulseBroadcast,
       });
     },
-    [params.displayName, params.presenceKey, payload],
+    [params.displayName, params.presenceKey, params.participating, payload],
   );
 
+  const confirmedPeers = connected ? Array.from(new Map(peers.map(peer=>[peer.presenceKey,peer])).values()) : [];
   return {
-    peers,
+    peers: confirmedPeers,
     connected,
     realtimeAvailable,
     recentPulse,
     sendPulse,
-    liveCount: Math.max(peers.length, 1),
+    liveCount: confirmedPeers.length,
   };
 }

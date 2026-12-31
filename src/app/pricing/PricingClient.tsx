@@ -16,7 +16,7 @@ type Region = "pakistan" | "overseas";
 const FREE_FEATURES = [
   "3 free AI Tutor questions",
   "Past-paper frequency badges and preview questions for Chapters 1–2",
-  "4 daily Focus Room sessions",
+  "Unlimited private personal focus sessions, custom goals and history",
   "Weekly parent progress card preview",
   "Student Dashboard preview: streak, weak topics, and one next action",
 ];
@@ -26,7 +26,7 @@ const PRO_FEATURES = [
   "Full BISE-format Board Test Session mock papers and printable exam PDFs",
   "AI Practical and Viva Examiner",
   "Live Parent Weekly Progress Report and WhatsApp share link",
-  "Unlimited Focus Rooms and streak badges",
+  "Create private group Focus Rooms and invite friends (free for invitees)",
   "Smart Flashcards and Audio Recaps",
   "Interactive Derivation Builder",
   "Personal Mistake Bank",
