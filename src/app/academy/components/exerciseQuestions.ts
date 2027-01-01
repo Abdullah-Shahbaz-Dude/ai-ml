@@ -2,6 +2,8 @@ export type ExerciseQuestionPart = {
   label: string;
   text: string;
   solutionMarkdown?: string;
+  /** Build-only proof that this exact solution is published at a canonical SSR page. */
+  canonicalSolutionSsr?: boolean;
   explanationMarkdown?: string;
 };
 
@@ -46,6 +48,8 @@ export type ExerciseQuestion = {
   questionVisual?: QuestionVisual;
   parts?: ExerciseQuestionPart[];
   solutionMarkdown?: string;
+  /** Build-only proof that this exact solution is published at a canonical SSR page. */
+  canonicalSolutionSsr?: boolean;
   theoryMarkdown?: string;
   explanationMarkdown?: string;
 };

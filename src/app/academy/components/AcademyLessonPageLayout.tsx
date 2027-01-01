@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
 import { ArrowLeft, BookOpen, ChevronLeft, FileDown, Focus, ListTree, Menu, Palette, PanelLeftOpen } from "lucide-react";
 import { renderMathLabel } from "@/lib/renderMathLabel";
@@ -31,6 +31,7 @@ import readingStyles from "./AcademicReading.module.css";
 import { AcademicChapterReader, AcademicPractice, AcademicVideoLessons, collectAcademicCatalog, type AcademicExerciseGroup } from "./AcademicChapterReader";
 import { isNationalBoardReader } from "@/lib/content/academicReader";
 import type { AcademyChapterNavigation, ChapterDestination } from "@/lib/content/academyChapterNavigation";
+import type { PublicReaderChapterData } from "@/lib/content/academyChapterCatalog";
 import { chapter5Transition } from "@/lib/chapter5Transition";
 
 const PrintableNotesDialog = dynamic(() => import("./PrintableNotesDialog"), { ssr: false });
@@ -237,6 +238,9 @@ type Props = {
   currentTopicSlug: string;
   chapterTopics?: ChapterTopicBundle[];
   chapterExercises?: AcademicExerciseGroup[];
+  /** Immutable public chapter asset, loaded only in response to reader navigation. */
+  publicChapterAsset?: string;
+  chapterPracticeCount?: number;
   meta?: AcademyTopicMeta;
   headerTitle?: string;
   headerDescription?: string;
@@ -325,8 +329,10 @@ export default function AcademyLessonPageLayout({
   chapterNavigation,
   topicsInCategory,
   currentTopicSlug: initialTopicSlug,
-  chapterTopics,
-  chapterExercises,
+  chapterTopics: initialChapterTopics,
+  chapterExercises: initialChapterExercises,
+  publicChapterAsset,
+  chapterPracticeCount,
   meta: initialMeta,
   headerTitle,
   headerDescription,
@@ -355,6 +361,61 @@ export default function AcademyLessonPageLayout({
   gradeLabel = grade,
   printableNotesOrigin,
 }: Props) {
+  // The initial static page carries only navigation metadata, the current
+  // section's complete content, and its linked practice questions. Never fetch
+  // other chapter content on mount unless the URL explicitly opens a chapter-wide tab.
+  const [loadedPublicChapter, setLoadedPublicChapter] = useState<{ url: string; data: PublicReaderChapterData } | null>(null);
+  const [publicChapterError, setPublicChapterError] = useState<string | null>(null);
+  const pendingPublicChapter = useRef<{ url: string; request: Promise<PublicReaderChapterData> } | null>(null);
+  const chapterNavigationRequest = useRef(0);
+  const loadedChapter = loadedPublicChapter?.url === publicChapterAsset ? loadedPublicChapter?.data : undefined;
+  const loadPublicChapter = useCallback((): Promise<PublicReaderChapterData | undefined> => {
+    if (!publicChapterAsset) return Promise.resolve(undefined);
+    if (loadedChapter) return Promise.resolve(loadedChapter);
+    if (pendingPublicChapter.current?.url === publicChapterAsset) return pendingPublicChapter.current.request;
+    setPublicChapterError(null);
+    const request = fetch(publicChapterAsset, { credentials: "omit" })
+      .then(async response => {
+        if (!response.ok) throw new Error("Chapter data unavailable");
+        const data: PublicReaderChapterData = await response.json();
+        const expected = initialChapterTopics?.map(topic => topic.slug) ?? [];
+        if (data.version !== 1 || !Array.isArray(data.topics) || !Array.isArray(data.exercises) ||
+          data.topics.length !== expected.length || data.topics.some((topic, index) => topic.slug !== expected[index])) {
+          throw new Error("Chapter data version mismatch");
+        }
+        setLoadedPublicChapter({ url: publicChapterAsset, data });
+        return data;
+      })
+      .catch(error => {
+        setPublicChapterError(publicChapterAsset);
+        throw error;
+      })
+      .finally(() => {
+        if (pendingPublicChapter.current?.request === request) pendingPublicChapter.current = null;
+      });
+    pendingPublicChapter.current = { url: publicChapterAsset, request };
+    return request;
+  }, [publicChapterAsset, loadedChapter, initialChapterTopics]);
+  // Match the original reader's selected-topic data (including its fallback
+  // standalone examples) rather than replacing it with a canonical inactive bundle.
+  const chapterTopics = useMemo(() => loadedChapter ? loadedChapter.topics.map(topic =>
+    topic.slug === initialTopicSlug ? {
+      ...topic,
+      markdown: initialMarkdown,
+      subtopics: initialSubtopics ?? [],
+      examples: initialExamples,
+      exerciseQuestions: initialExerciseQuestions,
+      exerciseMarkdown: initialExerciseMarkdown,
+      exerciseSlug: initialExerciseSlug,
+      explanationMarkdown: initialExplanationMarkdown,
+      video: initialVideo,
+    } : topic
+  ) : initialChapterTopics, [
+    loadedChapter, initialChapterTopics, initialTopicSlug, initialMarkdown, initialSubtopics,
+    initialExamples, initialExerciseQuestions, initialExerciseMarkdown, initialExerciseSlug,
+    initialExplanationMarkdown, initialVideo,
+  ]);
+  const chapterExercises = loadedChapter?.exercises ?? initialChapterExercises;
   const { resolvedTheme } = useTheme();
   const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
   const dashboardFocus = useDashboardReaderFocus();
@@ -379,6 +440,23 @@ export default function AcademyLessonPageLayout({
   const guidedReader = specialChapter5Guided || genericGuided;
   const identity = { gradeLabel: grade.replace(/\D/g, ""), subject: subjectDisplayName(subject), chapter: titleFromSlug(categorySlug), trackLabel: trackReader ? gradeLabel : undefined };
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
+  const waitingForChapter = !!publicChapterAsset && !loadedChapter;
+  useEffect(() => {
+    if (waitingForChapter && (activeTab === "exercise" || activeTab === "lecture")) {
+      void loadPublicChapter().catch(() => { /* the reader displays a retry button */ });
+    }
+  }, [activeTab, waitingForChapter, loadPublicChapter]);
+  const renderChapterLoading = () => (
+    <section className={readingStyles.studio} aria-live="polite">
+      {publicChapterError === publicChapterAsset ? (
+        <div className="p-5 text-center space-y-3">
+          <p>Chapter materials could not be loaded. Please try again.</p>
+          <button type="button" className="inline-flex rounded-md border border-current/20 px-4 py-2 text-sm font-semibold"
+            onClick={() => void loadPublicChapter().catch(() => {})}>Retry</button>
+        </div>
+      ) : <div role="status" className="p-5 text-sm text-center">Loading chapter materials…</div>}
+    </section>
+  );
   const [notesPreviewOpen, setNotesPreviewOpen] = useState(false);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
     if (typeof window !== "undefined") {
@@ -614,6 +692,7 @@ export default function AcademyLessonPageLayout({
   const mainRef = useRef<HTMLElement>(null);
   const switchReaderMode = (tab: AcademyReaderTab) => {
     if (tab === activeTab) return;
+    chapterNavigationRequest.current++;
     const update = () => { setActiveTab(tab); if (guidedReader) mainRef.current?.scrollTo({ top: 0, behavior: "instant" }); };
     if (guidedReader) chapter5Transition(update);
     else update();
@@ -621,18 +700,29 @@ export default function AcademyLessonPageLayout({
   const changeChapterSection = (slug: string, href: string) => {
     if (!localChapterNavigation || !chapterTopics?.some(topic => topic.slug === slug)) return false;
     if (slug === currentTopicSlug && activeTab === "unified") {
+      chapterNavigationRequest.current++;
       if (embeddedDashboard) updateLeftNavOpen(false);
       mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
       return true;
     }
-    chapter5Transition(() => {
-      // Native history updates the address bar without a Next route fetch.
-      if (slug !== currentTopicSlug) window.history.pushState(null, "", href);
-      setSelectedChapterSlug(slug);
-      setActiveTab("unified");
-      if (embeddedDashboard || window.innerWidth < 1024) updateLeftNavOpen(false);
-      mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
-    });
+    const requestId = ++chapterNavigationRequest.current;
+    const navigate = () => {
+      if (requestId !== chapterNavigationRequest.current) return;
+      chapter5Transition(() => {
+        // Preserve native history updates and the original reader transitions.
+        if (slug !== currentTopicSlug) window.history.pushState(null, "", href);
+        setSelectedChapterSlug(slug);
+        setActiveTab("unified");
+        if (embeddedDashboard || window.innerWidth < 1024) updateLeftNavOpen(false);
+        mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+      });
+    };
+    if (waitingForChapter && slug !== initialTopicSlug) {
+      // No blank section or optimistic URL change if the asset cannot be read.
+      void loadPublicChapter().then(navigate).catch(() => {
+        if (requestId === chapterNavigationRequest.current) window.location.assign(href);
+      });
+    } else navigate();
     return true;
   };
   useEffect(() => {
@@ -642,13 +732,19 @@ export default function AcademyLessonPageLayout({
       if (!location.pathname.startsWith(prefix)) return;
       const slug = location.pathname.slice(prefix.length).replace(/\/$/, "");
       if (!chapterTopics?.some(topic => topic.slug === slug)) return;
+      chapterNavigationRequest.current++;
+      if (waitingForChapter && slug !== initialTopicSlug) {
+        // A restored history entry must never display a metadata-only bundle.
+        window.location.reload();
+        return;
+      }
       setSelectedChapterSlug(slug);
       setActiveTab("unified");
       mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [localChapterNavigation, baseHref, categorySlug, chapterTopics]);
+  }, [localChapterNavigation, baseHref, categorySlug, chapterTopics, waitingForChapter, initialTopicSlug]);
   useEffect(() => {
     if (!localChapterNavigation) return;
     const title = topicsInCategory.find(topic => topic.slug === currentTopicSlug)?.frontmatter.title;
@@ -792,8 +888,9 @@ export default function AcademyLessonPageLayout({
   const [genericPracticeGroup, setGenericPracticeGroup] = useState("examples");
   const displayedPracticeGroup = genericPracticeGroup === "examples" && !generalPractice?.examples.length ? generalPractice?.exercises[0]?.slug ?? "examples" : genericPracticeGroup;
   const [practiceGroup, setPracticeGroup] = useState<Chapter5PracticeGroup>("examples");
-  const hasPractice = generalPractice ? generalPractice.count > 0 : chapterPractice ? chapterPractice.count > 0 : hasExercises || hasExamples;
-  const practiceCount = generalPractice ? generalPractice.count : chapterPractice ? chapterPractice.count : (exerciseQuestions?.length ?? 0) + (examples?.length ?? 0);
+  const practiceCount = chapterPracticeCount ?? (generalPractice ? generalPractice.count : chapterPractice ? chapterPractice.count : (exerciseQuestions?.length ?? 0) + (examples?.length ?? 0));
+  const hasPractice = chapterPracticeCount !== undefined ? chapterPracticeCount > 0 :
+    generalPractice ? generalPractice.count > 0 : chapterPractice ? chapterPractice.count > 0 : hasExercises || hasExamples;
 
   const readTimeMinutes = useMemo(() => {
     if (subtopics.length > 1 && currentSubtopic) {
@@ -2261,7 +2358,7 @@ export default function AcademyLessonPageLayout({
 
             {/* TAB: FULL GUIDE (Integrated deep intuition + textbook + examples + exercises) */}
             {activeTab === "unified" && guidedReader ? (
-              <><div className={`mx-auto max-w-[830px] ${genericGuided ? "lg:hidden" : "xl:hidden"} mb-4`}>{renderCompactOutline("w-full max-w-[280px] [&_nav]:max-h-[168px]")}</div><>{specialChapter5Guided ? <Chapter5GuidedReader key={currentTopicSlug} topic={currentTopicSlug} markdown={markdown} chapterTopics={chapterTopics} explanationMarkdown={explanationMarkdown} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /> : <AcademicChapterReader key={currentTopicSlug} identity={identity} chapterTopics={chapterTopics ?? []} topic={currentTopicSlug} markdown={markdown} examples={examples} explanationMarkdown={explanationMarkdown} exerciseSlug={exerciseSlug?.startsWith("questions-") ? null : exerciseSlug} exerciseQuestions={exerciseSlug?.startsWith("questions-") ? null : exerciseQuestions} exerciseMarkdown={exerciseSlug?.startsWith("questions-") ? null : exerciseMarkdown} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} onOpenPractice={()=>switchReaderMode("exercise")} canPractice={hasPractice} questionCatalog={generalPractice ?? undefined} lab={currentSubtopic?.interactiveLabId ? <StemLabRenderer labId={currentSubtopic.interactiveLabId}/> : null} />}</></>
+              <><div className={`mx-auto max-w-[830px] ${genericGuided ? "lg:hidden" : "xl:hidden"} mb-4`}>{renderCompactOutline("w-full max-w-[280px] [&_nav]:max-h-[168px]")}</div><>{specialChapter5Guided ? <Chapter5GuidedReader key={currentTopicSlug} topic={currentTopicSlug} markdown={markdown} chapterTopics={chapterTopics} explanationMarkdown={explanationMarkdown} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /> : <AcademicChapterReader key={currentTopicSlug} identity={identity} chapterTopics={chapterTopics ?? []} topic={currentTopicSlug} markdown={markdown} examples={examples} explanationMarkdown={explanationMarkdown} exerciseSlug={exerciseSlug?.startsWith("questions-") ? null : exerciseSlug} exerciseQuestions={exerciseSlug?.startsWith("questions-") ? null : exerciseQuestions} exerciseMarkdown={exerciseSlug?.startsWith("questions-") ? null : exerciseMarkdown} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} onOpenPractice={()=>switchReaderMode("exercise")} canPractice={hasPractice} questionCatalog={generalPractice ?? undefined} deferCanonicalSolutions={!!publicChapterAsset} lab={currentSubtopic?.interactiveLabId ? <StemLabRenderer labId={currentSubtopic.interactiveLabId}/> : null} />}</></>
             ) : activeTab === "unified" ? (
               <div className="space-y-10">
 
@@ -2505,7 +2602,7 @@ export default function AcademyLessonPageLayout({
             ) : null}
 
             {/* TAB: PRACTICE (Worked Examples + Exercises) */}
-            {activeTab === "exercise" && generalPractice ? <AcademicPractice catalog={generalPractice} identity={identity} basePath={`${baseHref}/${categorySlug}`} group={displayedPracticeGroup} onGroupChange={group=>{setGenericPracticeGroup(group);setActiveTocId(null);mainRef.current?.scrollTo({top:0,behavior:"instant"})}} mobileOutline={renderCompactOutline("lg:hidden mb-4 w-full max-w-[300px]")} /> : activeTab === "exercise" && chapterPractice ? <Chapter5Practice data={chapterPractice} group={practiceGroup} onGroupChange={group => { if (group !== practiceGroup) chapter5Transition(() => { setPracticeGroup(group); setActiveTocId(null); mainRef.current?.scrollTo({ top: 0, behavior: "instant" }); }); }} mobileOutline={renderCompactOutline("xl:hidden mb-4 w-full max-w-[300px]")} /> : activeTab === "exercise" ? (
+            {activeTab === "exercise" && waitingForChapter ? renderChapterLoading() : activeTab === "exercise" && generalPractice ? <AcademicPractice catalog={generalPractice} identity={identity} basePath={`${baseHref}/${categorySlug}`} group={displayedPracticeGroup} onGroupChange={group=>{setGenericPracticeGroup(group);setActiveTocId(null);mainRef.current?.scrollTo({top:0,behavior:"instant"})}} mobileOutline={renderCompactOutline("lg:hidden mb-4 w-full max-w-[300px]")} /> : activeTab === "exercise" && chapterPractice ? <Chapter5Practice data={chapterPractice} group={practiceGroup} onGroupChange={group => { if (group !== practiceGroup) chapter5Transition(() => { setPracticeGroup(group); setActiveTocId(null); mainRef.current?.scrollTo({ top: 0, behavior: "instant" }); }); }} mobileOutline={renderCompactOutline("xl:hidden mb-4 w-full max-w-[300px]")} /> : activeTab === "exercise" ? (
               <div className="space-y-10">
                 {examples && examples.length > 0 ? (
                   <section className="space-y-4">
@@ -2645,7 +2742,7 @@ export default function AcademyLessonPageLayout({
             ) : null}
 
             {/* TAB 4: LECTURE VIDEO */}
-            {activeTab === "lecture" && generalPractice ? <AcademicVideoLessons catalog={generalPractice} topics={chapterTopics ?? []} basePath={`${baseHref}/${categorySlug}`} /> : activeTab === "lecture" && specialChapter5Guided ? <Chapter5VideoLessons chapterTopics={chapterTopics} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /> : activeTab === "lecture" && video ? (
+            {activeTab === "lecture" && waitingForChapter ? renderChapterLoading() : activeTab === "lecture" && generalPractice ? <AcademicVideoLessons catalog={generalPractice} topics={chapterTopics ?? []} basePath={`${baseHref}/${categorySlug}`} /> : activeTab === "lecture" && specialChapter5Guided ? <Chapter5VideoLessons chapterTopics={chapterTopics} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /> : activeTab === "lecture" && video ? (
               <div className="space-y-6">
                 <div id="lecture-player" className="scroll-mt-24">
                   <AcademyVideoCard

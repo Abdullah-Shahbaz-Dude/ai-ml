@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import { splitChapter5ExampleCards } from "@/lib/content/chapter5Guide";
@@ -15,35 +15,9 @@ import AcademyLessonMarkdownClient from "./AcademyLessonMarkdownClient";
 import AcademyVideoCard from "./AcademyVideoCard";
 import styles from "./AcademicReading.module.css";
 
-export type AcademicExerciseGroup = { slug: string; label: string; questions: ExerciseQuestion[]; markdown?: string | null; topicSlug?: string };
-type AcademicExample = AcademyWorkedExample & { key: string; number: string; topicSlug: string; topicTitle: string };
-export type AcademicCatalog = { examples: AcademicExample[]; exercises: AcademicExerciseGroup[]; count: number };
-
-export function academicExerciseLabel(slug: string) {
-  if (/^exercise-\d+-\d+$/.test(slug)) return "Exercise " + slug.slice(9).replace(/-/g, ".");
-  return slug.replace(/^questions-/, "").split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-}
-
-export function collectAcademicCatalog(topics: ChapterTopicBundle[] = [], extra: AcademicExerciseGroup[] = []): AcademicCatalog {
-  const examples: AcademicExample[] = [];
-  const groups = new Map<string, AcademicExerciseGroup>();
-  const seenExamples = new Set<string>();
-  for (const topic of topics) {
-    for (const ex of topic.examples) {
-      // Standalone examples may be bundled with multiple sections. Deduplicate only identical authored content within this chapter.
-      const fingerprint = ex.title + "\n" + ex.fullMarkdown;
-      if (seenExamples.has(fingerprint)) continue;
-      seenExamples.add(fingerprint);
-      examples.push({ ...ex, key: topic.slug + "-" + ex.id, number: ex.title.match(/^Example\s+([\d.]+)/i)?.[1] ?? String(examples.length + 1), topicSlug: topic.slug, topicTitle: topic.title });
-    }
-    if (topic.exerciseSlug && (topic.exerciseQuestions?.length || topic.exerciseMarkdown) && !groups.has(topic.exerciseSlug)) {
-      groups.set(topic.exerciseSlug, { slug: topic.exerciseSlug, label: academicExerciseLabel(topic.exerciseSlug), questions: topic.exerciseQuestions ?? [], markdown: topic.exerciseMarkdown, topicSlug: topic.slug });
-    }
-  }
-  for (const group of extra) if (!groups.has(group.slug)) groups.set(group.slug, group);
-  const exercises = [...groups.values()].sort((a,b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
-  return { examples, exercises, count: examples.length + exercises.reduce((sum, group) => sum + group.questions.length + (!group.questions.length && group.markdown ? 1 : 0), 0) };
-}
+import { academicExerciseLabel, type AcademicCatalog } from "@/lib/content/academyChapterCatalog";
+export { collectAcademicCatalog } from "@/lib/content/academyChapterCatalog";
+export type { AcademicExerciseGroup } from "@/lib/content/academyChapterCatalog";
 
 type Identity = { gradeLabel: string; subject: string; chapter: string; trackLabel?: string };
 function Heading({ identity, title, description, anchorId }: { identity: Identity; title: string; description?: string; anchorId?: string }) {
@@ -52,14 +26,29 @@ function Heading({ identity, title, description, anchorId }: { identity: Identit
 function Md({ markdown }: { markdown: string }) {
   return <AcademyLessonMarkdownClient variant="academic" markdown={markdown} />;
 }
+const SolutionRevealContext = createContext(true);
+function SolutionMd({ markdown, canonical }: { markdown: string; canonical?: boolean }) {
+  const revealed = useContext(SolutionRevealContext);
+  // Keep question and part anchors, visuals, theory, explanations and the
+  // canonical link in the HTML. Mount only proven duplicate solution markup.
+  if (canonical && !revealed) return <><span hidden data-reader-deferred-solution="true"/><noscript>Open the individual question to read its worked solution.</noscript></>;
+  return <Md markdown={markdown}/>;
+}
 function Chevron() {
   return <svg className={styles.chevron} aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>;
 }
-function Row({ id, label, statement, children, kind, choices, visual, groupSlug }: { id: string; label: string; statement: string; children: ReactNode; kind: "example" | "exercise"; choices?: ExerciseQuestion["parts"]; visual?: QuestionVisual; groupSlug?: string }) {
+function Row({ id, label, statement, children, kind, choices, visual, groupSlug, deferSolutions = false }: { id: string; label: string; statement: string; children: ReactNode; kind: "example" | "exercise"; choices?: ExerciseQuestion["parts"]; visual?: QuestionVisual; groupSlug?: string; deferSolutions?: boolean }) {
   const showVisual = isQuestionVisual(visual);
-  return <details id={id} className={styles.questionCard} data-chapter5-question={kind} data-academic-practice-category={academicPracticeCategory(kind === "example" ? "examples" : groupSlug)}><summary className={styles.questionSummary}><span className={styles.questionNumber}>{label}</span><span className={styles.questionStatement}>{renderMathLabel(statement.replace(/\s+/g, " ").trim())}{choices?.length ? <span className="block mt-2 text-sm font-normal">{choices.map(choice => <span key={choice.label} className="block">{renderMathLabel("(" + choice.label + ") " + choice.text)}</span>)}</span> : null}</span><Chevron/></summary><div className={styles.questionBody}>{showVisual && <figure className={styles.questionVisual}><img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" /></figure>}{children}</div></details>;
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (deferSolutions && disclosure.current?.open) setRevealed(true);
+  }, [deferSolutions]);
+  return <details ref={disclosure} onToggle={event => {
+    if (deferSolutions && event.currentTarget.open) setRevealed(true);
+  }} id={id} className={styles.questionCard} data-chapter5-question={kind} data-academic-practice-category={academicPracticeCategory(kind === "example" ? "examples" : groupSlug)}><summary className={styles.questionSummary}><span className={styles.questionNumber}>{label}</span><span className={styles.questionStatement}>{renderMathLabel(statement.replace(/\s+/g, " ").trim())}{choices?.length ? <span className="block mt-2 text-sm font-normal">{choices.map(choice => <span key={choice.label} className="block">{renderMathLabel("(" + choice.label + ") " + choice.text)}</span>)}</span> : null}</span><Chevron/></summary><div className={styles.questionBody}>{showVisual && <figure className={styles.questionVisual}><img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" /></figure>}<SolutionRevealContext.Provider value={!deferSolutions || revealed}>{children}</SolutionRevealContext.Provider></div></details>;
 }
-function Question({ q, id, basePath, slug, anchorParts, label }: { q: ExerciseQuestion; id: string; basePath: string; slug: string; anchorParts?: boolean; label?: string }) {
+function Question({ q, id, basePath, slug, anchorParts, label, deferSolutions = false }: { q: ExerciseQuestion; id: string; basePath: string; slug: string; anchorParts?: boolean; label?: string; deferSolutions?: boolean }) {
   const href = basePath + "/" + slug + "/q" + q.number;
   const isChapterExercise = slug.startsWith("questions-");
   const hasSolution = hasAuthoredQuestionSolution(q.solutionMarkdown);
@@ -67,15 +56,15 @@ function Question({ q, id, basePath, slug, anchorParts, label }: { q: ExerciseQu
   const { prompt, answer } = slug === "questions-numerical-problems"
     ? splitNumericalTextbookAnswer(q.statement)
     : { prompt: q.statement, answer: undefined };
-  return <Row id={id} label={label ?? ("Q" + q.number)} statement={prompt} kind="exercise" groupSlug={slug} choices={showInlineChoices ? q.parts : undefined} visual={q.questionVisual}>
+  return <Row id={id} label={label ?? ("Q" + q.number)} statement={prompt} kind="exercise" groupSlug={slug} deferSolutions={deferSolutions} choices={showInlineChoices ? q.parts : undefined} visual={q.questionVisual}>
     {q.theoryMarkdown && !/content coming soon/i.test(q.theoryMarkdown) && <Md markdown={q.theoryMarkdown}/>}
-    {isChapterExercise && q.parts?.length ? <>{!showInlineChoices && <ul>{q.parts.map(part => <li key={part.label}>{renderMathLabel("(" + part.label + ") " + part.text)}</li>)}</ul>}{hasSolution ? <Md markdown={q.solutionMarkdown!}/> : <p>Written solution not available yet.</p>}</> : q.parts?.length ? q.parts.map(part => <div key={part.label} id={anchorParts ? questionPartId(q.number,part.label) : undefined}><p className={styles.exampleDescription}>{renderMathLabel("(" + part.label + ") " + part.text)}</p>{part.solutionMarkdown ? <Md markdown={part.solutionMarkdown}/> : <p>Written solution not available yet.</p>}{part.explanationMarkdown && <details className={styles.optionalTheory}><summary><span className={styles.optionalTitle}>Further explanation</span><Chevron/></summary><div className={styles.optionalTheoryContent}><Md markdown={part.explanationMarkdown}/></div></details>}</div>) : hasSolution ? <Md markdown={q.solutionMarkdown!}/> : <p>Written solution not available yet.</p>}
+    {isChapterExercise && q.parts?.length ? <>{!showInlineChoices && <ul>{q.parts.map(part => <li key={part.label}>{renderMathLabel("(" + part.label + ") " + part.text)}</li>)}</ul>}{hasSolution ? <SolutionMd markdown={q.solutionMarkdown!} canonical={q.canonicalSolutionSsr}/> : <p>Written solution not available yet.</p>}</> : q.parts?.length ? q.parts.map(part => <div key={part.label} id={anchorParts ? questionPartId(q.number,part.label) : undefined}><p className={styles.exampleDescription}>{renderMathLabel("(" + part.label + ") " + part.text)}</p>{part.solutionMarkdown ? <SolutionMd markdown={part.solutionMarkdown} canonical={part.canonicalSolutionSsr}/> : <p>Written solution not available yet.</p>}{part.explanationMarkdown && <details className={styles.optionalTheory}><summary><span className={styles.optionalTitle}>Further explanation</span><Chevron/></summary><div className={styles.optionalTheoryContent}><Md markdown={part.explanationMarkdown}/></div></details>}</div>) : hasSolution ? <SolutionMd markdown={q.solutionMarkdown!} canonical={q.canonicalSolutionSsr}/> : <p>Written solution not available yet.</p>}
     {!hasSolution && answer && <p><strong>Textbook answer:</strong> {renderMathLabel(answer)}</p>}
     {q.explanationMarkdown && <details className={styles.optionalTheory}><summary><span className={styles.optionalTitle}>Further explanation</span><Chevron/></summary><div className={styles.optionalTheoryContent}><Md markdown={q.explanationMarkdown}/></div></details>}
     {!basePath.startsWith("/ai-ml/") && (!isChapterExercise || hasSolution) && <Link className={styles.inlineLink} href={href}>Open individual question ↗</Link>}
   </Row>;
 }
-function ExamplesInFlow({ markdown, catalog, basePath, topic }: { markdown: string; catalog?: AcademicCatalog; basePath: string; topic: string }) {
+function ExamplesInFlow({ markdown, catalog, basePath, topic, deferSolutions }: { markdown: string; catalog?: AcademicCatalog; basePath: string; topic: string; deferSolutions?: boolean }) {
   // Only explicit top-level authored references split markdown. Existing examples
   // retain their original parser and all statement/solution data stays shared.
   return <div className={styles.chapterContent}>{splitAcademicQuestionMarkers(markdown).map((part, partIndex) => {
@@ -87,12 +76,12 @@ function ExamplesInFlow({ markdown, catalog, basePath, topic }: { markdown: stri
       const chapter = topic.match(/^(\d+)-/)?.[1];
       const groupCode: Record<string, string> = { "questions-multiple-choice": "MCQ", "questions-short-answer": "Short", "questions-constructed-response": "CR", "questions-comprehensive": "Long", "questions-numerical-problems": "Numerical" };
       const label = (groupCode[group.slug] ?? group.label) + " " + (chapter && group.slug.startsWith("questions-") ? chapter + "." + q.number : "Q" + q.number);
-      return <Question key={partIndex} id={"linked-" + group.slug + "-q" + q.number} q={q} basePath={basePath} slug={group.slug} label={label}/>;
+      return <Question key={partIndex} id={"linked-" + group.slug + "-q" + q.number} q={q} basePath={basePath} slug={group.slug} label={label} deferSolutions={deferSolutions}/>;
     }
     return splitChapter5ExampleCards(part.markdown).map((block, i) => block.kind === "markdown" ? <Md key={partIndex + "-" + i} markdown={block.markdown}/> : <Row key={partIndex + "-" + i} id={slugifyHeading(block.title)} kind="example" label={"Example " + block.number} statement={block.statement} visual={block.questionVisual}><p className={styles.exampleDescription}>{renderMathLabel(block.title)}</p><Md markdown={block.body}/></Row>);
   })}</div>;
 }
-export function AcademicChapterReader({ identity, chapterTopics, topic, markdown, examples, explanationMarkdown, exerciseSlug, exerciseQuestions, exerciseMarkdown, basePath, navigateSection, onOpenPractice, canPractice, lab, questionCatalog }: { identity: Identity; chapterTopics: ChapterTopicBundle[]; topic: string; markdown: string; examples: AcademyWorkedExample[]; explanationMarkdown?: string | null; exerciseSlug?: string | null; exerciseQuestions?: ExerciseQuestion[] | null; exerciseMarkdown?: string | null; basePath: string; navigateSection: (slug: string, href: string) => boolean; onOpenPractice: () => void; canPractice: boolean; lab?: ReactNode; questionCatalog?: AcademicCatalog }) {
+export function AcademicChapterReader({ identity, chapterTopics, topic, markdown, examples, explanationMarkdown, exerciseSlug, exerciseQuestions, exerciseMarkdown, basePath, navigateSection, onOpenPractice, canPractice, lab, questionCatalog, deferCanonicalSolutions = false }: { identity: Identity; chapterTopics: ChapterTopicBundle[]; topic: string; markdown: string; examples: AcademyWorkedExample[]; explanationMarkdown?: string | null; exerciseSlug?: string | null; exerciseQuestions?: ExerciseQuestion[] | null; exerciseMarkdown?: string | null; basePath: string; navigateSection: (slug: string, href: string) => boolean; onOpenPractice: () => void; canPractice: boolean; lab?: ReactNode; questionCatalog?: AcademicCatalog; deferCanonicalSolutions?: boolean }) {
   const index = chapterTopics.findIndex(item => item.slug === topic);
   const current = chapterTopics[index];
   const sectionTitle = current?.title ?? topic;
@@ -113,17 +102,36 @@ export function AcademicChapterReader({ identity, chapterTopics, topic, markdown
   const hasInlineExercises = /^#{1,4}\s+(?:Complete\s+Solutions\s+to\s+)?(?:Review\s+)?Exercise/i.test(markdown);
   const sectionLink = (item: ChapterTopicBundle, next: boolean) => <Link href={basePath + "/" + item.slug} prefetch={false} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && event.button === 0 && navigateSection(item.slug, basePath + "/" + item.slug)) event.preventDefault(); }} className={next ? styles.nextSection : styles.previousSection}><span>{next ? "Next section →" : "← Previous section"}</span><strong>{renderMathLabel(item.title)}</strong></Link>;
   useEffect(() => {
-    const sync = () => { let hash = window.location.hash.slice(1); try { hash = decodeURIComponent(hash); } catch {} if (!hash) return; const target = document.getElementById(hash); if (!target) return; let detail = target.closest("details"); while (detail) { detail.open = true; detail = detail.parentElement?.closest("details") ?? null; } target.scrollIntoView({block:"start"}); };
+    let followup = 0;
+    const sync = () => {
+      let hash = window.location.hash.slice(1);
+      try { hash = decodeURIComponent(hash); } catch {}
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+      const inDisclosure = !!target.closest("details");
+      let detail = target.closest("details");
+      while (detail) { detail.open = true; detail = detail.parentElement?.closest("details") ?? null; }
+      target.scrollIntoView({block:"start"});
+      // Existing anchors remain mounted. If opening a disclosure inserts
+      // solutions above a part anchor, scroll to that same part after layout.
+      if (deferCanonicalSolutions && inDisclosure) {
+        cancelAnimationFrame(followup);
+        followup = requestAnimationFrame(() => {
+          followup = requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+        });
+      }
+    };
     const frame = requestAnimationFrame(sync); window.addEventListener("hashchange", sync);
-    return () => {cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync);};
-  }, [topic]);
+    return () => {cancelAnimationFrame(frame); cancelAnimationFrame(followup); window.removeEventListener("hashchange", sync);};
+  }, [topic, deferCanonicalSolutions]);
   return <section className={styles.studio} aria-label="Academic lesson guide">
     <Heading identity={identity} title={title} anchorId={titleAnchor} description={index >= 0 ? `Section ${index+1} of ${chapterTopics.length}` : undefined}/>
-    <article id="unified-theory" className="quarto-cosmo-article w-full max-w-none break-words"><ExamplesInFlow markdown={lessonMarkdown} catalog={questionCatalog} basePath={basePath} topic={topic}/></article>
+    <article id="unified-theory" className="quarto-cosmo-article w-full max-w-none break-words"><ExamplesInFlow markdown={lessonMarkdown} catalog={questionCatalog} basePath={basePath} topic={topic} deferSolutions={deferCanonicalSolutions}/></article>
     {explanationMarkdown && <details id="unified-explanation" className={styles.optionalTheory}><summary><span className={styles.optionalTitle}>Further understanding</span><span className={styles.optionalTag}>Optional</span><Chevron/></summary><div className={styles.optionalTheoryContent}><Md markdown={explanationMarkdown}/></div></details>}
     {lab && <section id="unified-lab"><h2 className={styles.sectionHeading}>Interactive simulation</h2>{lab}</section>}
     {externalExamples.length > 0 && <section id="unified-examples" className={styles.sectionExercise}><h2 className={styles.sectionHeading}>Worked examples</h2>{externalExamples.map(ex => <Row key={ex.id} id={ex.id} label={ex.title} statement={ex.solution ? ex.statement : ""} kind="example" visual={ex.questionVisual}><Md markdown={ex.solution ?? ex.fullMarkdown}/></Row>)}</section>}
-    {!hasInlineExercises && (exerciseQuestions?.length || exerciseMarkdown) ? <section id="unified-exercises" className={styles.sectionExercise}><div className={styles.exerciseHeader}><div><h2 className={styles.sectionHeading}>{exerciseSlug ? academicExerciseLabel(exerciseSlug) : "Exercises"}</h2><p>{identity.trackLabel ? "Original practice questions" : "Original textbook question numbers"}</p></div>{exerciseQuestions?.length ? <span className={styles.exerciseCount}>{exerciseQuestions.length} questions</span> : null}</div>{exerciseQuestions?.length ? <div className={styles.questionStack}>{exerciseQuestions.map(q => <Question key={q.number} q={q} id={"question-"+q.number} basePath={basePath} slug={exerciseSlug ?? topic} anchorParts/>)}</div> : exerciseMarkdown ? <Md markdown={exerciseMarkdown}/> : null}</section> : null}
+    {!hasInlineExercises && (exerciseQuestions?.length || exerciseMarkdown) ? <section id="unified-exercises" className={styles.sectionExercise}><div className={styles.exerciseHeader}><div><h2 className={styles.sectionHeading}>{exerciseSlug ? academicExerciseLabel(exerciseSlug) : "Exercises"}</h2><p>{identity.trackLabel ? "Original practice questions" : "Original textbook question numbers"}</p></div>{exerciseQuestions?.length ? <span className={styles.exerciseCount}>{exerciseQuestions.length} questions</span> : null}</div>{exerciseQuestions?.length ? <div className={styles.questionStack}>{exerciseQuestions.map(q => <Question key={q.number} q={q} id={"question-"+q.number} basePath={basePath} slug={exerciseSlug ?? topic} anchorParts deferSolutions={deferCanonicalSolutions}/>)}</div> : exerciseMarkdown ? <Md markdown={exerciseMarkdown}/> : null}</section> : null}
     <nav aria-label="Previous and next textbook sections" className={styles.sectionBottomNav}>{previous ? sectionLink(previous,false) : <span/>}{next ? sectionLink(next,true) : canPractice ? <button type="button" className={styles.nextSection} onClick={onOpenPractice}><span>Chapter complete →</span><strong>Practice this chapter</strong></button> : <span/>}</nav>
   </section>;
 }

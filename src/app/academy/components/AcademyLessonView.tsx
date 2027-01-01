@@ -1,3 +1,7 @@
+import { getChapterTopicBundle, getChapterTopicMetas, getRemainingChapterExercises, withPlannedSubtopics } from "@/lib/content/academyChapterBundles";
+import { collectAcademicCatalog, getInlineChapterQuestions } from "@/lib/content/academyChapterCatalog";
+import { getPublicReaderAsset } from "@/lib/content/academyReaderAssets";
+import { markCanonicalSolutions } from "@/lib/content/academyCanonicalSolutions";
 import { getAcademyChapterNavigation } from "@/lib/content/academyChapterNavigation";
 import { getCanonicalSiteUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -5,11 +9,9 @@ import { notFound } from "next/navigation";
 import {
   getAcademySubjectTopics,
   getModuleTextbookMarkdown,
-  type AcademyTopicMeta,
 } from "@/lib/content/academy";
 import {
   academyTryReadUtf8,
-  academyReaddir,
   publicExists,
   publicReaddir,
   resolveAcademyLessonSlug,
@@ -51,35 +53,6 @@ type Props = {
   /** Education level for the LearningResource schema. */
   educationalLevel?: string;
 };
-
-/**
- * Adds a "coming soon" section for every planned subtopic (frontmatter `subtopics`)
- * that has no `### N.M.K` heading in the body yet, so skeleton topics still show
- * their full subtopic list. Written sections replace the placeholders automatically.
- */
-function withPlannedSubtopics(
-  body: string,
-  title: string,
-  reference?: string,
-  subtopics?: string[],
-): string {
-  if (!subtopics || subtopics.length === 0) return body;
-  const code = title.match(/^\s*(\d+\.\d+)\b/)?.[1];
-  if (!code) return body;
-
-  let markdown = body.trim();
-  if (!markdown) {
-    const refLine = reference ? `> **Book reference:** ${reference}\n\n` : "";
-    markdown = `${refLine}## Introduction\n\n_Content coming soon._`;
-  }
-
-  subtopics.forEach((name, i) => {
-    const number = `${code}.${i + 1}`;
-    const written = new RegExp(`^###\\s+${number.replace(/\./g, "\\.")}\\s`, "m").test(markdown);
-    if (!written) markdown += `\n\n### ${number} ${name}\n\n_Content coming soon._`;
-  });
-  return markdown;
-}
 
 const BOOK_PDF_CHAPTER_PAGES: Record<string, Record<string, number>> = {
   "12/math": {
@@ -142,7 +115,6 @@ type PublicBookAssets = {
 };
 
 const publicBookAssetsCache = new Map<string, Promise<PublicBookAssets>>();
-const chapterTopicBundleCache = new Map<string, Promise<ChapterTopicBundle>>();
 
 async function discoverPublicBookAssets(
   grade: string,
@@ -234,85 +206,6 @@ async function discoverPublicBookAssets(
   }
 
   return run();
-}
-
-async function getChapterTopicBundle(
-  grade: string,
-  subject: string,
-  onDiskModule: string,
-  t: AcademyTopicMeta,
-  trackReader = false,
-): Promise<ChapterTopicBundle> {
-  const build = async (): Promise<ChapterTopicBundle> => {
-    const raw = await academyTryReadUtf8(
-      grade,
-      subject,
-      onDiskModule,
-      `${t.slug}.mdx`,
-    );
-    let tMd = raw ? raw.replace(/^---[\s\S]*?---\s*/m, "") : "## Content coming soon";
-    tMd = withPlannedSubtopics(
-      tMd,
-      String(t.frontmatter.title ?? ""),
-      t.frontmatter.reference,
-      t.frontmatter.subtopics,
-    );
-    const tExamples = extractExamplesFromMarkdown(tMd);
-    const tExercise = await resolveAssociatedExercise(
-      grade,
-      subject,
-      onDiskModule,
-      t.slug,
-      raw ?? undefined,
-    );
-    const chapter5Bundle = grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions";
-    let tExplanation: string | null = null;
-    if (trackReader || chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule)) {
-      for (const file of [`${t.slug}-explanation.mdx`, "explanation.mdx", `explanation-${t.slug}.mdx`]) {
-        const explanation = await academyTryReadUtf8(grade, subject, onDiskModule, file);
-        if (explanation) {
-          tExplanation = explanation.replace(/^---[\s\S]*?---\s*/m, "").trim() || null;
-          if (tExplanation) break;
-        }
-      }
-    }
-    const tSubtopics = splitMarkdownSubtopics(
-      tMd,
-      tExercise.questions,
-      tExamples,
-      subject,
-      tExplanation,
-      { grade, subject, module: onDiskModule, lesson: t.slug },
-    );
-
-    return {
-      slug: t.slug,
-      title: String(t.frontmatter.title ?? t.slug),
-      description: t.frontmatter.description,
-      printableNotesPublished: isPublishedAcademySource(raw, "lesson"),
-      markdown: tMd,
-      subtopics: tSubtopics,
-      examples: tExamples,
-      exerciseQuestions: tExercise.questions,
-      exerciseMarkdown: tExercise.exerciseMarkdown,
-      exerciseSlug: tExercise.exerciseSlug,
-      ...(trackReader || chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule) ? {
-        explanationMarkdown: tExplanation,
-        video: getAcademyLessonVideo(grade, subject, academyModuleUrlSlug(onDiskModule), t.slug, String(t.frontmatter.title ?? t.slug)),
-      } : {}),
-    };
-  };
-
-  if (process.env.NODE_ENV === "production") {
-    const cacheKey = `${grade}/${subject}/${onDiskModule}/${t.slug}`;
-    const cached = chapterTopicBundleCache.get(cacheKey);
-    if (cached) return cached;
-    const pending = build();
-    chapterTopicBundleCache.set(cacheKey, pending);
-    return pending;
-  }
-
-  return build();
 }
 
 /** Server-rendered academy reader shared by /academy and other academy-format tracks. */
@@ -515,48 +408,14 @@ export default async function AcademyLessonView({
   );
 
   // Load all theory topics in the chapter/unit so the Unified Guide scrolls through the entire chapter
-  const isExerciseSlug = (slug: string) =>
-    slug.startsWith("exercise-") ||
-    slug.startsWith("exercise") ||
-    slug.startsWith("review-exercise") ||
-    slug.startsWith("questions-");
-
-  const hasTheoryTopics = topicsInCategory.some(
-    (t) =>
-      !isExerciseSlug(t.slug) &&
-      t.slug !== "explanation" &&
-      !t.slug.endsWith("-explanation") &&
-      !t.slug.startsWith("explanation-") &&
-      t.slug !== "textbook" &&
-      !t.slug.endsWith("-textbook") &&
-      (t.frontmatter as any)?.hidden !== true,
-  );
-
-  const chapterTopicMetas = [...topicsInCategory]
-    .sort((a, b) => {
-      const aOrder = a.frontmatter.order;
-      const bOrder = b.frontmatter.order;
-      if (typeof aOrder === "number" || typeof bOrder === "number") {
-        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
-      }
-      return (a.frontmatter.title || a.slug).localeCompare(b.frontmatter.title || b.slug);
-    })
-    .filter((t) => {
-      if (
-        t.slug === "explanation" ||
-        t.slug.endsWith("-explanation") ||
-        t.slug.startsWith("explanation-") ||
-        t.slug === "textbook" ||
-        t.slug.endsWith("-textbook") ||
-        (t.frontmatter as any)?.hidden === true
-      ) {
-        return false;
-      }
-      if (hasTheoryTopics && isExerciseSlug(t.slug)) {
-        return false;
-      }
-      return true;
-    });
+  const chapterTopicMetas = getChapterTopicMetas(topicsInCategory);
+  const publicChapterAsset = !embeddedDashboard && !trackReader && initialTab === "unified" &&
+    isNationalBoardReader(grade, subject, onDiskModule) && chapterTopicMetas.some(t => t.slug === theoryLessonSlug)
+      ? getPublicReaderAsset(grade, subject, onDiskModule)
+      : undefined;
+  const selectedExerciseQuestions = publicChapterAsset && exerciseData.exerciseSlug
+    ? await markCanonicalSolutions(grade, subject, onDiskModule, exerciseData.exerciseSlug, exerciseData.questions)
+    : exerciseData.questions;
 
   const chapterTopics: ChapterTopicBundle[] = await Promise.all(
     chapterTopicMetas.map(async (t) => {
@@ -569,7 +428,7 @@ export default async function AcademyLessonView({
           markdown: theoryContent,
           subtopics,
           examples,
-          exerciseQuestions: exerciseData.questions,
+          exerciseQuestions: selectedExerciseQuestions,
           exerciseMarkdown: exerciseData.exerciseMarkdown,
           exerciseSlug: exerciseData.exerciseSlug,
           explanationMarkdown,
@@ -583,6 +442,7 @@ export default async function AcademyLessonView({
         onDiskModule,
         t,
         trackReader,
+        !!publicChapterAsset,
       );
     }),
   );
@@ -591,15 +451,27 @@ export default async function AcademyLessonView({
   // Reuse already-associated groups rather than serializing their solutions twice.
   const chapterExercises: AcademicExerciseGroup[] = [];
   if ((trackReader || isNationalBoardReader(grade, subject, onDiskModule)) && !(grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions") && initialTab !== "exercise") {
-    const seen = new Set(chapterTopics.map(topic => topic.exerciseSlug).filter(Boolean));
-    const entries = await academyReaddir(grade, subject, onDiskModule).catch(() => []);
-    const slugs = entries.filter(entry => entry.isFile() && entry.name.endsWith(".questions.json")).map(entry => entry.name.replace(/\.questions\.json$/, ""));
-    const results = await Promise.all(slugs.filter(slug => !seen.has(slug)).map(async slug => {
-      const item = await resolveAssociatedExercise(grade, subject, onDiskModule, slug);
-      return { slug, label: /^exercise-\d+-\d+$/.test(slug) ? "Exercise " + slug.slice(9).replace(/-/g, ".") : slug.replace(/^questions-/, "").split("-").map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "), questions: item.questions ?? [], markdown: item.exerciseMarkdown };
-    }));
-    chapterExercises.push(...results.filter(item => item.questions.length || item.markdown));
+    chapterExercises.push(...await getRemainingChapterExercises(grade, subject, onDiskModule, chapterTopics, !!publicChapterAsset));
   }
+
+  // Guided public lessons render one section. Keep its complete authored content
+  // and any inline question references in SSR; the other topics are only navigation.
+  // Practice, video playlists and deliberate cross-section navigation load the
+  // immutable shared chapter asset when requested. Legacy continuous-scroll,
+  // special Chapter 5, exercise-entry and dashboard readers retain their old data.
+  const initialCatalog = publicChapterAsset ? collectAcademicCatalog(chapterTopics, chapterExercises) : undefined;
+  const initialChapterTopics = publicChapterAsset ? chapterTopics.map(t => ({
+    slug: t.slug,
+    title: t.title,
+    description: t.description,
+    printableNotesPublished: t.printableNotesPublished,
+    markdown: "",
+    subtopics: [],
+    examples: [],
+  })) : chapterTopics;
+  const initialChapterExercises = initialCatalog
+    ? getInlineChapterQuestions(theoryContent, initialCatalog)
+    : chapterExercises;
 
   const lessonClean =
     meta?.frontmatter.title ||
@@ -656,13 +528,15 @@ export default async function AcademyLessonView({
         chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics, baseHref)}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={theoryLessonSlug}
-        chapterTopics={chapterTopics}
-        chapterExercises={chapterExercises}
+        chapterTopics={initialChapterTopics}
+        chapterExercises={initialChapterExercises}
+        publicChapterAsset={publicChapterAsset}
+        chapterPracticeCount={initialCatalog?.count}
         meta={meta}
         markdown={theoryContent}
         explanationMarkdown={explanationMarkdown}
         initialTab={initialTab}
-        exerciseQuestions={exerciseData.questions}
+        exerciseQuestions={selectedExerciseQuestions}
         exerciseMarkdown={exerciseData.exerciseMarkdown}
         exerciseSlug={exerciseData.exerciseSlug}
         examples={examples}

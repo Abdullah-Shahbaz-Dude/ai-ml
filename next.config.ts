@@ -188,6 +188,16 @@ const nextConfig: NextConfig = {
     "/*": ["./scripts/**/*", "./docs/**/*", "./supabase/**/*"],
   },
 
+  async headers() {
+    return [{
+      source: "/academy/reader-data/:asset",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    }];
+  },
+
   async rewrites() {
     return [
       {
