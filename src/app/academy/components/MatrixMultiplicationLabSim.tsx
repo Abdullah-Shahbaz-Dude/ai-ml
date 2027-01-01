@@ -1051,7 +1051,7 @@ export default function MatrixMultiplicationLabSim({
                   const p3B = [ox + r2e2[0] * scale2D * 2, oy - r2e2[1] * scale2D * 2];
 
                   return (
-                    <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-full">
+                    <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-full">
                       <defs>
                         <marker id="arrow-q3-e1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                           <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />

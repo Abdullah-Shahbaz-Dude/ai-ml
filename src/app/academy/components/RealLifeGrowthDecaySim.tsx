@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type ApplicationMode = "stock-growth" | "lake-decay" | "building-tree" | "half-life";
@@ -177,7 +178,7 @@ export default function RealLifeGrowthDecaySim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">trending_up</span>
+              <SimulationIcon name="trending_up" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Section 2.5 • Real-Life Physical Modeling
@@ -244,7 +245,7 @@ export default function RealLifeGrowthDecaySim({
 
       {/* SVG Canvas */}
       <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 p-2">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
           {/* Subtle Grid */}
           <g opacity="0.1" stroke="#FFFFFF" strokeWidth="0.8">
             <line x1={pad} y1={svgH / 2} x2={svgW - pad} y2={svgH / 2} />

@@ -678,7 +678,7 @@ export default function MatrixPolynomialAlgebraSim({ preset, initialPreset }: Ma
                   const sumLHS_Y = pSumLHS[1][0] * vx + pSumLHS[1][1] * vy;
 
                   return (
-                    <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-full">
+                    <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-full">
                       <defs>
                         <marker id="arrow-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                           <path d="M 0 1 L 10 5 L 0 9 z" fill="#f8fafc" />

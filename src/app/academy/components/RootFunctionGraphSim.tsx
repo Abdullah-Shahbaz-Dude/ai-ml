@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type RootMode = "square-root" | "cube-root";
@@ -312,9 +313,7 @@ export default function RootFunctionGraphSim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">
-                {activePreset.mode === "square-root" ? "square_foot" : "stacked_line_chart"}
-              </span>
+              <SimulationIcon name={activePreset.mode === "square-root" ? "square_foot" : "stacked_line_chart"} className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               {activePreset.mode === "square-root"
@@ -372,7 +371,7 @@ export default function RootFunctionGraphSim({
 
       {/* Interactive SVG Display */}
       <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 p-2">
-        <svg
+        <svg data-simulation-preview
           viewBox={`0 0 ${svgW} ${svgH}`}
           className="w-full h-auto select-none overflow-visible"
         >
@@ -558,9 +557,7 @@ export default function RootFunctionGraphSim({
       {/* Explanation Rationale Box */}
       <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-700 leading-relaxed space-y-1">
         <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px] text-[#00A890]">
-            info
-          </span>
+          <SimulationIcon name="info" className="text-[16px] text-[#00A890]"/>
           <span>Key Geometric Insight:</span>
         </div>
         <p>{activePreset.explanationNote}</p>

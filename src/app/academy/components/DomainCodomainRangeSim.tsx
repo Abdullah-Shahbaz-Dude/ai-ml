@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 
 type MappingMode = "square" | "linear";
@@ -151,7 +152,7 @@ export default function DomainCodomainRangeSim() {
         {/* Central Machine Indicator (4 cols) */}
         <div className="md:col-span-4 flex flex-col items-center justify-center p-3 text-center space-y-2">
           <div className="w-10 h-10 rounded-full bg-[#E6FAF7] border border-[#00D2B4]/40 flex items-center justify-center text-[#00A890]">
-            <span className="material-symbols-outlined text-xl">sync_alt</span>
+            <SimulationIcon name="sync_alt" className="text-xl"/>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-1 w-full text-center">
@@ -216,7 +217,7 @@ export default function DomainCodomainRangeSim() {
       {/* Pedagogical Callout */}
       <div className="rounded-2xl border border-teal-200/80 bg-slate-50/70 p-4 sm:p-5 space-y-2 text-xs">
         <div className="font-bold text-[#0F172A] flex items-center gap-1.5 uppercase tracking-wider text-[11px] font-mono">
-          <span className="material-symbols-outlined text-sm text-[#00A890]">verified</span>
+          <SimulationIcon name="verified" className="text-sm text-[#00A890]"/>
           Key Takeaway: Range is a subset of Codomain
         </div>
         <p className="text-slate-600 leading-relaxed font-sans">

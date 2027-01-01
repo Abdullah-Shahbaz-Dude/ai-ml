@@ -182,7 +182,7 @@ export default function GeometricFunctionMachineSim({
                 const offset = (220 - svgSide) / 2;
 
                 return (
-                  <svg
+                  <svg data-simulation-preview
                     className="w-52 h-52 sm:w-56 sm:h-56 drop-shadow-xs transition-all duration-300"
                     viewBox="0 0 220 220"
                   >
@@ -405,7 +405,7 @@ export default function GeometricFunctionMachineSim({
                 const svgRadius = Math.min(80, Math.max(48, 40 + circleRadius * 6));
 
                 return (
-                  <svg
+                  <svg data-simulation-preview
                     className="w-52 h-52 sm:w-56 sm:h-56 drop-shadow-xs transition-all duration-300"
                     viewBox="0 0 220 220"
                   >
@@ -583,7 +583,7 @@ export default function GeometricFunctionMachineSim({
                 const dy = s * 0.5;
 
                 return (
-                  <svg
+                  <svg data-simulation-preview
                     className="w-52 h-52 sm:w-56 sm:h-56 drop-shadow-xs transition-all duration-300"
                     viewBox="0 0 220 220"
                   >

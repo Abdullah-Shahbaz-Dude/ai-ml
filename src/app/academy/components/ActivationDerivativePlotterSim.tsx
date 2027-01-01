@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useMemo, useRef, useCallback } from "react";
 import { Sliders, Activity, Info, Sparkles } from "lucide-react";
 
@@ -234,7 +235,7 @@ export default function ActivationDerivativePlotterSim() {
 
       {/* SVG Interactive Chart */}
       <div className="mt-6 relative select-none rounded-2xl bg-slate-50/70 dark:bg-neutral-900/40 border border-slate-200/80 dark:border-neutral-800/80 p-2 sm:p-4">
-        <svg
+        <svg data-simulation-preview
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto cursor-crosshair touch-none"
@@ -511,9 +512,7 @@ export default function ActivationDerivativePlotterSim() {
         {/* Live Diagnostics Card */}
         <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950/70 p-4">
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-lg mt-0.5 shrink-0">
-              info
-            </span>
+            <SimulationIcon name="info" className="text-blue-600 dark:text-blue-400 text-lg mt-0.5 shrink-0"/>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

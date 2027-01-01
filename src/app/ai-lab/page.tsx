@@ -5,9 +5,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { LabExplorer } from "./LabExplorer";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "AI & STEM Interactive Laboratory (33+ Workstations)",
+  title: "AI & STEM Interactive Laboratory (183 Workstations)",
   description:
-    "33+ interactive visual workstations bridging high school mathematics, physics, and computing directly to frontier neural networks, transformers, and LLMs.",
+    "183 interactive visual workstations bridging high school mathematics, physics, and computing directly to frontier neural networks, transformers, and LLMs.",
   path: "/ai-lab",
   keywords: [
     "AI Lab",
@@ -21,6 +21,14 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const CRAWLER_LABS = [
+  {
+    category: "Start Here",
+    labs: [
+      { name: "Circular Motion: Speed, Radius & Inward Acceleration", path: "/ai-lab?lab=circular-motion" },
+      { name: "Quadratic Functions & Inverse Explorer", path: "/ai-lab?lab=quadratic-functions" },
+      { name: "How a Classifier Learns a Decision Boundary", path: "/ai-lab?lab=decision-boundary" },
+    ],
+  },
   {
     category: "Frontier Deep Learning & Transformers",
     labs: [
@@ -50,7 +58,7 @@ export default function AiLabPage() {
               AI & STEM Interactive Laboratory
             </h1>
             <p className="text-slate-600 mt-2">
-              33+ Real-time WebGL simulators, GPU inference visualizers, and linear algebra workbenches
+              Explore interactive mathematics, physics, computer science, biology, chemistry and AI workstations
             </p>
           </header>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

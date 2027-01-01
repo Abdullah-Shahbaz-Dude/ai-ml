@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion } from "motion/react";
 
@@ -162,7 +163,7 @@ export default function StockGrowthSim({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
           <div className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-              <span className="material-symbols-outlined text-lg">account_balance</span>
+              <SimulationIcon name="account_balance" className="text-lg"/>
             </span>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
               Portfolio Capital Vault • Physical Asset Accumulation
@@ -180,7 +181,7 @@ export default function StockGrowthSim({
 
         {/* 100% Full-Width Panoramic Vault Canvas */}
         <div className="relative rounded-2xl border border-slate-200 overflow-hidden bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-100 shadow-inner p-2 sm:p-4">
-          <svg viewBox="0 0 680 320" className="w-full h-auto select-none overflow-visible">
+          <svg data-simulation-preview viewBox="0 0 680 320" className="w-full h-auto select-none overflow-visible">
             {/* Vault Chamber Background Frame */}
             <rect x="15" y="12" width="650" height="296" rx="16" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
             <rect x="20" y="17" width="640" height="286" rx="12" fill="#F8FAFC" />
@@ -348,7 +349,7 @@ export default function StockGrowthSim({
           {/* Card 1: Valuation */}
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 space-y-1">
             <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-              <span className="material-symbols-outlined text-sm text-emerald-600">payments</span>
+              <SimulationIcon name="payments" className="text-sm text-emerald-600"/>
               Current Market Value
             </span>
             <div className="font-mono text-2xl font-black text-emerald-800">
@@ -363,7 +364,7 @@ export default function StockGrowthSim({
           {/* Card 2: Growth Multiplier */}
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1 shadow-2xs font-mono">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-              <span className="material-symbols-outlined text-sm text-blue-600">trending_up</span>
+              <SimulationIcon name="trending_up" className="text-sm text-blue-600"/>
               Capital Multiple
             </span>
             <div className="flex items-baseline justify-between">
@@ -404,7 +405,7 @@ export default function StockGrowthSim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-            <span className="material-symbols-outlined text-lg">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-lg"/>
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
             Exponential Curve: P(t) = 5000 e^(0.05t)
@@ -417,7 +418,7 @@ export default function StockGrowthSim({
 
       {/* SVG Cartesian Graph */}
       <div className="relative rounded-2xl border border-slate-200 bg-slate-900 p-3 sm:p-4 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
           {/* Horizontal Grid lines */}
           {[0, 5000, 10000, 15000].map((pVal) => (
             <g key={`grid-p-${pVal}`}>
@@ -584,7 +585,7 @@ export default function StockGrowthSim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-              <span className="material-symbols-outlined text-[16px]">trending_up</span>
+              <SimulationIcon name="trending_up" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600">
               Financial Modeling • Example 12
@@ -650,7 +651,7 @@ export default function StockGrowthSim({
       {/* View Mode Switcher: Physical Diagram vs Graph vs Both (Stacked) */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
         <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-emerald-600">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-emerald-600"/>
           Arrange Display View:
         </span>
         <div className="flex items-center gap-1 font-mono text-xs font-bold">
@@ -663,7 +664,7 @@ export default function StockGrowthSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">account_balance</span>
+            <SimulationIcon name="account_balance" className="text-sm"/>
             <span>Portfolio Vault</span>
           </button>
 
@@ -676,7 +677,7 @@ export default function StockGrowthSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Exponential Graph</span>
           </button>
 
@@ -689,7 +690,7 @@ export default function StockGrowthSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">view_agenda</span>
+            <SimulationIcon name="view_agenda" className="text-sm"/>
             <span>Both (Stacked)</span>
           </button>
         </div>
@@ -721,9 +722,7 @@ export default function StockGrowthSim({
                   : "bg-[#0F172A] text-white hover:bg-slate-800"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">
-                {isPlaying ? "pause" : "play_arrow"}
-              </span>
+              <SimulationIcon name={isPlaying ? "pause" : "play_arrow"} className="text-sm"/>
               <span>{isPlaying ? "Pause" : "Simulate Growth"}</span>
             </button>
 
@@ -732,7 +731,7 @@ export default function StockGrowthSim({
               onClick={handleReset}
               className="px-3 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-sm">restart_alt</span>
+              <SimulationIcon name="restart_alt" className="text-sm"/>
               <span>Reset</span>
             </button>
 
@@ -780,7 +779,7 @@ export default function StockGrowthSim({
           {/* Centered Live Readout Badge */}
           <div className="flex items-center justify-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-emerald-200/90 shadow-2xs font-mono text-xs font-bold text-emerald-700 tabular-nums whitespace-nowrap">
-              <span className="material-symbols-outlined text-sm text-emerald-600">schedule</span>
+              <SimulationIcon name="schedule" className="text-sm text-emerald-600"/>
               <span>t = {years.toFixed(1)} Years</span>
               <span className="text-slate-300">•</span>
               <span>Valuation: Rs. {currentPrice.toLocaleString()}</span>

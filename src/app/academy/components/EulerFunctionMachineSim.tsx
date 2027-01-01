@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -92,7 +93,7 @@ export default function EulerFunctionMachineSim({ initialSubpart = "i" }: Props)
 
         {/* Function Rule Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-mono font-bold text-slate-800">
-          <span className="material-symbols-outlined text-sm text-[#00A890]">functions</span>
+          <SimulationIcon name="functions" className="text-sm text-[#00A890]"/>
           f(x) = x³ - 2x² + 4x - 1
         </div>
       </div>
@@ -129,7 +130,7 @@ export default function EulerFunctionMachineSim({ initialSubpart = "i" }: Props)
         <div className="md:col-span-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-sm text-[#00A890]">input</span>
+              <SimulationIcon name="input" className="text-sm text-[#00A890]"/>
               Input Feeder:
             </span>
             <p className="text-xs text-slate-600">
@@ -204,7 +205,7 @@ export default function EulerFunctionMachineSim({ initialSubpart = "i" }: Props)
           {/* Chamber Header */}
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00A890] flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-sm">memory</span>
+              <SimulationIcon name="memory" className="text-sm"/>
               Internal Processing Chamber
             </span>
             <span className="text-[11px] font-mono text-slate-500 bg-white px-2 py-0.5 rounded border border-teal-100">
@@ -252,7 +253,7 @@ export default function EulerFunctionMachineSim({ initialSubpart = "i" }: Props)
             </div>
 
             <div className="w-10 h-10 rounded-full bg-[#E6FAF7] border border-[#00D2B4]/40 flex items-center justify-center text-[#00A890]">
-              <span className="material-symbols-outlined text-xl">output</span>
+              <SimulationIcon name="output" className="text-xl"/>
             </div>
           </div>
         </div>

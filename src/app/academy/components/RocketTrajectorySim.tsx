@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion } from "motion/react";
 import { renderLatexToHtml } from "@/lib/katexHelper";
@@ -156,7 +157,7 @@ export default function RocketTrajectorySim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">rocket_launch</span>
+              <SimulationIcon name="rocket_launch" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Projectile Dynamics Lab • Exercise 3.2
@@ -190,7 +191,7 @@ export default function RocketTrajectorySim({
       {/* 3-Way Responsive View Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
         <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-[#00A890]">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-[#00A890]"/>
           Arrange Display View:
         </span>
         <div className="flex items-center gap-1 font-mono text-xs font-bold">
@@ -203,7 +204,7 @@ export default function RocketTrajectorySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">rocket</span>
+            <SimulationIcon name="rocket" className="text-sm"/>
             <span>Launch Column</span>
           </button>
           <button
@@ -215,7 +216,7 @@ export default function RocketTrajectorySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Trajectory Parabola</span>
           </button>
           <button
@@ -227,7 +228,7 @@ export default function RocketTrajectorySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">view_agenda</span>
+            <SimulationIcon name="view_agenda" className="text-sm"/>
             <span>Both (Stacked)</span>
           </button>
         </div>
@@ -379,7 +380,7 @@ export default function RocketTrajectorySim({
               <div className="flex items-center justify-between text-xs border-b border-slate-100 pb-3">
                 <span className="font-bold text-slate-800 flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-                    <span className="material-symbols-outlined text-[15px]">rocket</span>
+                    <SimulationIcon name="rocket" className="text-[15px]"/>
                   </span>
                   Atmospheric Altitude Tower &amp; Flight Column
                 </span>
@@ -559,7 +560,7 @@ export default function RocketTrajectorySim({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 border-b border-slate-100 pb-3">
                 <span className="font-bold text-slate-800 flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-                    <span className="material-symbols-outlined text-[15px]">show_chart</span>
+                    <SimulationIcon name="show_chart" className="text-[15px]"/>
                   </span>
                   Trajectory Parabola h(t) vs 40m Altitude Threshold
                 </span>

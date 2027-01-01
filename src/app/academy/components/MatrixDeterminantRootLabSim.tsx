@@ -544,7 +544,7 @@ export default function MatrixDeterminantRootLabSim({
 
             {/* SVG Graph Viewport */}
             <div className="relative w-full h-[200px] flex items-center justify-center overflow-hidden">
-              <svg
+              <svg data-simulation-preview
                 viewBox={`0 0 ${graphPoints.svgW} ${graphPoints.svgH}`}
                 className="w-full h-full overflow-visible"
               >

@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -112,7 +113,7 @@ export default function RadioactiveDecaySim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
-            <span className="material-symbols-outlined text-lg">science</span>
+            <SimulationIcon name="science" className="text-lg"/>
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
             Atomic Particle Chamber • 200 Gram Radioactive Sample
@@ -200,7 +201,7 @@ export default function RadioactiveDecaySim({
         {/* Card 1: Remaining Mass */}
         <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 font-mono min-h-[110px] flex flex-col justify-between">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-sm text-rose-600">scale</span>
+            <SimulationIcon name="scale" className="text-sm text-rose-600"/>
             Remaining Mass Q(t)
           </span>
           <div className="text-2xl font-black text-rose-800 tabular-nums whitespace-nowrap my-1">
@@ -215,7 +216,7 @@ export default function RadioactiveDecaySim({
         {/* Card 2: Half-Lives Elapsed */}
         <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs font-mono min-h-[110px] flex flex-col justify-between">
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-sm text-blue-600">timelapse</span>
+            <SimulationIcon name="timelapse" className="text-sm text-blue-600"/>
             Half-Lives Elapsed
           </span>
           <div className="flex items-baseline gap-1 tabular-nums whitespace-nowrap my-1">
@@ -251,7 +252,7 @@ export default function RadioactiveDecaySim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-            <span className="material-symbols-outlined text-lg">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-lg"/>
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
             Decay Curve: Q(t) = 200 · (½)^(t/2)
@@ -264,7 +265,7 @@ export default function RadioactiveDecaySim({
 
       {/* SVG Cartesian Graph */}
       <div className="relative rounded-2xl border border-slate-800 bg-[#090D16] p-3 sm:p-4 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
           <defs>
             <linearGradient id="decayCurveGradWide" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#F43F5E" />
@@ -511,7 +512,7 @@ export default function RadioactiveDecaySim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
-              <span className="material-symbols-outlined text-[16px]">science</span>
+              <SimulationIcon name="science" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600">
               Exponential Decay Laboratory • Exercise 2.2 Question 5
@@ -536,7 +537,7 @@ export default function RadioactiveDecaySim({
       {/* View Mode Switcher: Atomic Chamber vs Decay Graph vs Both (Stacked) */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
         <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-rose-600">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-rose-600"/>
           Arrange Display View:
         </span>
         <div className="flex items-center gap-1 font-mono text-xs font-bold">
@@ -549,7 +550,7 @@ export default function RadioactiveDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">science</span>
+            <SimulationIcon name="science" className="text-sm"/>
             <span>Atomic Chamber</span>
           </button>
 
@@ -562,7 +563,7 @@ export default function RadioactiveDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Decay Graph</span>
           </button>
 
@@ -575,7 +576,7 @@ export default function RadioactiveDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">view_agenda</span>
+            <SimulationIcon name="view_agenda" className="text-sm"/>
             <span>Both (Stacked)</span>
           </button>
         </div>
@@ -610,9 +611,7 @@ export default function RadioactiveDecaySim({
                   : "bg-rose-600 text-white hover:bg-rose-700"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">
-                {isPlaying ? "pause" : "play_arrow"}
-              </span>
+              <SimulationIcon name={isPlaying ? "pause" : "play_arrow"} className="text-sm"/>
               <span>{isPlaying ? "Pause Decay" : "Play Decay"}</span>
             </button>
 
@@ -624,7 +623,7 @@ export default function RadioactiveDecaySim({
               }}
               className="px-3 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-sm">restart_alt</span>
+              <SimulationIcon name="restart_alt" className="text-sm"/>
               <span>Reset</span>
             </button>
 
@@ -682,7 +681,7 @@ export default function RadioactiveDecaySim({
           {/* Row 1: Live Time & Remaining Mass Pill (Centered, fixed height, whitespace-nowrap, tabular-nums) */}
           <div className="flex items-center justify-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-rose-200/90 shadow-2xs font-mono text-xs font-bold text-rose-600 tabular-nums whitespace-nowrap">
-              <span className="material-symbols-outlined text-sm text-rose-500">schedule</span>
+              <SimulationIcon name="schedule" className="text-sm text-rose-500"/>
               <span>t = {time.toFixed(1)} Years</span>
               <span className="text-slate-300">•</span>
               <span>Q(t) = {remainingGrams.toFixed(1)} g</span>
@@ -718,7 +717,7 @@ export default function RadioactiveDecaySim({
       <div className="rounded-2xl border border-cyan-200/90 bg-gradient-to-r from-cyan-50/80 via-teal-50/40 to-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-800 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px]">verified</span>
+            <SimulationIcon name="verified" className="text-[16px]"/>
             <span>Graphical Reading at Target t = 6 Years</span>
           </div>
           <p className="text-xs text-slate-700 leading-relaxed">

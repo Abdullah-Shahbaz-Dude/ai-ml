@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState } from "react";
 
 interface Props {
@@ -23,7 +24,7 @@ export default function DesmosEmbed({
       <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6FAF7] text-[#00A890]">
-            <span className="material-symbols-outlined text-lg">calculate</span>
+            <SimulationIcon name="calculate" className="text-lg"/>
           </div>
           <div>
             <h4 className="text-sm font-bold text-[#0F172A]">{title}</h4>
@@ -39,14 +40,14 @@ export default function DesmosEmbed({
           className="text-xs font-semibold text-[#00A890] hover:underline flex items-center gap-1"
         >
           <span>Open Full Desmos</span>
-          <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+          <SimulationIcon name="open_in_new" className="text-[14px]"/>
         </a>
       </div>
 
       <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style={{ height }}>
         {!isLoaded && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
-            <span className="material-symbols-outlined text-3xl animate-spin text-[#00D2B4]">progress_activity</span>
+            <SimulationIcon name="progress_activity" className="text-3xl animate-spin text-[#00D2B4]"/>
             <span className="text-xs font-medium">Loading interactive calculator...</span>
           </div>
         )}

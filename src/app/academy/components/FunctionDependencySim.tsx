@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 import { motion } from "motion/react";
 
@@ -66,7 +67,7 @@ export default function FunctionDependencySim({
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">crop_square</span>
+              <SimulationIcon name="crop_square" className="text-sm"/>
               <span>Square: A = x²</span>
             </button>
             <button
@@ -81,7 +82,7 @@ export default function FunctionDependencySim({
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">sports_volleyball</span>
+              <SimulationIcon name="sports_volleyball" className="text-sm"/>
               <span>Sphere: V = ⁴⁄₃πr³</span>
             </button>
             <button
@@ -96,7 +97,7 @@ export default function FunctionDependencySim({
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">verified</span>
+              <SimulationIcon name="verified" className="text-sm"/>
               <span>Rule Test</span>
             </button>
           </div>
@@ -119,7 +120,7 @@ export default function FunctionDependencySim({
 
             {/* SVG Visual Stage */}
             <div className="w-full max-w-[280px] sm:max-w-[320px] aspect-[260/220] flex items-center justify-center my-auto">
-              <svg
+              <svg data-simulation-preview
                 viewBox="0 0 260 220"
                 className="w-full h-full overflow-visible select-none drop-shadow-sm"
               >
@@ -294,7 +295,7 @@ export default function FunctionDependencySim({
             <div className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 sm:p-5 space-y-3.5">
               <div className="flex justify-between items-center text-xs font-mono font-bold text-slate-700">
                 <span className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-sm text-[#00A890]">tune</span>
+                  <SimulationIcon name="tune" className="text-sm text-[#00A890]"/>
                   Adjust Side Length (x):
                 </span>
                 <span className="text-[#00A890] bg-white px-2.5 py-0.5 rounded-lg border border-teal-200/80 font-bold whitespace-nowrap">
@@ -377,7 +378,7 @@ export default function FunctionDependencySim({
 
             {/* SVG Visual Stage */}
             <div className="w-full max-w-[280px] sm:max-w-[320px] aspect-[260/220] flex items-center justify-center my-auto">
-              <svg
+              <svg data-simulation-preview
                 viewBox="0 0 260 220"
                 className="w-full h-full overflow-visible select-none drop-shadow-md"
               >
@@ -488,7 +489,7 @@ export default function FunctionDependencySim({
             <div className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 sm:p-5 space-y-3.5">
               <div className="flex justify-between items-center text-xs font-mono font-bold text-slate-700">
                 <span className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-sm text-[#00A890]">tune</span>
+                  <SimulationIcon name="tune" className="text-sm text-[#00A890]"/>
                   Adjust Sphere Radius (r):
                 </span>
                 <span className="text-[#00A890] bg-white px-2.5 py-0.5 rounded-lg border border-teal-200/80 font-bold whitespace-nowrap">
@@ -603,9 +604,7 @@ export default function FunctionDependencySim({
               {/* Transformation Machine */}
               <div className="sm:col-span-3 flex flex-col items-center justify-center p-1 text-center space-y-1.5">
                 <div className="w-9 h-9 rounded-full bg-[#E6FAF7] border border-[#00D2B4]/40 flex items-center justify-center text-[#00A890]">
-                  <span className="material-symbols-outlined text-lg sm:rotate-0 rotate-90">
-                    arrow_forward
-                  </span>
+                  <SimulationIcon name="arrow_forward" className="text-lg sm:rotate-0 rotate-90"/>
                 </div>
                 <span className="font-mono text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
                   Rule: y = f(x)

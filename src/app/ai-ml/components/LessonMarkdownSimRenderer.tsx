@@ -47,10 +47,13 @@ import SeismometerResponseSim from "@/app/academy/components/SeismometerResponse
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 import type { LessonSimAttrs } from "./lessonSimTypes";
+import styles from "./SimulationSurface.module.css";
+import { canRenderSimulation, type SimulationRenderContext } from "./simulationVisibility";
 
-type Props = { attrs: LessonSimAttrs; idx: number };
+type Props = { attrs: LessonSimAttrs; idx: number; context?: SimulationRenderContext };
 
-export default function LessonMarkdownSimRenderer({ attrs, idx }: Props) {
+export default function LessonMarkdownSimRenderer({ attrs, idx, context = "lesson" }: Props) {
+  if (!canRenderSimulation(context)) return null;
   const block = { attrs };
   const renderSimElement = () => {
     if (block.attrs.simType === "partial-fractions") {
@@ -556,5 +559,9 @@ export default function LessonMarkdownSimRenderer({ attrs, idx }: Props) {
   }
   return null;
   };
-  return renderSimElement();
+  const element=renderSimElement();
+  if(!element)return null;
+  const type=attrs.simType||"simulation";
+  const family=type.startsWith("matrix")?"matrix":/graph|quadratic|cubic|plotter|fraction|intersection|vertical-line|difference-quotient|bijectivity/.test(type)?"graph":"model";
+  return <div className={styles.surface} data-simulation-type={type} data-simulation-family={family}>{element}</div>;
 }

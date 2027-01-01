@@ -71,7 +71,7 @@ export default function PiecewiseFunctionSim() {
           </div>
 
           <div className="w-full max-w-[320px] aspect-[320/260] flex items-center justify-center my-auto">
-            <svg
+            <svg data-simulation-preview
               viewBox={`0 0 ${svgW} ${svgH}`}
               className="w-full h-full overflow-visible select-none drop-shadow-sm"
             >

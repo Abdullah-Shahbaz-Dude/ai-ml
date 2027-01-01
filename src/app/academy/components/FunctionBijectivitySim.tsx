@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type BijectivityPreset = "q7" | "q8" | "q9" | "q10" | "ex5" | "ex6";
@@ -434,7 +435,7 @@ export default function FunctionBijectivitySim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">swap_horiz</span>
+              <SimulationIcon name="swap_horiz" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Horizontal Line Test & Pre-Image Lab
@@ -526,7 +527,7 @@ export default function FunctionBijectivitySim({
 
       {/* SVG Canvas */}
       <div className="relative rounded-2xl border border-slate-200 bg-slate-900 p-2 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
           {/* Shaded Domain Region for Q9 (x > 0) */}
           {activePreset === "q9" && (
             <>
@@ -767,7 +768,7 @@ export default function FunctionBijectivitySim({
       <div className={`p-4 sm:p-5 rounded-2xl border ${config.overallVerdict.col} space-y-1.5`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-black text-sm">
-            <span className="material-symbols-outlined text-[18px]">verified</span>
+            <SimulationIcon name="verified" className="text-[18px]"/>
             <span>Mathematical Verdict: {config.overallVerdict.title}</span>
           </div>
           <span className="font-mono text-xs font-black uppercase px-2.5 py-0.5 rounded-md bg-white/80 border border-current">

@@ -161,7 +161,7 @@ export default function NeuronLabSim() {
 
         {/* Large SVG Visual Studio */}
         <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-neutral-800 bg-white/70 dark:bg-[#070b14]/70 p-4 shadow-2xs">
-          <svg
+          <svg data-simulation-preview
             viewBox="0 0 940 260"
             className="w-full h-auto min-w-[700px] select-none"
             style={{ maxHeight: "300px" }}

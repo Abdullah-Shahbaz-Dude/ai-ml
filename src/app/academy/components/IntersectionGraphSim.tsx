@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type IntersectionMode = "axes" | "lines" | "parabola";
@@ -443,7 +444,7 @@ export default function IntersectionGraphSim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">polyline</span>
+              <SimulationIcon name="polyline" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Interactive Graphing Lab • Section 2.2
@@ -503,7 +504,7 @@ export default function IntersectionGraphSim({
 
       {/* Interactive Responsive SVG Graph */}
       <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-white p-2">
-        <svg
+        <svg data-simulation-preview
           viewBox={`0 0 ${svgW} ${svgH}`}
           className="w-full h-auto select-none overflow-visible"
         >
@@ -661,9 +662,7 @@ export default function IntersectionGraphSim({
             onClick={() => setShowTable((v) => !v)}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#00A890] transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px]">
-              {showTable ? "expand_less" : "expand_more"}
-            </span>
+            <SimulationIcon name={showTable ? "expand_less" : "expand_more"} className="text-[16px]"/>
             <span>{showTable ? "Hide Points Table" : "Show Points Table"}</span>
           </button>
           <span className="text-[11px] text-slate-600 font-mono">
@@ -736,9 +735,7 @@ export default function IntersectionGraphSim({
       {/* Mathematical Principle Callout */}
       <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-xs text-slate-700 leading-relaxed space-y-1">
         <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px] text-[#00A890]">
-            lightbulb
-          </span>
+          <SimulationIcon name="lightbulb" className="text-[16px] text-[#00A890]"/>
           <span>Core Principle of Intersection:</span>
         </div>
         <p>

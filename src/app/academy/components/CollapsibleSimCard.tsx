@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
+import { ChevronDown, FlaskConical } from "lucide-react";
 
 type Props = {
   title?: string;
@@ -269,81 +270,17 @@ export default function CollapsibleSimCard({
 }: Props) {
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
   const meta = getSimMeta(simType, preset, mode, title);
+  const id=useId();
 
   return (
-    <div className="not-prose my-5 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition-all hover:border-slate-300">
-      {/* Collapsible Header Banner */}
-      <div
-        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-4.5 transition-colors ${
-          isOpen
-            ? "border-b border-slate-100 bg-slate-50/70"
-            : "bg-gradient-to-r from-teal-50/40 via-white to-slate-50/60 hover:bg-slate-50/80 cursor-pointer"
-        }`}
-        onClick={() => {
-          if (!isOpen) setIsOpen(true);
-        }}
-      >
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-teal-200/70 text-[#00A890] shadow-2xs">
-            <span className="material-symbols-outlined text-[20px]">
-              {isOpen ? "polyline" : "show_chart"}
-            </span>
-          </span>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
-                {meta.badge}
-              </span>
-              <span className="text-slate-300 text-xs">•</span>
-              <span className="text-[11px] font-mono text-slate-500">
-                {isOpen ? "Interactive" : "Click to Expand"}
-              </span>
-            </div>
-            <h4 className="text-sm sm:text-[15px] font-bold text-[#0F172A] leading-snug">
-              {meta.title}
-            </h4>
-            <p className="text-xs text-slate-500 mt-0.5 hidden sm:block">
-              {meta.subtitle}
-            </p>
-          </div>
-        </div>
-
-        {/* Action Toggle Button */}
-        <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsOpen((prev) => !prev);
-            }}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs ${
-              isOpen
-                ? "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900 border border-slate-200"
-                : "bg-[#0F172A] text-white hover:bg-[#1E293B]"
-            }`}
-            aria-expanded={isOpen}
-          >
-            <span
-              className={`material-symbols-outlined text-[17px] ${
-                isOpen ? "text-slate-500" : "text-[#00D2B4]"
-              }`}
-            >
-              {isOpen ? "visibility_off" : "visibility"}
-            </span>
-            <span>{isOpen ? "Hide Interactive Graph" : "Show Interactive Graph"}</span>
-            <span className="material-symbols-outlined text-sm">
-              {isOpen ? "expand_less" : "expand_more"}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* Expanded Simulator Body */}
-      {isOpen && (
-        <div className="p-3 sm:p-5 bg-white animate-in fade-in-50 duration-200">
-          {children}
-        </div>
-      )}
-    </div>
+    <section className="not-prose my-5 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
+      <button type="button" aria-expanded={isOpen} aria-controls={id} aria-label={(isOpen?"Hide ":"Show ")+meta.title} onClick={()=>setIsOpen(open=>!open)}
+        className={"flex w-full min-w-0 items-center gap-3 px-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-600 sm:px-4 "+(isOpen?"border-b border-slate-200 bg-slate-50 dark:border-neutral-800 dark:bg-neutral-900":"hover:bg-slate-50 dark:hover:bg-neutral-900")}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-white text-teal-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-[#00D2B4]"><FlaskConical size={18}/></span>
+        <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wide text-teal-700 dark:text-[#00D2B4]">{meta.badge}</span><span className="mt-0.5 block text-sm font-bold leading-snug text-slate-900 dark:text-slate-100">{meta.title}</span><span className="sr-only">{meta.subtitle}</span></span>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300"><span className="hidden sm:inline">{isOpen?"Hide":"Open"}</span><ChevronDown size={18} className={isOpen?"rotate-180":""}/></span>
+      </button>
+      {isOpen&&<div id={id} className="min-w-0 p-2 sm:p-3">{children}</div>}
+    </section>
   );
 }

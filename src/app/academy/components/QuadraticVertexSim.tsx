@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { renderLatexToHtml } from "@/lib/katexHelper";
@@ -516,7 +517,7 @@ export default function QuadraticVertexSim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e1e1e2] pb-2">
         <div className="flex items-center gap-2">
           <span className="flex h-6 w-6 items-center justify-center rounded bg-[#e9f2fc] text-[#2780e3]">
-            <span className="material-symbols-outlined text-[16px]">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-[16px]"/>
           </span>
           <div className="flex items-center gap-2">
             <span
@@ -536,7 +537,7 @@ export default function QuadraticVertexSim({
 
       {/* SVG Canvas (Exact Quarto Plot Light White Theme) */}
       <div className="relative rounded-lg border border-[#cbd5e1] bg-white p-2 overflow-hidden">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full max-h-[220px] h-auto select-none overflow-visible">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full max-h-[220px] h-auto select-none overflow-visible">
           {/* Subtle Light Grid Lines */}
           {[0.25, 0.5, 0.75].map((frac) => (
             <React.Fragment key={`grid-${frac}`}>
@@ -729,7 +730,7 @@ export default function QuadraticVertexSim({
     <div className="flex flex-col rounded-[0.375rem] border border-[#e1e1e2] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e1e1e2] pb-3">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#373a3c] flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-sm text-[#2780e3]">auto_stories</span>
+          <SimulationIcon name="auto_stories" className="text-sm text-[#2780e3]"/>
           Completing the Square Algebraic Derivation
         </span>
         <div className="inline-flex items-center gap-1.5 text-xs text-[#373a3c] bg-[#f8fafc] px-2.5 py-1 rounded border border-[#e1e1e2] font-medium shrink-0 whitespace-nowrap">
@@ -774,7 +775,7 @@ export default function QuadraticVertexSim({
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e1e1e2]">
         <div className="flex items-center gap-2">
           <span className="flex h-6 w-6 items-center justify-center rounded bg-[#e9f2fc] text-[#2780e3]">
-            <span className="material-symbols-outlined text-[15px]">functions</span>
+            <SimulationIcon name="functions" className="text-[15px]"/>
           </span>
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2780e3] block leading-none">
@@ -831,7 +832,7 @@ export default function QuadraticVertexSim({
       {/* 3-Way Responsive View Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-1.5 rounded-lg border border-[#e1e1e2]">
         <span className="text-[11px] font-semibold text-[#6c757d] uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-[#2780e3]">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-[#2780e3]"/>
           View Mode:
         </span>
         <div className="flex items-center gap-1 font-sans text-xs font-semibold">
@@ -844,7 +845,7 @@ export default function QuadraticVertexSim({
                 : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Parabola Graph</span>
           </button>
 
@@ -857,7 +858,7 @@ export default function QuadraticVertexSim({
                 : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">auto_stories</span>
+            <SimulationIcon name="auto_stories" className="text-sm"/>
             <span>Completing Square</span>
           </button>
 
@@ -870,7 +871,7 @@ export default function QuadraticVertexSim({
                 : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">view_agenda</span>
+            <SimulationIcon name="view_agenda" className="text-sm"/>
             <span>Both</span>
           </button>
         </div>
@@ -893,7 +894,7 @@ export default function QuadraticVertexSim({
         {/* Card 1: Vertex Point */}
         <div className="rounded-lg border border-[#e1e1e2] bg-white p-2.5 font-mono flex flex-col justify-between gap-1">
           <span className="text-[10px] font-bold text-[#6c757d] uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-[13px] text-[#2780e3]">adjust</span>
+            <SimulationIcon name="adjust" className="text-[13px] text-[#2780e3]"/>
             {cfg.isMin ? "Minimum Vertex" : "Maximum Vertex"}
           </span>
           <div className="text-lg font-bold text-[#373a3c] tabular-nums whitespace-nowrap">
@@ -908,7 +909,7 @@ export default function QuadraticVertexSim({
         {/* Card 2: Axis of Symmetry */}
         <div className="rounded-lg border border-[#e1e1e2] bg-white p-2.5 font-mono flex flex-col justify-between gap-1">
           <span className="text-[10px] font-bold text-[#6c757d] uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-[13px] text-[#16a34a]">vertical_align_center</span>
+            <SimulationIcon name="vertical_align_center" className="text-[13px] text-[#16a34a]"/>
             Axis of Symmetry
           </span>
           <div className="text-lg font-bold text-[#16a34a] tabular-nums whitespace-nowrap flex items-center">
@@ -945,7 +946,7 @@ export default function QuadraticVertexSim({
       <div className="space-y-1.5 bg-white p-2.5 sm:p-3 rounded-lg border border-[#e1e1e2]">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#e9f2fc] border border-[#2780e3]/25 font-mono text-[11px] font-semibold text-[#2780e3] tabular-nums whitespace-nowrap">
-            <span className="material-symbols-outlined text-[14px] text-[#2780e3]">explore</span>
+            <SimulationIcon name="explore" className="text-[14px] text-[#2780e3]"/>
             <span>x = {probeX.toFixed(2)}</span>
             <span className="text-slate-300">•</span>
             <span>f(x) = {probeY.toFixed(2)}</span>

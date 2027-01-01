@@ -18,7 +18,7 @@ function clamp(val: number, min: number, max: number): number {
 
 function sliderBg(val: number, min: number, max: number): string {
   const pct = clamp(((val - min) / (max - min)) * 100, 0, 100);
-  return `linear-gradient(to right, #ea580c 0%, #ea580c ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
+  return `linear-gradient(to right, #0f766e 0%, #0f766e ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
 }
 
 function RangeControl({
@@ -68,7 +68,7 @@ function RangeControl({
           background: sliderBg(value, min, max),
           outline: "none",
         }}
-        className="flex-1 min-w-[140px] cursor-pointer accent-[#ea580c]"
+        className="flex-1 min-w-[140px] cursor-pointer accent-[#0f766e]"
       />
     </div>
   );
@@ -349,6 +349,9 @@ function CleanPlotSVG({
 
       <div className="p-2">
         <svg
+          data-simulation-preview
+          role="img"
+          aria-label="Interactive coordinate graph"
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className={`w-full h-auto block select-none touch-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
@@ -377,7 +380,7 @@ function CleanPlotSVG({
                   y1={padT}
                   x2={px}
                   y2={padT + plotH}
-                  stroke="#eef2f6"
+                  stroke="var(--sim-grid-line, #e2e8f0)"
                   strokeWidth={1}
                 />
                 <text
@@ -385,7 +388,8 @@ function CleanPlotSVG({
                   y={height - 12}
                   textAnchor="middle"
                   fontSize="10.5"
-                  fill="#64748b"
+                  className="max-sm:text-[17px]"
+                  fill="var(--sim-plot-label, #475569)"
                   fontFamily="system-ui, sans-serif"
                 >
                   {formatTickVal(t)}
@@ -402,7 +406,7 @@ function CleanPlotSVG({
                   y1={py}
                   x2={padL + plotW}
                   y2={py}
-                  stroke="#eef2f6"
+                  stroke="var(--sim-grid-line, #e2e8f0)"
                   strokeWidth={1}
                 />
                 <text
@@ -410,7 +414,8 @@ function CleanPlotSVG({
                   y={py + 3.5}
                   textAnchor="end"
                   fontSize="10.5"
-                  fill="#64748b"
+                  className="max-sm:text-[17px]"
+                  fill="var(--sim-plot-label, #475569)"
                   fontFamily="system-ui, sans-serif"
                 >
                   {formatTickVal(t)}
@@ -424,7 +429,7 @@ function CleanPlotSVG({
             x={padL - 4}
             y={padT - 7}
             fontSize="10.5"
-            fill="#475569"
+            fill="var(--sim-plot-label, #475569)"
             fontFamily="system-ui, sans-serif"
           >
             ↑ y axis
@@ -434,7 +439,7 @@ function CleanPlotSVG({
             y={height - 1}
             textAnchor="end"
             fontSize="10.5"
-            fill="#475569"
+            fill="var(--sim-plot-label, #475569)"
             fontFamily="system-ui, sans-serif"
           >
             x axis →
@@ -447,8 +452,8 @@ function CleanPlotSVG({
               y1={axisY0}
               x2={padL + plotW}
               y2={axisY0}
-              stroke="#64748b"
-              strokeWidth={1.5}
+              stroke="var(--sim-axis-line, #64748b)"
+              strokeWidth={1.6}
             />
           )}
           {xMin <= 0 && xMax >= 0 && (
@@ -457,8 +462,8 @@ function CleanPlotSVG({
               y1={padT}
               x2={axisX0}
               y2={padT + plotH}
-              stroke="#64748b"
-              strokeWidth={1.5}
+              stroke="var(--sim-axis-line, #64748b)"
+              strokeWidth={1.6}
             />
           )}
 
@@ -564,7 +569,7 @@ function CleanPlotSVG({
             width={plotW}
             height={plotH}
             fill="none"
-            stroke="#cbd5e1"
+            stroke="var(--sim-plot-frame, #cbd5e1)"
             strokeWidth={1}
           />
         </svg>

@@ -237,7 +237,7 @@ export default function MatrixArithmeticGridSim({
           {viewModeQ2 === "arithmetic" ? (
             <div className="space-y-4 animate-in fade-in-50 duration-200">
               {/* Active Preset Matrix Calculator */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+              <div data-simulation-preview className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
                 {/* Left Operand Matrix */}
                 <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-700">

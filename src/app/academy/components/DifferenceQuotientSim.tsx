@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type DifferenceQuotientPart = "i" | "ii" | "iii" | "iv";
@@ -200,7 +201,7 @@ export default function DifferenceQuotientSim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">show_chart</span>
+              <SimulationIcon name="show_chart" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Interactive Rate of Change Lab
@@ -293,7 +294,7 @@ export default function DifferenceQuotientSim({
 
       {/* SVG Canvas */}
       <div className="relative rounded-2xl border border-slate-200 bg-slate-900 p-2 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
           {/* Grid lines */}
           <line
             x1={toSvgX(minX)}
@@ -454,7 +455,7 @@ export default function DifferenceQuotientSim({
       {/* Conceptual Feedback Card */}
       <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <div className="font-bold text-slate-900 mb-1 flex items-center gap-2">
-          <span className="material-symbols-outlined text-[18px] text-[#00A890]">school</span>
+          <SimulationIcon name="school" className="text-[18px] text-[#00A890]"/>
           <span>Observation & Rate of Change:</span>
         </div>
         <p>{config.explanation}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 
 type CurveType = "parabola" | "circle" | "cubic" | "sideways";
@@ -179,7 +180,7 @@ export default function VerticalLineTestSim() {
           </div>
 
           <div className="w-full max-w-[320px] aspect-[320/260] flex items-center justify-center my-auto">
-            <svg
+            <svg data-simulation-preview
               viewBox={`0 0 ${svgW} ${svgH}`}
               className="w-full h-full overflow-visible select-none drop-shadow-sm"
             >
@@ -289,7 +290,7 @@ export default function VerticalLineTestSim() {
           <div className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 sm:p-5 space-y-3">
             <div className="flex justify-between items-center text-xs font-mono font-bold text-slate-700">
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm text-[#00A890]">swap_horiz</span>
+                <SimulationIcon name="swap_horiz" className="text-sm text-[#00A890]"/>
                 Slide Vertical Line (x):
               </span>
               <span className="text-[#00A890] bg-white px-2.5 py-0.5 rounded-lg border border-teal-200/80 font-bold whitespace-nowrap">
@@ -340,9 +341,7 @@ export default function VerticalLineTestSim() {
             }`}
           >
             <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider">
-              <span className="material-symbols-outlined text-base">
-                {isFailing ? "cancel" : "check_circle"}
-              </span>
+              <SimulationIcon name={isFailing ? "cancel" : "check_circle"} className="text-base"/>
               <span>{isFailing ? "Verdict: Not a Function" : "Verdict: Valid Function"}</span>
             </div>
             <p className="text-xs leading-relaxed font-sans">

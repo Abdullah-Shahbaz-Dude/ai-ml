@@ -509,7 +509,7 @@ export default function QuadraticInverseSim({
 
             {/* SVG Reflection Canvas */}
             <div className="relative w-full overflow-hidden rounded-xl bg-white border border-slate-200 shadow-inner">
-              <svg
+              <svg data-simulation-preview
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 className="w-full h-auto block select-none"
               >

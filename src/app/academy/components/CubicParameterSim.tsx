@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 
 type Props = {
@@ -60,7 +61,7 @@ export default function CubicParameterSim({ initialA = 2, initialB = -2 }: Props
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">tune</span>
+              <SimulationIcon name="tune" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Interactive Cubic Curve Lab
@@ -81,9 +82,7 @@ export default function CubicParameterSim({ initialA = 2, initialB = -2 }: Props
               : "bg-amber-50 text-amber-800 border-amber-300"
           }`}
         >
-          <span className="material-symbols-outlined text-[15px]">
-            {isExactSolution ? "verified" : "pending"}
-          </span>
+          <SimulationIcon name={isExactSolution ? "verified" : "pending"} className="text-[15px]"/>
           <span>{isExactSolution ? "Exact Solution (a=2, b=-2)" : "Adjusting Sliders"}</span>
         </div>
       </div>
@@ -240,14 +239,14 @@ export default function CubicParameterSim({ initialA = 2, initialB = -2 }: Props
       <div className="space-y-2 bg-slate-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200">
         <div className="flex items-center justify-between text-xs font-bold text-slate-600">
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px]">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-[16px]"/>
             <span>2D Cubic Curve vs. Target Data Points</span>
           </span>
           <span className="text-[11px] text-slate-400 font-mono">x ∈ [-3, 3.5], y ∈ [-10, 10]</span>
         </div>
 
         <div className="relative w-full overflow-hidden rounded-xl bg-white border border-slate-200">
-          <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
+          <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
             {/* Grid */}
             <defs>
               <pattern id="cubic-grid" width="30" height="30" patternUnits="userSpaceOnUse">

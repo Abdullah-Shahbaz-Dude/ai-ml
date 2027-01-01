@@ -185,7 +185,7 @@ export default function FunctionEvaluationGraphSim({
               const parabolaPath = pathSegments.join(" ");
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -397,7 +397,7 @@ export default function FunctionEvaluationGraphSim({
               }
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -551,7 +551,7 @@ export default function FunctionEvaluationGraphSim({
               }
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -654,7 +654,7 @@ export default function FunctionEvaluationGraphSim({
               const testX = mapRootX(-3);
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -843,7 +843,7 @@ export default function FunctionEvaluationGraphSim({
               }
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -974,7 +974,7 @@ export default function FunctionEvaluationGraphSim({
               }
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >
@@ -1081,7 +1081,7 @@ export default function FunctionEvaluationGraphSim({
               }
 
               return (
-                <svg
+                <svg data-simulation-preview
                   className="w-full max-w-[420px] h-60 drop-shadow-xs transition-all duration-300"
                   viewBox="0 0 320 250"
                 >

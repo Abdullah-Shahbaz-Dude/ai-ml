@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState, useEffect } from "react";
 
 export type Q4PartPreset =
@@ -980,7 +981,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">linear_scale</span>
+              <SimulationIcon name="linear_scale" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Interactive Number Lines & Evaluation Lab
@@ -1068,9 +1069,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
                   : "bg-rose-50 text-rose-700 border-rose-200"
               }`}
             >
-              <span className="material-symbols-outlined text-[13px]">
-                {validity.isValid ? "check_circle" : "cancel"}
-              </span>
+              <SimulationIcon name={validity.isValid ? "check_circle" : "cancel"} className="text-[13px]"/>
               <span>{validity.isValid ? "In Real Domain (Valid)" : "Excluded from Domain"}</span>
             </span>
           </div>
@@ -1080,9 +1079,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
       {/* Contextual Feedback Text */}
       <div className={`p-4 rounded-2xl border text-xs leading-relaxed space-y-1 transition-all ${feedback.col}`}>
         <div className="font-bold flex items-center gap-1.5 text-sm">
-          <span className="material-symbols-outlined text-[17px]">
-            {feedback.type === "invalid" || feedback.type.includes("asymptote") ? "warning" : "info"}
-          </span>
+          <SimulationIcon name={feedback.type === "invalid" || feedback.type.includes("asymptote") ? "warning" : "info"} className="text-[17px]"/>
           <span>{feedback.title}</span>
         </div>
         <p>{feedback.text}</p>
@@ -1091,7 +1088,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
       {/* Visualizer 1: Dual 1D Number Lines (Domain & Range) */}
       <div className="space-y-4 bg-slate-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200">
         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px]">straighten</span>
+          <SimulationIcon name="straighten" className="text-[16px]"/>
           <span>1D Continuous Real Number Lines</span>
         </h4>
 
@@ -1104,7 +1101,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
             </span>
             <span className="font-mono text-[11px] text-slate-500">{config.domainBadge}</span>
           </div>
-          <svg viewBox={`0 0 ${svgLineW} 55`} className="w-full h-auto overflow-visible select-none">
+          <svg data-simulation-preview viewBox={`0 0 ${svgLineW} 55`} className="w-full h-auto overflow-visible select-none">
             {/* Shaded domain coverage */}
             {config.domainType === "infinite" && (
               <line x1={linePad} y1="28" x2={svgLineW - linePad} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
@@ -1197,7 +1194,7 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
             </span>
             <span className="font-mono text-[11px] text-slate-500">{config.rangeBadge}</span>
           </div>
-          <svg viewBox={`0 0 ${svgLineW} 55`} className="w-full h-auto overflow-visible select-none">
+          <svg data-simulation-preview viewBox={`0 0 ${svgLineW} 55`} className="w-full h-auto overflow-visible select-none">
             {/* Shaded range coverage */}
             {config.rangeType === "infinite" && (
               <line x1={linePad} y1="28" x2={svgLineW - linePad} y2="28" stroke="#00D2B4" strokeWidth="8" strokeOpacity="0.3" />
@@ -1261,12 +1258,12 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
       {/* Visualizer 2: 2D Cartesian Coordinate Graph */}
       <div className="space-y-3 bg-slate-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200">
         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px]">show_chart</span>
+          <SimulationIcon name="show_chart" className="text-[16px]"/>
           <span>2D Cartesian Coordinate Plane</span>
         </h4>
 
         <div className="relative w-full overflow-hidden rounded-xl bg-white border border-slate-200">
-          <svg viewBox={`0 0 ${svg2DW} ${svg2DH}`} className="w-full h-auto select-none">
+          <svg data-simulation-preview viewBox={`0 0 ${svg2DW} ${svg2DH}`} className="w-full h-auto select-none">
             {/* Grid background */}
             <defs>
               <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">

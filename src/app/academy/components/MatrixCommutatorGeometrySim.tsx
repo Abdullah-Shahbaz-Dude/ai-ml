@@ -222,7 +222,7 @@ export default function MatrixCommutatorGeometrySim({
           {/* Full Width 2D Transformation Canvas */}
           <div className="w-full h-[380px] sm:h-[420px] rounded-3xl bg-[#090D16] border border-slate-800 p-4 relative select-none overflow-hidden shadow-2xl flex items-center justify-center">
             {geomDisplayMode === "overlay" ? (
-              <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-full">
+              <svg data-simulation-preview viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-full">
                 {/* Grid Lines */}
                 {[-280, -210, -140, -70, 0, 70, 140, 210, 280].map((gx) => (
                   <line
@@ -292,7 +292,7 @@ export default function MatrixCommutatorGeometrySim({
                   <span className="absolute top-2 left-3 text-xs font-mono font-bold text-teal-300">
                     Order 1: A ∘ B (First B, then A)
                   </span>
-                  <svg viewBox="0 0 360 320" className="w-full h-full">
+                  <svg data-simulation-preview viewBox="0 0 360 320" className="w-full h-full">
                     <line x1={0} y1={160} x2={360} y2={160} stroke="#334155" strokeWidth="1" />
                     <line x1={180} y1={0} x2={180} y2={320} stroke="#334155" strokeWidth="1" />
                     <polygon
@@ -312,7 +312,7 @@ export default function MatrixCommutatorGeometrySim({
                   <span className="absolute top-2 left-3 text-xs font-mono font-bold text-amber-300">
                     Order 2: B ∘ A (First A, then B)
                   </span>
-                  <svg viewBox="0 0 360 320" className="w-full h-full">
+                  <svg data-simulation-preview viewBox="0 0 360 320" className="w-full h-full">
                     <line x1={0} y1={160} x2={360} y2={160} stroke="#334155" strokeWidth="1" />
                     <line x1={180} y1={0} x2={180} y2={320} stroke="#334155" strokeWidth="1" />
                     <polygon

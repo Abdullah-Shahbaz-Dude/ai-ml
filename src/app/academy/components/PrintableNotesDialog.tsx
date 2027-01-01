@@ -1,5 +1,6 @@
 "use client";
 
+import { EMBEDDED_LESSON_SIMULATIONS_ENABLED } from "@/app/ai-ml/components/simulationVisibility";
 import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -95,7 +96,7 @@ function PrintableMarkdown({ markdown, sourceUrl }: { markdown: string; sourceUr
     if (block.type === "markdown") {
       return <ReactMarkdown key={i} remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[[rehypeKatex, { strict: false }]]} components={components}>{block.content}</ReactMarkdown>;
     }
-    if (block.type === "sim") return <p key={i} className="toi-notes-online">Interactive activity: <a href={sourceUrl}>open the online lesson</a>.</p>;
+    if (block.type === "sim") return EMBEDDED_LESSON_SIMULATIONS_ENABLED ? <p key={i} className="toi-notes-online">Interactive activity: <a href={sourceUrl}>open the online lesson</a>.</p> : null;
     if (block.type === "media") {
       return <div key={i}><PrintableMarkdown markdown={block.content} sourceUrl={sourceUrl}/>{block.src && <PrintableFigure src={block.src} alt={block.alt}/>}</div>;
     }

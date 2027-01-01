@@ -1,0 +1,218 @@
+/* One scope for every embedded lesson simulation, without changing the
+   individual experiment's math, animation, color-coded signals or presets. */
+.surface {
+  --sim-accent: #0f766e;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-family: inherit;
+  color: inherit;
+}
+.surface > :global(div) {
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0;
+  margin-block: 0 !important;
+}
+.surface :global(svg),
+.surface :global(canvas),
+.surface :global(img),
+.surface :global(iframe) {
+  max-width: 100%;
+}
+.surface :global(.grid) {
+  min-width: 0;
+}
+.surface :global(input[type="range"]) {
+  accent-color: var(--sim-accent);
+  cursor: pointer;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.surface :global(input[type="number"]),
+.surface :global(input[type="text"]),
+.surface :global(select) {
+  min-height: 2rem;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.surface :global(button:focus-visible),
+.surface :global(input:focus-visible),
+.surface :global(select:focus-visible),
+.surface :global([tabindex]:focus-visible) {
+  outline: 2px solid var(--sim-accent) !important;
+  outline-offset: 2px;
+}
+.surface :global([data-plot-toolbar]) {
+  padding: .65rem .85rem;
+  gap: .65rem;
+  background: var(--sim-toolbar, #fff);
+}
+.surface :global([data-plot-legend]) {
+  column-gap: .75rem;
+  row-gap: .35rem;
+  min-width: 0;
+}
+.surface :global([data-plot-legend-item]) {
+  font-size: .76rem;
+  line-height: 1.4;
+}
+.surface :global([data-plot-toolbar] button) {
+  min-width: 2rem;
+  min-height: 2rem;
+  font-size: .8rem;
+  border-radius: .375rem;
+}
+.surface :global([data-simulation-preview]) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Make numeric matrices read like mathematical instruments, not black
+   decorative tiles. Active row/column/cell colors remain distinct. */
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900) {
+  background: #e8eef4 !important;
+  border: 1px solid #cbd5e1;
+  color: #334155 !important;
+  box-shadow: none;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900 > [class*="bg-slate-800"]) {
+  background: #fff !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900 > button[class*="bg-slate-800"]:hover) {
+  background: #f0fdfa !important;
+  border-color: #0f766e;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-teal-300 > [class*="bg-slate-800"]) {
+  color: #0f766e !important;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-blue-300 > [class*="bg-slate-800"]) {
+  color: #1d4ed8 !important;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-amber-300 > [class*="bg-slate-800"]) {
+  color: #92400e !important;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900 > button[class*="bg-[#00A890]"]) {
+  background: #0f766e !important;
+  color: white !important;
+}
+.surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900 > button.bg-amber-500) {
+  background: #b45309 !important;
+  color: white !important;
+}
+:global(.dark) .surface {
+  --sim-accent: #00d2b4;
+  --sim-toolbar: #171717;
+}
+:global(.dark) .surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900) {
+  background: #202020 !important;
+  border-color: #404040;
+  color: #f1f5f9 !important;
+}
+:global(.dark) .surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900 > [class*="bg-slate-800"]) {
+  background: #303030 !important;
+  color: #f1f5f9 !important;
+  border-color: #525252;
+}
+:global(.dark) .surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-teal-300 > [class*="bg-slate-800"]) {
+  color: #5eead4 !important;
+}
+:global(.dark) .surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-blue-300 > [class*="bg-slate-800"]) {
+  color: #93c5fd !important;
+}
+:global(.dark) .surface[data-simulation-family="matrix"] :global(.grid.bg-slate-900.text-amber-300 > [class*="bg-slate-800"]) {
+  color: #fcd34d !important;
+}
+
+@media (max-width: 600px) {
+  .surface :global([data-plot-toolbar]) {
+    padding: .55rem .65rem;
+  }
+  .surface :global([data-plot-toolbar] button) {
+    min-width: 2.1rem;
+    min-height: 2.1rem;
+  }
+  .surface :global([data-plot-legend]) {
+    flex-wrap: wrap;
+  }
+}
+
+/* The TOI workbench's calm palette, corners and type treatment, scoped so
+   semantic graphics (force vectors, plotted curves, selected cells) retain
+   their original colors and coordinates. */
+.surface {
+  --sim-grid-line: #e2e8f0;
+  --sim-axis-line: #64748b;
+  --sim-plot-label: #475569;
+  --sim-plot-frame: #cbd5e1;
+  --sim-plot-paper: #fff;
+}
+.surface > :global(div) {
+  border-radius: .75rem !important;
+  border-color: #dfe5eb !important;
+  box-shadow: none !important;
+}
+.surface > :global(div[class*="bg-gradient"]) {
+  background: #fff !important;
+}
+.surface :global(.rounded-3xl),
+.surface :global(.rounded-2xl) {
+  border-radius: .75rem;
+}
+.surface :global([class*="bg-gradient"][class*="from-teal-50"]),
+.surface :global([class*="bg-gradient"][class*="from-indigo-50"]) {
+  background: #f4f7f9;
+}
+.surface :global(button),
+.surface :global(input),
+.surface :global(select) {
+  font-family: inherit;
+}
+.surface :global(button[aria-pressed="true"]) {
+  outline-offset: -1px;
+}
+:global(.dark) .surface {
+  --sim-grid-line: #30343a;
+  --sim-axis-line: #94a3b8;
+  --sim-plot-label: #cbd5e1;
+  --sim-plot-frame: #52525b;
+  --sim-plot-paper: #171717;
+}
+:global(.dark) .surface > :global(div) {
+  border-color: #303030 !important;
+}
+:global(.dark) .surface > :global(div[class*="bg-gradient"]),
+:global(.dark) .surface :global([class*="bg-gradient"][class*="from-teal-50"]),
+:global(.dark) .surface :global([class*="bg-gradient"][class*="from-indigo-50"]) {
+  background: #171717 !important;
+}
+
+@media (max-width: 600px) {
+  /* Existing playback modes and segment pickers must wrap on a phone.
+     Keep the individual actions and their order, not an overwide toolbar. */
+  .surface :global(div.flex:has(> button)),
+  .surface :global(div.inline-flex:has(> button)),
+  .surface :global(div.inline-flex:not(:has(> button))) {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .surface :global(div.flex:has(> input)) {
+    flex-wrap: wrap;
+  }
+  .surface :global(.flex > *) {
+    min-width: 0;
+  }
+  .surface :global(button.whitespace-nowrap),
+  .surface :global(.tabular-nums.whitespace-nowrap) {
+    white-space: normal;
+  }
+  .surface :global(.katex-display) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}

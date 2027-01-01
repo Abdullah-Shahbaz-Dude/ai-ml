@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -173,7 +174,7 @@ export default function FallingStoneSim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-[#00A890]">
-            <span className="material-symbols-outlined text-lg">height</span>
+            <SimulationIcon name="height" className="text-lg"/>
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
             Physical Free-Fall Stage (Tower Height = 40 m)
@@ -308,7 +309,7 @@ export default function FallingStoneSim({
                 opacity: Math.min(0.85, 0.25 + (currentSpeed / 40) * 0.6),
               }}
             >
-              <svg width="56" height="65" viewBox="0 0 56 65" fill="none" className="overflow-visible">
+              <svg data-simulation-preview width="56" height="65" viewBox="0 0 56 65" fill="none" className="overflow-visible">
                 <defs>
                   <linearGradient id="windStreamCenter" x1="0" y1="1" x2="0" y2="0">
                     <stop offset="0%" stopColor="#00D2B4" stopOpacity="0.85" />
@@ -336,7 +337,7 @@ export default function FallingStoneSim({
               transformOrigin: "center bottom",
             }}
           >
-            <svg width="42" height="42" viewBox="0 0 42 42" className="overflow-visible select-none drop-shadow-md">
+            <svg data-simulation-preview width="42" height="42" viewBox="0 0 42 42" className="overflow-visible select-none drop-shadow-md">
               <defs>
                 <radialGradient id="ball3DGrad" cx="32%" cy="28%" r="68%" fx="30%" fy="25%">
                   <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
@@ -354,7 +355,7 @@ export default function FallingStoneSim({
         {/* Bottom Ground Platform */}
         <div className="absolute bottom-0 left-0 right-0 h-9 bg-gradient-to-t from-slate-200 to-slate-100 border-t border-slate-300 flex items-center px-4">
           <div className="flex items-center gap-1.5 text-xs font-mono text-slate-700 font-bold">
-            <span className="material-symbols-outlined text-sm text-emerald-600">terrain</span>
+            <SimulationIcon name="terrain" className="text-sm text-emerald-600"/>
             <span>Ground Level: h = 0 m</span>
           </div>
           {/* Dedicated Impact Target Plate directly below track line (at 220px) */}
@@ -371,7 +372,7 @@ export default function FallingStoneSim({
         {/* Altimeter Card */}
         <div className="rounded-xl border border-teal-200/90 bg-[#F0FDFB] p-3.5 space-y-1.5">
           <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-            <span className="material-symbols-outlined text-sm text-[#00A890]">vertical_align_bottom</span>
+            <SimulationIcon name="vertical_align_bottom" className="text-sm text-[#00A890]"/>
             Altimeter Elevation
           </span>
           <div className="flex items-baseline justify-between font-mono">
@@ -390,7 +391,7 @@ export default function FallingStoneSim({
         {/* Speedometer Card */}
         <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1.5 shadow-2xs">
           <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-            <span className="material-symbols-outlined text-sm text-blue-600">speed</span>
+            <SimulationIcon name="speed" className="text-sm text-blue-600"/>
             Downward Speed v = 20t
           </span>
           <div className="flex items-baseline justify-between font-mono">
@@ -428,7 +429,7 @@ export default function FallingStoneSim({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-[#00A890]">
-            <span className="material-symbols-outlined text-lg">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-lg"/>
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
             Trajectory Graph: h(x) = 40 - 10x²
@@ -441,7 +442,7 @@ export default function FallingStoneSim({
 
       {/* SVG Parabola Plot */}
       <div className="relative rounded-2xl border border-slate-200 bg-slate-900 p-3 sm:p-4 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-auto select-none overflow-visible">
+        <svg data-simulation-preview viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-auto select-none overflow-visible">
           {/* Horizontal Grid Lines */}
           {[0, 10, 20, 30, 40].map((hVal) => (
             <g key={`grid-h-${hVal}`}>
@@ -633,7 +634,7 @@ export default function FallingStoneSim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#E6FAF7] text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+              <SimulationIcon name="arrow_downward" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
               Physics Application • Question 6
@@ -699,7 +700,7 @@ export default function FallingStoneSim({
       {/* View Mode Switcher: Physical Diagram vs Graph vs Both (Stacked) */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
         <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-[#00A890]">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-[#00A890]"/>
           Arrange Display View:
         </span>
         <div className="flex items-center gap-1 font-mono text-xs font-bold">
@@ -712,7 +713,7 @@ export default function FallingStoneSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">height</span>
+            <SimulationIcon name="height" className="text-sm"/>
             <span>Physical Drop Column</span>
           </button>
 
@@ -725,7 +726,7 @@ export default function FallingStoneSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Trajectory Graph</span>
           </button>
 
@@ -738,7 +739,7 @@ export default function FallingStoneSim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">view_agenda</span>
+            <SimulationIcon name="view_agenda" className="text-sm"/>
             <span>Both (Stacked)</span>
           </button>
         </div>
@@ -766,9 +767,7 @@ export default function FallingStoneSim({
               onClick={handlePlayPause}
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                {isPlaying ? "pause" : "play_arrow"}
-              </span>
+              <SimulationIcon name={isPlaying ? "pause" : "play_arrow"} className="text-[18px]"/>
               <span>{isPlaying ? "Pause" : time >= 2.0 ? "Replay" : "Drop Stone"}</span>
             </button>
 
@@ -777,7 +776,7 @@ export default function FallingStoneSim({
               onClick={handleReset}
               className="flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-all cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[17px]">replay</span>
+              <SimulationIcon name="replay" className="text-[17px]"/>
               <span>Reset</span>
             </button>
 
@@ -840,7 +839,7 @@ export default function FallingStoneSim({
           {/* Centered Live Readout Badge */}
           <div className="flex items-center justify-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-teal-200/90 shadow-2xs font-mono text-xs font-bold text-[#00A890] tabular-nums whitespace-nowrap">
-              <span className="material-symbols-outlined text-sm text-[#00A890]">schedule</span>
+              <SimulationIcon name="schedule" className="text-sm text-[#00A890]"/>
               <span>Time: x = {time.toFixed(2)} s</span>
               <span className="text-slate-300">•</span>
               <span>Height: {currentHeight} m</span>

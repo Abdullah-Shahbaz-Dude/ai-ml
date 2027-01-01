@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 
 interface SlotItem {
@@ -197,9 +198,7 @@ export default function FunctionVendingMachineSim() {
                     : "bg-emerald-600"
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">
-                {isGlitch ? "close" : selected === "B6" ? "info" : "check"}
-              </span>
+              <SimulationIcon name={isGlitch ? "close" : selected === "B6" ? "info" : "check"} className="text-[20px]"/>
             </span>
             <span className="text-base sm:text-lg font-bold">
               {isGlitch

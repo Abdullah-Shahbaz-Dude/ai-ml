@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -183,7 +184,7 @@ export default function LakePollutionDecaySim({
     <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex flex-col justify-between space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
         <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-sm text-sky-600">nature</span>
+          <SimulationIcon name="nature" className="text-sm text-sky-600"/>
           Physical Lake Cross-Section Diagram
         </span>
         <span className="font-mono text-xs font-black text-sky-700 bg-white px-2.5 py-0.5 rounded border border-sky-200">
@@ -193,7 +194,7 @@ export default function LakePollutionDecaySim({
 
       {/* Lake Canvas */}
       <div className="relative rounded-2xl border border-slate-200 overflow-hidden bg-gradient-to-b from-sky-100 via-sky-50 to-slate-100 shadow-inner">
-        <svg viewBox="0 0 460 200" className="w-full h-auto select-none">
+        <svg data-simulation-preview viewBox="0 0 460 200" className="w-full h-auto select-none">
           {/* Sky and sun */}
           <circle cx="420" cy="25" r="14" fill="#FDE047" opacity="0.9" />
           <path d="M 0 45 Q 110 32, 230 40 T 460 38 L 460 50 L 0 50 Z" fill="#94A3B8" opacity="0.35" />
@@ -321,7 +322,7 @@ export default function LakePollutionDecaySim({
     <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between space-y-4">
       <div className="flex items-center justify-between border-b border-slate-100 pb-2">
         <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-sm text-sky-600">show_chart</span>
+          <SimulationIcon name="show_chart" className="text-sm text-sky-600"/>
           Mathematical Decay Graph: C(t) = 100 / √(t + 1)
         </span>
         <span className="font-mono text-xs font-black text-slate-800 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">
@@ -331,7 +332,7 @@ export default function LakePollutionDecaySim({
 
       {/* SVG Cartesian Graph */}
       <div className="relative rounded-xl border border-slate-200 bg-slate-900 p-2 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
+        <svg data-simulation-preview viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none">
           {/* Grid lines */}
           {[0, 20, 40, 60, 80, 100].map((c) => (
             <g key={`grid-y-${c}`}>
@@ -503,7 +504,7 @@ export default function LakePollutionDecaySim({
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
-              <span className="material-symbols-outlined text-[16px]">water_drop</span>
+              <SimulationIcon name="water_drop" className="text-[16px]"/>
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-600">
               Physical Modeling • Example 13
@@ -569,7 +570,7 @@ export default function LakePollutionDecaySim({
       {/* View Mode Switcher: Physical Diagram vs Graph vs Both (Stacked) */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
         <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-sky-600">visibility</span>
+          <SimulationIcon name="visibility" className="text-[15px] text-sky-600"/>
           Arrange Display View:
         </span>
         <div className="flex items-center gap-1 font-mono text-xs font-bold">
@@ -582,7 +583,7 @@ export default function LakePollutionDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">nature</span>
+            <SimulationIcon name="nature" className="text-sm"/>
             <span>Physical Lake Diagram</span>
           </button>
 
@@ -595,7 +596,7 @@ export default function LakePollutionDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">show_chart</span>
+            <SimulationIcon name="show_chart" className="text-sm"/>
             <span>Mathematical Decay Graph</span>
           </button>
 
@@ -608,7 +609,7 @@ export default function LakePollutionDecaySim({
                 : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
             }`}
           >
-            <span className="material-symbols-outlined text-sm">splitscreen</span>
+            <SimulationIcon name="splitscreen" className="text-sm"/>
             <span>Both (Stacked)</span>
           </button>
         </div>
@@ -640,9 +641,7 @@ export default function LakePollutionDecaySim({
                   : "bg-[#0F172A] text-white hover:bg-slate-800"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">
-                {isPlaying ? "pause" : "play_arrow"}
-              </span>
+              <SimulationIcon name={isPlaying ? "pause" : "play_arrow"} className="text-sm"/>
               <span>{isPlaying ? "Pause" : "Simulate Days"}</span>
             </button>
 
@@ -651,7 +650,7 @@ export default function LakePollutionDecaySim({
               onClick={handleReset}
               className="px-3 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-sm">restart_alt</span>
+              <SimulationIcon name="restart_alt" className="text-sm"/>
               <span>Reset</span>
             </button>
 
@@ -699,7 +698,7 @@ export default function LakePollutionDecaySim({
           {/* Centered Live Readout Badge */}
           <div className="flex items-center justify-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-sky-200/90 shadow-2xs font-mono text-xs font-bold text-sky-700 tabular-nums whitespace-nowrap">
-              <span className="material-symbols-outlined text-sm text-sky-600">schedule</span>
+              <SimulationIcon name="schedule" className="text-sm text-sky-600"/>
               <span>t = {days.toFixed(1)} Days</span>
               <span className="text-slate-300">•</span>
               <span>Concentration: {currentPpm.toFixed(2)} ppm</span>

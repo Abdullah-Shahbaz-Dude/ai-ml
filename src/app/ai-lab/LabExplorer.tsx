@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { LabPreview } from "@/components/lab/LabPreview";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Sparkles,
@@ -32,59 +34,105 @@ import {
   ArrowLeft,
   X,
   Brain,
+  BookOpen,
+  LayoutGrid,
+  List,
+  ArrowRight,
 } from "lucide-react";
 
 // AI Workstations
-import { NeuralPlayground } from "@/components/lab/NeuralPlayground";
-import { AttentionStudio } from "@/components/lab/AttentionStudio";
-import { ConvolutionStudio } from "@/components/lab/ConvolutionStudio";
-import { OptimizerArena } from "@/components/lab/OptimizerArena";
-import { VectorRagExplorer } from "@/components/lab/VectorRagExplorer";
-import { TokenSamplerStudio } from "@/components/lab/TokenSamplerStudio";
-import { QuantizationStudio } from "@/components/lab/QuantizationStudio";
-import { ReinforcementLearningLab } from "@/components/lab/ReinforcementLearningLab";
-import { DiffusionNoiseLab } from "@/components/lab/DiffusionNoiseLab";
-import { LoRAAdapterLab } from "@/components/lab/LoRAAdapterLab";
-import { MixtureOfExpertsLab } from "@/components/lab/MixtureOfExpertsLab";
-import { PromptHallucinationLab } from "@/components/lab/PromptHallucinationLab";
-import { AgenticToolCallStudio } from "@/components/lab/AgenticToolCallStudio";
+const NeuralPlayground = dynamic(() => import("@/components/lab/NeuralPlayground").then((m) => m.NeuralPlayground), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const AttentionStudio = dynamic(() => import("@/components/lab/AttentionStudio").then((m) => m.AttentionStudio), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const ConvolutionStudio = dynamic(() => import("@/components/lab/ConvolutionStudio").then((m) => m.ConvolutionStudio), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const OptimizerArena = dynamic(() => import("@/components/lab/OptimizerArena").then((m) => m.OptimizerArena), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const VectorRagExplorer = dynamic(() => import("@/components/lab/VectorRagExplorer").then((m) => m.VectorRagExplorer), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const TokenSamplerStudio = dynamic(() => import("@/components/lab/TokenSamplerStudio").then((m) => m.TokenSamplerStudio), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const QuantizationStudio = dynamic(() => import("@/components/lab/QuantizationStudio").then((m) => m.QuantizationStudio), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const ReinforcementLearningLab = dynamic(() => import("@/components/lab/ReinforcementLearningLab").then((m) => m.ReinforcementLearningLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const DiffusionNoiseLab = dynamic(() => import("@/components/lab/DiffusionNoiseLab").then((m) => m.DiffusionNoiseLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const LoRAAdapterLab = dynamic(() => import("@/components/lab/LoRAAdapterLab").then((m) => m.LoRAAdapterLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const MixtureOfExpertsLab = dynamic(() => import("@/components/lab/MixtureOfExpertsLab").then((m) => m.MixtureOfExpertsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const PromptHallucinationLab = dynamic(() => import("@/components/lab/PromptHallucinationLab").then((m) => m.PromptHallucinationLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const AgenticToolCallStudio = dynamic(() => import("@/components/lab/AgenticToolCallStudio").then((m) => m.AgenticToolCallStudio), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // STEM Workstations
 // Physics
-import { KinematicsSimulator } from "@/components/lab/stem/KinematicsSimulator";
-import { WaveOpticsLab } from "@/components/lab/stem/WaveOpticsLab";
-import { ElectricCircuitLab } from "@/components/lab/stem/ElectricCircuitLab";
-import { IdealGasCarnotLab } from "@/components/lab/stem/IdealGasCarnotLab";
-import { LorentzElectromagnetismLab } from "@/components/lab/stem/LorentzElectromagnetismLab";
+const KinematicsSimulator = dynamic(() => import("@/components/lab/stem/KinematicsSimulator").then((m) => m.KinematicsSimulator), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const WaveOpticsLab = dynamic(() => import("@/components/lab/stem/WaveOpticsLab").then((m) => m.WaveOpticsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const ElectricCircuitLab = dynamic(() => import("@/components/lab/stem/ElectricCircuitLab").then((m) => m.ElectricCircuitLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const IdealGasCarnotLab = dynamic(() => import("@/components/lab/stem/IdealGasCarnotLab").then((m) => m.IdealGasCarnotLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const LorentzElectromagnetismLab = dynamic(() => import("@/components/lab/stem/LorentzElectromagnetismLab").then((m) => m.LorentzElectromagnetismLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // Mathematics
-import { MatrixTransformLab } from "@/components/lab/stem/MatrixTransformLab";
-import { CalculusTangentLab } from "@/components/lab/stem/CalculusTangentLab";
-import { VectorProjectionLab } from "@/components/lab/stem/VectorProjectionLab";
-import { RiemannIntegralLab } from "@/components/lab/stem/RiemannIntegralLab";
-import { NormalDistributionLab } from "@/components/lab/stem/NormalDistributionLab";
-import { FourierTransformLab } from "@/components/lab/stem/FourierTransformLab";
+const MatrixTransformLab = dynamic(() => import("@/components/lab/stem/MatrixTransformLab").then((m) => m.MatrixTransformLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const CalculusTangentLab = dynamic(() => import("@/components/lab/stem/CalculusTangentLab").then((m) => m.CalculusTangentLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const VectorProjectionLab = dynamic(() => import("@/components/lab/stem/VectorProjectionLab").then((m) => m.VectorProjectionLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const RiemannIntegralLab = dynamic(() => import("@/components/lab/stem/RiemannIntegralLab").then((m) => m.RiemannIntegralLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const NormalDistributionLab = dynamic(() => import("@/components/lab/stem/NormalDistributionLab").then((m) => m.NormalDistributionLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const FourierTransformLab = dynamic(() => import("@/components/lab/stem/FourierTransformLab").then((m) => m.FourierTransformLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // Chemistry
-import { ChemicalKineticsLab } from "@/components/lab/stem/ChemicalKineticsLab";
-import { AcidBaseTitrationLab } from "@/components/lab/stem/AcidBaseTitrationLab";
-import { AtomicOrbitalsLab } from "@/components/lab/stem/AtomicOrbitalsLab";
-import { ChemicalEquilibriumLab } from "@/components/lab/stem/ChemicalEquilibriumLab";
+const ChemicalKineticsLab = dynamic(() => import("@/components/lab/stem/ChemicalKineticsLab").then((m) => m.ChemicalKineticsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const AcidBaseTitrationLab = dynamic(() => import("@/components/lab/stem/AcidBaseTitrationLab").then((m) => m.AcidBaseTitrationLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const AtomicOrbitalsLab = dynamic(() => import("@/components/lab/stem/AtomicOrbitalsLab").then((m) => m.AtomicOrbitalsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const ChemicalEquilibriumLab = dynamic(() => import("@/components/lab/stem/ChemicalEquilibriumLab").then((m) => m.ChemicalEquilibriumLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // Computer Science
-import { LogicCircuitLab } from "@/components/lab/stem/LogicCircuitLab";
-import { SortingAlgorithmLab } from "@/components/lab/stem/SortingAlgorithmLab";
-import { GraphPathfindingLab } from "@/components/lab/stem/GraphPathfindingLab";
-import { DataStructureTreeLab } from "@/components/lab/stem/DataStructureTreeLab";
+const LogicCircuitLab = dynamic(() => import("@/components/lab/stem/LogicCircuitLab").then((m) => m.LogicCircuitLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const SortingAlgorithmLab = dynamic(() => import("@/components/lab/stem/SortingAlgorithmLab").then((m) => m.SortingAlgorithmLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const GraphPathfindingLab = dynamic(() => import("@/components/lab/stem/GraphPathfindingLab").then((m) => m.GraphPathfindingLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const DataStructureTreeLab = dynamic(() => import("@/components/lab/stem/DataStructureTreeLab").then((m) => m.DataStructureTreeLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // Biology
-import { DnaTranscriptionLab } from "@/components/lab/stem/DnaTranscriptionLab";
-import { MendelianGeneticsLab } from "@/components/lab/stem/MendelianGeneticsLab";
-import { EnzymeKineticsLab } from "@/components/lab/stem/EnzymeKineticsLab";
+const DnaTranscriptionLab = dynamic(() => import("@/components/lab/stem/DnaTranscriptionLab").then((m) => m.DnaTranscriptionLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const MendelianGeneticsLab = dynamic(() => import("@/components/lab/stem/MendelianGeneticsLab").then((m) => m.MendelianGeneticsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const EnzymeKineticsLab = dynamic(() => import("@/components/lab/stem/EnzymeKineticsLab").then((m) => m.EnzymeKineticsLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
 
 // D3 Graph & Mermaid Roadmap
-import { DependencyGraph } from "@/components/lab/DependencyGraph";
-import { MermaidRoadmapLab } from "@/components/lab/MermaidRoadmapLab";
+const DependencyGraph = dynamic(() => import("@/components/lab/DependencyGraph").then((m) => m.DependencyGraph), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+const MermaidRoadmapLab = dynamic(() => import("@/components/lab/MermaidRoadmapLab").then((m) => m.MermaidRoadmapLab), { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500" role="status">Loading workstation…</p> });
+
+const CircularMotionFlagship = dynamic(() => import("@/components/lab/FlagshipLabs").then((m) => m.CircularMotionFlagship), { ssr: false });
+const QuadraticFlagship = dynamic(() => import("@/components/lab/FlagshipLabs").then((m) => m.QuadraticFlagship), { ssr: false });
+const DecisionBoundaryFlagship = dynamic(() => import("@/components/lab/FlagshipLabs").then((m) => m.DecisionBoundaryFlagship), { ssr: false });
+
+const SetsClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.SetsClass9), { ssr: false });
+const SlopeClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.SlopeClass9), { ssr: false });
+const TrigClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.TrigClass9), { ssr: false });
+const ProbabilityClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.ProbabilityClass9), { ssr: false });
+const MeasurementClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.MeasurementClass9), { ssr: false });
+const MotionGraphClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.MotionGraphClass9), { ssr: false });
+const FrictionClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.FrictionClass9), { ssr: false });
+const MomentsClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.MomentsClass9), { ssr: false });
+const BinaryClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.BinaryClass9), { ssr: false });
+const NetworkClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.NetworkClass9), { ssr: false });
+const DryRunClass9 = dynamic(() => import("@/components/lab/Class9Labs").then((m) => m.DryRunClass9), { ssr: false });
+
+const NumberLineClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.NumberLineClass9), { ssr: false });
+const ScientificNotationClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.ScientificNotationClass9), { ssr: false });
+const FactorTilesClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.FactorTilesClass9), { ssr: false });
+const EquationBalanceClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.EquationBalanceClass9), { ssr: false });
+const SimilarityClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.SimilarityClass9), { ssr: false });
+const FunctionGraphsClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.FunctionGraphsClass9), { ssr: false });
+const StatisticsClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.StatisticsClass9), { ssr: false });
+const StatementsClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.StatementsClass9), { ssr: false });
+const LocusClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.LocusClass9), { ssr: false });
+const FreeFallClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.FreeFallClass9), { ssr: false });
+const EnergyClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.EnergyClass9), { ssr: false });
+const HookeClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.HookeClass9), { ssr: false });
+const PressureClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.PressureClass9), { ssr: false });
+const ParticlesClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.ParticlesClass9), { ssr: false });
+const MagnetClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.MagnetClass9), { ssr: false });
+const NewtonClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.NewtonClass9), { ssr: false });
+const InquiryClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.InquiryClass9), { ssr: false });
+const ComputerIPOClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.ComputerIPOClass9), { ssr: false });
+const TroubleshootClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.TroubleshootClass9), { ssr: false });
+const SoftwareClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.SoftwareClass9), { ssr: false });
+const WebLayoutClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.WebLayoutClass9), { ssr: false });
+const DataChartsClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.DataChartsClass9), { ssr: false });
+const ResponsibleUseClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.ResponsibleUseClass9), { ssr: false });
+const BusinessBudgetClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.BusinessBudgetClass9), { ssr: false });
+const ExplainableAIClass9 = dynamic(() => import("@/components/lab/Class9MoreLabs").then((m) => m.ExplainableAIClass9), { ssr: false });
 
 export type LabCategoryKey =
   | "all"
@@ -96,6 +144,122 @@ export type LabCategoryKey =
   | "biology"
   | "graph";
 
+import { CLASS10_LABS } from "@/components/lab/Class10LabManifest";
+const CLASS10_COMPONENTS = {
+  ComplexClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ComplexClass10), { ssr:false }),
+  DiscriminantClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.DiscriminantClass10), { ssr:false }),
+  MatrixProductClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.MatrixProductClass10), { ssr:false }),
+  AbsoluteClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.AbsoluteClass10), { ssr:false }),
+  RationalClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.RationalClass10), { ssr:false }),
+  VectorsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.VectorsClass10), { ssr:false }),
+  BearingClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.BearingClass10), { ssr:false }),
+  ChordClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ChordClass10), { ssr:false }),
+  SectorClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.SectorClass10), { ssr:false }),
+  CircumcircleClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.CircumcircleClass10), { ssr:false }),
+  BoxPlotClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.BoxPlotClass10), { ssr:false }),
+  ConditionalProbabilityClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ConditionalProbabilityClass10), { ssr:false }),
+  SpecificHeatClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.SpecificHeatClass10), { ssr:false }),
+  ConductionClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ConductionClass10), { ssr:false }),
+  WavesClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.WavesClass10), { ssr:false }),
+  SoundClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.SoundClass10), { ssr:false }),
+  RefractionClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.RefractionClass10), { ssr:false }),
+  CoulombClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.CoulombClass10), { ssr:false }),
+  ResistorsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ResistorsClass10), { ssr:false }),
+  WireFieldClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.WireFieldClass10), { ssr:false }),
+  TransformerClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.TransformerClass10), { ssr:false }),
+  DiodeClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.DiodeClass10), { ssr:false }),
+  HalfLifeClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.HalfLifeClass10), { ssr:false }),
+  PlanetDataClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.PlanetDataClass10), { ssr:false }),
+  FCFSClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.FCFSClass10), { ssr:false }),
+  FilePathClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.FilePathClass10), { ssr:false }),
+  RecoveryClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.RecoveryClass10), { ssr:false }),
+  OperatorsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.OperatorsClass10), { ssr:false }),
+  ConditionalsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ConditionalsClass10), { ssr:false }),
+  LoopsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.LoopsClass10), { ssr:false }),
+  ListsClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ListsClass10), { ssr:false }),
+  CleaningClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.CleaningClass10), { ssr:false }),
+  ConfusionClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.ConfusionClass10), { ssr:false }),
+  LabelDataClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.LabelDataClass10), { ssr:false }),
+  EthicalBusinessClass10: dynamic(() => import("@/components/lab/Class10Labs").then(m => m.EthicalBusinessClass10), { ssr:false }),
+};
+import { CLASS11_LABS } from "@/components/lab/Class11LabManifest";
+const CLASS11_COMPONENTS = {
+  ComplexPolarClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.ComplexPolarClass11), { ssr:false }),
+  RootGraphClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.RootGraphClass11), { ssr:false }),
+  AbsoluteQuadraticClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.AbsoluteQuadraticClass11), { ssr:false }),
+  DeterminantClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.DeterminantClass11), { ssr:false }),
+  FractionClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.FractionClass11), { ssr:false }),
+  GeometricSeriesClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.GeometricSeriesClass11), { ssr:false }),
+  CountingClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.CountingClass11), { ssr:false }),
+  PascalClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.PascalClass11), { ssr:false }),
+  RemainderClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.RemainderClass11), { ssr:false }),
+  UnitCircleClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.UnitCircleClass11), { ssr:false }),
+  TrigGraphClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.TrigGraphClass11), { ssr:false }),
+  LimitClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.LimitClass11), { ssr:false }),
+  OptimizationClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.OptimizationClass11), { ssr:false }),
+  CrossProductClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.CrossProductClass11), { ssr:false }),
+  UncertaintyClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.UncertaintyClass11), { ssr:false }),
+  CollisionClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.CollisionClass11), { ssr:false }),
+  InertiaClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.InertiaClass11), { ssr:false }),
+  VariableWorkClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.VariableWorkClass11), { ssr:false }),
+  BuoyancyClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.BuoyancyClass11), { ssr:false }),
+  FirstLawClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.FirstLawClass11), { ssr:false }),
+  StandingWaveClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.StandingWaveClass11), { ssr:false }),
+  MalusClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.MalusClass11), { ssr:false }),
+  OhmClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.OhmClass11), { ssr:false }),
+  FluxClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.FluxClass11), { ssr:false }),
+  TimeDilationClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.TimeDilationClass11), { ssr:false }),
+  HalfLifeClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.HalfLifeClass11), { ssr:false }),
+  SdlcClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.SdlcClass11), { ssr:false }),
+  ProjectPlanClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.ProjectPlanClass11), { ssr:false }),
+  PythonExpressionClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.PythonExpressionClass11), { ssr:false }),
+  PythonLoopClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.PythonLoopClass11), { ssr:false }),
+  ObjectsClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.ObjectsClass11), { ssr:false }),
+  BinarySearchClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.BinarySearchClass11), { ssr:false }),
+  StackQueueClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.StackQueueClass11), { ssr:false }),
+  StatsOutlierClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.StatsOutlierClass11), { ssr:false }),
+  CloudClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.CloudClass11), { ssr:false }),
+  DigitalCitizenshipClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.DigitalCitizenshipClass11), { ssr:false }),
+  ResearchClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.ResearchClass11), { ssr:false }),
+  BreakEvenClass11: dynamic(() => import("@/components/lab/Class11Labs").then(m => m.BreakEvenClass11), { ssr:false }),
+};
+import { CLASS12_LABS } from "@/components/lab/Class12LabManifest";
+const CLASS12_COMPONENTS = {
+  ExponentialClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.ExponentialClass12), { ssr:false }),
+  TangentClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.TangentClass12), { ssr:false }),
+  AreaClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.AreaClass12), { ssr:false }),
+  SeparableClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.SeparableClass12), { ssr:false }),
+  LineAngleClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.LineAngleClass12), { ssr:false }),
+  EllipseClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.EllipseClass12), { ssr:false }),
+  RectilinearClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.RectilinearClass12), { ssr:false }),
+  BisectionClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.BisectionClass12), { ssr:false }),
+  InverseSineClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.InverseSineClass12), { ssr:false }),
+  TrigSolutionsClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.TrigSolutionsClass12), { ssr:false }),
+  VectorMotionClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.VectorMotionClass12), { ssr:false }),
+  GasPressureClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.GasPressureClass12), { ssr:false }),
+  GasEnergyClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.GasEnergyClass12), { ssr:false }),
+  ShmPhaseClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.ShmPhaseClass12), { ssr:false }),
+  GratingClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.GratingClass12), { ssr:false }),
+  CapacitorsClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.CapacitorsClass12), { ssr:false }),
+  RlcResonanceClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.RlcResonanceClass12), { ssr:false }),
+  PhotoelectricClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.PhotoelectricClass12), { ssr:false }),
+  HalfLifeClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.HalfLifeClass12), { ssr:false }),
+  UltrasoundClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.UltrasoundClass12), { ssr:false }),
+  RadiantFluxClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.RadiantFluxClass12), { ssr:false }),
+  SalinityClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.SalinityClass12), { ssr:false }),
+  TopologyClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.TopologyClass12), { ssr:false }),
+  SubnetClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.SubnetClass12), { ssr:false }),
+  TruthTablesClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.TruthTablesClass12), { ssr:false }),
+  QuantifiersClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.QuantifiersClass12), { ssr:false }),
+  OopStateClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.OopStateClass12), { ssr:false }),
+  GuiEventClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.GuiEventClass12), { ssr:false }),
+  DatabaseCrudClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.DatabaseCrudClass12), { ssr:false }),
+  UnitTestsClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.UnitTestsClass12), { ssr:false }),
+  ConfusionMatrixClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.ConfusionMatrixClass12), { ssr:false }),
+  HypothesisClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.HypothesisClass12), { ssr:false }),
+  AiEthicsClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.AiEthicsClass12), { ssr:false }),
+  DigitalSafetyClass12: dynamic(() => import("@/components/lab/Class12Labs").then(m => m.DigitalSafetyClass12), { ssr:false }),
+};
 export type TrackKey = "all" | "stem" | "aiml";
 
 export interface LabDefinition {
@@ -109,9 +273,20 @@ export interface LabDefinition {
   schoolTopic: string;
   aiBridgeTopic: string;
   component: React.ComponentType<any>;
+  chapter?: number;
+  section?: number;
 }
 
 export const AIML_LAB_REGISTRY: LabDefinition[] = [
+  {
+    id: "decision-boundary",
+    track: "aiml", category: "ai", categoryLabel: "AI / ML",
+    label: "How a Classifier Learns a Decision Boundary", badge: "Classification",
+    iconName: "Brain", schoolTopic: "Supervised Learning: Binary Classification",
+    aiBridgeTopic: "Observe logistic training, threshold and the limits of a straight line",
+    component: DecisionBoundaryFlagship,
+  },
+
   // --- AI FLAGSHIPS ---
   {
     id: "attention-studio",
@@ -299,6 +474,241 @@ export const AIML_LAB_REGISTRY: LabDefinition[] = [
 ];
 
 export const STEM_LAB_REGISTRY: LabDefinition[] = [
+  ...CLASS12_LABS.map(m=>({ ...m, track:"stem" as const, component:CLASS12_COMPONENTS[m.exportName] })),
+  ...CLASS11_LABS.map(m=>({ ...m, track:"stem" as const, component:CLASS11_COMPONENTS[m.exportName] })),
+  ...CLASS10_LABS.map(m=>({ ...m, track:"stem" as const, component:CLASS10_COMPONENTS[m.exportName] })),
+  {
+    id: "class9-sets", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Venn Diagram & Set Operations", badge: "Sets", iconName: "Layers",
+    schoolTopic: "Class 9 Mathematics \u00a73.2: Operations on Sets", aiBridgeTopic: "Change set membership and discover union, intersection, difference and complement.",
+    component: SetsClass9,
+  },
+  {
+    id: "class9-slope", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Straight Lines: Slope & Intercept", badge: "Coordinate Geometry", iconName: "TrendingUp",
+    schoolTopic: "Class 9 Mathematics \u00a77.2: Equations of Straight Lines", aiBridgeTopic: "Measure rise over run and see how the slope changes the line.",
+    component: SlopeClass9,
+  },
+  {
+    id: "class9-trig", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Right Triangle & Trigonometric Ratios", badge: "Trigonometry", iconName: "Compass",
+    schoolTopic: "Class 9 Mathematics \u00a76.2: Trigonometric Ratios", aiBridgeTopic: "Scale a right triangle and compare sine, cosine and tangent.",
+    component: TrigClass9,
+  },
+  {
+    id: "class9-probability", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Dice & Experimental Probability", badge: "Probability", iconName: "BarChart2",
+    schoolTopic: "Class 9 Mathematics \u00a713.4: Relative and Expected Frequency", aiBridgeTopic: "Compare simulated relative frequency and theoretical probability.",
+    component: ProbabilityClass9,
+  },
+  {
+    id: "class9-measurement", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Virtual Ruler: Read a Length", badge: "Measurements", iconName: "Sliders",
+    schoolTopic: "Class 9 Physics \u00a71.5: Length Measuring Instruments", aiBridgeTopic: "Read both ruler endpoints and calculate the length.",
+    component: MeasurementClass9,
+  },
+  {
+    id: "class9-motion", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Speed\u2013Time Graph: Gradient & Area", badge: "Kinematics", iconName: "TrendingUp",
+    schoolTopic: "Class 9 Physics \u00a72.9: Speed\u2013Time Graph", aiBridgeTopic: "Change speed and time and read acceleration and distance.",
+    component: MotionGraphClass9,
+  },
+  {
+    id: "class9-friction", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Friction: Push a Block", badge: "Dynamics", iconName: "Zap",
+    schoolTopic: "Class 9 Physics \u00a73.9: Friction", aiBridgeTopic: "Discover how friction changes before and after slipping.",
+    component: FrictionClass9,
+  },
+  {
+    id: "class9-moments", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Metre Rule & Principle of Moments", badge: "Turning Effects", iconName: "Compass",
+    schoolTopic: "Class 9 Physics \u00a74.6: Principle of Moments", aiBridgeTopic: "Balance two moments by changing weights and distances.",
+    component: MomentsClass9,
+  },
+  {
+    id: "class9-binary", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Binary Place Values & Conversion", badge: "Number Systems", iconName: "Binary",
+    schoolTopic: "Class 9 Computer Science \u00a72.1: Numbering Systems", aiBridgeTopic: "Toggle bits and read decimal, binary, octal and hex.",
+    component: BinaryClass9,
+  },
+  {
+    id: "class9-network", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Network Devices & Data Hops", badge: "Networking", iconName: "Network",
+    schoolTopic: "Class 9 Computer Science \u00a76.3: Networking Devices", aiBridgeTopic: "Follow simulated data through a switch and router.",
+    component: NetworkClass9,
+  },
+  {
+    id: "class9-dry-run", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Flowchart & Algorithm Dry Run", badge: "Algorithms", iconName: "Workflow",
+    schoolTopic: "Class 9 Computer Science \u00a77.4\u20137.5: Algorithmic Activities and Dry Run", aiBridgeTopic: "Trace a decision and variable values step by step.",
+    component: DryRunClass9,
+  },
+
+  {
+    id: "class9-number-line", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Real Numbers on a Number Line", badge: "Number Systems", iconName: "Compass",
+    schoolTopic: "Class 9 Mathematics \u00a71.1: Introduction to Real Numbers", aiBridgeTopic: "Locate rational and irrational numbers and compare their order.",
+    component: NumberLineClass9,
+  },
+  {
+    id: "class9-notation", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Scientific Notation & Place Value", badge: "Scientific Notation", iconName: "Calculator",
+    schoolTopic: "Class 9 Mathematics \u00a72.1: Scientific Notation", aiBridgeTopic: "Change the exponent and convert between scientific and ordinary notation.",
+    component: ScientificNotationClass9,
+  },
+  {
+    id: "class9-factor-tiles", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Trinomial Factoring with Algebra Tiles", badge: "Factorization", iconName: "Layers",
+    schoolTopic: "Class 9 Mathematics \u00a74.1: Common Factors and Trinomial Factoring", aiBridgeTopic: "Build a rectangular area and discover sum-and-product factoring.",
+    component: FactorTilesClass9,
+  },
+  {
+    id: "class9-balance", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Balance a Linear Equation", badge: "Linear Equations", iconName: "Sliders",
+    schoolTopic: "Class 9 Mathematics \u00a75.1: Linear Equations and Inequalities", aiBridgeTopic: "Apply the same operations on both sides and verify the solution.",
+    component: EquationBalanceClass9,
+  },
+  {
+    id: "class9-similarity", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Similarity: Length & Area Scale", badge: "Similarity", iconName: "Layers",
+    schoolTopic: "Class 9 Mathematics \u00a79.2: Area of Similar Figures", aiBridgeTopic: "Compare similar rectangles and the square of the scale factor.",
+    component: SimilarityClass9,
+  },
+  {
+    id: "class9-function-graphs", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Square, Cube & Reciprocal Graphs", badge: "Functions", iconName: "TrendingUp",
+    schoolTopic: "Class 9 Mathematics \u00a710.1: Functions and their Graphs", aiBridgeTopic: "Compare different function outputs and graph shapes.",
+    component: FunctionGraphsClass9,
+  },
+  {
+    id: "class9-statistics", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Mean, Median & Mode", badge: "Statistics", iconName: "BarChart2",
+    schoolTopic: "Class 9 Mathematics \u00a712.2: Measures of Location", aiBridgeTopic: "Edit observations and see how the three central measures respond.",
+    component: StatisticsClass9,
+  },
+  {
+    id: "class9-logic", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Mathematical Statements & Truth Tables", badge: "Mathematical Reasoning", iconName: "Binary",
+    schoolTopic: "Class 9 Mathematics \u00a78.1: Statement and Logic", aiBridgeTopic: "Explore truth tables for conjunction, disjunction, implication and biconditional.",
+    component: StatementsClass9,
+  },
+  {
+    id: "class9-locus", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Equidistant Points & Perpendicular Bisector", badge: "Construction and Loci", iconName: "Compass",
+    schoolTopic: "Class 9 Mathematics \u00a711.5: Loci and Construction", aiBridgeTopic: "Move a point to discover the locus equidistant from two fixed points.",
+    component: LocusClass9,
+  },
+  {
+    id: "class9-freefall", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Free Fall: Time, Distance & Speed", badge: "Kinematics", iconName: "TrendingUp",
+    schoolTopic: "Class 9 Physics \u00a72.13: Free Fall Acceleration", aiBridgeTopic: "Explore the vertical drop of a ball from rest in an ideal vacuum.",
+    component: FreeFallClass9,
+  },
+  {
+    id: "class9-energy", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Energy Conservation on a Ramp", badge: "Work & Energy", iconName: "Zap",
+    schoolTopic: "Class 9 Physics \u00a75.3: Conservation of Energy", aiBridgeTopic: "Track potential, kinetic and dissipated thermal energy.",
+    component: EnergyClass9,
+  },
+  {
+    id: "class9-hooke", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Spring Stretch & Hooke\u2019s Law", badge: "Mechanical Properties", iconName: "Sliders",
+    schoolTopic: "Class 9 Physics \u00a76.2: Hooke's Law", aiBridgeTopic: "Change force and spring constant and compare extension.",
+    component: HookeClass9,
+  },
+  {
+    id: "class9-pressure", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Force, Contact Area & Pressure", badge: "Mechanical Properties", iconName: "Compass",
+    schoolTopic: "Class 9 Physics \u00a76.4: Pressure", aiBridgeTopic: "Compare pressure for different forces and contact areas.",
+    component: PressureClass9,
+  },
+  {
+    id: "class9-particles", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Particle Model of Matter", badge: "Thermal Properties", iconName: "Atom",
+    schoolTopic: "Class 9 Physics \u00a77.1: Kinetic Molecular Theory of Matter", aiBridgeTopic: "Compare schematic particles in solids, liquids and gases.",
+    component: ParticlesClass9,
+  },
+  {
+    id: "class9-magnet", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Bar Magnet & Compass Field", badge: "Magnetism", iconName: "Compass",
+    schoolTopic: "Class 9 Physics \u00a78.5: Magnetic Fields", aiBridgeTopic: "Move an ideal compass around a bar magnet to see local magnetic direction.",
+    component: MagnetClass9,
+  },
+  {
+    id: "class9-newton", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Force, Mass & Newton\u2019s Second Law", badge: "Dynamics", iconName: "Zap",
+    schoolTopic: "Class 9 Physics \u00a73.4: Newton's Laws of Motion", aiBridgeTopic: "Vary net force and mass and compare acceleration of a toy cart.",
+    component: NewtonClass9,
+  },
+  {
+    id: "class9-scientific-method", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Scientific Method: Predict & Test", badge: "Nature of Science", iconName: "Beaker",
+    schoolTopic: "Class 9 Physics \u00a79.5: Scientific Method", aiBridgeTopic: "Use a virtual three-card optical model to compare predictions with observations.",
+    component: InquiryClass9,
+  },
+  {
+    id: "class9-ipo", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Computer System: Input\u2013Process\u2013Output", badge: "Systems", iconName: "Cpu",
+    schoolTopic: "Class 9 Computer Science \u00a71.4: Computer as a System", aiBridgeTopic: "Trace a calculation through input, processing and output components.",
+    component: ComputerIPOClass9,
+  },
+  {
+    id: "class9-troubleshoot", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Safe Troubleshooting Simulator", badge: "Troubleshooting", iconName: "Workflow",
+    schoolTopic: "Class 9 Computer Science \u00a74.2: Troubleshooting Strategies", aiBridgeTopic: "Choose safe, targeted first checks for fictional computer faults.",
+    component: TroubleshootClass9,
+  },
+  {
+    id: "class9-software", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "System vs Application Software", badge: "Software", iconName: "Layers",
+    schoolTopic: "Class 9 Computer Science \u00a75.1: Software", aiBridgeTopic: "Sort software examples by their purpose and check each classification.",
+    component: SoftwareClass9,
+  },
+  {
+    id: "class9-web-layout", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "HTML & CSS Page Layout", badge: "Web Development", iconName: "Layers",
+    schoolTopic: "Class 9 Computer Science \u00a78.6: Styling with CSS", aiBridgeTopic: "Change safe visual style controls and compare generated code.",
+    component: WebLayoutClass9,
+  },
+  {
+    id: "class9-data-charts", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Survey Data & Visualization", badge: "Data Science", iconName: "BarChart2",
+    schoolTopic: "Class 9 Computer Science \u00a79.4: Structured Data, Storage, and Visualization", aiBridgeTopic: "Turn synthetic survey counts into bar charts and percentages.",
+    component: DataChartsClass9,
+  },
+  {
+    id: "class9-internet-ethics", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Responsible Internet Decisions", badge: "Digital Citizenship", iconName: "CheckCircle2",
+    schoolTopic: "Class 9 Computer Science \u00a711.6: Responsible Internet Use", aiBridgeTopic: "Compare actions in fictional scenarios about credibility, privacy and safety.",
+    component: ResponsibleUseClass9,
+  },
+  {
+    id: "class9-business-budget", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Classroom Project Budget & Break-even", badge: "Entrepreneurship", iconName: "Calculator",
+    schoolTopic: "Class 9 Computer Science \u00a712.5: Developing Business Plans", aiBridgeTopic: "Change synthetic prices, costs and sales to compare income and expenses.",
+    component: BusinessBudgetClass9,
+  },
+  {
+    id: "class9-explainable-ai", track: "stem", category: "compsci", categoryLabel: "Computer Science",
+    label: "Explainable AI: Trace a Decision Tree", badge: "Emerging Technologies", iconName: "Brain",
+    schoolTopic: "Class 9 Computer Science \u00a710.2: AI Algorithms and Techniques", aiBridgeTopic: "Follow a tiny rule-based classification tree and explain its decisions.",
+    component: ExplainableAIClass9,
+  },
+  {
+    id: "circular-motion", track: "stem", category: "physics", categoryLabel: "Physics",
+    label: "Circular Motion: Speed, Radius & Inward Acceleration", badge: "Mechanics",
+    iconName: "Compass", schoolTopic: "Class 11 Physics Ch 3: Angular Measurements & Centripetal Force",
+    aiBridgeTopic: "Observe tangential velocity and perpendicular acceleration",
+    component: CircularMotionFlagship,
+  },
+  {
+    id: "quadratic-functions", track: "stem", category: "math", categoryLabel: "Mathematics",
+    label: "Quadratic Functions & Inverse Explorer", badge: "Functions",
+    iconName: "Calculator", schoolTopic: "Class 11 Mathematics Ch 3: Quadratic Functions & Inverses",
+    aiBridgeTopic: "Explore vertex, symmetry and one-to-one domain restrictions",
+    component: QuadraticFlagship,
+  },
+
   // --- MATHEMATICS ---
   {
     id: "matrix-transform",
@@ -308,7 +718,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "2D Linear Transformations & Eigenvectors",
     badge: "Linear Algebra",
     iconName: "Layers",
-    schoolTopic: "Class 9 & 11 Math: Determinants, Inverses & Coordinate Bases",
+    schoolTopic: "Class 10 Ch 3 & Class 11 Ch 4 Mathematics: Matrices and Determinants",
     aiBridgeTopic: "Tensor Core GEMM, PCA, SVD & Embedding Space Projections",
     component: MatrixTransformLab,
   },
@@ -332,7 +742,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "Vector Projections & Dot Products",
     badge: "Vectors",
     iconName: "Compass",
-    schoolTopic: "Class 11 Math Ch 7: Scalar Products & Projections",
+    schoolTopic: "Class 11 Mathematics Ch 14: Vectors in Space",
     aiBridgeTopic: "Cosine Similarity, Document Ranking & Semantic Closeness",
     component: VectorProjectionLab,
   },
@@ -394,7 +804,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "Wave Optics & Interference Fringes",
     badge: "Optics",
     iconName: "Waves",
-    schoolTopic: "Class 11 Physics Ch 9: Double-Slit Diffraction & Phase",
+    schoolTopic: "Class 11 Physics Ch 8 & Class 12 Physics Ch 3: Physical Optics",
     aiBridgeTopic: "Rotary Position Embeddings (RoPE) & Sinusoidal Attention Biases",
     component: WaveOpticsLab,
   },
@@ -406,7 +816,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "RC Circuits & Exponential Decay",
     badge: "Electricity",
     iconName: "Zap",
-    schoolTopic: "Class 10 Ch 14 & Class 12 Ch 13: Ohm's Law & Capacitance",
+    schoolTopic: "Class 11 Physics Ch 9 and Class 12 Physics Ch 4: Circuits and Capacitance Fundamentals",
     aiBridgeTopic: "Spiking Neural Networks (SNNs) & Neuromorphic Chip Computing",
     component: ElectricCircuitLab,
   },
@@ -418,7 +828,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "Thermodynamics & Carnot Cycle",
     badge: "Thermodynamics",
     iconName: "Flame",
-    schoolTopic: "Class 11 Physics Ch 11: Gas Laws & Thermodynamic Efficiency",
+    schoolTopic: "Class 11 Physics Ch 6 & Class 12 Physics Ch 1: Heat and Thermodynamics",
     aiBridgeTopic: "Simulated Annealing & Energy-Based Generative Models",
     component: IdealGasCarnotLab,
   },
@@ -430,7 +840,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "Lorentz Force & Cyclotron Radius",
     badge: "Electromagnetism",
     iconName: "Zap",
-    schoolTopic: "Class 12 Physics Ch 14: Cross-Product F = q(v × B)",
+    schoolTopic: "Class 11 Physics Ch 10: Electromagnetism",
     aiBridgeTopic: "Hamiltonian Neural Networks & Fusion Plasma AI Control",
     component: LorentzElectromagnetismLab,
   },
@@ -444,7 +854,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "Logic Gates & Boolean Algebra",
     badge: "Hardware",
     iconName: "Binary",
-    schoolTopic: "Class 10 CS: AND, OR, XOR Gates & Truth Tables",
+    schoolTopic: "Class 9 Computer Science Ch 3: Digital Systems and Logic Design",
     aiBridgeTopic: "Digital Circuit Synthesis & Silicon ASIC Acceleration",
     component: LogicCircuitLab,
   },
@@ -544,7 +954,7 @@ export const STEM_LAB_REGISTRY: LabDefinition[] = [
     label: "DNA Transcription & Genetic Codons",
     badge: "Genetics",
     iconName: "Dna",
-    schoolTopic: "Class 12 Biology: Central Dogma & Protein Synthesis",
+    schoolTopic: "Class 11 Biology Ch 4: Molecular Biology",
     aiBridgeTopic: "Genomic Large Language Models (Evo, DNABERT) & Protein Folding",
     component: DnaTranscriptionLab,
   },
@@ -675,636 +1085,407 @@ function getLabIcon(iconName: string) {
   }
 }
 
+const CATEGORY_NAMES: Record<string,string> = {
+  all:"All topics", math:"Mathematics", physics:"Physics", compsci:"Computer Science",
+  chemistry:"Chemistry", biology:"Biology", ai:"AI & ML", graph:"Learning maps",
+};
+const NAV_CATEGORIES = ["math","physics","compsci","chemistry","biology","ai","graph"];
+const FEATURED_IDS = ["circular-motion","quadratic-functions","decision-boundary"];
+const LESSONS: Record<string,{href:string;label:string;reference:string}> = {
+  ...Object.fromEntries(CLASS12_LABS.map(m=>[m.id,{href:m.lessonHref,label:m.lessonLabel,reference:m.reference}])),
+  ...Object.fromEntries(CLASS11_LABS.map(m=>[m.id,{href:m.lessonHref,label:m.lessonLabel,reference:m.reference}])),
+  ...Object.fromEntries(CLASS10_LABS.map(m=>[m.id,{href:m.lessonHref,label:m.lessonLabel,reference:m.reference}])),
+  "class9-number-line":{href:"/academy/9th/math/number-systems/1-1-number-systems",label:"Introduction to Real Numbers",reference:"Class 9 Mathematics \u00b7 \u00a71.1"},
+  "class9-notation":{href:"/academy/9th/math/logarithms-and-scientific-notation/2-1-logarithms-and-scientific-notation",label:"Scientific Notation",reference:"Class 9 Mathematics \u00b7 \u00a72.1"},
+  "class9-factor-tiles":{href:"/academy/9th/math/factorization/4-1-factorization",label:"Common Factors and Trinomial Factoring",reference:"Class 9 Mathematics \u00b7 \u00a74.1"},
+  "class9-balance":{href:"/academy/9th/math/linear-equations-and-inequalities/5-1-linear-equations-and-inequalities",label:"Linear Equations and Inequalities",reference:"Class 9 Mathematics \u00b7 \u00a75.1"},
+  "class9-similarity":{href:"/academy/9th/math/similarity-and-mensuration/9-2-similarity-and-mensuration",label:"Area of Similar Figures",reference:"Class 9 Mathematics \u00b7 \u00a79.2"},
+  "class9-function-graphs":{href:"/academy/9th/math/graphs-of-functions/10-1-graphs-of-functions",label:"Functions and their Graphs",reference:"Class 9 Mathematics \u00b7 \u00a710.1"},
+  "class9-statistics":{href:"/academy/9th/math/statistics/12-2-statistics",label:"Measures of Location",reference:"Class 9 Mathematics \u00b7 \u00a712.2"},
+  "class9-logic":{href:"/academy/9th/math/mathematical-reasoning/8-1-mathematical-reasoning",label:"Statement and Logic",reference:"Class 9 Mathematics \u00b7 \u00a78.1"},
+  "class9-locus":{href:"/academy/9th/math/construction-and-loci/11-2-construction-and-loci",label:"Loci and Construction",reference:"Class 9 Mathematics \u00b7 \u00a711.5"},
+  "class9-freefall":{href:"/academy/9th/physics/kinematics/2-13-free-fall-acceleration",label:"Free Fall Acceleration",reference:"Class 9 Physics \u00b7 \u00a72.13"},
+  "class9-energy":{href:"/academy/9th/physics/work-energy-and-power/5-3-conservation-of-energy",label:"Conservation of Energy",reference:"Class 9 Physics \u00b7 \u00a75.3"},
+  "class9-hooke":{href:"/academy/9th/physics/mechanical-properties-of-matter/6-2-hookes-law",label:"Hooke's Law",reference:"Class 9 Physics \u00b7 \u00a76.2"},
+  "class9-pressure":{href:"/academy/9th/physics/mechanical-properties-of-matter/6-4-pressure",label:"Pressure",reference:"Class 9 Physics \u00b7 \u00a76.4"},
+  "class9-particles":{href:"/academy/9th/physics/thermal-properties-of-matter/7-1-kinetic-molecular-theory",label:"Kinetic Molecular Theory of Matter",reference:"Class 9 Physics \u00b7 \u00a77.1"},
+  "class9-magnet":{href:"/academy/9th/physics/magnetism/8-5-magnetic-fields",label:"Magnetic Fields",reference:"Class 9 Physics \u00b7 \u00a78.5"},
+  "class9-newton":{href:"/academy/9th/physics/dynamics/3-4-newtons-laws",label:"Newton's Laws of Motion",reference:"Class 9 Physics \u00b7 \u00a73.4"},
+  "class9-scientific-method":{href:"/academy/9th/physics/nature-of-science/9-5-scientific-method",label:"Scientific Method",reference:"Class 9 Physics \u00b7 \u00a79.5"},
+  "class9-ipo":{href:"/academy/9th/computer/systems/1-4-computer-as-a-system",label:"Computer as a System",reference:"Class 9 Computer Science \u00b7 \u00a71.4"},
+  "class9-troubleshoot":{href:"/academy/9th/computer/system-troubleshooting/4-2-troubleshooting-strategies",label:"Troubleshooting Strategies",reference:"Class 9 Computer Science \u00b7 \u00a74.2"},
+  "class9-software":{href:"/academy/9th/computer/software-system/5-1-software",label:"Software",reference:"Class 9 Computer Science \u00b7 \u00a75.1"},
+  "class9-web-layout":{href:"/academy/9th/computer/web-development-with-html-css-and-javascript/8-6-styling-with-css",label:"Styling with CSS",reference:"Class 9 Computer Science \u00b7 \u00a78.6"},
+  "class9-data-charts":{href:"/academy/9th/computer/data-science-and-data-gathering/9-4-storage-and-visualization",label:"Structured Data, Storage, and Visualization",reference:"Class 9 Computer Science \u00b7 \u00a79.4"},
+  "class9-internet-ethics":{href:"/academy/9th/computer/ethical-social-and-legal-concerns-in-computer-usage/11-6-responsible-internet-use",label:"Responsible Internet Use",reference:"Class 9 Computer Science \u00b7 \u00a711.6"},
+  "class9-business-budget":{href:"/academy/9th/computer/entrepreneurship-in-digital-age/12-5-developing-business-plans",label:"Developing Business Plans",reference:"Class 9 Computer Science \u00b7 \u00a712.5"},
+  "class9-explainable-ai":{href:"/academy/9th/computer/emerging-technologies-in-computer-science/10-2-ai-algorithms-and-techniques",label:"AI Algorithms and Techniques",reference:"Class 9 Computer Science \u00b7 \u00a710.2"},
+  "class9-sets":{href:"/academy/9th/math/sets-and-functions/3-2-sets-and-functions",label:"Operations on Sets",reference:"Class 9 Mathematics \u00b7 \u00a73.2"},
+  "class9-slope":{href:"/academy/9th/math/coordinate-geometry/7-2-coordinate-geometry",label:"Equations of Straight Lines",reference:"Class 9 Mathematics \u00b7 \u00a77.2"},
+  "class9-trig":{href:"/academy/9th/math/trigonometry/6-2-trigonometry",label:"Trigonometric Ratios",reference:"Class 9 Mathematics \u00b7 \u00a76.2"},
+  "class9-probability":{href:"/academy/9th/math/probability/13-2-probability",label:"Relative and Expected Frequency",reference:"Class 9 Mathematics \u00b7 \u00a713.4"},
+  "class9-measurement":{href:"/academy/9th/physics/physical-quantities-and-measurements/1-5-length-measuring-instruments",label:"Length Measuring Instruments",reference:"Class 9 Physics \u00b7 \u00a71.5"},
+  "class9-motion":{href:"/academy/9th/physics/kinematics/2-9-speed-time-graph",label:"Speed\u2013Time Graph",reference:"Class 9 Physics \u00b7 \u00a72.9"},
+  "class9-friction":{href:"/academy/9th/physics/dynamics/3-9-friction",label:"Friction",reference:"Class 9 Physics \u00b7 \u00a73.9"},
+  "class9-moments":{href:"/academy/9th/physics/turning-effects-of-force/4-6-principle-of-moments",label:"Principle of Moments",reference:"Class 9 Physics \u00b7 \u00a74.6"},
+  "class9-binary":{href:"/academy/9th/computer/number-systems/2-1-numbering-systems",label:"Numbering Systems",reference:"Class 9 Computer Science \u00b7 \u00a72.1"},
+  "class9-network":{href:"/academy/9th/computer/introduction-to-computer-networks/6-3-networking-devices",label:"Networking Devices",reference:"Class 9 Computer Science \u00b7 \u00a76.3"},
+  "class9-dry-run":{href:"/academy/9th/computer/computational-thinking/7-4-algorithmic-activities-and-dry-run",label:"Algorithmic Activities and Dry Run",reference:"Class 9 Computer Science \u00b7 \u00a77.4\u20137.5"},
+  "circular-motion":{href:"/academy/11th/physics/circular-and-rotational-motion/3-2-centripetal-force",label:"Centripetal force",reference:"Class 11 Physics • Ch 3"},
+  "quadratic-functions":{href:"/academy/11th/math/theory-of-quadratic-functions/3-1-quadratic-function-basics",label:"Quadratic functions",reference:"Class 11 Mathematics • Ch 3"},
+  "decision-boundary":{href:"/ai-ml/machine-learning/supervised-learning/classification/1-1-training-a-binary-classifier",label:"Training a binary classifier",reference:"Machine Learning • Supervised learning"},
+  "matrix-transform":{href:"/academy/11th/math/matrices-and-determinants/4-2-matrix-operations",label:"Matrix operations",reference:"Class 11 Mathematics • Ch 4"},
+  "calculus-tangent":{href:"/academy/11th/math/differentiation/13-1-tangent-and-derivative",label:"Tangent and derivative",reference:"Class 11 Mathematics • Ch 13"},
+  "vector-projection":{href:"/academy/11th/math/vectors-in-space/14-2-dot-product",label:"Dot product",reference:"Class 11 Mathematics • Ch 14"},
+  "riemann-integral":{href:"/academy/12th/math/integration/3-6-definite-integrals-and-ftc",label:"Definite integrals",reference:"Class 12 Mathematics • Ch 3"},
+  "ideal-gas":{href:"/academy/11th/physics/heat-and-thermodynamics/6-7-second-law-of-thermodynamics",label:"Second law of thermodynamics",reference:"Class 11 Physics • Ch 6"},
+  "lorentz-force":{href:"/academy/11th/physics/electromagnetism/10-4-motion-of-a-charged-particle-in-a-magnetic-field",label:"Motion of a charged particle in a magnetic field",reference:"Class 11 Physics • Ch 10"},
+  "logic-circuits":{href:"/academy/9th/computer/digital-systems-and-logic-design/3-2-boolean-algebra-and-logic-gates",label:"Boolean algebra and logic gates",reference:"Class 9 Computer Science • Ch 3"},
+};
+type Grade = "all" | "9" | "10" | "11" | "12" | "extension";
+type Focus = "all" | "ml" | "deep" | "llm" | "engineering" | "maps";
+type NavigatorSelection = {track:"stem"|"aiml";grade:Grade;category:string;focus:Focus};
+const GRADES:Grade[]=["all","9","10","11","12","extension"];
+const FOCUSES:Focus[]=["all","ml","deep","llm","engineering","maps"];
+const FOCUS_LABELS: Record<Focus,string> = {all:"All AI & ML",ml:"Machine learning foundations",deep:"Deep learning",llm:"Generative AI & LLMs",engineering:"AI engineering",maps:"Learning maps"};
+const FOCUS_LABS: Record<Exclude<Focus,"all">,string[]> = {
+  ml:["decision-boundary","optimizer-arena"],
+  deep:["neural-playground","convolution-studio","diffusion-noise","rl-lab"],
+  llm:["attention-studio","vector-rag","token-sampler","lora-adapter","moe-lab","prompt-hallucination"],
+  engineering:["quantization-studio","agentic-tools"],
+  maps:["stem-ai-graph","roadmap-studio"],
+};
+type LessonRef={href:string;label:string;reference:string;extension?:boolean};
+// Only explicit related syllabus source lessons. An extension label means the
+// full workstation includes additional material beyond that source lesson.
+const GRADE_LINKS:Record<string,Partial<Record<Exclude<Grade,"all"|"extension">,LessonRef>>> = {
+  ...Object.fromEntries(CLASS12_LABS.map(m=>[m.id,{"12":LESSONS[m.id]}])),
+  ...Object.fromEntries(CLASS11_LABS.map(m=>[m.id,{"11":LESSONS[m.id]}])),
+  ...Object.fromEntries(CLASS10_LABS.map(m=>[m.id,{"10":LESSONS[m.id]}])),
+  "class9-number-line":{"9":LESSONS["class9-number-line"]},
+  "class9-notation":{"9":LESSONS["class9-notation"]},
+  "class9-factor-tiles":{"9":LESSONS["class9-factor-tiles"]},
+  "class9-balance":{"9":LESSONS["class9-balance"]},
+  "class9-similarity":{"9":LESSONS["class9-similarity"]},
+  "class9-function-graphs":{"9":LESSONS["class9-function-graphs"]},
+  "class9-statistics":{"9":LESSONS["class9-statistics"]},
+  "class9-logic":{"9":LESSONS["class9-logic"]},
+  "class9-locus":{"9":LESSONS["class9-locus"]},
+  "class9-freefall":{"9":LESSONS["class9-freefall"]},
+  "class9-energy":{"9":LESSONS["class9-energy"]},
+  "class9-hooke":{"9":LESSONS["class9-hooke"]},
+  "class9-pressure":{"9":LESSONS["class9-pressure"]},
+  "class9-particles":{"9":LESSONS["class9-particles"]},
+  "class9-magnet":{"9":LESSONS["class9-magnet"]},
+  "class9-newton":{"9":LESSONS["class9-newton"]},
+  "class9-scientific-method":{"9":LESSONS["class9-scientific-method"]},
+  "class9-ipo":{"9":LESSONS["class9-ipo"]},
+  "class9-troubleshoot":{"9":LESSONS["class9-troubleshoot"]},
+  "class9-software":{"9":LESSONS["class9-software"]},
+  "class9-web-layout":{"9":LESSONS["class9-web-layout"]},
+  "class9-data-charts":{"9":LESSONS["class9-data-charts"]},
+  "class9-internet-ethics":{"9":LESSONS["class9-internet-ethics"]},
+  "class9-business-budget":{"9":LESSONS["class9-business-budget"]},
+  "class9-explainable-ai":{"9":LESSONS["class9-explainable-ai"]},
+  "class9-sets":{"9":LESSONS["class9-sets"]},
+  "class9-slope":{"9":LESSONS["class9-slope"]},
+  "class9-trig":{"9":LESSONS["class9-trig"]},
+  "class9-probability":{"9":LESSONS["class9-probability"]},
+  "class9-measurement":{"9":LESSONS["class9-measurement"]},
+  "class9-motion":{"9":LESSONS["class9-motion"]},
+  "class9-friction":{"9":LESSONS["class9-friction"]},
+  "class9-moments":{"9":LESSONS["class9-moments"]},
+  "class9-binary":{"9":LESSONS["class9-binary"]},
+  "class9-network":{"9":LESSONS["class9-network"]},
+  "class9-dry-run":{"9":LESSONS["class9-dry-run"]},
+  "logic-circuits":{"9":LESSONS["logic-circuits"]},
+  "matrix-transform":{
+    "10":{href:"/academy/10th/math/matrices/3-5-matrices",label:"Matrix determinants",reference:"Class 10 Mathematics · Ch 3",extension:true},
+    "11":{...LESSONS["matrix-transform"],extension:true},
+  },
+  "circular-motion":{"11":LESSONS["circular-motion"]},
+  "quadratic-functions":{"11":LESSONS["quadratic-functions"]},
+  "calculus-tangent":{"11":LESSONS["calculus-tangent"],"12":{href:"/academy/12th/math/further-differentiation/2-1-review-of-differentiation-basics",label:"Review of differentiation",reference:"Class 12 Mathematics · Ch 2"}},
+  "vector-projection":{"11":LESSONS["vector-projection"]},
+  "riemann-integral":{"12":LESSONS["riemann-integral"]},
+  "wave-optics":{"12":{href:"/academy/12th/physics/physical-optics/15-5-youngs-double-slit-experiment",label:"Young's double-slit experiment",reference:"Class 12 Physics · Physical optics"}},
+  "electric-circuits":{"12":{href:"/academy/12th/physics/electrostatics/16-8-charging-and-discharging-a-capacitor",label:"Charging and discharging a capacitor",reference:"Class 12 Physics · Electrostatics"}},
+  "ideal-gas":{"11":{href:"/academy/11th/physics/heat-and-thermodynamics/6-8-carnot-engine-and-carnots-theorem",label:"Carnot engine",reference:"Class 11 Physics · Ch 6"}},
+  "lorentz-force":{"11":LESSONS["lorentz-force"]},
+  "sorting-algorithms":{"11":{href:"/academy/11th/computer/algorithms-and-problem-solving/3-6-commonly-used-algorithms",label:"Commonly used algorithms",reference:"Class 11 Computer Science · Ch 3",extension:true}},
+  "data-structures-tree":{"11":{href:"/academy/11th/computer/computational-structures/4-1-4-trees",label:"Trees",reference:"Class 11 Computer Science · Ch 4",extension:true}},
+};
+const gradeLabel=(g:Grade)=>g==="all"?"All classes":g==="extension"?"General & extension":"Class "+g;
+function gradeReference(l:LabDefinition,grade:Grade):LessonRef|undefined{
+  return grade!=="all"&&grade!=="extension"?GRADE_LINKS[l.id]?.[grade]:LESSONS[l.id];
+}
+function experimentChapter(l:LabDefinition,grade:Grade):{label:string;number:number} {
+  const ref=gradeReference(l,grade)||LESSONS[l.id];
+  const printed=ref?.reference.match(/(?:§\s*|\bCh(?:apter)?\.?\s*)(\d+)/i);
+  const number=l.chapter??(printed?Number(printed[1]):999);
+  const slug=ref?.href.startsWith("/academy/")?ref.href.split("/")[4]:undefined;
+  const name=slug?slug.split("-").map(w=>w?w[0].toUpperCase()+w.slice(1):"").join(" "):l.badge;
+  return {number,label:number!==999?"Chapter "+number+" · "+name:name};
+}
+function mappedGradeLabel(l:LabDefinition){
+  const grades=Object.keys(GRADE_LINKS[l.id]||{});
+  return grades.length?"Class "+grades.join(" / ")+(Object.values(GRADE_LINKS[l.id]).some(r=>r?.extension)?" · Includes extension":""):"General / extension";
+}
+function matchesGrade(l:LabDefinition,g:Grade){
+  return g==="all"||(l.track==="stem"&&(g==="extension"?!GRADE_LINKS[l.id]:!!GRADE_LINKS[l.id]?.[g]));
+}
+function matchesFocus(l:LabDefinition,f:Focus){return f==="all"||(l.track==="aiml"&&FOCUS_LABS[f].includes(l.id))}
+const FEATURE_QUESTIONS: Record<string,string> = {
+  "circular-motion":"Change speed and radius. Why does acceleration always point inward?",
+  "quadratic-functions":"Move the vertex and choose a branch. When can you reverse a quadratic?",
+  "decision-boundary":"Train on two datasets. What can a straight boundary learn?",
+};
+const pill = "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-neutral-700 dark:bg-neutral-900 dark:text-slate-200 dark:hover:bg-neutral-800";
+const activePill = "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-900 bg-slate-900 px-3 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-[#00D2B4] dark:bg-[#00D2B4] dark:text-slate-950";
+const selectPill=(active:boolean)=>active?activePill:pill;
+const card = "rounded-2xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-900";
+const trackLabel=(t:TrackKey)=>t==="all"?"All experiments":t==="stem"?"STEM Academy":"AI & ML";
+
+function categoryForTrack(c:string,t:TrackKey) {
+  if(c==="all")return true;
+  return t==="all"|| (t==="stem" ? !["ai","graph"].includes(c) : ["ai","graph"].includes(c));
+}
+function readCatalog(p:URLSearchParams) {
+  const rawTrack=p.get("track"), rawCategory=p.get("category"), linkedId=p.get("lab");
+  const linkedLab=!rawTrack&&linkedId&&/^class(9|10|11|12)-/.test(linkedId)?LAB_REGISTRY.find(l=>l.id===linkedId):undefined;
+  const linkedGrade=linkedLab?linkedLab.id.match(/^class(9|10|11|12)-/)?.[1] as Grade:undefined;
+  const track:TrackKey=rawTrack==="stem"||rawTrack==="aiml"?rawTrack:linkedLab?"stem":"all";
+  const category=rawCategory&&CATEGORY_NAMES[rawCategory]&&categoryForTrack(rawCategory,track)?rawCategory:linkedLab?.category||"all";
+  const page=Math.max(1,Number.parseInt(p.get("page")||"1",10)||1);
+  const savedGrade=(p.get("grade") as Grade)||linkedGrade, savedFocus=p.get("focus") as Focus;
+  const grade:Grade=track==="stem"&&savedGrade&&GRADES.includes(savedGrade)?savedGrade:"all";
+  const focus:Focus=track==="aiml"&&FOCUSES.includes(savedFocus)?savedFocus:"all";
+  return {track,category,grade,focus,q:p.get("q")||"",page,view:p.get("view")==="list"?"list" as const:"grid" as const};
+}
+function catalogQuery(filters:ReturnType<typeof readCatalog>, lab?:string) {
+  const p=new URLSearchParams();
+  if(lab)p.set("lab",lab);
+  if(filters.track!=="all")p.set("track",filters.track);
+  if(filters.category!=="all")p.set("category",filters.category);
+  if(filters.grade!=="all")p.set("grade",filters.grade);
+  if(filters.focus!=="all")p.set("focus",filters.focus);
+  if(filters.q)p.set("q",filters.q);
+  if(filters.page>1)p.set("page",String(filters.page));
+  if(filters.view==="list")p.set("view","list");
+  return "/ai-lab"+(p.size?"?"+p.toString():"");
+}
+const searchText=(value:string)=>value.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function matchesLab(l:LabDefinition, filters:ReturnType<typeof readCatalog>) {
+  if(!(filters.track==="all"||l.track===filters.track)||!(filters.category==="all"||l.category===filters.category)||!matchesGrade(l,filters.grade)||!matchesFocus(l,filters.focus))return false;
+  const terms=searchText(filters.q).split(/\s+/).filter(Boolean);
+  if(!terms.length)return true;
+  const references=filters.grade==="all"||filters.grade==="extension"?[LESSONS[l.id],...Object.values(GRADE_LINKS[l.id]||{})]:[gradeReference(l,filters.grade)];
+  const searchable=searchText([l.label,l.categoryLabel,l.badge,l.schoolTopic,l.aiBridgeTopic,...references.flatMap(r=>r?[r.label,r.reference,r.href]:[])].join(" "));
+  return terms.every(term=>searchable.includes(term));
+}
+
 export function LabExplorer() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-
-  const activeLabId = searchParams.get("lab");
-  const trackParam = searchParams.get("track");
-
-  const [selectedTrack, setSelectedTrack] = useState<TrackKey>(() => {
-    return trackParam === "stem" || trackParam === "aiml" ? trackParam : "all";
-  });
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [inspectedLabId, setInspectedLabId] = useState<string>("attention-studio");
-  const [viewMode, setViewMode] = useState<"cockpit" | "matrix">("cockpit");
-
-  // Pagination constants
-  const CATALOG_PAGE_SIZE = 8;
-  const DRAWER_PAGE_SIZE = 6;
-
-  // Catalog pagination state
-  const [catalogPage, setCatalogPage] = useState(1);
-
-  // In-Workstation side-by-side navigation states
-  const [isNavRailOpen, setIsNavRailOpen] = useState(true);
-  const [navRailTrack, setNavRailTrack] = useState<TrackKey>("all");
-  const [navRailSearch, setNavRailSearch] = useState("");
-  const [navRailCategory, setNavRailCategory] = useState<string>("all");
-  const [navRailPage, setNavRailPage] = useState(1);
-
-  // Sync track and category from URL if present
-  useEffect(() => {
-    const t = searchParams.get("track");
-    if (t === "stem" || t === "aiml" || t === "all") {
-      setSelectedTrack(t);
+  const searchParams=useSearchParams(), router=useRouter(), params=searchParams.toString();
+  const [filters,setFilters]=useState(()=>readCatalog(new URLSearchParams(params)));
+  const [details,setDetails]=useState(false);
+  const [navigatorSelection,setNavigatorSelection]=useState<NavigatorSelection|null>(null);
+  const [navigatorFiltersOpen,setNavigatorFiltersOpen]=useState(false);
+  const navigatorTrigger=useRef<HTMLButtonElement>(null);
+  const navigatorPanel=useRef<HTMLElement>(null);
+  const activeId=searchParams.get("lab");
+  const activeLab=activeId?LAB_REGISTRY.find(l=>l.id===(LAB_ALIASES[activeId]||activeId)):undefined;
+  const stageRef=useRef<HTMLDivElement>(null);
+  const catalogRef=useRef<HTMLElement>(null);
+  const browseRef=useRef<HTMLDivElement>(null);
+  const savedPosition=useRef<number|null>(null);
+  const catalogAnchor=useRef<{target:"catalog"|"browse"|"search";top:number}|null>(null);
+  const firstCatalog=useRef(true);
+  const launchTrigger=useRef<string|null>(null);
+  const previousActive=useRef<string|null>(null);
+  useEffect(()=>setFilters(readCatalog(new URLSearchParams(params))),[params]);
+  useLayoutEffect(()=>{
+    if(activeLab)return;
+    let returnTop=savedPosition.current;
+    // A cross-class experiment switch can remount the route. Keep a short-lived
+    // session fallback for the original catalog position, not the active lab scroll.
+    try {
+      const raw=sessionStorage.getItem("toi-lab-return-scroll");
+      if(raw){const saved=JSON.parse(raw);if(saved.query===catalogQuery(readCatalog(new URLSearchParams(params)))&&Date.now()-saved.at<900000){returnTop=typeof saved.top==="number"?saved.top:returnTop;sessionStorage.removeItem("toi-lab-return-scroll");}}
+    }catch{}
+    if(returnTop!==null){
+      const top=returnTop;savedPosition.current=null;firstCatalog.current=false;
+      const restore=()=>{if(document.getElementById("workstations"))window.scrollTo({top,behavior:"instant"});};
+      restore();window.requestAnimationFrame(()=>{restore();window.requestAnimationFrame(restore);});
+      return;
     }
-    const cat = searchParams.get("category");
-    if (cat) {
-      setSelectedCategory(cat);
+    if(catalogAnchor.current){const {target,top}=catalogAnchor.current;const el=target==="search"?document.getElementById("lab-search"):target==="browse"?browseRef.current:catalogRef.current;if(el)window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:"instant"});catalogAnchor.current=null;}
+    if(firstCatalog.current){firstCatalog.current=false;if(params&&catalogRef.current){const target=catalogRef.current.getBoundingClientRect().top+window.scrollY-88;window.scrollTo({top:target,behavior:"instant"});}}
+  },[activeLab?.id,filters,params]);
+  useEffect(()=>{
+    setDetails(false);
+    if(activeLab) {
+      previousActive.current=activeLab.id;
+      stageRef.current?.scrollTo({top:0});
+    } else if(previousActive.current) {
+      const id=launchTrigger.current||previousActive.current;
+      const timer=window.setTimeout(()=>document.getElementById("launch-"+id)?.focus({preventScroll:true}),70);
+      previousActive.current=null;
+      return()=>window.clearTimeout(timer);
     }
-  }, [searchParams]);
-
-  const activeLab = useMemo(() => {
-    if (!activeLabId) return null;
-    const resolvedId = LAB_ALIASES[activeLabId] || activeLabId;
-    return LAB_REGISTRY.find((l) => l.id === resolvedId) || null;
-  }, [activeLabId]);
-
-  // Sync nav rail track with active lab when active lab mounts
-  useEffect(() => {
-    if (activeLab) {
-      setNavRailTrack(activeLab.track);
-    }
-  }, [activeLab?.id]);
-
-  const currentLabIndex = useMemo(() => {
-    if (!activeLab) return -1;
-    return LAB_REGISTRY.findIndex((l) => l.id === activeLab.id);
-  }, [activeLab]);
-
-  const prevLab = useMemo(() => {
-    if (currentLabIndex <= 0) return null;
-    return LAB_REGISTRY[currentLabIndex - 1];
-  }, [currentLabIndex]);
-
-  const nextLab = useMemo(() => {
-    if (currentLabIndex < 0 || currentLabIndex >= LAB_REGISTRY.length - 1) return null;
-    return LAB_REGISTRY[currentLabIndex + 1];
-  }, [currentLabIndex]);
-
-  const handleTrackChange = (track: TrackKey) => {
-    setSelectedTrack(track);
-    setSelectedCategory("all");
-    setCatalogPage(1);
+  },[activeLab?.id]);
+  const filtered=useMemo(()=>{
+    const matching=LAB_REGISTRY.filter(l=>matchesLab(l,filters));
+    const class9Order: Record<string, number> = {"class9-number-line": 0, "class9-notation": 1, "class9-sets": 2, "class9-factor-tiles": 3, "class9-balance": 4, "class9-trig": 5, "class9-slope": 6, "class9-logic": 7, "class9-similarity": 8, "class9-function-graphs": 9, "class9-locus": 10, "class9-statistics": 11, "class9-probability": 12, "class9-measurement": 13, "class9-freefall": 14, "class9-motion": 15, "class9-newton": 16, "class9-friction": 17, "class9-moments": 18, "class9-energy": 19, "class9-hooke": 20, "class9-pressure": 21, "class9-particles": 22, "class9-magnet": 23, "class9-scientific-method": 24, "class9-ipo": 25, "class9-binary": 26, "logic-circuits": 27, "class9-troubleshoot": 28, "class9-software": 29, "class9-network": 30, "class9-dry-run": 31, "class9-web-layout": 32, "class9-data-charts": 33, "class9-explainable-ai": 34, "class9-internet-ethics": 35, "class9-business-budget": 36};
+    const class11Order=Object.fromEntries(CLASS11_LABS.map((m,i)=>[m.id,i]));
+    if(filters.track==="stem"&&filters.grade==="11")return matching.sort((a,b)=>(class11Order[a.id]??999)-(class11Order[b.id]??999));
+    const class12Order=Object.fromEntries(CLASS12_LABS.map((m,i)=>[m.id,i]));
+    if(filters.track==="stem"&&filters.grade==="12")return matching.sort((a,b)=>(class12Order[a.id]??999)-(class12Order[b.id]??999));
+    const class10Order=Object.fromEntries(CLASS10_LABS.map((m,i)=>[m.id,i]));
+    if(filters.track==="stem"&&filters.grade==="10")return matching.sort((a,b)=>(class10Order[a.id]??999)-(class10Order[b.id]??999));
+    return filters.track==="stem"&&filters.grade==="9"?matching.sort((a,b)=>(class9Order[a.id]??999)-(class9Order[b.id]??999)):matching;
+  },[filters]);
+  const pageSize=12, pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  const page=Math.min(filters.page,pages), currentFiltered=filtered.slice((page-1)*pageSize,page*pageSize);
+  const setFilter=(patch:Partial<typeof filters>)=>{
+    // A filter changed from the sticky subject list or pagination should reveal
+    // the start of the new results, not the hero or an unrelated page footer.
+    const catalogTop=catalogRef.current?.getBoundingClientRect().top;
+    const browseTop=browseRef.current?.getBoundingClientRect().top;
+    const searchTop=document.getElementById("lab-search")?.getBoundingClientRect().top;
+    if(patch.q!==undefined&&searchTop!==undefined&&searchTop>=72&&searchTop<window.innerHeight)catalogAnchor.current={target:"search",top:searchTop};
+    else if(browseTop!==undefined&&browseTop<108&&patch.view===undefined)catalogAnchor.current={target:"browse",top:108};
+    else if(catalogTop!==undefined)catalogAnchor.current={target:"catalog",top:catalogTop};
+    setFilters(old=>({...old,...patch,page:patch.page??1}));
   };
-
-  const currentCategoryTabs = useMemo(() => {
-    if (selectedTrack === "stem") return STEM_CATEGORY_TABS;
-    if (selectedTrack === "aiml") return AIML_CATEGORY_TABS;
-    return ALL_CATEGORY_TABS;
-  }, [selectedTrack]);
-
-  const trackLabs = useMemo(() => {
-    if (selectedTrack === "stem") return STEM_LAB_REGISTRY;
-    if (selectedTrack === "aiml") return AIML_LAB_REGISTRY;
-    return LAB_REGISTRY;
-  }, [selectedTrack]);
-
-  // Catalog filtering & pagination
-  const filteredLabs = useMemo(() => {
-    return trackLabs.filter((lab) => {
-      const matchesCategory =
-        selectedCategory === "all" ||
-        lab.category === selectedCategory ||
-        (selectedTrack === "all" && lab.track === selectedCategory);
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        lab.label.toLowerCase().includes(q) ||
-        lab.badge.toLowerCase().includes(q) ||
-        lab.schoolTopic.toLowerCase().includes(q) ||
-        lab.aiBridgeTopic.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
-    });
-  }, [trackLabs, selectedCategory, searchQuery, selectedTrack]);
-
-  const totalCatalogPages = Math.max(
-    1,
-    Math.ceil(filteredLabs.length / CATALOG_PAGE_SIZE)
-  );
-
-  const paginatedCatalogLabs = useMemo(() => {
-    const start = (catalogPage - 1) * CATALOG_PAGE_SIZE;
-    return filteredLabs.slice(start, start + CATALOG_PAGE_SIZE);
-  }, [filteredLabs, catalogPage]);
-
-  // Reset catalog page on filter/search/track change
-  useEffect(() => {
-    setCatalogPage(1);
-  }, [selectedCategory, searchQuery, selectedTrack]);
-
-  // Keep inspected lab in sync with current paginated results
-  useEffect(() => {
-    if (
-      paginatedCatalogLabs.length > 0 &&
-      !paginatedCatalogLabs.some((l) => l.id === inspectedLabId)
-    ) {
-      setInspectedLabId(paginatedCatalogLabs[0].id);
-    }
-  }, [paginatedCatalogLabs, inspectedLabId]);
-
-  const inspectedLab = useMemo(() => {
-    return (
-      LAB_REGISTRY.find((l) => l.id === inspectedLabId) ||
-      paginatedCatalogLabs[0] ||
-      LAB_REGISTRY[0]
-    );
-  }, [inspectedLabId, paginatedCatalogLabs]);
-
-  // Drawer filtering & pagination
-  const navRailCurrentCategoryTabs = useMemo(() => {
-    if (navRailTrack === "stem") return STEM_CATEGORY_TABS;
-    if (navRailTrack === "aiml") return AIML_CATEGORY_TABS;
-    return ALL_CATEGORY_TABS;
-  }, [navRailTrack]);
-
-  const navRailTrackLabs = useMemo(() => {
-    if (navRailTrack === "stem") return STEM_LAB_REGISTRY;
-    if (navRailTrack === "aiml") return AIML_LAB_REGISTRY;
-    return LAB_REGISTRY;
-  }, [navRailTrack]);
-
-  const navRailFilteredLabs = useMemo(() => {
-    return navRailTrackLabs.filter((lab) => {
-      const matchesCategory =
-        navRailCategory === "all" ||
-        lab.category === navRailCategory ||
-        (navRailTrack === "all" && lab.track === navRailCategory);
-      const q = navRailSearch.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        lab.label.toLowerCase().includes(q) ||
-        lab.badge.toLowerCase().includes(q) ||
-        lab.schoolTopic.toLowerCase().includes(q) ||
-        lab.aiBridgeTopic.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
-    });
-  }, [navRailTrackLabs, navRailCategory, navRailSearch, navRailTrack]);
-
-  const totalNavRailPages = Math.max(
-    1,
-    Math.ceil(navRailFilteredLabs.length / DRAWER_PAGE_SIZE)
-  );
-
-  const paginatedNavRailLabs = useMemo(() => {
-    const start = (navRailPage - 1) * DRAWER_PAGE_SIZE;
-    return navRailFilteredLabs.slice(start, start + DRAWER_PAGE_SIZE);
-  }, [navRailFilteredLabs, navRailPage]);
-
-  // Reset nav rail page on drawer search/category/track change
-  useEffect(() => {
-    setNavRailPage(1);
-  }, [navRailCategory, navRailSearch, navRailTrack]);
-
-  // Automatically sync nav rail page so activeLab is always displayed
-  useEffect(() => {
-    if (activeLab) {
-      const idx = navRailFilteredLabs.findIndex((l) => l.id === activeLab.id);
-      if (idx !== -1) {
-        setNavRailPage(Math.floor(idx / DRAWER_PAGE_SIZE) + 1);
-      }
-    }
-  }, [activeLab?.id, navRailFilteredLabs]);
-
-  const selectLab = (id: string | null) => {
-    if (id) {
-      router.push(`/ai-lab?lab=${id}`);
-    } else {
-      router.push(`/ai-lab`);
-    }
+  const chooseTrack=(track:TrackKey)=>setFilter({track,category:"all",grade:"all",focus:"all"});
+  const clear=()=>setFilter({track:"all",category:"all",grade:"all",focus:"all",q:"",page:1,view:filters.view});
+  const clearFilters=()=>setFilter({category:"all",grade:"all",focus:"all",page:1});
+  const selectLab=(id:string|null)=>{
+    if(!activeLab&&id){launchTrigger.current=id;savedPosition.current=window.scrollY;try{sessionStorage.setItem("toi-lab-return-scroll",JSON.stringify({query:catalogQuery({...filters,page}),top:window.scrollY,at:Date.now()}));}catch{}}
+    router.push(catalogQuery({...filters,page},id||undefined),{scroll:false});
   };
+  useEffect(()=>{
+    if(!activeLab)return;
+    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){if(details){setDetails(false);return;}selectLab(null);}};
+    window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape);
+  },[activeLab?.id,details,filters,page]);
 
-  // Exit active workstation on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && activeLab) {
-        selectLab(null);
-      }
+  useEffect(()=>{
+    if(!details)return;
+    const trigger=navigatorTrigger.current;
+    const frame=window.requestAnimationFrame(()=>{
+      const panel=navigatorPanel.current;
+      const selected=panel?.querySelector<HTMLElement>('[aria-current="page"]');
+      (selected||panel)?.focus();
+    });
+    const trap=(event:KeyboardEvent)=>{
+      if(event.key!=="Tab")return;
+      const focusable=Array.from(navigatorPanel.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex="0"]')||[]);
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1],current=document.activeElement;
+      if(event.shiftKey&&(current===first||!navigatorPanel.current?.contains(current))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&(current===last||!navigatorPanel.current?.contains(current))){event.preventDefault();first.focus();}
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeLab]);
+    window.addEventListener("keydown",trap);
+    return()=>{window.cancelAnimationFrame(frame);window.removeEventListener("keydown",trap);trigger?.focus({preventScroll:true});};
+  },[details]);
 
-  const renderCatalogPagination = () => {
-    if (totalCatalogPages <= 1) return null;
-    const startItem = (catalogPage - 1) * CATALOG_PAGE_SIZE + 1;
-    const endItem = Math.min(catalogPage * CATALOG_PAGE_SIZE, filteredLabs.length);
+  if(activeLab){
+    const mapped=Object.keys(GRADE_LINKS[activeLab.id]||{}) as Grade[];
+    const navGrade:Grade=filters.grade!=="all"&&filters.grade!=="extension"&&matchesGrade(activeLab,filters.grade)?filters.grade:mapped.length===1?mapped[0]:"all";
+    const list=LAB_REGISTRY.filter(l=>l.track===activeLab.track&&l.category===activeLab.category&&(navGrade==="all"||matchesGrade(l,navGrade))&&(activeLab.track!=="aiml"||filters.focus==="all"||!matchesFocus(activeLab,filters.focus)||matchesFocus(l,filters.focus))).sort((a,b)=>{
+      const ca=experimentChapter(a,navGrade),cb=experimentChapter(b,navGrade);
+      return ca.number-cb.number||ca.label.localeCompare(cb.label)||((gradeReference(a,navGrade)?.reference||"").localeCompare(gradeReference(b,navGrade)?.reference||"",undefined,{numeric:true}));
+    });
+    const defaultNavigator:NavigatorSelection={track:activeLab.track,grade:navGrade,category:activeLab.track==="stem"?activeLab.category:"all",focus:activeLab.track==="aiml"&&matchesFocus(activeLab,filters.focus)?filters.focus:"all"};
+    const drawerSelection=navigatorSelection||defaultNavigator;
+    const drawerLabs=LAB_REGISTRY.filter(l=>l.track===drawerSelection.track&&(drawerSelection.track==="stem"?(drawerSelection.category==="all"||l.category===drawerSelection.category)&&matchesGrade(l,drawerSelection.grade):matchesFocus(l,drawerSelection.focus))).sort((a,b)=>{
+      const ca=experimentChapter(a,drawerSelection.grade),cb=experimentChapter(b,drawerSelection.grade);
+      return a.categoryLabel.localeCompare(b.categoryLabel)||ca.number-cb.number||ca.label.localeCompare(cb.label)||((gradeReference(a,drawerSelection.grade)?.reference||"").localeCompare(gradeReference(b,drawerSelection.grade)?.reference||"",undefined,{numeric:true}));
+    });
+    const groups=new Map<string,LabDefinition[]>();
+    drawerLabs.forEach(l=>{const {label}=experimentChapter(l,drawerSelection.grade);const group=(drawerSelection.track==="stem"&&drawerSelection.category==="all"?l.categoryLabel+" · ":"")+(drawerSelection.track==="stem"&&drawerSelection.grade==="all"?mappedGradeLabel(l)+" · ":"")+label;const existing=groups.get(group)||[];existing.push(l);groups.set(group,existing);});
+    const drawerSubjects=NAV_CATEGORIES.filter(c=>categoryForTrack(c,"stem")&&LAB_REGISTRY.some(l=>l.track==="stem"&&l.category===c&&matchesGrade(l,drawerSelection.grade)));
+    const currentChapter=experimentChapter(activeLab,navGrade).label;
+    const index=list.findIndex(l=>l.id===activeLab.id);
+    const preceding=list[index-1], following=list[index+1], lesson=gradeReference(activeLab, navGrade)||LESSONS[activeLab.id];
+    const Component=activeLab.component;
+    const sharedGradeWorkbench=/^class(9|10|11|12)-/.test(activeLab.id);
+    const hasOwnLessonIntro=FEATURED_IDS.includes(activeLab.id)||sharedGradeWorkbench;
+    return <div ref={stageRef} className="fixed inset-0 z-50 overflow-y-auto bg-[#f7f9fb] text-slate-950 dark:bg-[#080808] dark:text-slate-100">
+      <nav aria-label="Workstation controls" className="sticky top-0 z-20 border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
+        <div className="mx-auto max-w-[1600px] px-3 py-2 sm:px-4 lg:px-5">
+          <div className="flex items-center justify-between gap-2">
+            <button className={pill+" shrink-0 px-2 text-xs sm:px-3 sm:text-sm"} aria-label="Back to Lab" onClick={()=>selectLab(null)}><ArrowLeft size={16}/><span className="hidden sm:inline">Back to Lab</span><span className="sm:hidden">Lab</span></button>
+            <button ref={navigatorTrigger} className={selectPill(details)+" shrink-0 px-2 text-xs sm:px-3 sm:text-sm"} aria-label="Browse experiments" aria-expanded={details} aria-controls="experiment-navigator" onClick={()=>{setNavigatorSelection(defaultNavigator);setNavigatorFiltersOpen(false);setDetails(true);}}><List className="hidden sm:block" size={17}/><span>Experiments</span></button>
+            <p title={currentChapter} className="hidden min-w-0 flex-1 truncate px-2 text-center text-sm font-semibold text-slate-600 lg:block dark:text-slate-300">{currentChapter}</p>
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+              <button className={pill+" px-2 sm:px-3"} disabled={!preceding} onClick={()=>preceding&&selectLab(preceding.id)} aria-label="Previous experiment" title={preceding?.label||"First experiment"}><ChevronLeft size={18}/><span className="hidden sm:inline">Prev</span></button>
+              <span className="px-1 text-xs tabular-nums font-semibold text-slate-500 dark:text-slate-400">{index+1}/{list.length}</span>
+              <button className={pill+" px-2 sm:px-3"} disabled={!following} onClick={()=>following&&selectLab(following.id)} aria-label="Next experiment" title={following?.label||"Last experiment"}><span className="hidden sm:inline">Next</span><ChevronRight size={18}/></button>
 
-    return (
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-slate-200/80 dark:border-[#1F1F1F]">
-        <div className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
-          Showing <span className="font-bold text-[#0F172A] dark:text-white">{startItem}</span>-
-          <span className="font-bold text-[#0F172A] dark:text-white">{endItem}</span> of{" "}
-          <span className="font-bold text-[#0F172A] dark:text-white">{filteredLabs.length}</span> workstations
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            disabled={catalogPage <= 1}
-            onClick={() => setCatalogPage((p) => Math.max(1, p - 1))}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
-              catalogPage <= 1
-                ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
-                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
-            }`}
-          >
-            <ChevronLeft className="h-4 w-4" />
-            <span>Previous</span>
-          </button>
-
-          <div className="flex items-center gap-1">
-            {Array.from({ length: totalCatalogPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setCatalogPage(p)}
-                className={`h-8 w-8 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center ${
-                  catalogPage === p
-                    ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
-                    : "bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-400 dark:hover:bg-[#1A1A1A] dark:hover:text-white"
-                }`}
-              >
-                {p}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            disabled={catalogPage >= totalCatalogPages}
-            onClick={() => setCatalogPage((p) => Math.min(totalCatalogPages, p + 1))}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
-              catalogPage >= totalCatalogPages
-                ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
-                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
-            }`}
-          >
-            <span>Next</span>
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    );
-  };
-
-  // If a lab is actively selected, render it directly in full-screen workstation mode with side-by-side navigation
-  if (activeLab) {
-    const LabComponent = activeLab.component;
-    return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-slate-100 p-3 sm:p-5">
-        <div className="w-full max-w-[1920px] mx-auto px-2 sm:px-4 space-y-4">
-          {/* Top Control & Stepper Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-[#1F1F1F]">
-            {/* Left Action Group */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => selectLab(null)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] px-3.5 py-2 text-xs font-bold text-[#0F172A] dark:text-white hover:bg-slate-50 dark:hover:bg-[#1A1A1A] transition shadow-2xs cursor-pointer group"
-              >
-                <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
-                <span>All {LAB_REGISTRY.length} Labs</span>
-              </button>
-
-              {/* Toggle Sidebar Button */}
-              <button
-                type="button"
-                onClick={() => setIsNavRailOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
-                  isNavRailOpen
-                    ? "bg-[#0F172A] text-white border-[#0F172A] dark:bg-[#1E293B] dark:border-[#334155]"
-                    : "bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50 dark:bg-[#121212] dark:text-slate-300 dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A]"
-                }`}
-                title={isNavRailOpen ? "Hide Workstation Drawer" : "Show Workstation Drawer"}
-              >
-                <span className="material-symbols-outlined text-[16px]">
-                  {isNavRailOpen ? "view_sidebar" : "menu_open"}
-                </span>
-                <span className="hidden sm:inline">
-                  {isNavRailOpen ? "Drawer Active" : `${LAB_REGISTRY.length} Workstations`}
-                </span>
-              </button>
-
-              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
-
-              {/* Lab Title & Category Badges */}
-              <div className="hidden sm:flex items-center gap-2">
-                <span className="font-bold text-xs sm:text-sm text-[#0F172A] dark:text-white max-w-[280px] truncate">
-                  {activeLab.label}
-                </span>
-                <span className="rounded-md bg-teal-50 dark:bg-[#00D2B4]/10 px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
-                  {activeLab.categoryLabel}
-                </span>
-                <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-400">
-                  {activeLab.badge}
-                </span>
-              </div>
-            </div>
-
-            {/* Center/Right Sequential Steppers & Window Controls */}
-            <div className="flex items-center gap-2">
-              {/* Previous / Next Stepper */}
-              <div className="flex items-center gap-1 p-1 bg-white dark:bg-[#121212] rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs">
-                <button
-                  type="button"
-                  disabled={!prevLab}
-                  onClick={() => prevLab && selectLab(prevLab.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                    prevLab
-                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] cursor-pointer"
-                      : "text-slate-300 dark:text-slate-600 cursor-not-allowed"
-                  }`}
-                  title={prevLab ? `Previous: ${prevLab.label}` : "First Workstation"}
-                >
-                  <span>←</span>
-                  <span className="hidden md:inline">Prev</span>
-                </button>
-
-                <span className="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500 px-2 select-none">
-                  {currentLabIndex + 1} / {LAB_REGISTRY.length}
-                </span>
-
-                <button
-                  type="button"
-                  disabled={!nextLab}
-                  onClick={() => nextLab && selectLab(nextLab.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                    nextLab
-                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] cursor-pointer"
-                      : "text-slate-300 dark:text-slate-600 cursor-not-allowed"
-                  }`}
-                  title={nextLab ? `Next: ${nextLab.label}` : "Last Workstation"}
-                >
-                  <span className="hidden md:inline">Next</span>
-                  <span>→</span>
-                </button>
-              </div>
-
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => selectLab(null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1A1A1A] transition shadow-2xs cursor-pointer"
-                title="Exit Workstation (Esc)"
-              >
-                <X className="h-4 w-4" />
-                <span className="hidden sm:inline">Close</span>
-              </button>
             </div>
           </div>
 
-          {/* =========================================================================
-              SIDE-BY-SIDE ACTIVE WORKSTATION STAGE WITH DIRECTORY RAIL
-             ========================================================================= */}
-          <div className="flex flex-col lg:flex-row items-start gap-6">
-            {/* Collapsible In-Situ Workstation Navigation Rail */}
-            {isNavRailOpen && (
-              <aside className="w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 flex flex-col rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 shadow-sm animate-in fade-in slide-in-from-left-2 duration-150">
-                {/* Top Header of the rail */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1F1F1F]">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[#00A890] dark:text-[#00D2B4]">
-                      grid_view
-                    </span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-white font-mono">
-                      Workstations ({navRailFilteredLabs.length})
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsNavRailOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
-                    title="Collapse sidebar"
-                  >
-                    <span className="material-symbols-outlined text-sm">chevron_left</span>
-                  </button>
-                </div>
-
-                {/* In-Drawer Track Switcher (STEM vs AI/ML vs All) */}
-                <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-[#141414] rounded-xl my-2 text-[10px] font-mono font-bold">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNavRailTrack("stem");
-                      setNavRailCategory("all");
-                    }}
-                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
-                      navRailTrack === "stem"
-                        ? "bg-[#00A890] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    STEM ({STEM_LAB_REGISTRY.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNavRailTrack("aiml");
-                      setNavRailCategory("all");
-                    }}
-                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
-                      navRailTrack === "aiml"
-                        ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    AI/ML ({AIML_LAB_REGISTRY.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNavRailTrack("all");
-                      setNavRailCategory("all");
-                    }}
-                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
-                      navRailTrack === "all"
-                        ? "bg-slate-900 text-white shadow-xs dark:bg-[#2A2A2A]"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    All ({LAB_REGISTRY.length})
-                  </button>
-                </div>
-
-                {/* Quick search inside rail */}
-                <div className="relative mb-2">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
-                  <input
-                    type="text"
-                    placeholder={`Search ${navRailTrackLabs.length} workstations...`}
-                    value={navRailSearch}
-                    onChange={(e) => setNavRailSearch(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] py-1.5 pl-8 pr-3 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-[#141414] focus:border-[#00D2B4] focus:outline-none"
-                  />
-                  {navRailSearch && (
-                    <button
-                      type="button"
-                      onClick={() => setNavRailSearch("")}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Mini category chip selector - dynamic to track, wrapped cleanly without horizontal scrollbar */}
-                <div className="flex flex-wrap items-center gap-1 pb-2 mb-1 text-[10px] font-mono">
-                  {navRailCurrentCategoryTabs.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => setNavRailCategory(c.id)}
-                      className={`px-2 py-0.5 rounded-md font-bold transition-all cursor-pointer ${
-                        navRailCategory === c.id
-                          ? "bg-[#0F172A] text-white dark:bg-[#00D2B4] dark:text-slate-950"
-                          : "bg-slate-100 dark:bg-[#161616] text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#222222]"
-                      }`}
-                    >
-                      {c.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Paginated list of workstations with instant switching */}
-                <div className="space-y-1.5 py-1">
-                  {paginatedNavRailLabs.map((lab) => {
-                    const isActive = activeLab.id === lab.id;
-                    return (
-                      <button
-                        key={lab.id}
-                        type="button"
-                        onClick={() => selectLab(lab.id)}
-                        className={`w-full text-left flex items-center justify-between p-2.5 rounded-xl transition-all cursor-pointer group ${
-                          isActive
-                            ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#141414] dark:border dark:border-[#00D2B4]/60"
-                            : "hover:bg-slate-100/80 dark:hover:bg-[#141414] text-slate-700 dark:text-slate-300"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div
-                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all ${
-                              isActive
-                                ? "bg-[#00D2B4] text-[#0F172A]"
-                                : "bg-teal-50 dark:bg-[#161616] text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
-                            }`}
-                          >
-                            {getLabIcon(lab.iconName)}
-                          </div>
-                          <div className="min-w-0">
-                            <div
-                              className={`text-xs font-bold truncate ${
-                                isActive
-                                  ? "text-white"
-                                  : "text-[#0F172A] dark:text-white group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4]"
-                              }`}
-                            >
-                              {lab.label}
-                            </div>
-                            <div
-                              className={`text-[10px] font-mono truncate ${
-                                isActive ? "text-slate-300" : "text-slate-400"
-                              }`}
-                            >
-                              {lab.categoryLabel} • {lab.badge}
-                            </div>
-                          </div>
-                        </div>
-
-                        {isActive && (
-                          <span className="h-2 w-2 rounded-full bg-[#00D2B4] shrink-0 ml-2 animate-pulse" />
-                        )}
-                      </button>
-                    );
-                  })}
-                  {paginatedNavRailLabs.length === 0 && (
-                    <div className="py-6 text-center text-xs text-slate-400 font-mono">
-                      No matching workstations
-                    </div>
-                  )}
-                </div>
-
-                {/* Drawer Pagination Controls */}
-                {totalNavRailPages > 1 && (
-                  <div className="pt-3 mt-2 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between gap-1 text-[11px] font-mono">
-                    <button
-                      type="button"
-                      disabled={navRailPage <= 1}
-                      onClick={() => setNavRailPage((p) => Math.max(1, p - 1))}
-                      className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
-                        navRailPage <= 1
-                          ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer"
-                      }`}
-                    >
-                      <ChevronLeft className="h-3 w-3" />
-                      <span>Prev</span>
-                    </button>
-
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: totalNavRailPages }, (_, i) => i + 1).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setNavRailPage(p)}
-                          className={`h-6 w-6 rounded-md text-[11px] font-bold transition cursor-pointer flex items-center justify-center ${
-                            navRailPage === p
-                              ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
-                              : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1A1A1A] hover:text-slate-800 dark:hover:text-white"
-                          }`}
-                        >
-                          {p}
-                        </button>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled={navRailPage >= totalNavRailPages}
-                      onClick={() => setNavRailPage((p) => Math.min(totalNavRailPages, p + 1))}
-                      className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
-                        navRailPage >= totalNavRailPages
-                          ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer"
-                      }`}
-                    >
-                      <span>Next</span>
-                      <ChevronRight className="h-3 w-3" />
-                    </button>
-                  </div>
-                )}
-              </aside>
-            )}
-
-            {/* Main Stage (Simulation Canvas) */}
-            <main className="flex-1 min-w-0 w-full">
-              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 sm:p-6 shadow-2xs overflow-hidden">
-                <LabComponent onNavigate={() => {}} onOpenChapter={() => {}} />
-              </div>
-            </main>
-          </div>
         </div>
-      </div>
-    );
+      </nav>
+      {details&&<div className="fixed inset-0 z-40">
+        <button type="button" tabIndex={-1} aria-label="Close experiment navigator" className="absolute inset-0 bg-slate-950/35" onClick={()=>setDetails(false)}/>
+        <aside ref={navigatorPanel} id="experiment-navigator" role="dialog" aria-modal="true" aria-label="Experiment navigator" tabIndex={-1} className="relative flex h-full w-full max-w-[420px] flex-col border-r border-slate-200 bg-white shadow-xl dark:border-neutral-800 dark:bg-neutral-950">
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-neutral-800">
+            <div className="min-w-0"><h2 className="text-xl font-black">Experiments</h2><p className="mt-1 text-xs font-semibold text-teal-700 dark:text-[#00D2B4]">Current: {navGrade!=="all"?gradeLabel(navGrade)+" · ":""}{activeLab.categoryLabel}</p></div>
+            <button aria-label="Close experiments" onClick={()=>setDetails(false)} className={pill+" shrink-0 p-2"}><X size={20}/></button>
+          </div>
+          <div className="shrink-0 border-b border-slate-200 px-3 py-3 dark:border-neutral-800 sm:px-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0"><p className="truncate text-xs font-semibold text-slate-600 dark:text-slate-300">{drawerSelection.track==="stem"?gradeLabel(drawerSelection.grade)+" · "+(drawerSelection.category==="all"?"All subjects":CATEGORY_NAMES[drawerSelection.category]):FOCUS_LABELS[drawerSelection.focus]}</p><p aria-live="polite" className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{drawerLabs.length} {drawerLabs.length===1?"experiment":"experiments"}</p></div>
+              <button type="button" aria-label="Filter experiments" aria-expanded={navigatorFiltersOpen} aria-controls="navigator-filters" className={selectPill(navigatorFiltersOpen)+" shrink-0 !min-h-9 px-2.5 py-1.5 text-xs"} onClick={()=>setNavigatorFiltersOpen(open=>!open)}><Sliders size={15}/>Filter</button>
+            </div>
+            {navigatorFiltersOpen&&<div id="navigator-filters" className="mt-3 space-y-2.5">
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Learning path">
+              {(["stem","aiml"] as const).map(track=><button key={track} aria-pressed={drawerSelection.track===track} className={selectPill(drawerSelection.track===track)+" !min-h-9 px-2 py-1.5 text-xs"} onClick={()=>{if(track===drawerSelection.track)return;setNavigatorSelection(track==="stem"?{track,grade:navGrade!=="all"?navGrade:"9",category:activeLab.track==="stem"?activeLab.category:"all",focus:"all"}:{track,grade:"all",category:"all",focus:"all"});}}>{trackLabel(track)}</button>)}
+            </div>
+            {drawerSelection.track==="stem"?<>
+              <div role="group" aria-label="Class" className="flex flex-wrap items-center gap-1.5"><span className="mr-1 text-xs font-semibold text-slate-500">Class</span>{(["9","10","11","12","all"] as Grade[]).map(grade=><button key={grade} aria-label={grade==="all"?"All classes":gradeLabel(grade)} aria-pressed={drawerSelection.grade===grade} className={selectPill(drawerSelection.grade===grade)+" !min-h-8 px-2.5 py-1 text-xs"} onClick={()=>setNavigatorSelection({...drawerSelection,grade,category:drawerSelection.category!=="all"&&LAB_REGISTRY.some(l=>l.track==="stem"&&l.category===drawerSelection.category&&matchesGrade(l,grade))?drawerSelection.category:"all"})}>{grade==="all"?"All":grade}</button>)}</div>
+              <div role="group" aria-label="Subject" className="flex flex-wrap items-center gap-1.5"><span className="mr-1 text-xs font-semibold text-slate-500">Subject</span>{["all",...drawerSubjects].map(category=><button key={category} aria-pressed={drawerSelection.category===category} className={selectPill(drawerSelection.category===category)+" !min-h-8 px-2.5 py-1 text-xs"} onClick={()=>setNavigatorSelection({...drawerSelection,category})}>{category==="all"?"All":CATEGORY_NAMES[category]}</button>)}</div>
+            </>:<div role="group" aria-label="AI and ML focus" className="flex flex-wrap gap-1.5">{FOCUSES.map(focus=><button key={focus} aria-pressed={drawerSelection.focus===focus} className={selectPill(drawerSelection.focus===focus)+" !min-h-8 px-2.5 py-1 text-xs"} onClick={()=>setNavigatorSelection({...drawerSelection,focus})}>{FOCUS_LABELS[focus]}</button>)}</div>}
+            </div>}
+          </div>
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-4">
+            {!drawerLabs.length&&<p className="text-sm text-slate-600 dark:text-slate-300">No experiments in this selection yet. Choose another class or subject.</p>}
+            {Array.from(groups).map(([chapter,labs])=><section key={chapter} aria-label={chapter}><h3 className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">{chapter}</h3><div className="grid gap-2">
+              {labs.map(l=><button type="button" key={l.id} aria-current={l.id===activeLab.id?"page":undefined} onClick={()=>{setDetails(false);if(l.id!==activeLab.id)selectLab(l.id);}} className={"flex w-full min-w-0 items-center gap-3 rounded-lg border p-2 text-left transition focus-visible:outline-2 focus-visible:outline-teal-600 "+(l.id===activeLab.id?"border-teal-600 bg-teal-50 dark:border-[#00D2B4] dark:bg-neutral-800":"border-slate-200 bg-white hover:border-teal-500 dark:border-neutral-800 dark:bg-neutral-900")}>
+                <span aria-hidden="true" className="w-[82px] shrink-0 [&>svg]:w-full"><LabPreview id={l.id} label={l.label} compact/></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug">{l.label}</span>{l.id===activeLab.id&&<span className="mt-1 block text-xs font-bold text-teal-700 dark:text-[#00D2B4]">Current experiment</span>}</span>
+              </button>)}
+            </div></section>)}
+          </div>
+        </aside>
+      </div>}
+      <main className={"mx-auto max-w-[1600px] p-3 sm:p-4 lg:p-5"+(sharedGradeWorkbench?" lg:h-[calc(100dvh-64px)]":"")}>
+        {!hasOwnLessonIntro&&lesson&&<Link href={lesson.href} prefetch={false} className="mb-3 inline-flex items-center gap-2 text-xs font-bold text-teal-700 hover:underline dark:text-[#00D2B4]"><BookOpen size={14}/>{lesson.reference} · {lesson.label}<ArrowRight size={14}/></Link>}
+        <div className={sharedGradeWorkbench?"min-w-0 lg:h-full":hasOwnLessonIntro?"min-w-0":card+" min-w-0 overflow-hidden p-3 sm:p-4"}>
+          <Component key={activeLab.id} onNavigate={()=>{}} onOpenChapter={()=>{}}/>
+        </div>
+      </main>
+    </div>;
   }
 
-  // Workstation Hub Catalog View
-  return (
-    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-slate-100 selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
-      <div className="relative">
-        {/* =========================================================================
-            1. MONUMENTAL HERO SECTION (EDITORIAL HOMEPAGE & ACADEMY ALIGNED)
-           ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+  const visibleCategories=NAV_CATEGORIES.filter(c=>categoryForTrack(c,filters.track));
+  const featureVisible=filters.track==="all"&&filters.category==="all"&&!filters.q.trim();
+  const allCount=LAB_REGISTRY.length;
+  const launch=(l:LabDefinition,id?:string)=><button type="button" id={id||"launch-"+l.id} onClick={()=>selectLab(l.id)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-teal-600 dark:bg-[#00D2B4] dark:text-slate-950">Open experiment <ArrowRight size={15}/></button>;
+  return <div className="min-h-screen bg-[#f7f9fb] pb-16 text-slate-950 dark:bg-[#080808] dark:text-slate-100">
+    {/* Avoid the site-wide horizontal overflow setting making a non-scrolling ancestor for sticky navigation. */}
+    <style>{`html:has(#workstations),body:has(#workstations){overflow-x:clip;overflow-y:visible}`}</style>
+    <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (3 Lines) */}
             <div className="space-y-1 sm:space-y-2 max-w-6xl">
               <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
                 Experiment
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-wrap sm:flex-nowrap sm:whitespace-nowrap">
                 <span>Artificial</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   intelligence.
@@ -1332,7 +1513,7 @@ export function LabExplorer() {
                   href="#workstations"
                   className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:text-slate-950 px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#00baa0] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
                 >
-                  <span>Explore {LAB_REGISTRY.length}+ Workstations</span>
+                  <span>Explore {LAB_REGISTRY.length} Workstations</span>
                   <span className="text-[#00D2B4] dark:text-slate-950 font-mono text-sm group-hover:translate-x-1 transition-transform">
                     ↓
                   </span>
@@ -1357,7 +1538,7 @@ export function LabExplorer() {
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
-                {LAB_REGISTRY.length}+
+                {LAB_REGISTRY.length}
               </div>
               <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Visual Workstations
@@ -1373,7 +1554,7 @@ export function LabExplorer() {
             </div>
             <div className="border-l-[3px] border-[#FBB05B] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
-                6
+                5
               </div>
               <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 STEM Disciplines
@@ -1390,512 +1571,84 @@ export function LabExplorer() {
           </div>
         </section>
 
-        {/* =========================================================================
-            3. WORKSTATION CATALOG & FILTER CONTROLS
-           ========================================================================= */}
-        <div
-          id="workstations"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-8"
-        >
-          {/* =========================================================================
-              DUAL-TRACK MASTER SELECTION DECK (STEM STUDENTS VS AI/ML LABS)
-             ========================================================================= */}
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* STEM Students Wing Card Button */}
-              <button
-                type="button"
-                onClick={() => handleTrackChange("stem")}
-                className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
-                  selectedTrack === "stem"
-                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00A890]/40 dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:ring-[#00D2B4]/25"
-                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs dark:bg-[#0D0D0D] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
-                        selectedTrack === "stem"
-                          ? "bg-[#00A890] text-white shadow-sm"
-                          : "bg-emerald-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[26px]">science</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <h3 className="text-lg font-black tracking-tight">STEM Students Lab</h3>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
-                            selectedTrack === "stem"
-                              ? "bg-emerald-500/20 text-[#00D2B4]"
-                              : "bg-emerald-50 text-[#00A890] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]"
-                          }`}
-                        >
-                          {STEM_LAB_REGISTRY.length} Labs
-                        </span>
-                      </div>
-                      <p
-                        className={`text-xs mt-1 leading-relaxed ${
-                          selectedTrack === "stem" ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
-                        }`}
-                      >
-                        Interactive curriculum experiments for Class 9–12, Matric & FSc across Mathematics, Physics, Chemistry, Biology & Computer Science.
-                      </p>
-                    </div>
-                  </div>
-                  {selectedTrack === "stem" && (
-                    <span className="h-3 w-3 rounded-full bg-[#00D2B4] shrink-0 mt-1 animate-pulse" />
-                  )}
-                </div>
-              </button>
-
-              {/* AI/ML Engineering Wing Card Button */}
-              <button
-                type="button"
-                onClick={() => handleTrackChange("aiml")}
-                className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
-                  selectedTrack === "aiml"
-                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00D2B4]/40 dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:ring-[#00D2B4]/25"
-                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs dark:bg-[#0D0D0D] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
-                        selectedTrack === "aiml"
-                          ? "bg-[#00D2B4] text-[#0F172A] shadow-sm"
-                          : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[26px]">psychology</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <h3 className="text-lg font-black tracking-tight">AI / ML Engineering Lab</h3>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
-                            selectedTrack === "aiml"
-                              ? "bg-teal-500/20 text-[#00D2B4]"
-                              : "bg-teal-50 text-[#00A890] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]"
-                          }`}
-                        >
-                          {AIML_LAB_REGISTRY.length} Labs
-                        </span>
-                      </div>
-                      <p
-                        className={`text-xs mt-1 leading-relaxed ${
-                          selectedTrack === "aiml" ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
-                        }`}
-                      >
-                        Developer-grade workstations exploring Transformers, Multi-Head Attention, Diffusion, LoRA, Quantization & Loss Landscapes.
-                      </p>
-                    </div>
-                  </div>
-                  {selectedTrack === "aiml" && (
-                    <span className="h-3 w-3 rounded-full bg-[#00D2B4] shrink-0 mt-1 animate-pulse" />
-                  )}
-                </div>
-              </button>
-            </div>
-
-            {/* Quick Track Status Bar */}
-            <div className="flex items-center justify-between px-1 text-xs font-mono">
-              <span className="text-slate-400">
-                Current View:{" "}
-                <span className="font-bold text-[#0F172A] dark:text-white">
-                  {selectedTrack === "stem"
-                    ? "STEM Students Lab (22 Labs)"
-                    : selectedTrack === "aiml"
-                    ? "AI / ML Engineering Lab (15 Labs)"
-                    : `Complete Unified Catalog (${LAB_REGISTRY.length} Labs)`}
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={() => handleTrackChange(selectedTrack === "all" ? "stem" : "all")}
-                className="text-slate-500 dark:text-slate-400 hover:text-[#00A890] dark:hover:text-[#00D2B4] font-bold transition cursor-pointer underline underline-offset-4"
-              >
-                {selectedTrack === "all" ? "Filter to STEM Students Lab" : "View Complete Catalog (All 37)"}
-              </button>
-            </div>
-          </div>
-
-          {/* Controls Bar: Category Tabs + Search + View Mode Switcher */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200/70 dark:border-[#1F1F1F]">
-            {/* Category Filter Tabs (Track Scoped) */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100/80 dark:bg-[#121212] rounded-2xl border border-slate-200/60 dark:border-[#1F1F1F]">
-              {currentCategoryTabs.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat.id);
-                      setCatalogPage(1);
-                    }}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_12px_rgba(0,210,180,0.15)]"
-                        : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-white dark:hover:bg-[#1A1A1A]"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Controls: Search + View Mode Toggle */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {/* Search Input */}
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder={`Search ${LAB_REGISTRY.length}+ workstations...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] py-2 pl-10 pr-8 text-xs font-medium text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-[#00D2B4] dark:focus:border-[#00D2B4] focus:outline-none focus:ring-1 focus:ring-[#00D2B4] shadow-2xs"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
-
-              {/* View Switcher: Studio Cockpit vs Ledger Matrix */}
-              <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-[#121212] rounded-xl border border-slate-200/60 dark:border-[#1F1F1F] shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("cockpit")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    viewMode === "cockpit"
-                      ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50"
-                      : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white"
-                  }`}
-                  title="Studio Cockpit View"
-                >
-                  <span className="material-symbols-outlined text-[16px]">view_sidebar</span>
-                  <span className="hidden sm:inline">Studio</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("matrix")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    viewMode === "matrix"
-                      ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50"
-                      : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white"
-                  }`}
-                  title="Engineering Ledger Table"
-                >
-                  <span className="material-symbols-outlined text-[16px]">table_rows</span>
-                  <span className="hidden sm:inline">Ledger</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* =========================================================================
-              VIEW MODE A: STUDIO COCKPIT (SIDE-BY-SIDE INTERACTIVE MATRIX)
-             ========================================================================= */}
-          {viewMode === "cockpit" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Workstation Directory Ledger (7 cols) */}
-              <div className="lg:col-span-7 space-y-2.5">
-                <div className="flex items-center justify-between pb-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">
-                  <span>
-                    Workstations (Showing {(catalogPage - 1) * CATALOG_PAGE_SIZE + 1}-
-                    {Math.min(catalogPage * CATALOG_PAGE_SIZE, filteredLabs.length)} of {filteredLabs.length})
-                  </span>
-                  <span>Hover to Preview · Click to Inspect</span>
-                </div>
-
-                {paginatedCatalogLabs.map((lab, idx) => {
-                  const isInspected = inspectedLab?.id === lab.id;
-                  const globalIndex = (catalogPage - 1) * CATALOG_PAGE_SIZE + idx + 1;
-                  const num = String(globalIndex).padStart(2, "0");
-                  return (
-                    <div
-                      key={lab.id}
-                      onClick={() => setInspectedLabId(lab.id)}
-                      onMouseEnter={() => setInspectedLabId(lab.id)}
-                      className={`group flex items-center justify-between p-4 rounded-2xl border transition-all duration-150 cursor-pointer ${
-                        isInspected
-                          ? "bg-[#0F172A] border-[#0F172A] text-white shadow-md dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:shadow-[0_0_20px_rgba(0,210,180,0.15)]"
-                          : "bg-white border-slate-200/80 text-[#0F172A] hover:border-slate-300 hover:bg-slate-50/80 dark:bg-[#0A0A0A] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        {/* Number pill */}
-                        <span
-                          className={`font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 ${
-                            isInspected
-                              ? "bg-white/10 text-[#00D2B4]"
-                              : "bg-slate-100 text-slate-500 dark:bg-[#161616] dark:text-slate-400"
-                          }`}
-                        >
-                          #{num}
-                        </span>
-
-                        {/* Icon */}
-                        <div
-                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${
-                            isInspected
-                              ? "bg-[#00D2B4] text-[#0F172A]"
-                              : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
-                          }`}
-                        >
-                          {getLabIcon(lab.iconName)}
-                        </div>
-
-                        {/* Title & Topic info */}
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={`text-sm font-bold truncate transition-colors ${
-                                isInspected
-                                  ? "text-white"
-                                  : "text-[#0F172A] dark:text-white group-hover:text-[#00D2B4] dark:group-hover:text-[#00D2B4]"
-                              }`}
-                            >
-                              {lab.label}
-                            </span>
-                          </div>
-                          <p
-                            className={`text-xs truncate mt-0.5 ${
-                              isInspected ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
-                            }`}
-                          >
-                            {lab.schoolTopic}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Right badge & Quick Action */}
-                      <div className="flex items-center gap-2 shrink-0 pl-3">
-                        <span
-                          className={`hidden sm:inline-block rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${
-                            isInspected
-                              ? "bg-white/10 text-slate-200"
-                              : "bg-slate-100 text-[#0F172A] dark:bg-[#161616] dark:text-slate-300"
-                          }`}
-                        >
-                          {lab.badge}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            selectLab(lab.id);
-                          }}
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                            isInspected
-                              ? "bg-[#00D2B4] text-[#0F172A] hover:bg-[#00baa0]"
-                              : "bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white dark:bg-[#181818] dark:text-white dark:border dark:border-[#262626] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
-                          }`}
-                        >
-                          <span>Launch</span>
-                          <span className="font-mono text-xs">→</span>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {/* Studio Cockpit Pagination Controls */}
-                {renderCatalogPagination()}
-              </div>
-
-              {/* Right Column: Sticky Live Inspection Deck (5 cols) */}
-              <div className="lg:col-span-5 lg:sticky lg:top-24 h-fit">
-                {inspectedLab ? (
-                  <div className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-7 shadow-lg dark:shadow-[0_12px_45px_rgba(0,0,0,0.85)] space-y-6 animate-in fade-in duration-150">
-                    {/* Header with Icon, Category & Badge */}
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] text-[#00D2B4] shadow-xs">
-                        {getLabIcon(inspectedLab.iconName)}
-                      </div>
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-md bg-teal-50 dark:bg-[#00D2B4]/10 px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
-                          {inspectedLab.categoryLabel}
-                        </span>
-                        <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 dark:text-slate-400">
-                          {inspectedLab.badge}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Title */}
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                        Workstation Inspection Deck
-                      </span>
-                      <h3 className="text-xl font-black tracking-tight text-[#0F172A] dark:text-white">
-                        {inspectedLab.label}
-                      </h3>
-                    </div>
-
-                    {/* Deep Dual-Bridge Breakdown */}
-                    <div className="space-y-3.5 rounded-2xl bg-slate-50/80 dark:bg-[#121212] p-5 border border-slate-200/60 dark:border-[#1F1F1F]">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
-                          <span className="material-symbols-outlined text-[16px] text-[#0F172A] dark:text-white">
-                            school
-                          </span>
-                          <span>Foundational STEM Anchor</span>
-                        </div>
-                        <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-200 leading-relaxed">
-                          {inspectedLab.schoolTopic}
-                        </p>
-                      </div>
-
-                      <div className="h-px bg-slate-200/70 dark:bg-[#1F1F1F]" />
-
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] font-mono">
-                          <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
-                            bolt
-                          </span>
-                          <span>Frontier AI Model Application</span>
-                        </div>
-                        <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-200 leading-relaxed">
-                          {inspectedLab.aiBridgeTopic}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Workstation Tech Specs Pill List */}
-                    <div className="grid grid-cols-2 gap-2 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
-                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60 dark:bg-[#141414] dark:border dark:border-[#1F1F1F]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
-                        <span>Client WebGL/Canvas</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60 dark:bg-[#141414] dark:border dark:border-[#1F1F1F]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
-                        <span>0.0s Zero Backend</span>
-                      </div>
-                    </div>
-
-                    {/* Primary Launch CTA */}
-                    <button
-                      type="button"
-                      onClick={() => selectLab(inspectedLab.id)}
-                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F172A] py-4 px-6 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-xl hover:shadow-slate-900/20 active:scale-[0.99] group cursor-pointer dark:bg-[#00D2B4] dark:hover:bg-[#00baa0] dark:text-slate-950 font-bold"
-                    >
-                      <span>Launch Interactive Simulation</span>
-                      <span className="text-[#00D2B4] dark:text-slate-950 font-mono text-base group-hover:translate-x-1 transition-transform">
-                        →
-                      </span>
-                    </button>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          )}
-
-          {/* =========================================================================
-              VIEW MODE B: ENGINEERING LEDGER MATRIX (TABULAR DATA MATRIX)
-             ========================================================================= */}
-          {viewMode === "matrix" && (
-            <div className="space-y-4">
-              <div className="overflow-x-auto rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      <th className="py-3.5 px-4 w-12 text-center">#</th>
-                      <th className="py-3.5 px-4 min-w-[200px]">Workstation</th>
-                      <th className="py-3.5 px-4 min-w-[220px]">Foundational STEM Anchor</th>
-                      <th className="py-3.5 px-4 min-w-[240px]">Frontier AI Model Bridge</th>
-                      <th className="py-3.5 px-4 w-28 text-center">Discipline</th>
-                      <th className="py-3.5 px-4 w-28 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#1F1F1F]">
-                    {paginatedCatalogLabs.map((lab, idx) => {
-                      const globalIndex = (catalogPage - 1) * CATALOG_PAGE_SIZE + idx + 1;
-                      const num = String(globalIndex).padStart(2, "0");
-                      return (
-                        <tr
-                          key={lab.id}
-                          onClick={() => selectLab(lab.id)}
-                          className="hover:bg-teal-50/30 dark:hover:bg-[#141414] transition-colors cursor-pointer group"
-                        >
-                          <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-400 group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4]">
-                            #{num}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <div className="flex items-center gap-2.5">
-                              <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 dark:bg-[#161616] text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-all">
-                                {getLabIcon(lab.iconName)}
-                              </div>
-                              <div>
-                                <div className="font-bold text-slate-900 dark:text-white group-hover:text-[#00D2B4] transition-colors">
-                                  {lab.label}
-                                </div>
-                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                                  {lab.badge}
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-medium">
-                            {lab.schoolTopic}
-                          </td>
-                          <td className="py-3.5 px-4 text-slate-800 dark:text-slate-100 font-semibold">
-                            {lab.aiBridgeTopic}
-                          </td>
-                          <td className="py-3.5 px-4 text-center">
-                            <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                              {lab.categoryLabel}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-right">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] dark:bg-[#00D2B4] px-2.5 py-1 font-bold text-[11px] text-white dark:text-slate-950 group-hover:bg-[#00D2B4] group-hover:text-[#0F172A] transition-all">
-                              <span>Launch</span>
-                              <span className="font-mono">→</span>
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Ledger Matrix Pagination Controls */}
-              {renderCatalogPagination()}
-            </div>
-          )}
-
-          {filteredLabs.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-300 dark:border-[#2A2A2A] p-12 text-center bg-white dark:bg-[#0A0A0A]">
-              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                No interactive workstations match your search "{searchQuery}".
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("all");
-                }}
-                className="mt-3 text-xs font-bold text-[#00A890] dark:text-[#00D2B4] hover:underline cursor-pointer"
-              >
-                Clear all filters
-              </button>
-            </div>
-          )}
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      {featureVisible&&<section className="py-7 sm:py-9">
+        <h2 className="text-xl font-black tracking-tight sm:text-2xl">Start with these experiments</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Three short experiments, each with a specific question to investigate.</p>
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          {FEATURED_IDS.map(id=>LAB_REGISTRY.find(l=>l.id===id)!).map(l=><article key={l.id} className={card+" flex flex-col gap-3 p-4 sm:p-5"}>
+            <div className="flex items-center gap-2 text-xs font-bold text-teal-700 dark:text-[#00D2B4]"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 dark:bg-neutral-800">{getLabIcon(l.iconName)}</span>{LESSONS[l.id].reference}</div>
+            <LabPreview id={l.id} label={l.label}/>
+            <h3 className="font-black text-lg leading-snug">{l.label}</h3>
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{FEATURE_QUESTIONS[l.id]}</p>
+            <div className="mt-auto">{launch(l,"featured-"+l.id)}</div>
+          </article>)}
         </div>
-      </div>
+      </section>}
+
+      <section id="workstations" ref={catalogRef} className="scroll-mt-24 py-7">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-[#00D2B4]">Experiment library</p><h2 className="mt-1 text-2xl font-black tracking-tight">Find a lab</h2></div>
+          <Link href="/simulations" prefetch={false} className={pill}><Layers size={16}/><span>Simulation Library</span><ArrowRight size={15}/></Link>
+        </div>
+        <div className="mt-5 grid gap-2 sm:grid-cols-3" aria-label="Learning path">
+          {(["stem","aiml","all"] as const).map(t=><button key={t} type="button" onClick={()=>chooseTrack(t)} aria-pressed={filters.track===t} className={"rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-teal-600 "+(filters.track===t?"border-teal-700 bg-teal-50 text-teal-900 dark:border-[#00D2B4] dark:bg-neutral-800 dark:text-[#00D2B4]":"border-slate-200 bg-white text-slate-700 hover:border-teal-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-200")}>
+            <span className="flex items-center gap-2 font-black">{getLabIcon(t==="stem"?"Calculator":t==="aiml"?"Brain":"Layers")}{trackLabel(t)}<span className="ml-auto text-xs tabular-nums opacity-80">{t==="stem"?STEM_LAB_REGISTRY.length:t==="aiml"?AIML_LAB_REGISTRY.length:allCount}</span></span><span className="mt-1 block text-xs leading-snug">{t==="stem"?"Choose class, then subject":t==="aiml"?"Choose your learning focus":"Browse the complete library"}</span>
+          </button>)}
+        </div>
+        {filters.track==="stem"&&<div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">1 · Choose your class</p>
+          <div className="flex flex-wrap gap-2">{GRADES.map(g=><button type="button" key={g} aria-pressed={filters.grade===g} className={selectPill(filters.grade===g)} onClick={()=>setFilter({grade:g,category:"all"})}>{gradeLabel(g)}<span className="text-xs opacity-70">{STEM_LAB_REGISTRY.filter(l=>matchesGrade(l,g)).length}</span></button>)}</div>
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Class tabs contain only experiments with related verified lessons. Some include extensions; additional labs remain under General & extension.</p>
+        </div>}
+        {filters.track==="aiml"&&<div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Choose your learning focus</p>
+          <div className="flex flex-wrap gap-2">{FOCUSES.map(f=><button type="button" key={f} aria-pressed={filters.focus===f} className={selectPill(filters.focus===f)} onClick={()=>setFilter({focus:f,category:"all"})}>{FOCUS_LABELS[f]}<span className="text-xs opacity-70">{AIML_LAB_REGISTRY.filter(l=>matchesFocus(l,f)).length}</span></button>)}</div>
+        </div>}
+        <div ref={browseRef} className="mt-4 grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <aside className={card+" h-fit p-3 sm:p-4 lg:sticky lg:top-24 lg:self-start"}>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{filters.track==="stem"?"2 · Choose subject":"Topic"}</p>
+            <div className="flex flex-wrap gap-1.5 lg:flex-col">
+              {["all",...visibleCategories].map(c=><button key={c} type="button" onClick={()=>setFilter({category:c})} aria-pressed={filters.category===c} className={"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-teal-600 "+(filters.category===c?"bg-teal-50 text-teal-800 dark:bg-neutral-800 dark:text-[#00D2B4]":"text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-neutral-800")}>{CATEGORY_NAMES[c]}<span className="text-xs opacity-60">{LAB_REGISTRY.filter(l=>(filters.track==="all"||l.track===filters.track)&&(c==="all"||l.category===c)&&matchesGrade(l,filters.grade)&&matchesFocus(l,filters.focus)).length}</span></button>)}
+            </div>
+          </aside>
+          <div className="min-w-0">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p aria-live="polite" className="text-sm font-semibold text-slate-600 dark:text-slate-300">{filtered.length} {filtered.length===1?"experiment":"experiments"}{filters.grade!=="all"?` · ${gradeLabel(filters.grade)}`:""}{filters.focus!=="all"?` · ${FOCUS_LABELS[filters.focus]}`:""}{filters.category!=="all"?` · ${CATEGORY_NAMES[filters.category]}`:""}</p>
+              <div className="flex min-w-0 w-full flex-wrap items-center justify-end gap-2 sm:w-auto" aria-label="Catalog controls">
+          <div className="order-last w-full sm:order-none sm:w-52 lg:w-64">
+            <label htmlFor="lab-search" className="sr-only">Search experiments</label>
+            <div className="flex min-h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 dark:border-neutral-800 dark:bg-neutral-900">
+              <Search className="shrink-0 text-slate-400" size={19}/>
+              <input id="lab-search" className="min-w-0 w-full py-1.5 text-sm outline-none bg-transparent" type="search" placeholder="Search experiments…" value={filters.q} onChange={e=>setFilter({q:e.target.value})}/>
+              {filters.q&&<button type="button" aria-label="Clear search" className="p-1.5 text-slate-600 dark:text-slate-300" onClick={()=>setFilter({q:""})}><X size={17}/></button>}
+            </div>
+          </div>
+                {(filters.category!=="all"||filters.grade!=="all"||filters.focus!=="all")&&<button className="text-xs font-semibold text-teal-700 dark:text-[#00D2B4]" onClick={clearFilters}>Clear filters</button>}
+                <button className={selectPill(filters.view==="grid")+" min-h-9 p-2"} aria-label="Grid view" aria-pressed={filters.view==="grid"} onClick={()=>setFilter({view:"grid",page})}><LayoutGrid size={16}/></button>
+                <button className={selectPill(filters.view==="list")+" min-h-9 p-2"} aria-label="List view" aria-pressed={filters.view==="list"} onClick={()=>setFilter({view:"list",page})}><List size={16}/></button>
+              </div>
+            </div>
+            <div role="region" aria-label="Experiment results" className="min-w-0">
+            {currentFiltered.length===0?<div className={card+" p-8 text-center"}><p className="font-bold">No experiments match this selection yet</p><p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{filters.q.trim()?"Try another keyword, clear the search, or broaden the filters.":filters.grade!=="all"&&filters.grade!=="extension"?"The current lab library does not cover every class and subject. Study the related lessons or browse general experiments.":"Try another keyword or broaden your filters."}</p><div className="mt-4 flex flex-wrap justify-center gap-2">{filters.grade!=="all"&&filters.grade!=="extension"&&<Link className={pill} prefetch={false} href={`/academy/${filters.grade}th`}>Open Class {filters.grade} curriculum</Link>}{filters.q.trim()&&<button className={pill} onClick={()=>setFilter({q:""})}>Clear search</button>}<button className={pill} onClick={clear}>Show all experiments</button></div></div>:
+            <div className={filters.view==="grid"?"grid gap-3 sm:grid-cols-2 xl:grid-cols-3":"grid gap-2"}>
+              {currentFiltered.map(l=><article key={l.id} className={card+(filters.view==="grid"?" flex flex-col gap-3 p-4":" flex flex-wrap items-center gap-3 p-3")}>
+                <LabPreview id={l.id} label={l.label} compact={filters.view==="list"}/>
+                <div className={"flex items-center gap-2 "+(filters.view==="list"?" shrink-0":"")}><span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-neutral-800 dark:text-[#00D2B4]">{getLabIcon(l.iconName)}</span><span className="text-xs font-bold text-slate-600 dark:text-slate-300">{l.categoryLabel}</span></div>
+                <div className={filters.view==="list"?"flex-1 min-w-[170px]":"min-w-0 flex-1"}>
+                  <h3 className="font-bold leading-snug">{l.label}</h3><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{gradeReference(l,filters.grade)?.reference|| (l.track==="stem"?mappedGradeLabel(l):l.badge)}{gradeReference(l,filters.grade)?.extension?" · Includes extension":""}</p>
+                </div>
+                {launch(l)}
+              </article>)}
+            </div>}
+            {pages>1&&<div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 dark:border-neutral-800">
+              <span className="text-xs text-slate-500">Showing {(page-1)*pageSize+1}–{Math.min(page*pageSize,filtered.length)} of {filtered.length}</span>
+              <div className="flex items-center gap-2"><button className={pill} disabled={page===1} onClick={()=>setFilter({page:page-1})}><ChevronLeft size={16}/>Previous</button><span className="text-sm font-semibold">{page}/{pages}</span><button className={pill} disabled={page===pages} onClick={()=>setFilter({page:page+1})}>Next<ChevronRight size={16}/></button></div>
+            </div>}
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  );
+  </div>;
 }

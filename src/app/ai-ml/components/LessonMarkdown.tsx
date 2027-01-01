@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 import { academicCardMeta } from "@/app/academy/components/academicCardMeta";
 import type { LessonSimAttrs } from "./lessonSimTypes";
+import { EMBEDDED_LESSON_SIMULATIONS_ENABLED } from "./simulationVisibility";
 import AnimatedLessonFigure, { isAnimatedLessonFigure } from "./AnimatedLessonFigure";
 import { normalizeDisplayMath, parseTabsBlocks } from "./lessonMarkdownParsing";
 
@@ -214,12 +215,13 @@ const LessonMarkdown = memo(function LessonMarkdown({
         }
 
         if (block.type === "sim") {
-          if (hideSimulations) return null;
+          if (hideSimulations || !EMBEDDED_LESSON_SIMULATIONS_ENABLED) return null;
 
           const simElement = (
             <LessonMarkdownSimRenderer
               attrs={block.attrs as LessonSimAttrs}
               idx={idx}
+              context="lesson"
             />
           );
 

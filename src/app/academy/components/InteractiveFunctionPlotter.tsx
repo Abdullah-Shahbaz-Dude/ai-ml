@@ -30,7 +30,7 @@ export type InteractiveFunctionPlotterProps = {
   stableLegend?: boolean;
 };
 
-const CURVE_COLORS = ["#2780e3", "#3fb618", "#e50033", "#ff7518", "#6f42c1"];
+const CURVE_COLORS = ["#0f766e", "#2563eb", "#be123c", "#d97706", "#7c3aed"];
 
 // Safe recursive-descent math expression evaluator for plotting f(x)
 function compileMathExpr(raw: string): (x: number) => number {
@@ -524,7 +524,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
             type="button"
             onClick={() => setView((v) => ({ ...v, zoom: Math.min(25, +(v.zoom * 1.3).toFixed(2)) }))}
             className="px-1.5 py-0.5 text-[11px] font-semibold rounded border border-[#e1e1e2] dark:border-neutral-700 bg-white dark:bg-neutral-800 text-[#373a3c] dark:text-slate-200 hover:bg-[#e9f2fc] cursor-pointer"
-            title="Zoom in"
+            title="Zoom in" aria-label="Zoom in"
           >
             +
           </button>
@@ -532,7 +532,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
             type="button"
             onClick={() => setView((v) => ({ ...v, zoom: Math.max(0.15, +(v.zoom / 1.3).toFixed(2)) }))}
             className="px-1.5 py-0.5 text-[11px] font-semibold rounded border border-[#e1e1e2] dark:border-neutral-700 bg-white dark:bg-neutral-800 text-[#373a3c] dark:text-slate-200 hover:bg-[#e9f2fc] cursor-pointer"
-            title="Zoom out"
+            title="Zoom out" aria-label="Zoom out"
           >
             −
           </button>
@@ -550,6 +550,9 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
 
       <div className="bg-white dark:bg-[#0f1115] p-1.5">
         <svg
+          data-simulation-preview
+          role="img"
+          aria-label="Interactive coordinate graph"
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className={`w-full h-auto block select-none touch-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
@@ -578,7 +581,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
                   y1={padT}
                   x2={px}
                   y2={padT + plotH}
-                  stroke="#eef2f6"
+                  stroke="var(--sim-grid-line, #e2e8f0)"
                   strokeWidth={1}
                 />
                 <text
@@ -586,7 +589,8 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
                   y={height - 8}
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#6c757d"
+                  className="max-sm:text-[17px]"
+                  fill="var(--sim-plot-label, #475569)"
                 >
                   {formatNum(t)}
                 </text>
@@ -603,7 +607,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
                   y1={py}
                   x2={padL + plotW}
                   y2={py}
-                  stroke="#eef2f6"
+                  stroke="var(--sim-grid-line, #e2e8f0)"
                   strokeWidth={1}
                 />
                 <text
@@ -611,7 +615,8 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
                   y={py + 3}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#6c757d"
+                  className="max-sm:text-[17px]"
+                  fill="var(--sim-plot-label, #475569)"
                 >
                   {formatNum(t)}
                 </text>
@@ -626,8 +631,8 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
               y1={axisX}
               x2={padL + plotW}
               y2={axisX}
-              stroke="#94a3b8"
-              strokeWidth={1.2}
+              stroke="var(--sim-axis-line, #64748b)"
+              strokeWidth={1.6}
             />
           ) : null}
           {axisY >= padL && axisY <= padL + plotW ? (
@@ -636,8 +641,8 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
               y1={padT}
               x2={axisY}
               y2={padT + plotH}
-              stroke="#94a3b8"
-              strokeWidth={1.2}
+              stroke="var(--sim-axis-line, #64748b)"
+              strokeWidth={1.6}
             />
           ) : null}
 
@@ -755,7 +760,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
             width={plotW}
             height={plotH}
             fill="none"
-            stroke="#cbd5e1"
+            stroke="var(--sim-plot-frame, #cbd5e1)"
             strokeWidth={1}
           />
         </svg>

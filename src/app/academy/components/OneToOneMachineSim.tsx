@@ -1,5 +1,6 @@
 "use client";
 
+import SimulationIcon from "./SimulationIcon";
 import { useState } from "react";
 
 type RuleType = "square" | "linear";
@@ -151,9 +152,7 @@ export default function OneToOneMachineSim() {
                 rule === "square" ? "bg-amber-600" : "bg-emerald-600"
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">
-                {rule === "square" ? "help" : "check"}
-              </span>
+              <SimulationIcon name={rule === "square" ? "help" : "check"} className="text-[20px]"/>
             </span>
             <span className="text-base sm:text-lg font-bold">
               {rule === "square"
