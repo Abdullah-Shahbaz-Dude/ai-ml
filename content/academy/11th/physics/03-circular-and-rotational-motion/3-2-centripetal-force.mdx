@@ -6,9 +6,21 @@ order: 302
 
 ## 3.2 Centripetal Force
 
-![Centripetal acceleration. A tangent velocity changes direction; centripetal acceleration is inward.; point P; r](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-2.svg)
+Newton's second law of motion states that when a force acts on a body, it produces acceleration in the same direction.
 
-Newton's second law of motion states that when a force acts on a body, it produces acceleration in the same direction. A force acting on a moving body along the direction of its velocity will change magnitude of the velocity (speed) keeping the direction unchanged. On the other hand, a constant force acting perpendicular to the velocity of a body moving in a circular path will change the direction but magnitude of velocity (speed) will remain the same. Such force makes the body move in a circle by producing a radial (or centripetal) acceleration and is called **centripetal force** (Centre seeking) force. Figure 3.6(a) shows a ball tied at the end of a string is whirled in a horizontal surface. It would not continue in a circular path if the string is snapped. Careful observation shows at once that if the string snaps, when the ball is at the point $A$, in Fig. 3.6 (b), the ball will follow the straight line path $AB$ which is tangent $AB$ at point $A$.
+![Stylized original portrait of Sir Isaac Newton with his second law F equals ma, showing that a moving particle has an inward force and acceleration when following a circle.](/academy/11th/physics/03-circular-and-rotational-motion/figures/newton-second-law-centripetal.svg)
+
+A force acting on a moving body along the direction of its velocity will change magnitude of the velocity (speed) keeping the direction unchanged.
+
+![A cart experiences a rightward force and accelerates from two to four metres per second in one second while continuing in the same direction.](/academy/11th/physics/03-circular-and-rotational-motion/figures/newton-force-parallel-velocity.svg)
+
+On the other hand, a force of constant magnitude acting perpendicular to the velocity of a body moving in a circular path will change the direction but magnitude of velocity (speed) will remain the same.
+
+![A car moves at equal speed at points A and B around a circular road, but its tangential velocity direction changes because the force points inward.](/academy/11th/physics/03-circular-and-rotational-motion/figures/newton-force-perpendicular-velocity.svg)
+
+Such force makes the body move in a circle by producing a radial (or centripetal) acceleration and is called **centripetal force** (Centre seeking) force. Figure 3.6(a) shows a ball tied at the end of a string is whirled in a horizontal surface. It would not continue in a circular path if the string is snapped. Careful observation shows at once that if the string snaps, when the ball is at the point $A$, in Fig. 3.6 (b), the ball will follow the straight line path $AB$ which is tangent $AB$ at point $A$.
+
+![A ball on a string receives inward tension while its velocity is tangent. When the string breaks, the ball leaves along tangent AB.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centripetal-string-release.svg)
 
 Thus, a force is needed to change the direction of velocity or motion of a body continuously at each point in circular motion moving with uniform speed. The force that does not alter speed but only direction at each point is a perpendicular force which acts along the radius of the circular path. This force always pulls the object towards the centre of the circular path. Its direction is perpendicular to the tangential velocity at each point.
 
@@ -20,11 +32,15 @@ $$
 F_{c} = ma_{c} = \frac{mv^{2}}{r} \quad \ldots (3.12)
 $$
 
-where $a = v^{2}/r$ is the centripetal acceleration and its direction is towards the centre of the circle. As $v = r\omega$, so the above equation becomes:
+where $a_c = v^{2}/r$ is the centripetal acceleration and its direction is towards the centre of the circle. As $v = r\omega$, so the above equation becomes:
 
 $$
 F_{c} = mr\omega^{2} \quad \ldots (3.13)
 $$
+
+![The force points inward, velocity is tangential; substituting v = rω into F = mv²/r gives F = mrω².](/academy/11th/physics/03-circular-and-rotational-motion/figures/centripetal-force-equations.svg)
+
+
 
 ### Example 3.2
 
@@ -34,25 +50,69 @@ If a CD spins at $210\,\mathrm{rpm}$, what is the radial acceleration of a point
 
 **Solution**
 
-We convert $210\,\mathrm{rpm}$ into a frequency in revolutions per second (Hz).
-
-Thus
+**Given**
 
 $$
-f = \frac{210\,\mathrm{rpm}}{60\,\mathrm{s}} = 3.5\,\mathrm{rev/s} = 3.5\,\mathrm{Hz}
+f=210\,\mathrm{rev\,min^{-1}}
 $$
 
-For each revolution, the CD rotates through an angle of $2\pi$ radians. The angular velocity is:
-
 $$
-\omega = 2\pi f = 2\pi \times 3.5\,\mathrm{s^{-1}} = 7.0\pi\,\mathrm{rad\,s^{-1}}
+d=12\,\mathrm{cm}=0.12\,\mathrm{m}
 $$
 
-The radial acceleration is:
+$$
+r=\frac d2=0.06\,\mathrm{m}
+$$
+
+**Required**
 
 $$
-a = \omega^{2}r = (7.0\pi\,\mathrm{rad\,s^{-1}})^{2} \times 0.06\,\mathrm{m} = 29\,\mathrm{m\,s^{-2}}
+a_c=?
 $$
+
+**Formula**
+
+$$
+\omega=2\pi f
+$$
+
+$$
+a_c=r\omega^2
+$$
+
+**Substitution**
+
+$$
+f=\frac{210\,\mathrm{rev}}{60\,\mathrm{s}}
+$$
+
+$$
+f=3.5\,\mathrm{Hz}
+$$
+
+$$
+\omega=2\pi(3.5\,\mathrm{s^{-1}})
+$$
+
+$$
+\omega=7\pi\,\mathrm{rad\,s^{-1}}
+$$
+
+$$
+a_c=(0.06\,\mathrm m)(7\pi\,\mathrm{rad\,s^{-1}})^2
+$$
+
+$$
+a_c=29.0166\ldots\,\mathrm{m\,s^{-2}}
+$$
+
+**Final Answer**
+
+$$
+\boxed{a_c\approx29\,\mathrm{m\,s^{-2}}}
+$$
+
+Radial acceleration points toward the centre of the CD. One revolution equals $2\pi$ radians.
 
 ### Example 3.3
 
@@ -62,19 +122,65 @@ A ball tied to the end of a string, is swung in a vertical circle of radius $r$ 
 
 **Solution**
 
-For the ball to travel in a circle, the force acting on the ball must provide the required centripetal force. In the textbook figure, point $A$ is at the top of the vertical circle. At this point two forces act on the ball, the pull of the string and the weight of the ball. These forces act along the radius at $A$, and so their vector sum must furnish the required centripetal force. We, therefore, have:
+**Given**
 
 $$
-T + w = \frac{mv^{2}}{r}
+\text{Ball mass}=m
 $$
 
-as $w = mg$, therefore:
-
 $$
-T = \frac{mv^{2}}{r} - mg = m\left(\frac{v^{2}}{r} - g\right)
+\text{Circle radius}=r
 $$
 
-If $v^{2}/r = g$, then $T$ will be zero and the centripetal force is just equal to the weight.
+$$
+\text{Speed at top } A=v
+$$
+
+$$
+\text{Weight }w=mg
+$$
+
+**Required**
+
+$$
+T=?
+$$
+
+**Formula**
+
+$$
+F_c=\frac{mv^2}{r}
+$$
+
+$$
+F_{\mathrm{net,inward}}=T+w
+$$
+
+**Substitution**
+
+$$
+T+w=\frac{mv^2}{r}
+$$
+
+$$
+T+mg=\frac{mv^2}{r}
+$$
+
+$$
+T=\frac{mv^2}{r}-mg
+$$
+
+**Final Answer**
+
+$$
+\boxed{T=m\left(\frac{v^2}{r}-g\right)}
+$$
+
+At the top, both tension and weight point toward the centre. If $v^2/r=g$, the tension is zero. The formula applies while the string is taut; below that speed, a string cannot supply negative tension.
+
+![At the top, the ball has tangent velocity; weight and string tension both point down toward the centre, giving the net radial equation.](/academy/11th/physics/03-circular-and-rotational-motion/figures/vertical-circle-top-forces.svg)
+
+
 
 ### Examples of Centripetal Force
 
@@ -88,15 +194,30 @@ In every circular or orbital motion, **centripetal force** is needed which is pr
 
 Hence, vehicle will not be able to take turn and may skid or may even be toppled. To overcome this difficulty, the highway road is banked on turns. That is, the outer edge of the track is kept slightly higher than that of the inner edge.
 
+![A turntable object is kept circular by friction; gravitational attraction holds a satellite in orbit; tyre friction supplies the inward force on a flat bend.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centripetal-real-force-sources.svg)
+
+
+
 ### Applications of Centripetal Force
 
 We know that an object moves in a circle because of centripetal force. If the applied inward force is insufficient, the object cannot follow the same circular path. With no resultant force, it continues along its instantaneous tangent; in a rotating centrifuge different substances redistribute radially relative to the container. The **centrifuge** (Fig. 3.8-a) functions on this basic principle.
 
+![Recognizable laboratory centrifuge with a rotor and sample tubes, showing denser contents at the outer end.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centrifuge-laboratory-machine.svg)
+
 **Centrifuge:** It is one of the most useful laboratory device. It helps to separate out denser and lighter particles from a mixture. The mixture is rotated at high speed for a specific time. In a laboratory setup, sample tubes are used where the denser particles will settle at the bottom and lighter particles will rise to the top of the sample tubes (Fig. 3.8-b).
 
-The **dryer** of the washing machine also functions on the principle of centrifuge. The dryer consists of a long cylinder with hundreds of small holes on its wall. Wet clothes are piled up in this cylinder, which is then rotated rapidly about its axis. Water moves outward to the walls of the cylinder and thus, drained out through the holes. In this way, clothes become dry quickly.
+![A close-up of a sample tube before and after spinning, showing denser particles at its outer bottom.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centrifuge-sample-tube-separation.svg)
+
+The **dryer** of the washing machine also functions on the principle of centrifuge. The dryer consists of a long cylinder with hundreds of small holes on its wall. Wet clothes are piled up in this cylinder, which is then rotated rapidly about its axis. The rotating drum supplies inward force to the clothes. Water can escape through the holes and is collected outside the drum. In this way, clothes become dry quickly.
+
+![A front-loading washing machine and cutaway of its perforated drum, showing water passing through holes while the clothes remain against the inner wall.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centripetal-washing-machine-dryer.svg)
 
 **Cream separator** is another practical device which is used to separate cream from the milk. In this machine, milk is whirled rapidly. Since milk is a mixture of light and heavy particles, when it is rotated, the light particles gather near the axis of rotation whereas the heavy particles will go outwards and hence, cream can easily be separated from milk.
+
+![Cream separator machine and top view of bowl showing the less dense cream near the axis and denser skim milk farther outward.](/academy/11th/physics/03-circular-and-rotational-motion/figures/centripetal-cream-separator.svg)
+
+
+
 
 
 ### Apply the idea

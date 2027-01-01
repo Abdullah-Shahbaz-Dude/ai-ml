@@ -6,8 +6,6 @@ order: 306
 
 ## 3.6 Law of Conservation of Angular Momentum
 
-![Conservation of angular momentum. Tucking reduces moment of inertia and increases angular speed if torque is negligible.; extended; tucked](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-6.svg)
-
 **The law of conservation of angular momentum states that if no external torque acts on a system, the total angular momentum of the system remains constant.**
 
 $$
@@ -24,35 +22,59 @@ $$
 I_{1}\omega_{1} = I_{2}\omega_{2}
 $$
 
-The angular momentum is a vector quantity with direction along the axis of rotation. Hence, the direction of angular momentum along the axis of rotation also remains fixed. This is illustrated by the fact given below:
+For the symmetric spinning bodies considered here, angular momentum points along the spin axis. With zero net external torque, both its magnitude and direction remain constant.
 
-**The axis of rotation of an object will not change its orientation unless an external torque causes it to do so.**
+![Overhead right-hand-rule comparison: counterclockwise rotation gives upward angular momentum, clockwise gives downward angular momentum.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-angular-momentum-direction.svg)
 
-This fact is of great importance for the Earth as it moves around the Sun. No other sizeable torque is experienced by the Earth, because the major force acting on it is the pull of the Sun. The Earth's axis of rotation, therefore, remains fixed in one direction with reference to the universe around us.
+**The direction of total angular momentum will not change unless a net external torque acts.** For a symmetric body spinning about its symmetry axis, this also preserves that axis direction.
+
+This idea helps explain why Earth’s spin axis remains approximately fixed over short periods. Gravitational torques from the Sun and Moon gradually change its direction, producing slow precession over long times.
 
 ### Examples of Conservation of Angular Momentum
 
 **A man diving from a diving board**
 
-A diver jumping from a springboard has to take a few somersaults in air before touching the water surface, as shown in Fig.3.19. After leaving the springboard, he curls his body by rolling arms and legs in. Due to this, his moment of inertia decreases, and he spins in midair with a large angular velocity. When he is about to touch the water surface, he stretches out his arms and legs. He enters the water at a gentle speed and gets a smooth dive. This is an example of the law of conservation of angular momentum.
+A diver jumping from a springboard has to take a few somersaults in air before touching the water surface, as shown in Fig.3.19. After leaving the springboard, he curls his body by rolling arms and legs in. Due to this, his moment of inertia decreases, and he spins in midair with a large angular velocity. When he is about to touch the water surface, he stretches out his arms and legs. He reduces his angular speed to align his body for entry; this does not necessarily reduce his downward translational speed. This is an example of the law of conservation of angular momentum.
+
+![A diver extends, tucks to reduce moment of inertia and rotate faster, then extends to reduce angular speed for entry.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-diver-sequence.svg)
+
+
 
 **The spinning ice skater**
 
 An ice skater as shown in Fig.3.20 can increase his angular velocity by folding arms and bringing the stretched leg close to the other leg. By doing so, he decreases his moment of inertia. As a result, angular speed increases. When he stretches his hands and a leg outward, the moment of inertia increases and hence angular velocity decreases.
 
+![Ice skater in two poses: arms and one leg extended, then arms and legs close to the spin axis.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-skater-realistic.svg)
+
 **A person holding some weight in his hands standing on a turntable**
 
 A person is standing on a turntable with heavy mass (dumb-bell) in his hands stretched out on both sides as shown in Fig. 3.21. As he draws his hands inward, his angular speed at once increases. This is because the moment of inertia decreases on drawing the hands inwards, which increases the angular speed.
 
+![Person standing on a low-friction rotating turntable, holding dumbbells outstretched and then close to the chest.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-turntable-weights.svg)
+
 ### Flywheel
 
-Flywheel is a mechanical device which consists of a heavy wheel with an axle (Fig. 3.22). It is used to store rotational energy, smooth out output fluctuations and provides stability in a wide range of applications such as bicycles and other vehicles, industrial machinery, gyroscopes, ships and spacecrafts.
+A **flywheel** is a heavy rotating wheel mounted on a shaft or axle (Fig. 3.22). Think of a wheel with much of its mass concentrated around the outer rim. Because the mass lies far from the axis, it has a large moment of inertia.
 
-When a fly wheel spins, its angular momentum resists changes to its orientations, maintaining stability. This is useful in systems that need precise control over their orientation without external interference.
+![A heavy flywheel with a thick rim, spokes, central hub, and axle; its rotational energy helps smooth speed fluctuations.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-flywheel-realistic.svg)
+
+A rotating flywheel stores rotational kinetic energy:
+
+$$
+E_{\mathrm{rot}}=\frac{1}{2}I\omega^2
+$$
+
+For instance, an engine supplies energy in pulses. The flywheel absorbs some energy as it speeds up and releases stored energy as it slows down between pulses, helping the shaft rotate more smoothly. Its angular momentum changes when a net external torque acts; the conservation law applies only if that net torque is zero.
 
 ### The Gyroscope
 
-A gyroscope is a device which is used to maintain its orientation relative to the Earth's axis or resists changes in its orientation. It consists of a mounted flywheel pivoted in supporting rings as shown in Fig. 3.23. It works on the basis of law of conservation of angular momentum due to its large moment of inertia. When the gyroscope spins at a large angular speed, it gains large angular momentum. It is then difficult to change the orientation of the gyroscope's rotational axis due to its large moment of inertia. A change in orientation requires a change in its angular momentum. To change the direction of a large angular momentum, a corresponding large torque is required. Even if gyroscope is tilted (Fig. 3.24), it still keeps levitated without falling. Hence, it is a reason why a gyroscope can be used to maintain orientation. The main applications of gyroscope are in the guiding system of aeroplanes, submarines and space vehicles in order to maintain a specific direction in space to keep steady course.
+A **gyroscope** is a device with a rapidly spinning rotor mounted in pivoting support rings (gimbals), as in Fig. 3.23. The rings let the rotor axis turn relative to the base. A fast-spinning rotor with a large moment of inertia has a large angular momentum directed along its spin axis.
+
+![Three-dimensional view of a gyroscope: rotor, axle, supporting rings and pivot; a vector sketch shows the change in angular momentum caused by external torque.](/academy/11th/physics/03-circular-and-rotational-motion/figures/conservation-gyroscope-realistic.svg)
+
+The angular-momentum vector remains fixed if the net external torque is zero. When torque acts, it changes the vector according to $\boldsymbol{\tau}_{\mathrm{net}}=d\mathbf L/dt$. A torque acting sideways to the angular momentum can cause the axis to turn gradually, called **precession**. A gyroscope does not levitate: its supports still bear its weight.
+
+Gyroscopes are used in orientation-sensing and navigation systems, for example in aircraft and spacecraft, to help measure changes in orientation.
 
 
 ### Apply the idea

@@ -6,7 +6,7 @@ order: 305
 
 ## 3.5 Angular Momentum
 
-![Orbital angular momentum. The radius and tangential momentum determine angular momentum.; mass m; r](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-5.svg)
+![A recognizable bicycle wheel, rotating flywheel and Earth orbiting the Sun show spin and orbital angular momentum in the real world.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-momentum-real-world-intro.svg)
 
 We have already seen that linear momentum plays an important role in translational motion of bodies. Similarly, another quantity known as **angular momentum** has important role in the study of rotational motion.
 
@@ -18,6 +18,8 @@ $$
 \mathbf{L} = \mathbf{r} \times \mathbf{p} \quad \ldots (3.20)
 $$
 
+![For a particle moving tangentially around an origin, radius vector and momentum are perpendicular; their cross product points out of the page for counterclockwise motion.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-momentum-orbit-vector.svg)
+
 where $\mathbf{r}$ is the position vector of the particle at that instant relative to the origin $O$. Angular momentum is a vector quantity. Its magnitude is:
 
 $$
@@ -26,21 +28,31 @@ $$
 
 where $\theta$ is the angle between $\mathbf{r}$ and $\mathbf{p}$. The direction of $\mathbf{L}$ is perpendicular to the plane formed by $\mathbf{r}$ and $\mathbf{p}$ and its sense is given by the right hand rule of vector product. SI unit of angular momentum is $\mathrm{kg\,m^{2}\,s^{-1}}$ or $\mathrm{J\,s}$.
 
+![Comparing motion perpendicular to radius with motion directly along radius shows how sinθ determines angular momentum about origin O.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-momentum-angle-contrast.svg)
+
+
+
 If the particle is moving in a circle of radius $r$ with uniform angular velocity $\omega$, then angle between $\mathbf{r}$ and tangential velocity is $90^{\circ}$. Hence:
 
 $$
 L = mrv\sin 90^{\circ} = mrv
 $$
 
+![The radius vector r and momentum p form angle theta; the transverse component p sin theta produces angular momentum. At 90 degrees sin theta is one, so L equals rp.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-momentum-sine-theta.svg)
+
 But $v = r\omega$. Hence $L = mr^{2}\omega$
 
-Now consider a symmetric rigid body rotating about a fixed axis through the centre of mass as shown in Fig. 3.18. Each particle of the rigid body rotates about the same axis in a circle with an angular velocity $\omega$. The magnitude of the angular momentum of the particle of mass $m_{i}$ is $m_{i}v_{i}r_{i}$ about the origin $O$. The direction of $\mathbf{L}$ is the same as that of $\omega$. Since $v_{i} = r_{i}\omega$, the angular momentum of the $i$th particle is $m_{i}r_{i}^{2}\omega$. Summing this over all particles gives the total angular momentum of the rigid body:
+Now consider a symmetric rigid body rotating about a fixed axis through the centre of mass as shown in Fig. 3.18. Each particle of the rigid body rotates about the same axis in a circle with an angular velocity $\omega$. The component of the particle’s angular momentum along the rotation axis is $m_{i}v_{i}r_{i}$, where $r_i$ is its perpendicular distance from that axis. For the symmetric body, the perpendicular components cancel, so the total angular momentum is parallel to the angular velocity. Since $v_{i} = r_{i}\omega$, the angular momentum of the $i$th particle is $m_{i}r_{i}^{2}\omega$. Summing this over all particles gives the total angular momentum of the rigid body:
 
 $$
 L = \left(\sum_{i=1}^{n} m_{i} r_{i}^{2}\right)\omega = I\omega
 $$
 
 where $I$ is the moment of inertia of the rigid body about the axis of rotation.
+
+![Particles in a symmetric rigid body share angular speed, not linear speed. Adding their angular momentum components about the fixed axis gives Iω.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-momentum-rigid-body.svg)
+
+
 
 ### Example 3.5
 
@@ -50,24 +62,61 @@ The mass of Earth is $6.00 \times 10^{24}\,\mathrm{kg}$. The distance $r$ from E
 
 **Solution**
 
-To find the Earth's orbital angular momentum, we must first know its orbital speed from the given data. When the Earth moves around a circle of radius $r$, it travels a distance of $2\pi r$ in one year. Its orbital speed $v_{0}$ is thus:
+**Given**
 
 $$
-v_{0} = \frac{2\pi r}{t}
-$$
-
-Orbital angular momentum of the Earth $= L_{0} = mv_{0}r$
-
-$$
-L = \frac{2\pi r^{2} m}{t} = \frac{[2\pi(1.50 \times 10^{11}\,\mathrm{m})^{2} \times (6.00 \times 10^{24}\,\mathrm{kg})]}{(3.16 \times 10^{7}\,\mathrm{s})}
+m=6.00\times10^{24}\,\mathrm{kg}
 $$
 
 $$
-\mathbf{L = 2.67 \times 10^{40}\,\mathrm{kg\,m^{2}\,s^{-1}}}
+r=1.50\times10^{11}\,\mathrm{m}
 $$
 
-The sign is positive because the revolution is counterclockwise.
+$$
+T=3.16\times10^7\,\mathrm{s}
+$$
 
+$$
+\theta=90^\circ\quad\text{(circular orbit)}
+$$
+
+**Required**
+
+$$
+L=?
+$$
+
+**Formula**
+
+$$
+v=\frac{2\pi r}{T}
+$$
+
+$$
+L=mrv\sin\theta
+$$
+
+$$
+L=\frac{2\pi mr^2}{T}\quad(\sin90^\circ=1)
+$$
+
+**Substitution**
+
+$$
+L=\frac{2\pi(6.00\times10^{24}\,\mathrm{kg})(1.50\times10^{11}\,\mathrm{m})^2}{3.16\times10^7\,\mathrm{s}}
+$$
+
+$$
+L=2.684\ldots\times10^{40}\,\mathrm{kg\,m^2\,s^{-1}}
+$$
+
+**Final Answer**
+
+$$
+\boxed{L\approx2.68\times10^{40}\,\mathrm{kg\,m^2\,s^{-1}}}
+$$
+
+The right-hand rule gives the direction toward the observer viewing the counterclockwise orbit from the North Star. The textbook’s $2.67\times10^{40}$ is a slightly different rounding.
 
 ### Apply the idea
 

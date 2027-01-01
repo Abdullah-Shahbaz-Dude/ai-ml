@@ -1518,7 +1518,8 @@ export default function AcademyLessonPageLayout({
   const renderChapterLinks = () => effectiveSideNavItems.map(item => {
                 const slug = item.href.split("/").pop() || "";
                 const numberAndTitle = String(item.label).match(/^(\d+(?:\.\d+)+)\s*[:.–—-]?\s*(.*)$/);
-                const label: [string,string] = genericGuided ? [numberAndTitle?.[1] ?? "",numberAndTitle?.[2] || item.label] : ({
+                const slugNumber = slug.match(/^(\d+(?:-\d+)+)(?=-[a-z]|$)/i)?.[1]?.replace(/-/g, ".") ?? "";
+                const label: [string,string] = genericGuided ? [numberAndTitle?.[1] ?? slugNumber,numberAndTitle?.[2] || item.label] : ({
                   "5-1-partial-fractions-intro": ["5.1", "Introduction & Case I"],
                   "5-2-repeated-linear-factors": ["5.2", "Repeated linear factors"],
                   "5-3-irreducible-quadratic-factors": ["5.3", "Irreducible quadratics"],

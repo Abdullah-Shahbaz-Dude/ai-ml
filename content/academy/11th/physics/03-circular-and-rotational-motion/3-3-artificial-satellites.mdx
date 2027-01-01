@@ -6,9 +6,9 @@ order: 303
 
 ## 3.3 Artificial Satellites
 
-![Circular orbit and weightlessness. Gravity provides orbital acceleration; astronaut and spacecraft fall together.; satellite; r](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-3.svg)
+![Gravity curves a satellite trajectory continuously toward Earth while velocity remains tangential. Without gravity it would depart along its tangent.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-gravity-orbit.svg)
 
-Satellites are objects that orbit in nearly circular path around the Earth. They are put into orbit by rockets and are held in orbits by the gravitational pull of the Earth. The low flying Earth satellites have acceleration $g = 9.8\,\mathrm{m/s^{2}}$ towards the centre of the Earth. If there is no gravitational pull, they would fly off in a straight line along tangent to the orbit. When the satellite is moving in a circle, it has an acceleration $v^{2}/R$. In a circular orbit around the Earth, the centripetal acceleration is supplied by gravity and we have:
+Satellites are objects that orbit in nearly circular path around the Earth. They are put into orbit by rockets and are held in orbits by the gravitational pull of the Earth. For an ideal near-surface circular orbit, gravitational acceleration is approximately $g = 9.8\,\mathrm{m/s^{2}}$ towards Earth’s centre; at greater altitude it is smaller. If there is no gravitational pull, they would fly off in a straight line along tangent to the orbit. When the satellite is moving in a circle, it has an acceleration $v^{2}/R$. In a circular orbit around the Earth, the centripetal acceleration is supplied by gravity and we have:
 
 $$
 g = \frac{v^{2}}{R} \quad \ldots (3.14)
@@ -28,7 +28,11 @@ $$
 = 7.9 \times 10^{3}\,\mathrm{m/s} = 7.9\,\mathrm{km/s}
 $$
 
-This is the ideal circular orbital speed near Earth's surface, called **critical velocity** in the textbook. A real orbit must be above the dense atmosphere and the terrain. The period $T$ is given by:
+This is the ideal circular orbital speed near Earth's surface, called **critical velocity** in the textbook.
+
+![Three satellite paths starting at the same orbital radius: too little speed gives a lower orbit, critical circular speed gives constant radius, and greater bound speed gives a higher orbit.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-critical-velocity.svg)
+
+A real orbit must be above the dense atmosphere and the terrain. The period $T$ is given by:
 
 $$
 T = \frac{2\pi R}{v} = \frac{(2 \times 3.14 \times 6400\,\mathrm{km})}{(7.9\,\mathrm{km/s})}
@@ -38,9 +42,13 @@ $$
 = 5060\,\mathrm{s} = 84\,\mathrm{min}\ \text{approx.}
 $$
 
-If, however, a satellite in a circular orbit is at a distance $h$ much greater than $R$ above the Earth's surface, we must take into account the experimental fact that the gravitational acceleration decreases inversely as the square of the distance from the centre of the Earth (Fig. 3.11).
+If a satellite is at altitude $h$ above Earth’s surface, its orbital radius is $r=R+h$. When the altitude is not negligible compared with $R$, we must take into account the experimental fact that the gravitational acceleration decreases inversely as the square of the distance from the centre of the Earth (Fig. 3.11).
 
 The higher the satellite, the slower will be the required speed and longer it will take to complete one revolution around the Earth.
+
+![Earth radius R plus altitude h gives distance r from centre; larger circular orbits require lower orbital speed and longer period.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-radius-speed.svg)
+
+
 
 ### Orbital Velocity
 
@@ -56,6 +64,8 @@ $$
 v = \sqrt{\frac{GM}{r}} \quad \ldots (3.15)
 $$
 
+![A satellite orbiting Earth: the gravitational attraction is the centripetal force required to bend its motion. Equate the two expressions, cancel satellite mass, and solve for the circular orbital speed.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-orbital-velocity-derivation.svg)
+
 This shows that the mass of the satellite is unimportant in describing the satellite's orbit. Thus, any satellite orbiting at distance $r$ from the Earth's centre must have the orbital speed given by Eq. 3.15. A different speed or direction generally changes the orbit's shape; a sufficiently low speed may produce an orbit intersecting Earth or its atmosphere.
 
 ### Example 3.4
@@ -66,38 +76,105 @@ An Earth satellite is in circular orbit at distance of $384{,}000\,\mathrm{km}$ 
 
 **Solution**
 
-Convert the given altitude and Earth radius to one consistent unit:
+**Given**
 
 $$
-r=R+h=(6400+384000)\,\mathrm{km}=3.904\times10^8\,\mathrm m.
+h=384{,}000\,\mathrm{km}
 $$
 
-Calculate the speed using the stated Earth mass:
-
 $$
-v=\sqrt{\frac{(6.67\times10^{-11})(6.0\times10^{24})}{3.904\times10^8}}
-\approx1.012\times10^3\,\mathrm{m\,s^{-1}}.
+R=6400\,\mathrm{km}
 $$
 
-Then
-
 $$
-T=\frac{2\pi r}{v}\approx2.423\times10^6\,\mathrm s
-=\frac{2.423\times10^6}{86400}\,\mathrm{days}
-\approx28.0\,\mathrm{days}.
+M=6.0\times10^{24}\,\mathrm{kg}
 $$
 
-**Answer:** approximately 28.0 days. The printed 27.7 days results from a slightly inconsistent intermediate orbital speed. The altitude is specified from Earth's surface, so include Earth's radius.
+$$
+G=6.67\times10^{-11}\,\mathrm{N\,m^2\,kg^{-2}}
+$$
+
+**Required**
+
+$$
+T=?\quad\text{(in days)}
+$$
+
+**Formula**
+
+$$
+r=R+h
+$$
+
+$$
+v=\sqrt{\frac{GM}{r}}
+$$
+
+$$
+T=\frac{2\pi r}{v}
+$$
+
+**Substitution**
+
+$$
+r=(6400+384{,}000)\,\mathrm{km}
+$$
+
+$$
+r=390{,}400\,\mathrm{km}
+$$
+
+$$
+r=3.904\times10^8\,\mathrm{m}
+$$
+
+$$
+v=\sqrt{\frac{(6.67\times10^{-11})(6.0\times10^{24})}{3.904\times10^8}}\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+v\approx1.012\times10^3\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+T=\frac{2\pi(3.904\times10^8\,\mathrm{m})}{1.012\times10^3\,\mathrm{m\,s^{-1}}}
+$$
+
+$$
+T\approx2.423\times10^6\,\mathrm{s}
+$$
+
+$$
+T\approx\frac{2.423\times10^6}{86400}\,\mathrm{days}
+$$
+
+$$
+T\approx28.0\,\mathrm{days}
+$$
+
+**Final Answer**
+
+$$
+\boxed{T\approx28.0\,\mathrm{days}}
+$$
+
+The altitude is measured from Earth’s surface, so add Earth’s radius. The printed 27.7 days is inconsistent with the stated data.
 
 ### Weightlessness in Satellites
 
 When a satellite is launched by a rocket in its desired orbit around the Earth, then it has been observed practically that everything inside the satellite experiences **weightlessness** because the satellite is accelerating towards the centre of the Earth as a freely falling body.
+
+![Standing on Earth, the scale exerts a supporting normal force. In a freely falling cabin gravity still acts, but cabin and person fall together and the scale reads zero.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-apparent-weight.svg)
+
+
 
 Consider a satellite of mass $M$ revolving in its orbit of radius $r$ around the Earth. A body of mass $m$ inside the satellite suspended by a spring balance from the ceiling of the satellite is under the action of two forces. That is, its weight $mg$ acting downward, while the supporting force, called normal force $F_{n}$ or tension in the spring acting upward, as shown in Fig. 3.13. Their resultant force is equal to the centripetal force required by the mass $m$ which is acting towards the centre of the Earth, and is expressed as:
 
 $$
 F_{c} = mg - F_{n} \quad \ldots (3.16)
 $$
+
+![Free-body diagram comparing a supported mass with a mass in circular free fall: downward gravitational force mg, upward supporting force Fn if present, and Fn equal to zero during orbital free fall.](/academy/11th/physics/03-circular-and-rotational-motion/figures/satellite-weightlessness-free-body.svg)
 
 where
 
@@ -139,6 +216,8 @@ Inside a freely falling, nonrotating spacecraft, the occupants have nearly zero 
 
 Consider a spacecraft of the shape as shown in Fig. 3.14. The outer radius of the spacecraft is $R$ and it rotates around its own central axis with angular speed $\omega$, then its centripetal acceleration $a_{c}$ is:
 
+![The outer floor pushes the astronaut inward, providing centripetal acceleration Rω²; setting that acceleration equal to g gives Earth-like apparent weight.](/academy/11th/physics/03-circular-and-rotational-motion/figures/rotating-spacecraft-floor.svg)
+
 $$
 a_{c} = R\omega^{2}
 $$
@@ -163,7 +242,9 @@ $$
 f^{2} = \frac{a_{c}}{4\pi^{2}R} \quad \text{or} \quad f = \frac{1}{2\pi}\sqrt{\frac{a_{c}}{R}}
 $$
 
-As described above, the force of gravity provides the required centripetal acceleration, therefore:
+![A ring spacecraft makes a full 2 pi radian turn in period T; relate omega, frequency and radius to the inward acceleration of the floor.](/academy/11th/physics/03-circular-and-rotational-motion/figures/artificial-gravity-equation-connection.svg)
+
+Here the rotating floor, not gravity, supplies the inward acceleration. To imitate Earth’s apparent weight, choose:
 
 $$
 a_{c} = g
@@ -175,7 +256,12 @@ $$
 f = \frac{1}{2\pi}\sqrt{\frac{g}{R}}
 $$
 
+![Comparing support on Earth and the inward normal force of a rotating spacecraft floor; matching acceleration to g gives Earth-like apparent weight and the required rotation frequency.](/academy/11th/physics/03-circular-and-rotational-motion/figures/artificial-gravity-earth-like-frequency.svg)
+
 When the spacecraft rotates with this frequency, the artificial gravity like the Earth is provided to the inhabitants of the spacecraft.
+
+
+
 
 
 ### Apply the idea

@@ -6,6 +6,9 @@ const FIGURE_ROOT = "/academy/11th/physics/03-circular-and-rotational-motion/fig
 const MOTION_FIGURES: Record<string, { width: number; height: number }> = {
   [`${FIGURE_ROOT}angular-measurement-intro.svg`]: { width: 760, height: 365 },
   [`${FIGURE_ROOT}angular-displacement-sign.svg`]: { width: 760, height: 344 },
+  [`${FIGURE_ROOT}conservation-gyroscope-realistic.svg`]: { width: 760, height: 370 },
+  [`${FIGURE_ROOT}conservation-turntable-weights.svg`]: { width: 760, height: 414 },
+  [`${FIGURE_ROOT}conservation-skater-realistic.svg`]: { width: 760, height: 414 },
 };
 
 export function isAnimatedLessonFigure(src: string): boolean {

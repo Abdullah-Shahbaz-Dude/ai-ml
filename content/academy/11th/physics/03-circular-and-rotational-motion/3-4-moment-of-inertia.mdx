@@ -6,9 +6,13 @@ order: 304
 
 ## 3.4 Moment of Inertia
 
-![Moment of inertia and mass distribution. A mass farther from the axis contributes more to moment of inertia.; r₁; r₂](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-4.svg)
+![Two identical realistic workshop turntables hold the same two metal weights. Moving the weights farther from the central axis makes the same turning force produce less angular acceleration.](/academy/11th/physics/03-circular-and-rotational-motion/figures/moment-inertia-real-world-intro.svg)
+
+Imagine turning a platform with two weights attached. The total mass stays the same when the weights are moved outward, but the platform becomes harder to speed up. Moment of inertia explains this resistance to a change in rotation.
 
 Consider a mass $m$ attached to the end of a massless rod as shown in Fig. 3.15. Assume that the bearing at the pivot point $O$ is frictionless. Let the system be in a horizontal plane. A force $F$ is acting on the mass perpendicular to the rod and hence, this will accelerate the mass according to:
+
+![Figure 3.15: a mass m attached to a massless rod on a frictionless pivot O on a horizontal plane; the perpendicular force F and tangential acceleration aT are explicitly marked.](/academy/11th/physics/03-circular-and-rotational-motion/figures/inertia-fig-3-15-mass-rod.svg)
 
 $$
 F = ma
@@ -26,7 +30,11 @@ $$
 F = mr\alpha
 $$
 
-As turning effect is produced by torque $\tau$, it would, therefore, be better to write the equation for rotation in terms of torque. This can be done by multiplying both sides of the above equation by $r$. Thus:
+As turning effect is produced by torque $\tau$, it would, therefore, be better to write the equation for rotation in terms of torque.
+
+![Same force of ten newtons applied to a door at 0.5 metre and 1 metre from its hinge; the longer lever arm produces a greater torque.](/academy/11th/physics/03-circular-and-rotational-motion/figures/torque-door-lever-arm.svg)
+
+This can be done by multiplying both sides of the above equation by $r$. Thus:
 
 $$
 rF = \tau = \text{torque} = mr^{2}\alpha
@@ -35,6 +43,12 @@ $$
 which is rotational analogue of the Newton's second law of motion, $F = ma$.
 
 Here $F$ is replaced by $\tau$, $a$ by $\alpha$ and $m$ by $mr^{2}$. The quantity $mr^{2}$ is known as the **moment of inertia** and is represented by $I$. The moment of inertia plays the same role in angular motion as the mass in linear motion. It may be noted that moment of inertia depends not only on mass $m$ but also on $r^{2}$.
+
+![Equal masses on a rotating rod are harder to accelerate rotationally when farther from the axis. Doubling radius quadruples moment of inertia.](/academy/11th/physics/03-circular-and-rotational-motion/figures/inertia-mass-distance.svg)
+
+![A perpendicular force on a pivoted rod produces torque rF; substituting tangential acceleration rα leads to τ=mr²α and I=mr².](/academy/11th/physics/03-circular-and-rotational-motion/figures/inertia-torque-derivation.svg)
+
+
 
 Most rigid bodies have different mass concentration at different distances from the axis of rotation, which means the mass distribution is not uniform. As shown in Fig. 3.16(a), the rigid body is made up of $n$ small pieces of masses $m_{1}$, $m_{2}$, $\ldots$ at distances $r_{1}$, $r_{2}$, $\ldots$ from the axis of rotation $O$. Let the body be rotating with the angular acceleration $\alpha$, so the magnitude of the torque acting on $m_{i}$ is:
 
@@ -72,7 +86,11 @@ $$
 I = \sum_{i=1}^{n} m_{i} r_{i}^{2} \quad \ldots (3.19)
 $$
 
-**For your Information — Moments of Inertia of various bodies about axis $AA'$:**
+![Mass elements m1, m2 and m3 are marked on an irregular rigid body, with individual radius arrows r1, r2 and r3 and the sum of m_i r_i squared shown alongside.](/academy/11th/physics/03-circular-and-rotational-motion/figures/inertia-mass-element-vector-sum.svg)
+
+
+
+**For your Information — Moments of Inertia about central symmetry axes:** The rod’s axis is perpendicular to its length through its midpoint; ring and disc axes pass through their centres perpendicular to their planes, cylinder about its longitudinal axis, and sphere about a diameter.
 
 | Body | $I$ |
 |---|---|
@@ -80,6 +98,10 @@ $$
 | Thin Ring or Hoop | $I = mr^{2}$ |
 | Solid Disc or Cylinder | $I = \tfrac{1}{2}mr^{2}$ |
 | Sphere | $I = \tfrac{2}{5}mr^{2}$ |
+
+![Standard moment-of-inertia formulas for a thin rod about its central perpendicular axis, ring and disc about central axes perpendicular to the plane, and sphere about a diameter.](/academy/11th/physics/03-circular-and-rotational-motion/figures/inertia-axis-objects-3d.webp)
+
+
 
 
 ### Apply the idea
