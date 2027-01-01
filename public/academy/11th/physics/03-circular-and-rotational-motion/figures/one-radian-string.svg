@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325" role="img" aria-labelledby="title desc">
+<title id="title">What one radian really means</title><desc id="desc">A straight flexible strip equal to one radius is transferred without stretching to the circumference of an equal circle. It fits exactly along an arc making one radian, about 57.3 degrees, at the centre.</desc>
+<g font-family="system-ui, sans-serif">
+  <g transform="translate(0 0)">
+    <text x="188" y="30" fill="#0f172a" font-size="23" font-weight="750" text-anchor="middle">1. Measure one radius</text>
+    <circle cx="188" cy="165" r="95" fill="#f4f8fa" stroke="#557982" stroke-width="2.5"/>
+    <path d="M188 165 H283" stroke="#0f172a" stroke-width="2"/>
+    <path d="M188 165 H283" stroke="#0f766e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M188 165 H283" stroke="#d9eeeb" stroke-width="2" stroke-dasharray="3 6"/>
+    <circle cx="188" cy="165" r="4.5" fill="#0f172a"/>
+    <circle cx="283" cy="165" r="5.5" fill="#0f766e" stroke="white" stroke-width="2"/>
+    <text x="236" y="147" fill="#0f766e" font-size="23" font-weight="750" text-anchor="middle">r</text>
+    <text x="188" y="291" font-size="19" fill="#475569" text-anchor="middle" font-weight="650">Flexible strip length = r</text>
+  </g>
+  <path d="M315 165 H409" stroke="#5978a2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M409 165 L399 159 M409 165 L399 171" stroke="#5978a2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="362" y="143" font-size="16" fill="#475569" font-weight="650" text-anchor="middle">same length</text>
+  <g>
+    <text x="548" y="30" fill="#0f172a" font-size="23" font-weight="750" text-anchor="middle">2. Wrap it around the rim</text>
+    <circle cx="548" cy="165" r="95" fill="#f4f8fa" stroke="#557982" stroke-width="2.5"/>
+    <path d="M548 165 L643 165 A95 95 0 0 0 599.32872 85.06026 Z" fill="#d9eeeb"/>
+    <path d="M548 165 L643 165 M548 165 L599.32872 85.06026" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M643 165 A95 95 0 0 0 599.32872 85.06026" stroke="#0f766e" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M643 165 A95 95 0 0 0 599.32872 85.06026" stroke="#d9eeeb" stroke-width="2" stroke-dasharray="3 6" fill="none"/>
+    <path d="M587 165 A39 39 0 0 0 569.07179 132.18263" stroke="#5978a2" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="548" cy="165" r="5" fill="#0f172a"/>
+    <circle cx="643" cy="165" r="5.5" fill="#0f766e" stroke="white" stroke-width="2"/>
+    <circle cx="599.32872" cy="85.06026" r="5.5" fill="#0f766e" stroke="white" stroke-width="2"/>
+    <text x="604" y="145" fill="#0f766e" font-size="21" font-weight="750" text-anchor="middle">1 rad</text>
+    <text x="595.5" y="189" fill="#0f172a" font-size="20" font-weight="650" text-anchor="middle">r</text>
+    <text x="663" y="90" font-size="19" font-weight="750" fill="#0f766e">r</text>
+    <text x="548" y="291" font-size="19" fill="#0f766e" text-anchor="middle" font-weight="750">The angle is 1 rad ≈ 57.3°</text>
+  </g>
+</g></svg>

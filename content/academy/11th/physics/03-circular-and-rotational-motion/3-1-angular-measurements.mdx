@@ -6,23 +6,45 @@ order: 301
 
 ## 3.1 Angular Measurements
 
-![Angular measurement and arc length. A radian relates arc length to the radius; direction is angular orientation.](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-1.svg)
+![A bicycle wheel with a marked spoke rotating about its hub. The swept angle theta and the distance S traveled along the rim are highlighted.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-measurement-intro.svg)
+
+When a bicycle wheel turns, a point on its rim changes position. We can describe this motion by the angle it sweeps about the hub, rather than by the distance it travels alone. How do we measure that angle?
+
+![Figure 3.1. Circle with centre O, radii OA and OB, and arc AB equal in length to the radius r. Angle AOB is one radian.](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-1.svg)
 
 Consider an angle subtended at the centre $O$ of a circle by an arc $AB$ as shown in Fig. 3.1. If the length of the arc $AB$ is equal to the radius $r$ of the circle, then the angle is called **one radian**. It is the SI unit of angular measurement and its symbol is "rad".
 
+![Take a flexible strip exactly one radius long, and curve it along the rim without stretching. The angle formed at the centre is one radian, about 57.3 degrees.](/academy/11th/physics/03-circular-and-rotational-motion/figures/one-radian-string.svg)
+
+Think of a radian as a way of measuring an angle using the circle itself. If the length of the arc is exactly one radius, the angle is one radian. The size of the circle does not matter: a larger radius requires a proportionally longer arc for the same angle.
+
 ### Angular Displacement
 
+When you open a door, it turns about a fixed hinge. Its angular displacement tells us how much its angle has changed from its starting position, not how far the edge of the door has travelled.
+
+![A door viewed from above moves from zero degrees to sixty degrees. Its hinge stays fixed, while the angle between its original and final positions is sixty degrees.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-displacement-intro.svg)
+
 Consider the motion of a single particle $P$ of mass $m$ in a circular path of radius $r$. Suppose this motion is taking place by attaching the particle $P$ at the end of a massless rigid rod of length $r$ whose other end is pivoted at the centre $O$ of the circular path, as shown in Fig. 3.2 (a). As the particle is moving on the circular path, the rod $OP$ rotates in the plane of the circle. The axis of rotation passes through the pivot $O$ and is normal to the plane of rotation. Consider a system of axes as shown in Fig. 3.2 (b). The $z$-axis is taken along the axis of rotation with the pivot $O$ as origin of coordinates. Axes $x$ and $y$ are taken in the plane of rotation. While $OP$ is rotating, suppose at any instant $t$, its position is $OP_{1}$, making angle $\theta$ with $x$-axis. At a later time $t + \Delta t$, let its position be $OP_{2}$ making angle $\theta + \Delta\theta$ with $x$-axis (Fig. 3.2-c).
+
+![Figure 3.2 (a–c). A particle P on a rigid rod OP rotates about the perpendicular z-axis. Viewed from above, OP1 at time t moves counterclockwise to OP2 at time t + Δt; θ is the starting angle, Δθ is the angular displacement, and θ + Δθ is the full final angle from the positive x-axis.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-displacement-fig-3-2.svg)
 
 Angle $\Delta\theta$ defines the **angular displacement** of $OP$ during the time interval $\Delta t$. For very small values of $\Delta\theta$, the angular displacement is a vector quantity.
 
 The angular displacement $\Delta\theta$ is assigned a positive sign when the sense of rotation of $OP$ is counter clock wise.
 
+![Viewed from above, a rod starts in the same position in both diagrams. Turning it 60 degrees counterclockwise gives positive angular displacement; turning it 60 degrees clockwise gives negative angular displacement.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-displacement-sign.svg)
+
+The sign tells us the direction of turning, not the distance travelled. When viewed from the positive end of the rotation axis, a counterclockwise turn is positive and a clockwise turn is negative.
+
 The direction associated with $\Delta\theta$ is along the axis of rotation and is given by **right hand rule** as shown in Fig 3.2 (d) which states that:
 
 - Grasp the axis of rotation in right hand with fingers curling in the direction of rotation; the thumb points in the direction of angular displacement.
 
+![Figure 3.2(d). Use the right hand: curl the fingers in the direction of rotation, and the thumb gives the vector direction along the axis. For counterclockwise rotation viewed from the positive end of the axis, the thumb points toward that end.](/academy/11th/physics/03-circular-and-rotational-motion/figures/right-hand-grip-rule.svg)
+
 Three units are generally used to express angular displacement, namely degrees, revolution and radian. Consider an arc of length $S$ of a circle of radius $r$ (Fig. 3.3) which subtends an angle $\theta$ at the centre of the circle. Its value in radians (rad) is given as:
+
+![Figure 3.3. Arc length S, radius r, and the angle theta at the centre of the circle; theta equals S divided by r in radians.](/academy/11th/physics/03-circular-and-rotational-motion/figures/arc-length-angle-fig-3-3.svg)
 
 $$
 \theta = \frac{S}{r}
@@ -34,11 +56,19 @@ $$
 S = r\theta \quad (\text{where }\theta\text{ is in radian}) \quad \ldots (3.1)
 $$
 
-If $OP$ is rotating, the point $P$ covers a distance $S = 2\pi r$ in one revolution of $P$. In radian, it would be:
+If $OP$ is rotating, the point $P$ covers a distance $S = 2\pi r$ in one revolution of $P$.
+
+![Unroll the complete circumference of a circle into a straight strip. The strip measures three diameters plus approximately 0.14159 of another diameter. That ratio is pi, so S equals pi times d, or 2 pi r.](/academy/11th/physics/03-circular-and-rotational-motion/figures/circumference-pi-diameter.svg)
+
+The number $\pi$ comes from comparing the length around any circle with its diameter. The ratio is the same for every circle: $\pi = S/d$. Since the diameter is twice the radius, we get $S = \pi d = 2\pi r$.
+
+In radian, it would be:
 
 $$
 \frac{S}{r} = \frac{2\pi r}{r} = 2\pi
 $$
+
+![Compare the lengths at the same scale. The numerator is the full circumference, which occupies about 6.283185 radius lengths; the denominator is exactly one radius. Their ratio is 2 pi radians.](/academy/11th/physics/03-circular-and-rotational-motion/figures/full-turn-radius-ratio.svg)
 
 So
 
@@ -52,13 +82,21 @@ $$
 1\,\mathrm{rad} = \frac{360^{\circ}}{2\pi} = 57.3^{\circ}
 $$
 
+![A full circle contains 2 pi radians and 360 degrees. One radian is one of those 2 pi equal angular units, so dividing 360 degrees by 2 pi gives about 57.3 degrees.](/academy/11th/physics/03-circular-and-rotational-motion/figures/radian-to-degrees.svg)
+
 ### Angular Velocity
+
+Imagine watching two identical rotors. Both start with a marked spoke in the same position. After one second, one spoke has swept through one radian, while the other has swept through two radians. The second rotor has turned twice as much in the same time: its angular speed is twice as large.
+
+![Two identical rotors turn for one second: rotor A sweeps through one radian and rotor B through two radians. The angular speeds are respectively one and two radians per second.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-velocity-intro.svg)
 
 Very often, we are interested in knowing how fast or how slow a body is rotating. It is determined by its **angular velocity** defined as the rate at which the angular displacement is changing with time. Referring to Fig. 3.2(c), if $\Delta\theta$ is the angular displacement during the time interval $\Delta t$, the average angular velocity $\omega_{\mathrm{av}}$ during this interval is given by:
 
 $$
 \omega_{\mathrm{av}} = \frac{\Delta\theta}{\Delta t} \quad \ldots (3.2)
 $$
+
+![A marker sweeps two radians in four seconds. The angle divided by elapsed time is 0.5 radians per second.](/academy/11th/physics/03-circular-and-rotational-motion/figures/average-angular-velocity-ratio.svg)
 
 The instantaneous angular velocity $\omega$ is the limit of the ratio $\Delta\theta/\Delta t$ as $\Delta t$ approaches to zero.
 
@@ -68,11 +106,15 @@ $$
 \omega = \lim_{\Delta t \to 0} \frac{\Delta\theta}{\Delta t} \quad \ldots (3.3)
 $$
 
+![Three snapshots of a speeding-up rotor start at the same instant and end after one second, half a second, and one tenth of a second. As the time interval shrinks, the average angular velocity approaches the instantaneous value of one radian per second.](/academy/11th/physics/03-circular-and-rotational-motion/figures/instantaneous-angular-velocity-limit.svg)
+
 In the limit when $\Delta t$ approaches zero, the angular displacement would be infinitesimally small. So, it would be a vector quantity and the angular velocity as defined by Eq. 3.3 would also be a vector. Its direction is along the axis of rotation and is given by right hand rule as described earlier.
 
 Angular velocity is measured in radians per second which is the SI unit. Sometimes it is also given in terms of revolution per minute (rpm).
 
 ### Angular Acceleration
+
+![A fan starts from rest, rotates at two radians per second after one second, and reaches four radians per second after two seconds. Its angular velocity changes by two radians per second every second, so the angular acceleration is two radians per second squared.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-acceleration-intro.svg)
 
 When we switch on an electric fan, we notice that its angular velocity goes on increasing till it becomes uniform. We say that it has an angular acceleration. We define **angular acceleration** as the rate of change of angular velocity. If $\omega_{i}$ and $\omega_{f}$ are the values of instantaneous velocity of a rotating body at instants $t_{i}$ and $t_{f}$, the average angular acceleration during the interval $t_{f} - t_{i}$ is given by:
 
@@ -80,21 +122,39 @@ $$
 \alpha_{\mathrm{av}} = \frac{\omega_{f} - \omega_{i}}{t_{f} - t_{i}} = \frac{\Delta\omega}{\Delta t} \quad \ldots (3.4)
 $$
 
+![A fan angular velocity versus time graph explicitly identifies initial and final angular velocities, their time coordinates, and the vertical and horizontal differences.](/academy/11th/physics/03-circular-and-rotational-motion/figures/average-angular-acceleration-ratio.svg)
+
 The instantaneous angular acceleration is the limit of the ratio $\Delta\omega/\Delta t$ as $\Delta t$ approaches zero. Therefore, instantaneous angular acceleration $\alpha$ is given by:
 
 $$
 \alpha = \lim_{\Delta t \to 0} \frac{\Delta\omega}{\Delta t} \quad \ldots (3.5)
 $$
 
+![An angular velocity versus time graph shows progressively shrinking time intervals starting at the same instant. The average angular acceleration approaches two radians per second squared.](/academy/11th/physics/03-circular-and-rotational-motion/figures/instantaneous-angular-acceleration-limit.svg)
+
 The angular acceleration is also a vector quantity whose magnitude is given by Eq. 3.5 and its direction is along the axis of rotation. Angular acceleration is expressed in $\mathrm{rad\,s^{-2}}$.
 
-Till now we have been considering the motion of a particle $P$ on a circular path. The point $P$ was fixed at the end of a rotating massless rigid rod. Now consider the rotation of a rigid body as shown in Fig. 3.4. Imagine a point $P$ on the rigid body. Line $OP$ is the perpendicular dropped from $P$ on the axis of rotation usually referred as the reference line. As the body rotates, line $OP$ also rotates with the same angular velocity and angular acceleration. Thus, the rotation of a rigid body can be described by the rotation of the reference line $OP$ and all the terms that we defined with the help of rotating line $OP$ are also valid for the rotational motion of a rigid body. Henceforth, while dealing with rotation of a rigid body, we will replace it by its reference line $OP$.
+Till now we have been considering the motion of a particle $P$ on a circular path. The point $P$ was fixed at the end of a rotating massless rigid rod. Now consider the rotation of a rigid body as shown in Fig. 3.4. Imagine a point $P$ on the rigid body. Line $OP$ is the perpendicular dropped from $P$ on the axis of rotation usually referred as the reference line.
+
+![Figure 3.4. A rigid disc rotates about the z-axis. Point P is fixed to the disc; its perpendicular projection on the rotation axis is O. OP is the reference line.](/academy/11th/physics/03-circular-and-rotational-motion/figures/rotating-rigid-body-fig-3-4.svg)
+
+ As the body rotates, line $OP$ also rotates with the same angular velocity and angular acceleration. Thus, the rotation of a rigid body can be described by the rotation of the reference line $OP$ and all the terms that we defined with the help of rotating line $OP$ are also valid for the rotational motion of a rigid body. Henceforth, while dealing with rotation of a rigid body, we will replace it by its reference line $OP$.
+
+![A rotating disc and its isolated reference line both turn sixty degrees from P1 to P2 over the same time interval. The entire rigid body and its reference line share angular displacement, angular velocity and angular acceleration.](/academy/11th/physics/03-circular-and-rotational-motion/figures/rigid-body-reference-line.svg)
 
 ### Relation between Angular and Linear Velocities
 
+![A real playground carousel: two riders one and two metres from the centre sweep through one radian in the same second. The outer rider travels twice as far and moves twice as fast, while both have the same angular velocity.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-linear-velocity-intro.svg)
+
+Both riders turn through exactly the same angle in one second, but the rider farther from the centre travels a longer arc. This is why the same angular velocity can produce different linear speeds.
+
 Consider a rigid body rotating about $z$-axis with an angular velocity $\omega$ as shown in Fig. 3.5 (a).
 
-Imagine a point $P$ in the rigid body at a perpendicular distance $r$ from the axis of rotation. $OP$ represents the reference line of the rigid body. As the body rotates, the point $P$ moves along a circle of radius $r$ with a linear velocity $v$ whereas the line $OP$ rotates with angular velocity $\omega$ as shown in Fig. 3.5 (b). We are interested in finding out the relation between $\omega$ and $v$. As the axis of rotation is fixed, so the direction of $\omega$ always remains the same and can be manipulated as a scalar. As regards the linear velocity of the point $P$, let us consider only its magnitude which can also be treated as a scalar.
+Imagine a point $P$ in the rigid body at a perpendicular distance $r$ from the axis of rotation. $OP$ represents the reference line of the rigid body. As the body rotates, the point $P$ moves along a circle of radius $r$ with a linear velocity $v$ whereas the line $OP$ rotates with angular velocity $\omega$ as shown in Fig. 3.5 (b). We are interested in finding out the relation between $\omega$ and $v$.
+
+![Figure 3.5 (a–b): a rigid disc, reference line OP, angular velocity along the z-axis, point P moving from P1 to P2 through angular displacement delta theta, arc length delta S, and tangential velocity v.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-linear-velocity-fig-3-5.svg)
+
+As the axis of rotation is fixed, so the direction of $\omega$ always remains the same and can be manipulated as a scalar. As regards the linear velocity of the point $P$, let us consider only its magnitude which can also be treated as a scalar.
 
 Suppose during the course of its motion, the point $P$ moves through a distance $P_{1}P_{2} = \Delta S$ in a time interval $\Delta t$ during which reference line $OP$ covers an angular displacement $\Delta\theta$ radian. So, $\Delta S$ and $\Delta\theta$ are related by Eq. 3.1a:
 
@@ -114,7 +174,13 @@ $$
 v = r\omega \quad \ldots (3.7)
 $$
 
+![One point at radius two metres sweeps half a radian in one quarter second; compare arc length per second with angle per second to get v equals r omega.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-linear-velocity-derivation.svg)
+
 From Fig. 3.5(b), it can be seen that the point $P$ is moving along the arc $P_{1}P_{2}$. In the limit when $\Delta t \to 0$, the length of arc $P_{1}P_{2}$ becomes very small and its direction represents the direction of tangent to the circle at point $P_{1}$. Thus, the velocity with which point $P$ is moving on the circumference of the circle has a magnitude $v$ and its direction is always along the tangent to the circle at that point. That is why, the linear velocity of the point $P$ is also known as **tangential velocity**.
+
+![Three circular paths compare displacement directions when the swept angles are sixty, twenty and five degrees. As the interval shrinks, the chord direction approaches the tangent.](/academy/11th/physics/03-circular-and-rotational-motion/figures/tangential-velocity-limit.svg)
+
+A finite displacement is a straight chord joining the starting and ending positions. As those positions get closer together, its direction approaches that of the tangent.
 
 Similarly, Eq. 3.7 shows that if the reference line $OP$ is rotating with an angular acceleration $\alpha$, the point $P$ will also have a linear or tangential acceleration $a_{T}$. Using Eq. 3.7 it can be shown that the two accelerations are related by:
 
@@ -122,11 +188,15 @@ $$
 a_{T} = r\alpha \quad \ldots (3.8)
 $$
 
+![Two points one and two metres from the axis have the same angular acceleration of two radians per second squared, yet their tangential accelerations are two and four metres per second squared.](/academy/11th/physics/03-circular-and-rotational-motion/figures/angular-tangential-acceleration.svg)
+
 Eqs. 3.7 and 3.8 show that on a rotating body, points that are at different distances from the axis do not have the same speed or acceleration, but all points on a rigid body rotating about a fixed axis do have the same angular displacement, angular speed and angular acceleration at any instant. Thus, by the use of angular variables, we can describe the motion of the entire body in a simple way.
 
 ### Equations of Angular Motion
 
 The equations (3.2, 3.3, 3.4 and 3.5) of angular motion are exactly analogous to those in linear motion if $\theta$, $\omega$ and $\alpha$ be replaced by $S$, $v$ and $a$, respectively. As the other equations of linear motion were obtained by algebraic manipulation of these equations, it follows that analogous equations will also apply to angular motion. Given below are angular equations together with their linear counterparts.
+
+![The same velocity-time graph shape describes constant linear acceleration and constant angular acceleration. Its slope is acceleration; its area is displacement.](/academy/11th/physics/03-circular-and-rotational-motion/figures/linear-angular-motion-equations.svg)
 
 | Linear Equations | Angular Equations |
 |---|---|
@@ -134,7 +204,7 @@ The equations (3.2, 3.3, 3.4 and 3.5) of angular motion are exactly analogous to
 | $2aS = v_{f}^{2} - v_{i}^{2}$ | $2\alpha\theta = \omega_{f}^{2} - \omega_{i}^{2}$ $\ldots (3.10)$ |
 | $S = v_{i}t + \tfrac{1}{2}at^{2}$ | $\theta = \omega_{i}t + \tfrac{1}{2}\alpha t^{2}$ $\ldots (3.11)$ |
 
-The angular equations 3.9 to 3.11 hold true only in the case when the axis of rotation is fixed, so that all the angular vectors have the same direction. Hence, they can be manipulated as scalars.
+The angular equations 3.9 to 3.11 apply when angular acceleration is constant and the axis of rotation is fixed, so that the angular vectors lie along the same axis. Hence, they can be manipulated as scalars.
 
 ### Example 3.1
 
@@ -167,6 +237,8 @@ $$
 $$
 \mathbf{= 27\,\mathrm{rev}}
 $$
+
+![The fan angular velocity decreases uniformly from 3 revolutions per second to rest in 18 seconds. The slope gives deceleration and the shaded triangle area equals 27 revolutions.](/academy/11th/physics/03-circular-and-rotational-motion/figures/example-3-1-fan-solution-visual.svg)
 
 
 ### Apply the idea

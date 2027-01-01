@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 import { academicCardMeta } from "@/app/academy/components/academicCardMeta";
 import type { LessonSimAttrs } from "./lessonSimTypes";
+import AnimatedLessonFigure, { isAnimatedLessonFigure } from "./AnimatedLessonFigure";
 import { normalizeDisplayMath, parseTabsBlocks } from "./lessonMarkdownParsing";
 
 const LessonMarkdownSimRenderer = dynamic(
@@ -102,7 +103,9 @@ const LessonMarkdown = memo(function LessonMarkdown({
       tr: (props: any) => <tr role="row">{props.children}</tr>,
     } : {}),
     hr: () => <hr className="my-10" />,
-    img: (props: any) => typeof props.src === "string" && props.src.startsWith("/academy/11th/math/05-partial-fractions/figures/") ? (
+    img: (props: any) => academic && typeof props.src === "string" && isAnimatedLessonFigure(props.src) ? (
+      <AnimatedLessonFigure src={props.src} alt={props.alt ?? ""} />
+    ) : typeof props.src === "string" && props.src.startsWith("/academy/11th/math/05-partial-fractions/figures/") ? (
       <span className="not-prose my-5 block mx-auto max-w-[780px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={props.src} alt={props.alt ?? ""} width={820} height={props.src.endsWith("/what-are-partial-fractions.svg") ? 174 : props.src.endsWith("/degree-decision-tree.svg") ? 156 : props.src.endsWith("/degrees-without-expanding.svg") ? 160 : props.src.endsWith("/textbook-quotient-remainder-graph.svg") ? 330 : props.src.endsWith("/equal-polynomials-matching.svg") ? 210 : props.src.endsWith("/partial-fraction-five-step-roadmap.svg") ? 378 : props.src.endsWith("/case-one-factor-to-fraction.svg") ? 232 : props.src.endsWith("/case-one-factor-labels.svg") ? 223 : props.src.endsWith("/case-one-two-methods.svg") ? 316 : props.src.endsWith("/example-one-graph.svg") ? 326 : props.src.endsWith("/example-one-stacked-heights.svg") ? 225 : props.src.endsWith("/four-partial-fraction-cases.svg") ? 390 : props.src.endsWith("/factoring-cancel-common.svg") ? 199 : props.src.endsWith("/resolve-only-remainder.svg") ? 167 : props.src.endsWith("/student-sorting-division.svg") ? 223 : props.src.endsWith("/why-divide-first.svg") ? 161 : props.src.endsWith("/textbook-polynomial-long-division.svg") ? 254 : props.src.endsWith("/proper-improper-intuition.svg") ? 180 : props.src.endsWith("/rational-fraction-degree-stacks.svg") ? 310 : props.src.endsWith("/equality-substitution.svg") ? 110 : props.src.endsWith("/truth-set-numberlines.svg") ? 160 : props.src.endsWith("/clearing-denominators-domain.svg") ? 190 : props.src.endsWith("/excluded-roots.svg") ? 400 : props.src.endsWith("/equation-balance-illustration.svg") ? 260 : props.src.endsWith("/conditional-vs-identity.svg") ? 280 : props.src.endsWith("/degree-comparison.svg") ? 370 : 408} loading="lazy" decoding="async" className={`block w-full h-auto ${/\/degree-comparison\.svg$/.test(props.src) ? "rounded-lg border border-slate-200 dark:border-slate-700" : ""}`} />

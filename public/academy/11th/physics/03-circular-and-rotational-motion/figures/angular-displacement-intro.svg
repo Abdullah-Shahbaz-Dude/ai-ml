@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392" role="img" aria-labelledby="title desc">
+<title id="title">How far has the door turned?</title><desc id="desc">A recognizable door is shown partially open in a front perspective, then from above. The door turns sixty degrees about its hinge. The dashed line in the top view is the closed position, and the solid teal line is the open position.</desc>
+<defs><linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#94aeb5"/><stop offset="1" stop-color="#d8e5e7"/></linearGradient><linearGradient id="interior" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe4e8"/><stop offset="1" stop-color="#f7f9fb"/></linearGradient><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#0f766e"/></marker></defs>
+<g font-family="system-ui,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="380" y="30" text-anchor="middle" font-size="25" font-weight="800" fill="#0f172a">How far has the door turned?</text>
+<text x="195" y="62" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">Front perspective</text>
+<text x="561" y="62" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">Same door, viewed from above</text>
+<!-- recognizable doorway and partly opened door -->
+<path d="M43 84 H331 V270 H43 Z" fill="#eef3f5"/><path d="M43 270 H331 L357 300 H17 Z" fill="#e1e9ec"/>
+<path d="M90 82 H294 V270 H90 Z" fill="#557982" stroke="#475569" stroke-width="2"/><path d="M103 95 H281 V270 H103 Z" fill="url(#interior)"/>
+<path d="M103 95 L103 270 M281 95 V270" stroke="#0f172a" stroke-width="3"/>
+<path d="M103 95 L187 109 L187 286 L103 270 Z" fill="url(#door)" stroke="#557982" stroke-width="3"/>
+<path d="M115 111 L175 121 L175 181 L115 172 Z M115 186 L175 196 L175 269 L115 258 Z" fill="none" stroke="#698892" stroke-width="2"/>
+<path d="M103 133 H110 M103 237 H110" stroke="#0f172a" stroke-width="5"/><circle cx="174" cy="197" r="5" fill="#0f172a"/><path d="M173 197 H162" stroke="#0f172a" stroke-width="4"/>
+<path d="M103 271 Q173 306 256 272" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+<text x="73" y="303" font-size="15" font-weight="700" fill="#475569">Hinge</text><path d="M91 288 L103 264" stroke="#475569" stroke-width="1.7"/>
+<text x="233" y="167" fill="#475569" font-size="16" font-weight="650" text-anchor="middle">Open</text>
+<!-- overhead diagram: closed along positive x, open by 60 degrees counterclockwise -->
+<path d="M400 230 H480 M620 230 H718" stroke="#94a3b8" stroke-width="17"/>
+<path d="M480 230 L620 230 A140 140 0 0 0 550 108.756 Z" fill="#d9eeeb"/>
+<path d="M480 230 H620" stroke="#64748b" stroke-width="10" stroke-dasharray="9 6"/>
+<path d="M480 230 L550 108.756" stroke="#557982" stroke-width="13"/><path d="M480 230 L550 108.756" stroke="#c3d7d9" stroke-width="8"/>
+<path d="M633 230 A153 153 0 0 0 556.5 97.5" fill="none" stroke="#0f766e" stroke-width="3.5" marker-end="url(#arr)"/>
+<path d="M534 230 A54 54 0 0 0 507 183.235" fill="none" stroke="#0f766e" stroke-width="3"/>
+<circle cx="480" cy="230" r="7" fill="#0f172a"/><circle cx="480" cy="230" r="2.5" fill="#fff"/>
+<text x="565" y="195" font-size="21" font-weight="800" fill="#0f766e" text-anchor="middle">60°</text>
+<text x="650" y="256" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Closed: 0°</text>
+<text x="584" y="96" font-size="15" font-weight="700" fill="#0f766e">Open: 60°</text>
+<text x="472" y="257" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Hinge</text>
+<path d="M380 80 V307" stroke="#cbd5e1" stroke-dasharray="4 6" stroke-width="1.5"/>
+<path d="M45 319 H715" stroke="#cbd5e1" stroke-width="1.5"/><text x="380" y="352" text-anchor="middle" font-size="24" font-weight="800" fill="#0f766e">Δθ = θ₂ − θ₁ = 60° − 0° = 60°</text>
+<text x="380" y="379" text-anchor="middle" font-size="17" font-weight="650" fill="#475569">The hinge stays fixed; the angle changes.</text></g></svg>
