@@ -1762,7 +1762,7 @@ export default function AcademyLessonPageLayout({
               />
             </Link>}
             <Link
-              href={subjectIndexHref}
+              href={subjectIndexHref} prefetch={false}
               data-reader-toolbar-control
               aria-label={`Back to chapters: ${subjectDisplayName(subject)} (${gradeLabel})`}
               title={`Back to chapters: ${subjectDisplayName(subject)} (${gradeLabel})`}
@@ -2142,7 +2142,7 @@ export default function AcademyLessonPageLayout({
                 </span>
               ) : (
               <Link
-                href={effectiveBackHref}
+                href={effectiveBackHref} prefetch={false}
                 className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white transition-colors duration-150"
               >
                 <span className="material-symbols-outlined text-base">
@@ -2306,7 +2306,7 @@ export default function AcademyLessonPageLayout({
             <aside id={embeddedDashboard ? "dashboard-reader-chapter-contents" : undefined} aria-label="Chapter contents" className={`${readerSidebarTint} ${genericGuided ? readingStyles.genericDesktopChapterOutline : ""} ${genericGuided ? "hidden lg:block lg:absolute w-[220px] left-0 ml-3 2xl:ml-8" : "hidden xl:block xl:absolute w-[260px] left-0 ml-8"} top-6 z-30 max-h-[calc(100%_-_3rem)] overflow-y-auto border rounded-md shadow-lg ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
               <div data-reader-sidebar-heading className="flex items-center justify-between gap-2 border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide"><span>{specialChapter5Guided ? "Chapter 5 · Partial Fractions" : identity.chapter}</span><button type="button" onClick={() => embeddedDashboard ? setNativeDesktopContentsOpen(false) : updateLeftNavOpen(false)} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/15 hover:bg-slate-100/60 dark:hover:bg-neutral-800 cursor-pointer" aria-label="Close chapter contents" title="Close chapter contents"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">chevron_left</span></button></div>
               <nav aria-label="Chapter sections" className="px-2 py-1.5">{renderChapterLinks()}</nav>
-              {(!chapterNavigation || backHref) && <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {effectiveBackLabel}</Link>}
+              {(!chapterNavigation || backHref) && <Link href={effectiveBackHref} prefetch={false} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {effectiveBackLabel}</Link>}
               {chapterNavigation && <ChapterContentsNavigation navigation={chapterNavigation} />}
             </aside>
           ) : null}
@@ -2795,7 +2795,7 @@ export default function AcademyLessonPageLayout({
               <div className="mt-8 grid grid-cols-1 gap-4 pt-8 border-t border-slate-200 sm:grid-cols-2">
                 {prevNav ? (
                   <Link
-                    href={prevNav.href}
+                    href={prevNav.href} prefetch={false}
                     className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md"
                   >
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#00D2B4] transition-colors">
@@ -2814,7 +2814,7 @@ export default function AcademyLessonPageLayout({
 
                 {nextNav ? (
                   <Link
-                    href={nextNav.href}
+                    href={nextNav.href} prefetch={false}
                     className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md sm:text-right"
                   >
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:text-[#00D2B4] transition-colors sm:justify-end">

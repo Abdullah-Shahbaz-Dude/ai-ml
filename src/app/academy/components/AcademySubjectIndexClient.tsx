@@ -718,6 +718,7 @@ export default function AcademySubjectIndexClient({
                     <Link
                       key={tab.slug}
                       href={tab.href}
+                      prefetch={false}
                       scroll={false}
                       className={`shrink-0 rounded-lg px-4 py-2 font-mono text-xs sm:text-sm transition-all ${
                         isActive

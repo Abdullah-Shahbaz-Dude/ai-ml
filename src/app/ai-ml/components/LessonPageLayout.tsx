@@ -915,6 +915,7 @@ export default function LessonPageLayout({
                   <Link
                     key={`${item.href}-${idx}`}
                     href={item.href}
+                    prefetch={false}
                     onClick={() => {
                       if (typeof window !== "undefined" && window.innerWidth < 1024) {
                         updateLeftNavOpen(false);

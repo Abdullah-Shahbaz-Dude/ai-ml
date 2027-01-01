@@ -429,6 +429,8 @@ export default function Header() {
   );
 
   useEffect(() => {
+    // The reader has no account header; avoid session requests that render nothing.
+    if (hideHeader) return;
     let cancelled = false;
 
     const loadSession = async () => {
@@ -457,7 +459,7 @@ export default function Header() {
       cancelled = true;
       window.removeEventListener("aiml_auth_changed", loadSession);
     };
-  }, [pathname]);
+  }, [pathname, hideHeader]);
 
   const handleSignOut = async () => {
     try {

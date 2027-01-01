@@ -16,9 +16,9 @@ function getServerQuestionCount() {
   return 0;
 }
 
-export function useTutorFreemium(initialContext: string = "") {
+export function useTutorFreemium(initialContext: string = "", sessionEnabled = true) {
   const chat = useGeminiChat(initialContext);
-  const session = useTutorSession();
+  const session = useTutorSession(sessionEnabled);
   const questionsUsed = useSyncExternalStore(
     subscribeAnonymousQuestionCount,
     readAnonymousQuestionCount,

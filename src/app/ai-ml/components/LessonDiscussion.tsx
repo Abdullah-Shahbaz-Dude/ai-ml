@@ -109,7 +109,11 @@ export default function LessonDiscussion({
   const [activeReplyId, setActiveReplyId] = useState<string | null>(null);
   const [replyAuthor, setReplyAuthor] = useState("");
   const [replyText, setReplyText] = useState("");
-  const [mounted, setMounted] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const commentsReady = loadedKey === storageKey;
+  const commentsFailed = failedKey === storageKey;
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -134,7 +138,6 @@ export default function LessonDiscussion({
   }, []);
 
   useEffect(() => {
-    setMounted(true);
     try {
       const savedAuthor = localStorage.getItem("aiml_comment_author");
       if (savedAuthor) {
@@ -143,12 +146,19 @@ export default function LessonDiscussion({
       }
     } catch {}
 
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen || commentsReady) return;
+    const controller = new AbortController();
     let cancelled = false;
-    fetch(`/api/comments?slug=${encodeURIComponent(lessonKey)}`)
-      .then((res) => res.json())
+    setFailedKey(null);
+    fetch(`/api/comments?slug=${encodeURIComponent(lessonKey)}`, { signal: controller.signal })
+      .then((res) => { if (!res.ok) throw new Error("Discussion unavailable"); return res.json(); })
       .then((data) => {
         if (cancelled) return;
-        if (data?.success && Array.isArray(data.comments) && data.comments.length > 0) {
+        if (!data?.success || !Array.isArray(data.comments)) throw new Error("Discussion unavailable");
+        if (data.comments.length > 0) {
           setComments(
             data.comments.map((comment: { id: string; authorName: string; content: string; createdAt: string }) => ({
               id: comment.id,
@@ -164,15 +174,17 @@ export default function LessonDiscussion({
         } else {
           setComments([]);
         }
+        setLoadedKey(storageKey);
       })
       .catch(() => {
-        if (!cancelled) setComments([]);
+        if (!cancelled) setFailedKey(storageKey);
       });
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [storageKey, lessonTitle, activeTab, lessonKey]);
+  }, [storageKey, lessonKey, isOpen, commentsReady, attempt]);
 
   const saveComments = (newComments: LessonComment[]) => {
     setComments(newComments);
@@ -184,7 +196,7 @@ export default function LessonDiscussion({
   const handlePostComment = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = commentText.trim();
-    if (!trimmed) return;
+    if (!trimmed || !commentsReady) return;
 
     const name = authorName.trim() || "Learner";
     try {
@@ -469,15 +481,15 @@ export default function LessonDiscussion({
               <span className="material-symbols-outlined text-[13px]">{tabConfig.icon}</span>
               <span className="truncate">{tabLabel || tabConfig.label}</span>
             </span>
-            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${countBadgeBg}`}>
-              {mounted ? totalCount : "..."}
-            </span>
+            {commentsReady && <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${countBadgeBg}`}>
+              {totalCount}
+            </span>}
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <span className={`text-xs font-semibold hidden sm:inline-block transition-colors ${subTextColor}`}>
-            {isOpen ? "Hide discussion" : mounted && totalCount > 0 ? "View discussion" : "Start discussion"}
+            {isOpen ? "Hide discussion" : commentsReady && totalCount === 0 ? "Start discussion" : "View discussion"}
           </span>
           <div
             className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-all ${
@@ -572,7 +584,7 @@ export default function LessonDiscussion({
           </span>
           <button
             type="submit"
-            disabled={!commentText.trim()}
+            disabled={!commentsReady || !commentText.trim()}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               isSepia
                 ? "bg-amber-800 hover:bg-amber-900 text-white disabled:opacity-40"
@@ -587,7 +599,11 @@ export default function LessonDiscussion({
 
       {/* Comments List */}
       <div className="mt-8 space-y-6">
-        {sortedComments.length === 0 ? (
+        {!commentsReady ? (
+          <div role="status" className={`py-6 text-center text-xs ${subTextColor}`}>
+            {commentsFailed ? <>Could not load discussion. <button type="button" className="underline" onClick={() => setAttempt(n => n + 1)}>Retry</button></> : "Loading discussion…"}
+          </div>
+        ) : sortedComments.length === 0 ? (
           <div className={`py-10 text-center text-xs ${subTextColor}`}>
             No comments yet. Be the first to start the discussion!
           </div>

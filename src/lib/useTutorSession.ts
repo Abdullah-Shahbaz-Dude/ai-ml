@@ -11,7 +11,7 @@ export type TutorSessionUser = {
   email: string | null;
 };
 
-export function useTutorSession() {
+export function useTutorSession(enabled = true) {
   const [status, setStatus] = useState<TutorAuthStatus>("loading");
   const [user, setUser] = useState<TutorSessionUser | null>(null);
 
@@ -45,13 +45,21 @@ export function useTutorSession() {
   }, [applySession]);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
+    let pending = false;
+    let requestVersion = 0;
 
-    const loadSession = async () => {
+    const loadSession = async (authChanged = false) => {
+      // A focus event can arrive while the initial session check is still running.
+      // Coalesce it, but explicit login/logout must always refresh the identity.
+      if (pending && !authChanged) return;
+      const version = ++requestVersion;
+      pending = true;
       try {
         const res = await fetch("/api/auth/session", { cache: "no-store" });
         const data = await res.json().catch(() => null);
-        if (cancelled) return;
+        if (cancelled || version !== requestVersion) return;
         if (data?.user?.id) {
           clearAnonymousConversationSnapshot();
           applySession({
@@ -63,22 +71,25 @@ export function useTutorSession() {
         }
         applySession(null);
       } catch {
-        if (!cancelled) applySession(null);
+        if (!cancelled && version === requestVersion) applySession(null);
+      } finally {
+        if (version === requestVersion) pending = false;
       }
     };
 
     void loadSession();
     const onAuthChanged = () => {
-      void loadSession();
+      void loadSession(true);
     };
+    const onFocus = () => { void loadSession(); };
     window.addEventListener("aiml_auth_changed", onAuthChanged);
-    window.addEventListener("focus", onAuthChanged);
+    window.addEventListener("focus", onFocus);
     return () => {
       cancelled = true;
       window.removeEventListener("aiml_auth_changed", onAuthChanged);
-      window.removeEventListener("focus", onAuthChanged);
+      window.removeEventListener("focus", onFocus);
     };
-  }, [applySession]);
+  }, [applySession, enabled]);
 
   return {
     status,

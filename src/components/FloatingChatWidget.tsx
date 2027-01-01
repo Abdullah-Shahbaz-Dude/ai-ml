@@ -31,6 +31,8 @@ export function FloatingChatWidget() {
   const pathname = usePathname() || "";
   const suggestions = getPageSuggestions(pathname);
   const [isOpen, setIsOpen] = useState(false);
+  // Reading the site does not require a tutor session until the launcher is used.
+  const [activated, setActivated] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [inputPrompt, setInputPrompt] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -39,6 +41,7 @@ export function FloatingChatWidget() {
   const {
     messages,
     isLoading,
+    authStatus,
     role,
     setRole,
     sendMessage,
@@ -51,7 +54,7 @@ export function FloatingChatWidget() {
     openSignInModal,
     closeSignInModal,
     persistConversationForSignIn,
-  } = useTutorFreemium();
+  } = useTutorFreemium("", activated);
   const photo = usePhotoDoubtAttachment(isOpen);
 
   useEffect(() => {
@@ -62,6 +65,7 @@ export function FloatingChatWidget() {
 
   useEffect(() => {
     const handleOpen = (e?: Event) => {
+      setActivated(true);
       setIsOpen(true);
       const customEvent = e as CustomEvent<{
         role?: ChatRole;
@@ -82,7 +86,7 @@ export function FloatingChatWidget() {
   }, [setRole]);
 
   const handleSend = () => {
-    if (isLoading || photo.isPreparing) return;
+    if (isLoading || authStatus === "loading" || photo.isPreparing) return;
     if (composerLocked) {
       openSignInModal();
       return;
@@ -134,7 +138,7 @@ export function FloatingChatWidget() {
       {/* Floating Trigger Button */}
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={() => { setActivated(true); setIsOpen(true); }}
           className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full border border-slate-700/60 bg-[#0F172A] px-4 py-3 text-white shadow-xl shadow-slate-900/25 transition-all duration-200 hover:scale-105 hover:bg-[#1E293B] hover:shadow-2xl active:scale-95 group cursor-pointer"
           title="Ask TOI"
         >
@@ -362,7 +366,7 @@ export function FloatingChatWidget() {
                   <button
                     type="button"
                     onClick={handleSend}
-                    disabled={(!inputPrompt.trim() && !photo.attachment) || isLoading || photo.isPreparing}
+                    disabled={(!inputPrompt.trim() && !photo.attachment) || isLoading || authStatus === "loading" || photo.isPreparing}
                     className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white hover:bg-[#1E293B] border border-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer active:scale-95"
                     title="Send message"
                   >

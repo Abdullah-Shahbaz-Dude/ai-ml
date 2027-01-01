@@ -21,7 +21,7 @@ const paths=[
   "/study-packs", "/practicals", "/test-session", "/paper-grader",
   "/derivations", "/academy-other", "/ai-ml-other", "/sitemap.xml",
   "/robots.txt", "/_next/static/file.js", "/_next/image", "/images/foo.svg",
-  "/archive.pdf"
+  "/archive.pdf", "/academy/reader-data/" + "a".repeat(64) + ".json", "/academy/reader-data/not-a-hash.json"
 ];
 let checks=0;
 for (const url of paths) {
@@ -29,8 +29,9 @@ for (const url of paths) {
     const before=unstable_doesMiddlewareMatch({config:old,nextConfig:{},url,cookies});
     const after=unstable_doesMiddlewareMatch({config,nextConfig:{},url,cookies});
     const guestCurriculum=Object.keys(cookies).length===0 && /^\/(academy|ai-ml)(\/|$)/.test(url.split("?")[0]);
-    assert.equal(after, guestCurriculum?false:before, url+" "+JSON.stringify(Object.keys(cookies)));
+    const immutableReaderAsset = /^\/academy\/reader-data\/[a-f0-9]{64}\.json$/.test(url);
+    assert.equal(after, guestCurriculum || immutableReaderAsset ? false : before, url+" "+JSON.stringify(Object.keys(cookies)));
     checks++;
   }
 }
-console.log(checks+" proxy matcher checks passed (only cookie-free public curriculum skips; all previous cookie/auth paths preserved).");
+console.log(checks+" proxy matcher checks passed (cookie-free curriculum and immutable reader JSON skip; all other cookie/auth paths preserved).");
